@@ -1,0 +1,1449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Steezi Beezi · World of Warcraft Forever</title>
+<style>
+:root {
+  --bg:#101017; --panel:#181820; --panel-alt:#1e1e29; --line:#30303d;
+  --ink:#f4f0e8; --muted:#b0acbe; --gold:#e6bb79; --violet:#c8b5fb;
+  --green:#9bd2b2; --blue:#a9c8ff; --radius:15px;
+  font: 15px/1.5 'Segoe UI',system-ui,sans-serif; color:var(--ink); background:var(--bg)
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 70% 0,#222035 0,transparent 38rem),var(--bg)}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+a{color:var(--violet);text-underline-offset:3px}
+h1,h2,h3,p{margin:0}
+h2{font-size:1.25rem}
+h3{font-size:1rem}
+:where(p,li){overflow-wrap:anywhere}
+.shell{max-width:1180px;padding:0 28px;margin:auto}
+.masthead{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:17px;color:var(--muted)}
+.brand{display:flex;align-items:center;gap:11px;color:var(--ink);font-weight:720;letter-spacing:.025em}
+.seal{display:grid;place-items:center;width:32px;height:32px;border:1px solid #735880;border-radius:9px;color:var(--violet);background:#292138;font-size:21px}
+.action{border:1px solid #464158;background:#242230;color:var(--ink);border-radius:9px;padding:8px 13px;font-weight:650}
+.action:hover{background:#353044}
+.action.primary{background:#cbb7fa;color:#211831;border-color:#cbb7fa}
+.action.primary:hover{background:#e0d2ff}
+.hero{min-height:278px;position:relative;overflow:hidden;isolation:isolate;display:flex;justify-content:space-between;align-items:stretch;border:1px solid #453855;border-radius:20px;background:radial-gradient(ellipse at 84% 55%,#3a2b50 0,transparent 60%),linear-gradient(115deg,#201933,#181822 76%)}
+.hero-copy{position:relative;z-index:2;align-self:center;padding:28px 38px;max-width:69%}
+.kicker{color:var(--gold);font-size:.78rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+h1{font:600 clamp(3rem,7vw,5.4rem)/1.02 Georgia,serif;letter-spacing:-.05em;margin:7px 0 10px}
+.hero-sub{font-size:1.08rem;color:#ded4ec}
+.hero-chips{display:flex;flex-wrap:wrap;gap:7px;margin:17px 0 15px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid #594969;background:#2f263e;border-radius:99px;padding:4px 10px;color:#e7d9fc;font-size:.83rem}
+.chip.location::before{content:"";display:block;width:6px;height:6px;background:#b29cf3;border-radius:100%}
+.portrait{position:absolute;right:0;top:0;bottom:0;width:43%;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 24%)}
+.portrait::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 60% 55%,#b382f14d 0,#5139713a 38%,transparent 68%)}
+.portrait-frame{position:absolute;width:230px;height:100%;left:55%;transform:translateX(-50%);overflow:hidden;mask-image:radial-gradient(ellipse 52% 56% at 50% 53%,#000 55%,transparent 100%)}
+.portrait img{position:absolute;max-width:none;width:auto;height:134%;left:50%;top:50%;transform:translate(-16.6%,-56%)}
+.portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#221a32 0%,transparent 29%),linear-gradient(0deg,#21192b 0%,transparent 32%);pointer-events:none}
+.layout{display:grid;grid-template-columns:minmax(0,1.73fr) minmax(16.8rem,1fr);gap:18px;margin-top:20px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 20px 12px}
+.card-head p,.hint,.caption,.footer{color:var(--muted);font-size:.85rem}
+.count{white-space:nowrap;color:var(--muted);font-size:.82rem;padding-top:3px}
+.tabs{display:flex;gap:4px;padding:5px 10px 0;border-bottom:1px solid var(--line);background:#1b1924}
+.tab{position:relative;flex:1;border:0;background:none;padding:13px 8px;color:var(--muted);font-weight:700}
+.tab:hover{color:var(--ink);background:#262232}
+.tab[aria-selected=true]{color:var(--violet)}
+.tab[aria-selected=true]::after{position:absolute;content:"";height:2px;border-radius:2px;bottom:0;left:20%;right:20%;background:var(--violet)}
+.rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:0 16px 15px}
+.row{width:100%;display:flex;gap:10px;align-items:center;text-align:left;border:1px solid #33313e;background:#1d1c27;color:var(--ink);border-radius:9px;padding:9px 10px;min-height:63px}
+.row:hover{background:#282438;border-color:#63547c}
+.row .grow{flex:1;min-width:0}
+.slot{display:block;font-size:.72rem;color:var(--muted);letter-spacing:.055em;text-transform:uppercase}
+.item{display:block;font-size:.9rem;font-weight:620;overflow-wrap:anywhere}
+.item.empty{color:var(--muted);font-weight:400}
+.item.rare{color:var(--blue)}.item.uncommon{color:var(--green)}
+.icon{width:26px;height:26px;flex:0 0 26px;border:1px solid #514563;background:#2c243b;border-radius:7px;display:grid;place-items:center;color:var(--violet);line-height:1}
+.lookup-tools{padding:0 16px 10px}.lookup-tools .field{margin-top:0}.lookup-status{margin:8px 0 4px}.lookup-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.lookup-actions .action{margin:4px 0}.lookup-result{padding:10px 12px;min-height:54px}.lookup-result[aria-pressed=true]{border-color:#8d76bb;background:#282239}.lookup-detail{margin:0 16px 14px;padding:14px;border:1px solid #504364;border-radius:11px;background:#211d2c}.lookup-detail h3{color:var(--violet);font-size:1.12rem;margin-bottom:5px}.lookup-detail p{margin:5px 0}.stat-list{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0}.stat-list span{font-size:.78rem;border:1px solid #4d415f;border-radius:5px;padding:2px 6px;color:#e3d5ff}.lookup-results{padding:0 16px 15px;display:grid;gap:6px}.compare-stats{width:100%;border-collapse:collapse;margin:7px 0;font-variant-numeric:tabular-nums;font-size:.86rem}.compare-stats th,.compare-stats td{text-align:right;border-bottom:1px solid #3b3348;padding:4px 5px}.compare-stats th:first-child,.compare-stats td:first-child{text-align:left}.positive{color:var(--green)}.negative{color:#f2a9a6}
+.row.empty .icon{background:#23212b;color:#a19baa;border-style:dashed}
+.chevron{color:#bab0cd}
+.hint{padding:0 17px 14px}
+.stack{display:grid;gap:14px}
+.side-content{padding:16px 18px}
+.side-content h2{font-family:Georgia,serif;font-size:1.54rem;margin:3px 0 5px}
+.side-content .kicker{font-size:.71rem}
+.materials{display:grid;gap:6px;margin:14px 0 9px}
+.material{display:flex;gap:9px;align-items:flex-start;padding:8px 9px;background:#211f2c;border:1px solid #343043;border-radius:8px;cursor:pointer}
+.material:has(input:checked){background:#1f2a27;border-color:#3d574b}
+.material input{margin:4px 0 0;accent-color:#ac93e6}
+.material strong{font-size:.92rem}
+.material small{display:block;color:var(--muted);font-size:.76rem}
+.track{width:100%;height:6px;appearance:none;border:0;border-radius:99px;background:#353143;overflow:hidden;display:block;margin:8px 0}
+.track::-webkit-progress-bar{background:#353143}
+.track::-webkit-progress-value{background:linear-gradient(90deg,#9377de,#d5bcff);border-radius:99px}
+.track::-moz-progress-bar{background:#c3a9f4}
+.side-links{font-size:.83rem;margin-top:10px;display:flex;flex-wrap:wrap;gap:5px 12px}
+.session{padding:16px 18px}
+.session h2{margin-bottom:8px}
+.session ul{padding-left:19px;margin:0;color:#ddd7e7}
+.session li+li{margin-top:6px}
+.field{margin-top:14px;color:var(--muted);display:block;font-size:.84rem;font-weight:650}
+input:not([type=checkbox]),textarea{width:100%;border:1px solid #4c455b;border-radius:8px;background:#12121b;color:var(--ink);padding:8px 10px}
+textarea{resize:vertical;line-height:1.45}
+.note{min-height:68px;margin-top:5px}
+.inner{padding:0 20px 19px}
+.inner h3{margin:16px 0 7px;color:var(--gold)}
+.inner ul,.inner ol{padding-left:20px;margin:7px 0 12px}
+.tile{padding:10px 12px;margin:8px 0;background:#211f2c;border:1px solid var(--line);border-radius:8px}
+.skill{flex-direction:column;align-items:stretch;gap:4px;min-height:74px}
+.skill-line{display:flex;justify-content:space-between;gap:8px}
+.skill .track{margin:4px 0 2px}
+.skill .value{color:var(--violet);white-space:nowrap;font-variant-numeric:tabular-nums}
+.details-title{display:flex;gap:7px;align-items:center}
+details{margin:8px 17px 15px;color:var(--muted)}
+summary{cursor:pointer;font-weight:650}
+.profession-switch{display:flex;gap:6px;margin:0 16px 10px}.profession-switch button[aria-pressed=true]{background:#322742;border-color:#776493;color:var(--violet)}.profession-body{padding:0 16px 16px}.profession-body>p,.profession-body>details,.profession-body>section{margin:12px 0}.profession-body details{padding:10px 12px;margin-inline:0;background:#201d2b;border:1px solid var(--line);border-radius:9px}.profession-body details p,.profession-body details ul{margin:7px 0;color:var(--ink)}.profession-body details ul{padding-left:19px}.profession-body h3{margin:0 0 8px}.profession-body h4{margin:9px 0 3px}.profession-meta{color:var(--gold);white-space:nowrap;font-weight:700;font-size:.8rem}.recipe-shortcuts{display:flex;gap:6px;flex-wrap:wrap}.recipe-shortcuts .action{font-size:.8rem;padding:5px 9px}.recipe-filters{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}.recipe-filters label{margin:0}.recipe-filters select{display:block;margin-top:2px;width:100%;min-height:39px;background:#12121b;border:1px solid #4c455b;border-radius:8px;color:var(--ink);font:inherit;padding:6px}.recipe-option{font-size:.83rem;color:var(--muted);display:flex;gap:5px;align-items:center;margin:7px 0}.recipe-option input{accent-color:var(--violet)}.recipe-results{display:grid;gap:5px;margin-top:8px}.recipe-results .row{min-height:45px;padding-block:6px}.recipe-results .row[aria-pressed=true]{border-color:#8266ad;background:#292339}.recipe-detail{margin:10px 0 8px;padding:12px;border:1px solid #504464;border-radius:9px;background:#211e2b}.recipe-detail h3{color:var(--violet);margin-bottom:4px}.recipe-detail p{margin:5px 0}.recipe-detail ul{margin:5px 0 9px;padding-left:18px}.recipe-links{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.83rem}.recipe-links a{overflow-wrap:anywhere}.target-list{display:grid;gap:5px}.recipe-target{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:6px;padding:6px 7px;border:1px solid var(--line);border-radius:8px;background:#211f2c}.recipe-target .action{font-size:.77rem;padding:4px 7px}.recipe-target .target-name{border:0;background:transparent;text-align:left;color:var(--violet);font:inherit;padding:3px;overflow-wrap:anywhere}.recipe-target .learned{border-color:#547764;color:var(--green)}.recipe-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0}.recipe-nav button:disabled{opacity:.45;cursor:default}.herb-list{display:grid;gap:5px;margin:8px 0}.herb-row{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;background:#20232a;border:1px solid var(--line);border-radius:8px}.herb-row.available .profession-meta{color:var(--green)}.herb-maps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.herb-maps a{padding:9px;border:1px solid #403e50;border-radius:8px;background:#201e2b}.tabs .tab{min-width:0;overflow-wrap:anywhere}
+@media(max-width:455px){.tabs .tab{padding-inline:3px;font-size:.78rem}.herb-maps{grid-template-columns:1fr}.recipe-filters{grid-template-columns:1fr}}
+.footer{padding:18px 0 27px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+dialog{background:var(--panel);color:var(--ink);border:1px solid #605276;border-radius:15px;width:min(520px,calc(100% - 24px));padding:20px;box-shadow:0 20px 60px #000a}
+dialog::backdrop{background:#09080dbb}
+.gear-popup{width:min(520px,calc(100% - 24px));max-height:calc(100dvh - 28px);overflow:auto;border-color:#665641}
+.gear-popup-header{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:11px}
+.gear-popup-header h2{font-size:1.3rem}
+.gear-popup-body{display:grid;gap:10px}
+.gear-tooltip{padding:11px 13px;border:1px solid #453f53;border-radius:10px;background:#15141e}
+.gear-tooltip.chase{border-color:#6a5540;background:linear-gradient(135deg,#282031,#191722)}
+.gear-tooltip h3{font-size:1.09rem;margin:2px 0 3px}
+.gear-tooltip h3.uncommon{color:var(--green)}
+.gear-tooltip h3.rare{color:var(--blue)}
+.gear-tooltip h3.epic{color:var(--violet)}
+.gear-tooltip h3.legendary{color:var(--gold)}
+.gear-tooltip .kicker{font-size:.65rem}
+.gear-tooltip p{margin:3px 0 0}
+.gear-tooltip .stat-lines{list-style:none;margin:8px 0 5px;padding:0}
+.gear-tooltip .stat-lines li{padding:1px 0}
+.gear-tooltip .equip-effect{color:var(--green)}
+.gear-tooltip .sell-value{color:#d4c19d}
+.gear-popup-compare h3{margin-bottom:5px}
+.gear-popup .dialog-actions{justify-content:space-between;flex-wrap:wrap}
+dialog h2{font-family:Georgia,serif;font-size:1.7rem}
+dialog p{color:var(--muted);margin:4px 0 10px}
+dialog input{margin-top:5px}
+.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}
+.dialog-details{margin-top:12px}
+.dialog-details p{margin:6px 0}
+.form-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+[hidden]{display:none!important}
+@media(max-width:820px){
+  .shell{padding-inline:16px}.layout{grid-template-columns:1fr}.hero-copy{padding:24px;max-width:76%}.hero{min-height:230px}.portrait{width:49%}
+}
+@media(max-width:455px){
+  .masthead{gap:8px;padding-block:11px}.seal{display:none}.brand{font-size:.85rem}.action{padding:6px 9px;font-size:.85rem}
+  .hero-copy{padding:20px;max-width:82%}.hero{min-height:228px}.portrait{width:51%}.portrait-frame{width:100%;left:60%}
+  .rows{grid-template-columns:1fr}.card-head{padding:15px 16px 10px}.row{min-height:53px}.hero-sub{font-size:.96rem}
+}
+.macro-card{margin:8px 0;padding:12px;background:#211f2c;border:1px solid var(--line);border-radius:8px}
+.macro-card h4{margin:0 0 4px}.macro-card pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.83rem;padding:8px;background:#12121b;border-radius:5px}
+.solo-panel{padding:0 16px 16px}
+.solo-panel h3{margin:14px 0 6px;color:var(--gold)}
+.solo-panel li{margin:5px 0}.solo-panel ul{padding-left:20px}
+.solo-stage{margin:9px 0;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:#211f2c}
+.solo-stage summary{cursor:pointer;color:var(--ink);font-weight:700}
+.solo-stage .recipe-links{margin:8px 0 0}.solo-stage .recipe-option{margin:8px 0 0}
+.solo-actions{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.slot-guide{display:grid;gap:5px;margin:10px 0}
+.slot-guide-row{padding:8px 9px;background:#211f2c;border:1px solid var(--line);border-radius:8px}
+.slot-guide-row p{margin:4px 0}.slot-guide-row a{font-size:.82rem}
+.slot-guide-row strong{color:var(--gold)}
+.solo-profession{padding:0 16px 8px}
+@media(max-width:455px){.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.tabs .tab{padding:9px 4px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="masthead">
+    <div class="brand"><span class="seal" aria-hidden="true">✦</span> World of Warcraft Forever</div>
+    <button class="action" id="copy-update" type="button">Copy update for chat</button>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="character-name">
+      <div class="hero-copy">
+        <p class="kicker" id="character-identity"></p>
+        <h1 id="character-name"></h1>
+        <p class="hero-sub" id="character-playstyle"></p>
+        <div class="hero-chips">
+          <span class="chip" id="character-level"></span>
+          <span class="chip location" id="character-location"></span>
+        </div>
+        <button class="action" id="edit-profile" type="button">Update level &amp; location</button>
+      </div>
+      <div class="portrait" aria-hidden="true"><div class="portrait-frame"><img alt="" src="characters/steezi/portrait.png" width="1935" height="776"></div></div>
+    </section>
+
+    <div class="layout">
+      <section class="card" aria-label="Character details">
+        <div class="tabs" role="tablist" aria-label="Character details">
+          <button class="tab" type="button" role="tab" id="tab-solo" aria-controls="panel-solo" aria-selected="true">Solo to 20</button>
+          <button class="tab" type="button" role="tab" id="tab-gear" aria-controls="panel-gear" aria-selected="false" tabindex="-1">Equipment</button>
+          <button class="tab" type="button" role="tab" id="tab-build" aria-controls="panel-build" aria-selected="false" tabindex="-1">Build</button>
+          <button class="tab" type="button" role="tab" id="tab-items" aria-controls="panel-items" aria-selected="false" tabindex="-1">Items</button>
+          <button class="tab" type="button" role="tab" id="tab-professions" aria-controls="panel-professions" aria-selected="false" tabindex="-1">Professions</button>
+          <button class="tab" type="button" role="tab" id="tab-skills" aria-controls="panel-skills" aria-selected="false" tabindex="-1">Skills</button>
+        </div>
+
+        <section id="panel-solo" role="tabpanel" aria-labelledby="tab-solo">
+          <div class="card-head"><div><h2>Solo from 15 to 20</h2><p>Westfall first, then Redridge when the solo quests thin out.</p></div></div>
+          <div class="solo-panel">
+            <h3>Before you leave town</h3>
+            <ul id="solo-prep"></ul>
+            <div class="solo-actions">
+              <button class="action" id="solo-open-gear" type="button">Gear by slot</button>
+              <button class="action" id="solo-open-money" type="button">Professions and silver</button>
+            </div>
+            <details class="solo-stage" id="quest-log" open>
+              <summary>Last confirmed quest log</summary>
+              <div id="quest-log-zones"></div>
+              <p id="completed-quest-log" class="caption"></p>
+            </details>
+            <h3>Quest route</h3>
+            <p class="caption" id="solo-progress" role="status"></p>
+            <div id="solo-route"></div>
+            <h3>How to fight solo</h3>
+            <ul id="solo-combat"></ul>
+          </div>
+        </section>
+
+        <section id="panel-gear" role="tabpanel" aria-labelledby="tab-gear" hidden>
+          <div class="card-head"><div><h2>Equipped gear</h2><p>Choose a slot to see its stats and chase target.</p></div></div>
+          <details id="solo-gear-details">
+            <summary>Solo gear targets for every slot</summary>
+            <p class="caption">Check your current tooltips first. Spend on weapon DPS, then leather Armor and Stamina. Agility helps while fighting and Spirit helps between pulls. Use this list as shopping and quest guidance.</p>
+            <div id="solo-gear" class="slot-guide"></div>
+          </details>
+          <div class="rows" id="gear-rows"></div>
+          <p class="hint" id="armor-kit-note"></p>
+          <details id="character-panel"><summary>Level 15 character panel</summary><ul id="character-stat-list"></ul></details>
+          <details id="equipment-notes"><summary>Equipment notes</summary><ul id="equipment-note-list"></ul></details>
+        </section>
+
+        <section id="panel-build" role="tabpanel" aria-labelledby="tab-build" hidden>
+          <div class="card-head"><div><h2 id="build-title"></h2><p>Duo combat and upcoming training</p></div></div>
+          <div class="inner">
+            <div id="confirmed-talents"></div>
+            <details id="known-spells"><summary>Confirmed spellbook</summary><div id="spellbook-list"></div></details>
+            <p id="talent-route"></p>
+            <h3>On a pull</h3>
+            <ol id="build-rotation"></ol>
+            <p class="caption" id="training-note"></p>
+            <h3>Next milestones</h3>
+            <div id="build-milestones"></div>
+            <p class="caption" id="milestone-note"></p>
+            <h3>Macros</h3>
+            <p class="caption">Paste each macro into its own slot in the in-game /macro window.</p>
+            <div id="build-macros"></div>
+          </div>
+        </section>
+
+        <section id="panel-items" role="tabpanel" aria-labelledby="tab-items" hidden>
+          <div class="card-head"><div><h2>Item lookup</h2><p>Search WoW Forever KB by item name or ID.</p></div></div>
+          <div class="lookup-tools">
+            <label class="field" for="item-query">Item name or ID</label>
+            <input id="item-query" type="search" maxlength="120" placeholder="Staff of Westfall or 2042" autocomplete="off">
+            <p class="caption lookup-status" id="catalog-status" role="status">Opens the catalog on first use.</p>
+            <div class="lookup-actions">
+              <button class="action" id="catalog-retry" type="button" hidden>Retry catalog</button>
+              <a href="https://gblaku.github.io/wow-forever-kb/" target="_blank" rel="noopener">Open WoW Forever KB</a>
+            </div>
+          </div>
+          <article class="lookup-detail" id="item-detail" aria-label="Selected item" hidden></article>
+          <div class="lookup-results" id="item-results" aria-label="Item search results"></div>
+        </section>
+
+        <section id="panel-professions" role="tabpanel" aria-labelledby="tab-professions" hidden>
+          <div class="card-head"><div><h2>Professions</h2><p>Steezi’s crafting and gathering reference</p></div></div>
+          <section class="solo-profession" aria-labelledby="solo-money-title">
+            <h3 id="solo-money-title">Professions and silver</h3>
+            <div id="solo-professions"></div>
+          </section>
+          <div class="profession-switch" role="group" aria-label="Choose profession">
+            <button class="action" type="button" id="show-alchemy" aria-controls="alchemy-view" aria-pressed="true">Alchemy</button>
+            <button class="action" type="button" id="show-herbalism" aria-controls="herbalism-view" aria-pressed="false">Herbalism</button>
+          </div>
+
+          <div class="profession-body" id="alchemy-view">
+            <p class="caption" id="alchemy-rank"></p>
+            <details>
+              <summary>Alchemy in Stormwind and Westfall</summary>
+              <p>Visit Lilyssia Nightbreeze in the Mage Quarter. Gather Peacebloom and Silverleaf for starter elixirs, and save Mageroyal for mana potions once you can gather it at Herbalism 50.</p>
+              <p>Learn Minor Mana Potion at Alchemy 25 and Minor Rejuvenation Potion at 40. Buy Empty Vials as needed from trade suppliers.</p>
+              <div class="recipe-links"><a href="https://www.wowhead.com/forever/npc=5499/lilyssia-nightbreeze" target="_blank" rel="noopener">Lilyssia Nightbreeze</a><a href="https://questing.wiki/wow-forever/professions/alchemy/" target="_blank" rel="noopener">Full Forever Alchemy reference</a></div>
+            </details>
+
+            <section aria-labelledby="recipe-targets-title">
+              <h3 id="recipe-targets-title">Recipe targets</h3>
+              <div class="target-list" id="recipe-targets"></div>
+            </section>
+
+            <section aria-labelledby="alchemy-catalog-title">
+              <h3 id="alchemy-catalog-title">Recipe catalog</h3>
+              <div class="recipe-shortcuts" id="recipe-shortcuts" aria-label="Suggested recipes"></div>
+              <div class="recipe-filters">
+                <label class="field" for="recipe-query">Recipe, material, or source<input id="recipe-query" type="search" maxlength="120" placeholder="Mana, Mageroyal, or Lilyssia" autocomplete="off"></label>
+                <label class="field" for="recipe-source">Learn from<select id="recipe-source">
+                  <option value="">Any source</option><option value="Trainer">Trainer</option><option value="Drop">Drop or container</option>
+                </select></label>
+              </div>
+              <label class="recipe-option"><input type="checkbox" id="recipe-skill-filter"> Within my current Alchemy skill</label>
+              <p class="caption" id="recipe-result-count" role="status"></p>
+              <article class="recipe-detail" id="recipe-detail" aria-label="Selected recipe" hidden></article>
+              <div class="recipe-results" id="recipe-results" aria-label="Alchemy recipe results"></div>
+              <div class="recipe-nav">
+                <button class="action" type="button" id="recipe-prev">Previous</button>
+                <span class="caption" id="recipe-page"></span>
+                <button class="action" type="button" id="recipe-next">Next</button>
+              </div>
+              <p class="caption">Starter Alchemy recipes for your current route.</p>
+            </section>
+          </div>
+
+          <div class="profession-body" id="herbalism-view" hidden>
+            <p class="caption" id="herbalism-rank"></p>
+            <p id="herbalism-advice"></p>
+            <section aria-labelledby="herb-gates-title">
+              <h3 id="herb-gates-title">Gathering milestones</h3>
+              <div class="herb-list" id="herb-gates"></div>
+              <p class="caption">Save Mageroyal and Peacebloom for mana potions. Swiftthistle and Briarthorn are used in Swiftness Potion.</p>
+            </section>
+            <section aria-labelledby="herb-maps-title">
+              <h3 id="herb-maps-title">Herb maps</h3>
+              <div class="herb-maps">
+                <a href="https://wowfdb.com/zones/elwynn-forest/map/" target="_blank" rel="noopener">Elwynn Forest</a>
+                <a href="https://wowfdb.com/zones/westfall/map/" target="_blank" rel="noopener">Westfall</a>
+                <a href="https://azeroth.wiki/forever/map/redridge-mountains" target="_blank" rel="noopener">Redridge Mountains</a>
+              </div>
+              <p class="caption">Markers are possible node locations. Check the minimap with Find Herbs for what’s up now.</p>
+              <div class="recipe-links"><a href="https://www.icy-veins.com/wow-forever/herbalism-leveling-guide/" target="_blank" rel="noopener">Herbalism 1–300</a><a href="https://www.wow-professions.com/forever/herbalism-trainers" target="_blank" rel="noopener">Herbalism trainers</a></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="panel-skills" role="tabpanel" aria-labelledby="tab-skills" hidden>
+          <div class="card-head"><div><h2>Professions &amp; secondary skills</h2><p>Select a skill to update its rank and cap.</p></div></div>
+          <div class="rows" id="profession-rows"></div>
+          <p class="hint">Alchemy 25 unlocks Minor Mana Potion. Herbalism 50 opens Mageroyal and 70 opens Briarthorn.</p>
+          <div class="card-head"><h2>Combat &amp; proficiencies</h2></div>
+          <div class="rows" id="combat-rows"></div>
+        </section>
+      </section>
+
+      <aside class="stack" aria-label="Crafting and session notes">
+        <section class="card side-content">
+          <p class="kicker">Crafting goal</p>
+          <h2 id="craft-goal"></h2>
+          <p class="caption" id="craft-bonus"></p>
+          <div class="materials" id="materials"></div>
+          <progress id="materials-progress" class="track" value="0" aria-label="Crafting requirements checked"></progress>
+          <p class="caption" id="materials-count"></p>
+          <div class="side-links" id="craft-links"></div>
+        </section>
+        <section class="card session">
+          <h2>Session checkpoint</h2>
+          <ul id="session-checkpoint"></ul>
+          <h3>Next outing</h3>
+          <ol id="session-route"></ol>
+          <label class="field" for="session-note">Session note</label>
+          <textarea class="note" id="session-note" maxlength="4000" placeholder="Add a gear drop, quest turn-in, or next stop"></textarea>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <footer class="footer">
+    <span id="save-status" role="status">Edits stay in this browser.</span>
+    <span><a href="wil-jones.html">Wil Jones</a></span>
+  </footer>
+</div>
+
+<dialog class="gear-popup" id="gear-popup" aria-labelledby="gear-popup-title">
+  <div class="gear-popup-header">
+    <h2 id="gear-popup-title"></h2>
+    <button class="action" id="gear-close" type="button" autofocus>Close</button>
+  </div>
+  <div class="gear-popup-body" id="gear-popup-body"></div>
+  <div class="dialog-actions">
+    <button class="action" id="gear-lookup" type="button">Find in item catalog</button>
+    <button class="action" id="gear-edit" type="button">Edit equipped item</button>
+  </div>
+</dialog>
+<dialog id="editor" aria-labelledby="editor-title">
+  <form id="edit-form">
+    <h2 id="editor-title"></h2>
+    <div id="editor-fields"></div>
+    <div class="dialog-actions"><button type="button" class="action" id="cancel-edit">Cancel</button><button type="submit" class="action primary">Save</button></div>
+  </form>
+</dialog>
+<dialog id="copy-dialog" aria-labelledby="copy-title">
+  <form method="dialog">
+    <h2 id="copy-title">Character update</h2>
+    <p>Select and copy the text below.</p>
+    <textarea id="copy-text" rows="9" readonly aria-label="Character update text"></textarea>
+    <div class="dialog-actions"><button class="action" type="submit">Done</button></div>
+  </form>
+</dialog>
+<noscript><p class="shell">Enable JavaScript in your browser to use the gear and skill controls.</p></noscript>
+
+<script id="gear-popup-data" type="application/json">[{"id":2042,"name":"Staff of Westfall","quality_name":"Rare","item_level":24,"slot":"Two-Hand","subclass":"Staff","bonding":"Binds when picked up","min_damage":36,"max_damage":55,"speed":3,"dps":15.17,"intellect":5,"spirit":6,"healing":48,"other_stats":"+16 spell damage. Movement speed increased by 2% in Elwynn Forest, Westfall, Redridge Mountains, and the Deadmines.","reference":"https://www.wowhead.com/forever/item=2042/staff-of-westfall"},{"id":9603,"name":"Gritroot Staff","quality_name":"Uncommon","item_level":10,"slot":"Two-Hand","subclass":"Staff","bonding":"Binds when picked up","min_damage":11,"max_damage":17,"speed":2.6,"dps":5.4,"stamina":1,"spell_power":2,"sell_price_copper":302,"reference":"https://foreverdb.net/item/9603-gritroot-staff"}]</script>
+<script src="characters/steezi/profile.js"></script>
+<script src="characters/steezi/build-plan.js"></script>
+<script>
+"use strict";
+
+const profile = globalThis.wowCharacterProfile;
+const buildPlan = globalThis.wowCharacterBuildPlan;
+const gear = Object.entries(profile.equipment).map(([slot,name]) => [
+  slot,name,({"Main hand":"✧","Off-hand":"✧",Relic:"✦"})[slot] || (name ? "◈" : "◇")
+]);
+const combatSkillNames = new Set(profile.combatSkills);
+const skills = Object.entries(profile.skills).map(([name,[rank,cap]]) => [name,rank,cap]);
+const requirements = buildPlan.craftingGoal.requirements;
+const recipeTargets = Object.fromEntries([
+  ...buildPlan.recipeTargets.map(id => [id,"wanted"]),
+  ...profile.craftingProgress.learnedRecipes.map(id => [id,"learned"])
+]);
+const byId = id => document.getElementById(id);
+const defaults = {
+  level:profile.level, location:profile.location, gear:{}, itemIds:{}, skills:{},
+  checked:profile.craftingProgress.checked.slice(), recipeTargets, note:profile.note, soloSteps:[]
+};
+const storageKey = "wow-forever-" + profile.id + "-v1";
+let canStore = true;
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(storageKey) || "{}") || {}; }
+catch { canStore = false; }
+
+const state = { ...structuredClone(defaults), ...saved };
+if (!Array.isArray(state.soloSteps)) state.soloSteps = [];
+if (!saved.recipeTargets && state.checked.includes(0)) {
+  state.recipeTargets = {...state.recipeTargets,[buildPlan.craftingGoal.recipeId]:"learned"};
+}
+let applyEdit;
+
+function save() {
+  try {
+    const overrides = Object.fromEntries(Object.keys(defaults)
+      .filter(key => JSON.stringify(state[key]) !== JSON.stringify(defaults[key]))
+      .map(key => [key,state[key]]));
+    localStorage.setItem(storageKey, JSON.stringify({version:2,...overrides}));
+    byId("save-status").textContent = "Saved in this browser.";
+  } catch {
+    byId("save-status").textContent = "Browser storage is unavailable. Copy your update before closing.";
+  }
+}
+if (!canStore) byId("save-status").textContent = "Browser storage is unavailable. Copy your update before closing.";
+
+function node(tag, className, content) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (content !== undefined) element.textContent = content;
+  return element;
+}
+
+function gearValue(slot, initial) {
+  return state.gear[slot] ?? initial;
+}
+
+function skillValue(name, rank, cap) {
+  return state.skills[name] ?? [rank,cap];
+}
+
+function renderGear() {
+  const rows = gear.map(([slot, initial, rune]) => {
+    const name = gearValue(slot, initial);
+    const button = node("button","row" + (name ? "" : " empty"));
+    button.type = "button";
+    button.dataset.slot = slot;
+    button.setAttribute("aria-haspopup","dialog");
+    const icon = node("span","icon",rune);
+    icon.setAttribute("aria-hidden","true");
+    const labels = node("span","grow");
+    const quality = gearQuality(name);
+    labels.append(node("span","slot",slot),node("span","item" + (name ? quality : " empty"),name || "Empty slot"));
+    const arrow = node("span","chevron","›");
+    arrow.setAttribute("aria-hidden","true");
+    button.append(icon,labels,arrow);
+    button.addEventListener("click",() => openGearPopup(slot));
+    return button;
+  });
+  byId("gear-rows").replaceChildren(...rows);
+}
+
+
+const popupRecords = JSON.parse(byId("gear-popup-data").textContent);
+const popupRecordsById = new Map(popupRecords.map(record => [record.id,record]));
+const popupRecordsByName = new Map(popupRecords.map(record => [normalized(record.name),record]));
+const chaseByGearSlot = new Map(Object.entries(buildPlan.chase));
+let activeGearSlot;
+
+function tooltipItem(slot) {
+  const row = gear.find(([name]) => name === slot);
+  const equippedName = gearValue(slot,row[1]);
+  const id = state.itemIds[slot];
+  const known = id ? popupRecordsById.get(Number(id)) : popupRecordsByName.get(normalized(searchName(equippedName)));
+  return known || recordedItem(slot);
+}
+
+function gearQuality(name) {
+  const quality = normalized(popupRecordsByName.get(normalized(name))?.quality_name);
+  return quality === "rare" || quality === "uncommon" ? " " + quality : "";
+}
+
+function coinText(copper) {
+  const coins = [
+    [Math.floor(copper/10000),"g"],
+    [Math.floor(copper/100)%100,"s"],
+    [copper%100,"c"]
+  ];
+  return coins.filter(([value]) => value).map(([value,symbol]) => value + symbol).join(" ");
+}
+
+function gearItemCard(label,name,item,extraNote) {
+  const card = node("section","gear-tooltip" + (label === "Chase target" ? " chase" : ""));
+  card.append(node("p","kicker",label),node("h3",normalized(item?.quality_name),name || "Empty slot"));
+  if (!item) {
+    if (name) card.append(node("p","caption","No stats found for this item name. Try the item catalog or use the in-game tooltip."));
+    if (extraNote) card.append(node("p","caption",extraNote));
+    return card;
+  }
+  const meta = [item.slot,item.subclass,item.item_level && "Item level " + item.item_level].filter(Boolean).join(" · ");
+  if (meta) card.append(node("p","caption",meta));
+  if (item.bonding) card.append(node("p","caption",item.bonding));
+  const list = node("ul","stat-lines");
+  if (item.min_damage != null && item.max_damage != null) {
+    const weapon = item.min_damage + "–" + item.max_damage + " damage" + (item.speed ? " · " + item.speed.toFixed(2) + " speed" : "");
+    list.append(node("li","",weapon));
+  }
+  for (const [key,description] of itemStats) {
+    const amount = item[key];
+    if (typeof amount !== "number" || !amount) continue;
+    const value = key === "armor" || key === "dps" ? amount + " " + description : (amount > 0 ? "+" : "") + amount + " " + description;
+    list.append(node("li",["spell_power","attack_power","healing"].includes(key) ? "equip-effect" : "",value));
+  }
+  if (list.childElementCount) card.append(list);
+  if (item.other_stats) card.append(node("p","equip-effect",item.other_stats));
+  if (item.effects) card.append(node("p","equip-effect",item.effects));
+  if (item.required_level > 1) card.append(node("p",item.required_level > state.level ? "negative" : "caption","Requires level " + item.required_level));
+  if (item.sell_price_copper > 0) card.append(node("p","sell-value","Vendor sell price " + coinText(item.sell_price_copper)));
+  if (item.estimated) card.append(node("p","caption","Base stats estimated from Classic data."));
+  if (itemMatchHasSuffix(name,item)) card.append(node("p","caption","Base stats shown. The exact suffix bonus needs your in-game tooltip."));
+  if (extraNote) card.append(node("p","caption",extraNote));
+  if (item.id) {
+    const links = node("div","side-links");
+    links.append(itemLink("Item reference",item.reference || "https://www.wowhead.com/forever/item=" + item.id));
+    card.append(links);
+  }
+  return card;
+}
+
+function itemMatchHasSuffix(name,item) {
+  return normalized(name).startsWith(normalized(item.name) + " of ");
+}
+
+function renderGearPopup() {
+  const slot = activeGearSlot;
+  const row = gear.find(([name]) => name === slot);
+  const name = gearValue(slot,row[1]);
+  const equipped = tooltipItem(slot);
+  const target = chaseByGearSlot.get(slot);
+  const body = byId("gear-popup-body");
+  byId("gear-popup-title").textContent = slot;
+  byId("gear-lookup").hidden = !name;
+  body.replaceChildren(gearItemCard("Equipped",name,equipped));
+  if (!target || equipped?.id === target.id || normalized(name) === normalized(target.name)) return;
+  const candidate = popupRecordsById.get(target.id) || catalogById.get(target.id);
+  body.append(gearItemCard("Chase target",target.name,candidate,target.source));
+  if (!equipped || !candidate) return;
+
+  const stats = itemMatchHasSuffix(name,equipped) && / of intellect$/i.test(name) ?
+    popupStats.filter(([key]) => key !== "intellect") : popupStats;
+  const delta = statComparisonTable(candidate,equipped,stats);
+  if (delta) {
+    const comparisonPanel = node("section","gear-popup-compare");
+    comparisonPanel.append(node("h3","","If you equip the chase item"),delta,
+      node("p","caption","Compares listed base stats. Suffixes, enchantments, armor kits, and conditional effects may change the result."));
+    body.append(comparisonPanel);
+  }
+}
+
+function openGearPopup(slot) {
+  activeGearSlot = slot;
+  renderGearPopup();
+  const dialog = byId("gear-popup");
+  dialog.showModal();
+  const name = gearValue(slot,gear.find(([key])=>key === slot)[1]);
+  if (name && !tooltipItem(slot) && !catalog) {
+    loadCatalog().then(() => {
+      if (dialog.open && activeGearSlot === slot) renderGearPopup();
+    });
+  }
+}
+
+byId("gear-close").addEventListener("click",() => byId("gear-popup").close());
+byId("gear-lookup").addEventListener("click",() => {
+  const row = gear.find(([key]) => key === activeGearSlot);
+  const name = gearValue(row[0],row[1]);
+  byId("gear-popup").close();
+  selectedItem = null;
+  byId("item-query").value = searchName(name);
+  selectTab(byId("tab-items"));
+  byId("item-query").focus();
+});
+byId("gear-edit").addEventListener("click",() => {
+  const [slot,initial] = gear.find(([key]) => key === activeGearSlot);
+  const name = gearValue(slot,initial);
+  byId("gear-popup").close();
+  const field = inputField("Item name",name,"text",{maxLength:120,placeholder:"Leave empty to clear the slot"});
+  openEditor(slot,[field.label],() => {
+    const next = field.input.value.trim();
+    if (next !== name) delete state.itemIds[slot];
+    state.gear[slot] = next;
+    const row = Array.from(byId("gear-rows").children).find(button => button.dataset.slot === slot);
+    row.classList.toggle("empty",!next);
+    const item = row.querySelector(".item");
+    item.textContent = next || "Empty slot";
+    item.className = "item" + (next ? gearQuality(next) : " empty");
+  });
+});
+
+function renderSkills() {
+  const rows = skills.map(([name, rank, cap]) => {
+    const [current, maximum] = skillValue(name,rank,cap);
+    const button = node("button","row skill");
+    button.type = "button";
+    const top = node("span","skill-line");
+    const value = node("span","value",current + " / " + maximum);
+    const meter = node("progress","track");
+    meter.max = maximum;
+    meter.value = current;
+    meter.setAttribute("aria-label",name + " progress");
+    top.append(node("strong","",name),value);
+    button.append(top,meter);
+    button.addEventListener("click", () => {
+      const [currentRank,currentCap] = skillValue(name,rank,cap);
+      const rankField = inputField("Current rank", currentRank, "number", {min:0,max:500,required:true});
+      const capField = inputField("Cap", currentCap, "number", {min:1,max:500,required:true});
+      const matchCap = () => { rankField.input.max = capField.input.value || "500"; };
+      capField.input.addEventListener("input",matchCap);
+      matchCap();
+      const fields = node("div","form-pair");
+      fields.append(rankField.label,capField.label);
+      openEditor(name,[fields],() => {
+        const nextRank = Number(rankField.input.value);
+        const nextCap = Number(capField.input.value);
+        state.skills[name] = [nextRank,nextCap];
+        value.textContent = nextRank + " / " + nextCap;
+        meter.max = nextCap;
+        meter.value = nextRank;
+      });
+    });
+    return button;
+  });
+  byId("profession-rows").replaceChildren(...rows.filter((_,index) => !combatSkillNames.has(skills[index][0])));
+  byId("combat-rows").replaceChildren(...rows.filter((_,index) => combatSkillNames.has(skills[index][0])));
+}
+
+function renderProgress() {
+  const count = requirements.filter((_,index) => state.checked.includes(index)).length;
+  byId("materials-progress").value = count;
+  byId("materials-count").textContent = count + " of " + requirements.length + " confirmed";
+}
+
+function renderMaterials() {
+  byId("materials").replaceChildren(...requirements.map(([name, detail],index) => {
+    const label = node("label","material");
+    const box = node("input");
+    box.type = "checkbox";
+    box.checked = state.checked.includes(index);
+    const caption = node("span");
+    caption.append(node("strong","",name),node("small","",detail));
+    label.append(box,caption);
+    box.addEventListener("change",() => {
+      state.checked = state.checked.filter(value => value !== index);
+      if (box.checked) state.checked.push(index);
+      if (index === 0 && state.recipeTargets[craftingGoalRecipe]) {
+        state.recipeTargets[craftingGoalRecipe] = box.checked ? "learned" : "wanted";
+        if (!byId("panel-professions").hidden) {
+          renderTargets();
+          renderRecipeDetail();
+        }
+      }
+      renderProgress();
+      save();
+    });
+    return label;
+  }));
+  renderProgress();
+}
+
+function inputField(name,value,type,properties) {
+  const label = node("label","field",name);
+  const input = node("input");
+  input.type = type;
+  input.value = value;
+  Object.assign(input,properties);
+  label.append(input);
+  return {label,input};
+}
+
+function openEditor(title, fields, handler) {
+  byId("editor-title").textContent = title;
+  byId("editor-fields").replaceChildren(...fields);
+  applyEdit = handler;
+  byId("editor").showModal();
+}
+
+function renderProfile() {
+  byId("character-level").textContent = "Level " + state.level;
+  byId("character-location").textContent = state.location;
+}
+
+byId("cancel-edit").addEventListener("click",() => byId("editor").close());
+byId("edit-form").addEventListener("submit",event => {
+  event.preventDefault();
+  applyEdit();
+  save();
+  byId("editor").close();
+});
+
+byId("edit-profile").addEventListener("click",() => {
+  const level = inputField("Level",state.level,"number",{min:1,max:60,required:true});
+  const location = inputField("Location",state.location,"text",{maxLength:100,required:true});
+  openEditor("Update Steezi",[level.label,location.label],() => {
+    state.level = Number(level.input.value);
+    state.location = location.input.value.trim() || defaults.location;
+    renderProfile();
+  });
+});
+
+const tabs = Array.from(document.querySelectorAll(".tab"));
+function selectTab(target) {
+  tabs.forEach(tab => {
+    const active = tab === target;
+    tab.setAttribute("aria-selected", String(active));
+    tab.tabIndex = active ? 0 : -1;
+    byId(tab.getAttribute("aria-controls")).hidden = !active;
+  });
+  if (target.id === "tab-items") {
+    renderItems();
+    loadCatalog();
+  }
+  if (target.id === "tab-professions") renderProfessions();
+}
+tabs.forEach((tab,index) => {
+  tab.addEventListener("click",() => selectTab(tab));
+  tab.addEventListener("keydown",event => {
+    const destinations = {ArrowRight:(index+1)%tabs.length,ArrowLeft:(index+tabs.length-1)%tabs.length,Home:0,End:tabs.length-1};
+    if (!(event.key in destinations)) return;
+    event.preventDefault();
+    const next = tabs[destinations[event.key]];
+    selectTab(next);
+    next.focus();
+  });
+});
+
+
+const kb = "https://gblaku.github.io/wow-forever-kb/api/";
+const oneDay = 24 * 60 * 60 * 1000;
+const resultLimit = 30;
+const itemStats = [
+  ["spell_power","Spell power"],["healing","Healing"],["intellect","Intellect"],["stamina","Stamina"],
+  ["spirit","Spirit"],["agility","Agility"],["strength","Strength"],["armor","Armor"],
+  ["dps","Weapon DPS"],["attack_power","Attack power"],["crit","Critical strike"],["hit","Hit"],
+  ["fire_res","Fire resistance"],["frost_res","Frost resistance"],["nature_res","Nature resistance"],
+  ["shadow_res","Shadow resistance"],["arcane_res","Arcane resistance"]
+];
+const equipmentSlots = {
+  Head:"Head", Shoulder:"Shoulders", Back:"Back", Chest:"Chest", Wrist:"Wrists", Hands:"Hands",
+  Waist:"Waist", Legs:"Legs", Feet:"Feet", "Main Hand":"Main hand", "One-Hand":"Main hand",
+  "Two-Hand":"Main hand", "Held In Off-hand":"Off-hand", "Off Hand":"Off-hand",
+  Ranged:"Relic", Relic:"Relic", Neck:"Neck", Finger:"Ring 1", Trinket:"Trinket 1", Shirt:"Shirt", Tabard:"Tabard"
+};
+let catalog = null;
+let catalogIndex = [];
+let catalogById = new Map();
+let selectedItem = null;
+let catalogMessage = "";
+let startup;
+let refreshing;
+
+const popupStats = itemStats;
+
+function normalized(value) {
+  return String(value || "").trim().toLowerCase().replace(/[’‘]/g,"'");
+}
+
+function searchName(value) {
+  return String(value || "").replace(/ of (Fiery Wrath|Intellect)$/i,"");
+}
+
+function openCatalogStorage() {
+  return new Promise((resolve,reject) => {
+    const request = indexedDB.open("wil-forever-kb",1);
+    request.onupgradeneeded = () => request.result.createObjectStore("catalog");
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+    request.onblocked = () => reject(new Error("Catalog storage is blocked"));
+  });
+}
+
+async function catalogStorage(next) {
+  const db = await openCatalogStorage();
+  try {
+    return await new Promise((resolve,reject) => {
+      const tx = db.transaction("catalog", next ? "readwrite" : "readonly");
+      const store = tx.objectStore("catalog");
+      const request = next ? store.put(next,"items") : store.get("items");
+      tx.oncomplete = () => resolve(request.result);
+      tx.onabort = () => reject(tx.error);
+    });
+  } finally {
+    db.close();
+  }
+}
+
+function applyCatalog(next) {
+  catalog = next;
+  catalogIndex = next.items.map(record => {
+    const item = record;
+    return {item,name:normalized(item.name)};
+  });
+  catalogById = new Map(catalogIndex.map(({item}) => [Number(item.id),item]));
+  if (selectedItem) selectedItem = catalogById.get(Number(selectedItem.id)) || null;
+}
+
+function restoreCatalog() {
+  startup = (async () => {
+    try {
+      const stored = await catalogStorage();
+      if (stored?.items?.length) applyCatalog(stored);
+    } catch {
+      // Item search still works when browser storage is disabled.
+    }
+  })();
+  startup.then(() => {
+    if (catalog) {
+      renderItems();
+      loadCatalog();
+    }
+  });
+}
+
+async function kbJson(file) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(),20000);
+  try {
+    const response = await fetch(kb + file,{signal:controller.signal,credentials:"omit",cache:"no-cache"});
+    if (!response.ok) throw new Error("KB HTTP " + response.status);
+    return await response.json();
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+async function loadCatalog(force = false) {
+  await startup;
+  if (refreshing) return refreshing;
+  if (!force && catalog && Date.now() - catalog.checkedAt < oneDay) return;
+  byId("catalog-retry").hidden = true;
+  byId("catalog-status").textContent = catalog ? "Checking for a newer catalog…" : "Downloading WoW Forever KB for first use…";
+  refreshing = (async () => {
+    try {
+      const metadata = await kbJson("meta.json");
+      if (metadata.game !== "World of Warcraft: Forever" || !metadata.generated_utc) throw new Error("Unexpected catalog metadata");
+      const version = metadata.generated_utc;
+      const checkedAt = Date.now();
+      if (catalog?.version === version) {
+        catalog.checkedAt = checkedAt;
+      } else {
+        const records = await kbJson("items.json");
+        if (!Array.isArray(records)) throw new Error("Unexpected item response");
+        const items = records.filter(item => item && Number(item.id) > 0 && typeof item.name === "string" && item.name.trim());
+        if (!items.length) throw new Error("Empty catalog");
+        applyCatalog({version,build:metadata.client_build,checkedAt,items});
+      }
+      try {
+        await catalogStorage(catalog);
+        catalogMessage = "";
+      } catch {
+        catalogMessage = "Browser storage is unavailable. Item search works for this visit.";
+      }
+    } catch {
+      catalogMessage = catalog ? "Refresh unavailable. Searching the saved catalog." : "Couldn’t reach the catalog. Check your connection and retry.";
+      byId("catalog-retry").hidden = false;
+    } finally {
+      refreshing = null;
+      renderItems();
+    }
+  })();
+  return refreshing;
+}
+
+function displayCatalogStatus() {
+  if (refreshing) return;
+  if (catalogMessage) byId("catalog-status").textContent = catalogMessage;
+  else if (catalog) {
+    const date = new Date(catalog.version);
+    const published = Number.isNaN(date.getTime()) ? "" : " · " + date.toLocaleDateString(undefined,{timeZone:"UTC"});
+    byId("catalog-status").textContent = catalog.items.length.toLocaleString() + " items" + published + " · local search";
+  }
+}
+
+function selectResults(query) {
+  if (/^\d+$/.test(query)) {
+    const exact = catalogById.get(Number(query));
+    return exact ? [exact] : [];
+  }
+  if (!query) return [];
+  const exact = [], starts = [], contains = [];
+  for (const entry of catalogIndex) {
+    if (entry.name === query) exact.push(entry.item);
+    else if (entry.name.startsWith(query)) starts.push(entry.item);
+    else if (entry.name.includes(query)) contains.push(entry.item);
+  }
+  return [...exact,...starts,...contains].slice(0,resultLimit);
+}
+
+function renderItems() {
+  displayCatalogStatus();
+  const results = byId("item-results");
+  const input = byId("item-query");
+  const query = normalized(input.value);
+  const matches = selectResults(query);
+  if (!catalog || !query || !matches.length) {
+    const message = !catalog ? "Item results will appear when the catalog loads." :
+      !query ? "Try Staff of Westfall, another item name, or an item ID." : "No matches. Try a shorter name or the item ID.";
+    results.replaceChildren(node("p","caption",message));
+  } else {
+    results.replaceChildren(...matches.map(item => {
+      const button = node("button","row lookup-result");
+      button.type = "button";
+      const label = node("span","grow");
+      const meta = [item.slot,item.required_level > 1 && "Level " + item.required_level,"#" + item.id].filter(Boolean).join(" · ");
+      label.append(node("span","item",item.name),node("span","caption",meta));
+      button.append(label,node("span","chevron","›"));
+      button.setAttribute("aria-pressed",String(selectedItem?.id === item.id));
+      button.addEventListener("click",() => {
+        selectedItem = item;
+        for (const result of results.querySelectorAll("button")) result.setAttribute("aria-pressed",String(result === button));
+        renderItemDetail();
+        byId("item-detail").scrollIntoView({block:"nearest"});
+      });
+      return button;
+    }));
+  }
+  renderItemDetail();
+}
+
+function itemSlot(item) {
+  if (item.slot === "Ranged" && !/idol|relic/i.test(item.subclass || "")) return null;
+  return equipmentSlots[item.slot] || null;
+}
+
+function recordedItem(slot) {
+  const mappedId = state.itemIds[slot];
+  if (mappedId) return catalogById.get(Number(mappedId));
+  const row = gear.find(([name]) => name === slot);
+  const name = normalized(searchName(gearValue(slot,row[1])));
+  return catalogIndex.find(entry => entry.name === name && itemSlot(entry.item) === slot)?.item;
+}
+
+function itemLink(label, url) {
+  const link = node("a","",label);
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener";
+  return link;
+}
+
+function comparison(item, equipped, slot) {
+  const wrapper = node("div");
+  const row = gear.find(([name]) => name === slot);
+  const savedName = gearValue(slot,row[1]);
+  if (item.id === equipped?.id) return wrapper;
+  if (!equipped) {
+    wrapper.append(node("p","caption",savedName ? slot + " currently shows " + savedName + ". No matching catalog record for a stat comparison." : slot + " is empty in Steezi’s profile."));
+    return wrapper;
+  }
+  wrapper.append(node("p","caption","Base stats compared with " + savedName + ". Suffixes, enchants, and armor kits may change your actual stats."));
+  const table = statComparisonTable(item,equipped);
+  if (table) wrapper.append(table);
+  return wrapper;
+}
+
+function statComparisonTable(item, equipped, stats = itemStats) {
+  const differences = stats.filter(([key]) => {
+    if (key === "armor" && item.item_class === "Armor" && (!item.armor || !equipped.armor)) return false;
+    return Number(item[key] || 0) !== Number(equipped[key] || 0);
+  });
+  if (!differences.length) return null;
+  const table = node("table","compare-stats");
+  const headings = node("tr");
+  for (const label of ["Stat","Equipped","New","Change"]) {
+    const cell = node("th","",label);
+    cell.scope = "col";
+    headings.append(cell);
+  }
+  const head = node("thead");
+  head.append(headings);
+  const body = node("tbody");
+  for (const [key,label] of differences) {
+    const previous = Number(equipped[key] || 0);
+    const current = Number(item[key] || 0);
+    const delta = Math.round((current - previous) * 100) / 100;
+    const line = node("tr");
+    line.append(node("td","",label),node("td","",previous),node("td","",current),
+      node("td",delta > 0 ? "positive" : "negative",(delta > 0 ? "+" : "") + delta));
+    body.append(line);
+  }
+  table.append(head,body);
+  return table;
+}
+
+function renderItemDetail() {
+  const detail = byId("item-detail");
+  detail.replaceChildren();
+  detail.hidden = !selectedItem;
+  if (!selectedItem) return;
+  const item = selectedItem;
+  const headline = [item.quality_name,item.subclass,item.slot,item.required_level > 1 && "Requires level " + item.required_level,item.item_level && "Item level " + item.item_level].filter(Boolean).join(" · ");
+  detail.append(node("h3","",item.name),node("p","caption",headline));
+  const statList = node("div","stat-list");
+  for (const [key,label] of itemStats) {
+    if (typeof item[key] === "number" && item[key] !== 0) {
+      statList.append(node("span","",label + " " + (item[key] > 0 ? "+" : "") + item[key]));
+    }
+  }
+  if (statList.childElementCount) detail.append(statList);
+  if (item.effects) detail.append(node("p","",item.effects));
+  if (item.description) detail.append(node("p","caption",item.description));
+  if (item.estimated) detail.append(node("p","caption","Some stats are estimated from Classic data."));
+  if (item.source_summary) {
+    detail.append(node("p","",item.source_summary));
+    if (!item.verifiedRecipe) detail.append(node("p","caption","KB acquisition notes may use Classic loot or recipe data. Check the Forever item page for current requirements."));
+  }
+  const slot = itemSlot(item);
+  if (slot) detail.append(comparison(item,recordedItem(slot),slot));
+  const actions = node("div","lookup-actions");
+  actions.append(itemLink("Forever item page","https://www.wowhead.com/forever/item=" + Number(item.id)),
+    itemLink("KB record","https://gblaku.github.io/wow-forever-kb/ai/item/" + Number(item.id) + ".md"));
+  if (item.verifiedRecipe) actions.append(itemLink("Verified recipe",item.verifiedRecipe));
+  if (slot) {
+    const add = node("button","action", "Record in " + slot);
+    add.type = "button";
+    add.addEventListener("click", () => {
+      const field = inputField("Equipped item name",item.name,"text",{maxLength:120,required:true});
+      const note = node("p","caption",item.required_level > state.level ?
+        "This item requires level " + item.required_level + ". Save it here only if it reflects your equipment." :
+        "Include the exact suffix or kit in the item name if you want it in Steezi’s record.");
+      openEditor(slot,[field.label,note],() => {
+        state.gear[slot] = field.input.value.trim() || item.name;
+        state.itemIds[slot] = Number(item.id);
+        renderGear();
+        renderItemDetail();
+      });
+    });
+    actions.append(add);
+  }
+  detail.append(actions);
+}
+
+byId("item-query").addEventListener("input",() => {
+  selectedItem = null;
+  renderItems();
+});
+byId("catalog-retry").addEventListener("click",() => loadCatalog(true));
+
+
+const recipeCatalog = buildPlan.recipes;
+const recipeById = new Map(recipeCatalog.map(recipe => [recipe.id,recipe]));
+const craftingGoalRecipe = buildPlan.craftingGoal.recipeId;
+const recipeSearchIndex = recipeCatalog.map(recipe => ({
+  recipe,
+  searchable: normalized([recipe.name,...recipe.patterns.map(p => p[1]),...recipe.where,...recipe.materials.map(m => m[1])].join(" "))
+}));
+const featuredRecipes = [2331,2332,2335];
+const recipesPerPage = 16;
+let recipePage = 0;
+let selectedRecipe = null;
+
+const herbGates = [
+  ["Peacebloom",1,"Open grassy areas"],
+  ["Silverleaf",1,"Near trees"],
+  ["Earthroot",15,"Rocky slopes"],
+  ["Mageroyal",50,"Open terrain · possible Swiftthistle"],
+  ["Briarthorn",70,"Near trees · possible Swiftthistle"],
+  ["Stranglekelp",85,"Underwater along coasts"],
+  ["Bruiseweed",100,"Watch slopes and structures"]
+];
+
+function currentSkill(name) {
+  const [,rank,cap] = skills.find(skill => skill[0] === name);
+  return skillValue(name,rank,cap);
+}
+
+function renderHerbs() {
+  const [rank,cap] = currentSkill("Herbalism");
+  byId("herbalism-rank").textContent = "Steezi’s Herbalism " + rank + "/" + cap;
+  byId("herbalism-advice").textContent = rank < 50 ?
+    "Turn on Find Herbs and pick Peacebloom, Silverleaf, and any Earthroot your skill allows. Elwynn’s Goldshire loop is the easiest detour when you’re headed back toward Stormwind." :
+    rank < 70 ? "Mageroyal is open now. Gather it during normal quests and add Briarthorn once you reach 70." :
+    "Pick Mageroyal and Briarthorn as you quest in Redridge or Westfall. Save Swiftthistle for Swiftness Potion if you find the recipe.";
+  byId("herb-gates").replaceChildren(...herbGates.map(([name,gate,description]) => {
+    const row = node("div","herb-row" + (rank >= gate ? " available" : ""));
+    const text = node("div");
+    text.append(node("strong","",name),node("div","caption",description));
+    row.append(text,node("span","profession-meta",gate + (rank >= gate ? " · Can gather" : " · Locked")));
+    return row;
+  }));
+}
+
+function showProfession(name) {
+  for (const view of ["alchemy","herbalism"]) {
+    byId("show-" + view).setAttribute("aria-pressed",String(name === view));
+    byId(view + "-view").hidden = view !== name;
+  }
+  renderProfessions();
+}
+
+function renderTargets() {
+  const targets = byId("recipe-targets");
+  const entries = Object.entries(state.recipeTargets).filter(([id]) => recipeById.has(Number(id)));
+  if (!entries.length) {
+    targets.replaceChildren(node("p","caption","Add a recipe from the catalog to track it here."));
+    return;
+  }
+  targets.replaceChildren(...entries.map(([id,status]) => {
+    const recipe = recipeById.get(Number(id));
+    const row = node("div","recipe-target");
+    const name = node("button","target-name",recipe.name);
+    name.type = "button";
+    name.addEventListener("click",() => openRecipe(recipe,true));
+    const learned = node("button","action" + (status === "learned" ? " learned" : ""),status === "learned" ? "Learned" : "Mark learned");
+    learned.type = "button";
+    learned.setAttribute("aria-pressed",String(status === "learned"));
+    learned.setAttribute("aria-label",status === "learned" ? "Mark " + recipe.name + " as wanted" : "Mark " + recipe.name + " as learned");
+    learned.addEventListener("click",() => setRecipeTarget(recipe,status === "learned" ? "wanted" : "learned"));
+    const remove = node("button","action","Remove");
+    remove.type = "button";
+    remove.setAttribute("aria-label","Remove " + recipe.name + " from targets");
+    remove.addEventListener("click",() => setRecipeTarget(recipe,null));
+    row.append(name,learned,remove);
+    return row;
+  }));
+}
+
+function setRecipeTarget(recipe, status) {
+  if (status) state.recipeTargets[recipe.id] = status;
+  else delete state.recipeTargets[recipe.id];
+  if (recipe.id === craftingGoalRecipe && status) {
+    state.checked = state.checked.filter(index => index !== 0);
+    if (status === "learned") state.checked.push(0);
+    renderMaterials();
+  }
+  save();
+  renderTargets();
+  renderRecipes();
+}
+
+function openRecipe(recipe, resetFilters) {
+  selectedRecipe = recipe;
+  if (resetFilters) {
+    byId("recipe-query").value = recipe.name;
+    byId("recipe-source").value = "";
+    byId("recipe-skill-filter").checked = false;
+    recipePage = 0;
+  }
+  renderRecipes();
+  byId("recipe-detail").scrollIntoView({block:"nearest"});
+}
+
+function renderRecipeDetail() {
+  const detail = byId("recipe-detail");
+  detail.replaceChildren();
+  detail.hidden = !selectedRecipe;
+  if (!selectedRecipe) return;
+  const recipe = selectedRecipe;
+  const status = state.recipeTargets[recipe.id];
+  const headline = [
+    recipe.skill == null ? "Skill requirement unconfirmed" : "Alchemy " + recipe.skill,
+    recipe.level > 1 ? "Equip level " + recipe.level : "",
+    recipe.station
+  ].filter(Boolean).join(" · ");
+  detail.append(node("h3","",recipe.name),node("p","caption",headline));
+  if (recipe.yellow != null && recipe.grey != null && recipe.grey > recipe.yellow) {
+    detail.append(node("p","caption","Yellow at " + recipe.yellow + " · Gray at " + recipe.grey));
+  }
+  detail.append(node("h4","","How to learn"));
+  const sources = node("ul");
+  for (const line of recipe.where) sources.append(node("li","",line));
+  if (recipe.patterns.length) {
+    const line = node("li","","Pattern reference: ");
+    recipe.patterns.forEach(([id,name],index) => {
+      if (index) line.append(" · ");
+      line.append(itemLink(name,"https://www.wowhead.com/forever/item=" + id));
+    });
+    sources.append(line);
+  }
+  detail.append(sources);
+  if (recipe.materials.length) {
+    detail.append(node("h4","","Materials" + (recipe.quantity > 1 ? " · makes " + recipe.quantity : "")));
+    const materials = node("div","stat-list");
+    for (const [quantity,name] of recipe.materials) materials.append(node("span","",quantity + " × " + name));
+    detail.append(materials);
+  }
+  const actions = node("div","lookup-actions");
+  if (!status) {
+    const add = node("button","action primary","Add to targets");
+    add.type = "button";
+    add.addEventListener("click",() => setRecipeTarget(recipe,"wanted"));
+    actions.append(add);
+  } else {
+    actions.append(node("span","caption",status === "learned" ? "Marked learned" : "On your target list"));
+  }
+  actions.append(itemLink("Forever recipe page","https://www.wowhead.com/forever/spell=" + recipe.id));
+  detail.append(actions);
+}
+
+function renderRecipes() {
+  const query = normalized(byId("recipe-query").value);
+  const source = byId("recipe-source").value;
+  const withinSkill = byId("recipe-skill-filter").checked;
+  const [rank] = currentSkill("Alchemy");
+  const matches = recipeSearchIndex.filter(({recipe,searchable}) =>
+    (!query || searchable.includes(query) || String(recipe.id) === query) &&
+    (!source || recipe.types.includes(source)) &&
+    (!withinSkill || recipe.skill != null && recipe.skill <= rank)
+  );
+  const pages = Math.max(1,Math.ceil(matches.length / recipesPerPage));
+  recipePage = Math.min(recipePage,pages - 1);
+  byId("recipe-result-count").textContent = matches.length + " of " + recipeCatalog.length + " recipe records";
+  byId("recipe-page").textContent = "Page " + (recipePage + 1) + " of " + pages;
+  byId("recipe-prev").disabled = recipePage === 0;
+  byId("recipe-next").disabled = recipePage === pages - 1;
+  const rows = matches.slice(recipePage * recipesPerPage,(recipePage + 1) * recipesPerPage).map(({recipe}) => {
+    const button = node("button","row");
+    button.type = "button";
+    button.setAttribute("aria-pressed",String(selectedRecipe?.id === recipe.id));
+    const names = node("span","grow");
+    const labels = recipe.types.filter(x => x !== "Vendor" || !recipe.types.includes("Favor"));
+    names.append(node("span","item",recipe.name),node("span","caption",labels.join(" · ")));
+    button.append(names,node("span","profession-meta",recipe.skill == null ? "Skill ?" : String(recipe.skill)));
+    button.addEventListener("click",() => openRecipe(recipe,false));
+    return button;
+  });
+  byId("recipe-results").replaceChildren(...(rows.length ? rows : [node("p","caption","No recipes match those filters.")]));
+  renderRecipeDetail();
+}
+
+function renderProfessions() {
+  const [rank,cap] = currentSkill("Alchemy");
+  byId("alchemy-rank").textContent = "Steezi’s Alchemy " + rank + "/" + cap;
+  renderTargets();
+  renderRecipes();
+  renderHerbs();
+}
+
+byId("show-alchemy").addEventListener("click",() => showProfession("alchemy"));
+byId("show-herbalism").addEventListener("click",() => showProfession("herbalism"));
+byId("recipe-shortcuts").replaceChildren(...featuredRecipes.map(id => {
+  const recipe = recipeById.get(id);
+  const button = node("button","action",recipe.name);
+  button.type = "button";
+  button.addEventListener("click",() => openRecipe(recipe,true));
+  return button;
+}));
+for (const [id,event] of [["recipe-query","input"],["recipe-source","change"],["recipe-skill-filter","change"]]) {
+  byId(id).addEventListener(event,() => {
+    recipePage = 0;
+    selectedRecipe = null;
+    renderRecipes();
+  });
+}
+byId("recipe-prev").addEventListener("click",() => {recipePage--;renderRecipes();});
+byId("recipe-next").addEventListener("click",() => {recipePage++;renderRecipes();});
+
+function summaryText() {
+  return [
+    profile.name + " · Level " + state.level + " " + profile.race + " " + profile.class + " · " + buildPlan.playstyle + " · " + state.location,
+    "",
+    "Equipment",
+    ...gear.map(([slot,initial]) => slot + ": " + (gearValue(slot,initial) || "Empty")),
+    "",
+    "Skills",
+    ...skills.map(([name,rank,cap]) => name + ": " + skillValue(name,rank,cap).join("/")),
+    "",
+    buildPlan.craftingGoal.name,
+    ...requirements.map(([name],index) => (state.checked.includes(index) ? "[x] " : "[ ] ") + name),
+    "",
+    "Alchemy recipe targets",
+    ...Object.entries(state.recipeTargets).map(([id,status]) => (status === "learned" ? "[Learned] " : "[Wanted] ") + (recipeById.get(Number(id))?.name || id)),
+    "",
+    "Solo route stages checked",
+    ...buildPlan.soloGuide.route.filter(stage => state.soloSteps.includes(stage.id)).map(stage => stage.title),
+    "",
+    "Session note",
+    state.note || "No note added."
+  ].join("\n");
+}
+
+byId("copy-update").addEventListener("click",async () => {
+  await copyText(summaryText(),"Character update","Copied character update.");
+});
+
+async function copyText(text,title,status) {
+  try {
+    await navigator.clipboard.writeText(text);
+    byId("save-status").textContent = status;
+  } catch {
+    const field = byId("copy-text");
+    byId("copy-title").textContent = title;
+    field.value = text;
+    byId("copy-dialog").showModal();
+    field.select();
+  }
+}
+
+byId("session-note").value = state.note;
+byId("session-note").addEventListener("input",event => {
+  state.note = event.target.value;
+  save();
+});
+
+byId("character-name").textContent = profile.name;
+byId("character-identity").textContent = profile.race + " " + profile.class + " · " + profile.faction;
+byId("character-playstyle").textContent = buildPlan.playstyle;
+byId("armor-kit-note").textContent = profile.armorKits;
+byId("armor-kit-note").hidden = !profile.armorKits;
+byId("equipment-note-list").replaceChildren(...Object.entries(profile.equipmentNotes).map(([slot,note]) =>
+  node("li","",slot + " · " + note)));
+byId("equipment-notes").hidden = !Object.keys(profile.equipmentNotes).length;
+byId("character-stat-list").replaceChildren(...Object.entries(profile.characterPanel).map(([name,value]) =>
+  node("li","",name + " · " + value)));
+byId("spellbook-list").replaceChildren(...Object.entries(profile.spellbook).map(([school,spells]) => {
+  const section = node("section");
+  const list = node("ul");
+  list.append(...Object.entries(spells).map(([name,rank]) => node("li","",rank ? name + " · " + rank : name)));
+  section.append(node("h3","",school),list);
+  return section;
+}));
+byId("build-title").textContent = buildPlan.title;
+byId("confirmed-talents").replaceChildren(...Object.entries(profile.talents).map(([name,rank]) => {
+  const tile = node("div","tile");
+  tile.append(node("strong","",name + " " + rank),node("p","caption","Confirmed talent investment"));
+  return tile;
+}));
+byId("talent-route").textContent = buildPlan.talentRoute;
+byId("build-rotation").replaceChildren(...buildPlan.rotation.map(step => node("li","",step)));
+byId("training-note").textContent = buildPlan.trainingNote;
+byId("build-milestones").replaceChildren(...Object.entries(buildPlan.milestones).map(([level,goal]) => {
+  const tile = node("div","tile");
+  tile.append(node("strong","","Level " + level),document.createTextNode(" · " + goal));
+  return tile;
+}));
+byId("milestone-note").textContent = buildPlan.milestoneNote;
+byId("craft-goal").textContent = buildPlan.craftingGoal.name;
+byId("craft-bonus").textContent = buildPlan.craftingGoal.bonus;
+byId("craft-links").replaceChildren(...Object.entries(buildPlan.craftingGoal.sources).map(([label,url]) => itemLink(label,url)));
+byId("materials-progress").max = requirements.length;
+byId("session-checkpoint").replaceChildren(...Object.entries(profile.progress).map(([label,detail]) => {
+  const row = node("li");
+  row.append(node("strong","",label),document.createTextNode(" · " + detail));
+  return row;
+}));
+byId("session-route").replaceChildren(...buildPlan.nextActions.map(step => node("li","",step)));
+byId("build-macros").replaceChildren(...buildPlan.macros.map(macro => {
+  const card = node("section","macro-card");
+  const button = node("button","action","Copy macro");
+  button.type = "button";
+  button.setAttribute("aria-label","Copy " + macro.name + " macro");
+  button.addEventListener("click",() => copyText(macro.code,macro.name,"Copied " + macro.name + "."));
+  const code = node("pre");
+  code.append(node("code","",macro.code));
+  card.append(node("h4","",macro.name),node("p","caption",macro.use),code,button);
+  return card;
+}));
+byId("quest-log-zones").replaceChildren(...Object.entries(profile.questLog ?? {}).map(([zone,quests]) => {
+  const section = node("section");
+  const list = node("ul");
+  for (const quest of quests) {
+    const row = node("li");
+    row.append(node("strong","",quest.name),node("span","caption"," · Quest level " + quest.level));
+    for (const objective of quest.objectives) row.append(node("div","caption",objective));
+    list.append(row);
+  }
+  section.append(node("h3","",zone),list);
+  return section;
+}));
+byId("completed-quest-log").textContent = "Completed · " + (profile.completedQuests ?? []).join(", ");
+byId("completed-quest-log").hidden = !profile.completedQuests?.length;
+const soloGuide = buildPlan.soloGuide;
+byId("solo-prep").replaceChildren(...soloGuide.prep.map(text => node("li","",text)));
+byId("solo-combat").replaceChildren(...soloGuide.combat.map(text => node("li","",text)));
+
+function updateSoloProgress() {
+  const done = soloGuide.route.filter(stage => state.soloSteps.includes(stage.id)).length;
+  byId("solo-progress").textContent = done + " of " + soloGuide.route.length + " stages checked";
+}
+
+byId("solo-route").replaceChildren(...soloGuide.route.map((stage,index) => {
+  const details = node("details","solo-stage");
+  details.open = index === 0;
+  const steps = node("ul");
+  steps.append(...stage.steps.map(text => node("li","",text)));
+  const refs = node("div","recipe-links");
+  refs.append(...stage.refs.map(([label,url]) => itemLink(label,url)));
+  const label = node("label","recipe-option");
+  const box = node("input");
+  box.type = "checkbox";
+  box.checked = state.soloSteps.includes(stage.id);
+  box.setAttribute("aria-label","Mark stage complete: " + stage.title);
+  box.addEventListener("change",() => {
+    state.soloSteps = state.soloSteps.filter(id => id !== stage.id);
+    if (box.checked) state.soloSteps.push(stage.id);
+    updateSoloProgress();
+    save();
+  });
+  label.append(box,"Mark stage complete");
+  details.append(node("summary","",stage.title),steps,refs,label);
+  return details;
+}));
+updateSoloProgress();
+
+byId("solo-gear").replaceChildren(...soloGuide.gear.map(([slot,priority,description,url]) => {
+  const row = node("div","slot-guide-row");
+  row.append(node("strong","",slot),node("span","caption"," · " + priority),node("p","",description));
+  if (url) row.append(itemLink("Item or source",url));
+  return row;
+}));
+
+byId("solo-professions").replaceChildren(...soloGuide.professions.map(([title,description,url],index) => {
+  const details = node("details","solo-stage");
+  details.open = index === 0;
+  details.append(node("summary","",title),node("p","",description),itemLink("Reference",url));
+  return details;
+}));
+
+byId("solo-open-gear").addEventListener("click",() => {
+  selectTab(byId("tab-gear"));
+  byId("solo-gear-details").open = true;
+  byId("solo-gear-details").querySelector("summary").focus();
+});
+byId("solo-open-money").addEventListener("click",() => {
+  selectTab(byId("tab-professions"));
+  byId("solo-professions").querySelector("summary").focus();
+});
+
+renderProfile();
+renderGear();
+renderSkills();
+renderMaterials();
+restoreCatalog();
+</script>
+</body>
+</html>

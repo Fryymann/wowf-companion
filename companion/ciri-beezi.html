@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ciri Beezi · World of Warcraft Forever</title>
+  <style>
+    :root { color-scheme: dark; font: 1rem/1.6 system-ui, sans-serif; }
+    body { margin: 0; background: #111923; color: #eef2f5; }
+    main { width: min(40rem, calc(100% - 2rem)); margin: 3rem auto; }
+    section { margin: 1.25rem 0; padding: 1rem 1.25rem; background: #1b2836; border-radius: .75rem; }
+    h1, h2 { margin: 0; line-height: 1.2; }
+    a { color: #a8dcff; }
+    label { display: block; margin-top: .75rem; }
+    input { display: block; box-sizing: border-box; width: 100%; max-width: 22rem; padding: .4rem; font: inherit; }
+    button { margin-top: 1rem; padding: .4rem .7rem; font: inherit; }
+  </style>
+</head>
+<body>
+<main>
+  <a href="README.md">Character roster</a>
+  <header>
+    <h1 id="name"></h1>
+    <p id="identity"></p>
+  </header>
+  <section aria-labelledby="play-heading">
+    <h2 id="play-heading">Zephras Isle</h2>
+    <p id="playstyle"></p>
+    <p id="training"></p>
+    <p id="meetup"></p>
+  </section>
+  <section aria-labelledby="craft-heading">
+    <h2 id="craft-heading">Professions</h2>
+    <p id="professions"></p>
+    <p id="craft"></p>
+  </section>
+  <section aria-labelledby="record-heading">
+    <h2 id="record-heading">Character record</h2>
+    <p id="equipment"></p>
+    <form>
+      <label>Level <input id="level" type="number" min="1" max="60"></label>
+      <label>Location <input id="location" type="text"></label>
+      <button type="submit">Save progress locally</button>
+      <p id="status" role="status"></p>
+    </form>
+  </section>
+</main>
+<script src="characters/ciri-beezi/profile.js"></script>
+<script src="characters/ciri-beezi/build-plan.js"></script>
+<script>
+  const profile = globalThis.wowCharacterProfile;
+  const plan = globalThis.wowCharacterBuildPlan;
+  const storageKey = "wow-forever-" + profile.id + "-v1";
+  const byId = (id) => document.getElementById(id);
+  let progress = {};
+  try {
+    progress = JSON.parse(localStorage.getItem(storageKey) || "{}") || {};
+  } catch {
+    byId("status").textContent = "Local progress could not be read.";
+  }
+  byId("name").textContent = profile.name;
+  byId("identity").textContent = [profile.race + " " + profile.class, profile.faction].filter(Boolean).join(" · ");
+  byId("playstyle").textContent = plan.playstyle + ". " + plan.talentRoute;
+  byId("training").textContent = plan.trainingNote;
+  byId("meetup").textContent = plan.milestoneNote;
+  byId("professions").textContent = [profile.progress.Professions, plan.nextActions[0]].filter(Boolean).join(" ");
+  const recipe = document.createElement("a");
+  recipe.href = plan.craftingGoal.sources.Recipe;
+  recipe.textContent = plan.craftingGoal.name;
+  byId("craft").append(recipe, " · " + plan.craftingGoal.bonus + " · Leatherworking 80");
+  const gear = Object.entries(profile.equipment).filter(([, item]) => item);
+  byId("equipment").textContent = gear.length
+    ? gear.map(([slot, item]) => slot + " · " + item).join(", ")
+    : "Equipment is unconfirmed.";
+  byId("level").value = progress.level ?? profile.level ?? "";
+  byId("location").value = progress.location ?? profile.location ?? "";
+  document.querySelector("form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const level = byId("level").valueAsNumber;
+    const location = byId("location").value.trim();
+    try {
+      localStorage.setItem(storageKey, JSON.stringify({level: Number.isNaN(level) ? null : level, location}));
+      byId("status").textContent = "Progress saved in this browser.";
+    } catch {
+      byId("status").textContent = "This browser could not save your progress.";
+    }
+  });
+</script>
+</body>
+</html>
