@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mage Zone Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a field atlas a mage keeps in their pack: terse, confident, practical.
+   IDEA: the in-game world map's level bands, laid flat as one ruler from 10 to 60.
+   PICTURE: lanes of zone bars across the level ruler, a pink line at your level.
+   COLOUR and TYPE: deep arcane ink band, frost blue bars, one hot pink accent; Cinzel titles, Inter body.
+   LAYOUT: ruler band on top, controls, then zone cards in a two-column grid that stacks on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1420);--ink:light-dark(#0b1726,#e8f0f7);--mut:light-dark(#4d5d6e,#9fb0c2);--card:light-dark(#f4f7fa,#111f2f);--line:light-dark(#d9e1e9,#22344a);
+--band:#0b1726;--bandink:#e8f0f7;--frost:#6fc3ff;--frost2:#2b7fd0;--pink:#ff4f9a;--vio:#9b7bff;--xp:light-dark(#1b6fc2,#6fc3ff);--fun:light-dark(#d0246f,#ff7fb6);--mage:light-dark(#6a4be0,#b9a3ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--band);color:var(--bandink);padding-bottom:28px}
+h1{font:700 clamp(30px,4.4vw,48px)/1.05 Cinzel,Georgia,serif;margin:0 0 8px;text-wrap:balance}
+.lede{color:#b8c7d6;max-width:68ch;margin:0 0 22px}
+.ruler{position:relative;border-top:1px solid #2a3f57;padding-top:26px}
+.ticks{position:absolute;inset:0 0 auto 0;height:22px}
+.ticks span{position:absolute;top:4px;transform:translateX(-50%);font-size:13px;color:#8ea3b8}
+.lanes{position:relative}
+.lane{position:relative;height:30px;margin-bottom:5px}
+.bar{position:absolute;top:0;height:30px;border-radius:6px;background:linear-gradient(#2b4a6b,#203a56);border:1px solid #33567c;color:#dbe8f4;font-size:13px;line-height:28px;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;text-align:left;font-family:inherit}
+.bar.now{background:linear-gradient(#7ccbff,#4fa6e8);border-color:#a8dcff;color:#06203a;font-weight:600}
+.bar.dg{border-style:dashed;background:transparent}.bar.dg.now{background:#1b3a5a;color:#e8f0f7;border-color:var(--frost)}
+.bar:hover,.bar:focus-visible{outline:2px solid var(--pink);outline-offset:1px}
+.you{position:absolute;top:-26px;bottom:0;width:2px;background:var(--pink);pointer-events:none;transition:left .25s}
+.you b{position:absolute;top:0;left:6px;background:var(--pink);color:#fff;font-size:13px;padding:1px 7px;border-radius:4px;white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:13px;color:#a9bbcd}
+.key i{display:inline-block;width:18px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle;background:#2b4a6b;border:1px solid #33567c}
+.key .k2{background:#6fc3ff}.key .k3{background:transparent;border-style:dashed}
+.ctrl{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+.ctrl .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.lvl{display:flex;align-items:center;gap:8px;font-weight:600}
+.lvl button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.lvl input{width:64px;height:44px;font:600 18px Inter,sans-serif;text-align:center;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.near{display:flex;align-items:center;gap:8px;font-size:15px;min-height:44px;cursor:pointer}.near input{width:20px;height:20px;accent-color:var(--pink)}
+.count{color:var(--mut);font-size:14px;margin-left:auto}
+.now-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-bottom:28px}
+.tip{background:var(--card);border-radius:12px;padding:14px 16px;border-left:4px solid var(--mage)}
+.tip h3{margin:0 0 4px;font-size:16px}.tip p{margin:0;font-size:15px;color:var(--mut)}
+h2{font:700 clamp(24px,3vw,32px)/1.1 Cinzel,Georgia,serif;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:16px}
+.zone{background:var(--card);border-radius:14px;padding:18px 20px;border:1px solid transparent;scroll-margin-top:90px}
+.zone.hit{border-color:var(--frost2)}
+.zone.flash{animation:fl 1.2s}@keyframes fl{0%{border-color:var(--pink);box-shadow:0 0 0 4px #ff4f9a44}}
+.zh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.zh h3{font:700 22px/1.2 Cinzel,Georgia,serif;margin:0}
+.lv{font-weight:600;white-space:nowrap}
+.meta{font-size:13px;color:var(--mut)}
+.vd{font-size:13px;font-weight:600;padding:2px 9px;border-radius:10px;margin-left:auto;white-space:nowrap}
+.vd.great{background:#2b7fd022;color:var(--xp)}.vd.ok{background:#9b7bff22;color:var(--mage)}.vd.skip{background:#80808022;color:var(--mut)}
+.why{margin:8px 0 10px;font-size:15px}
+.mg{font-size:15px;margin:0 0 10px;padding-left:10px;border-left:3px solid var(--mage)}
+ul.q{list-style:none;margin:0;padding:0}
+ul.q li{padding:7px 0;border-top:1px solid var(--line);font-size:15px;display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline}
+.t{font-size:13px;font-weight:600;width:46px;text-align:center;border-radius:6px;padding:1px 0}
+.t.xp{color:var(--xp);background:#2b7fd01f}.t.fun{color:var(--fun);background:#ff4f9a1f}.t.mage{color:var(--mage);background:#9b7bff22}
+.qn{font-weight:600}.qn a{text-decoration-color:var(--line);text-underline-offset:3px}
+.zl{display:inline-block;margin-top:10px;font-size:14px;color:var(--mut)}
+.empty{padding:30px;text-align:center;color:var(--mut);background:var(--card);border-radius:14px}
+footer{color:var(--mut);font-size:14px}footer p{max-width:80ch}
+@media(max-width:600px){.count{margin-left:0;width:100%}.bar{font-size:13px;padding:0 4px}.ticks span:nth-child(even){display:none}}
+@media(prefers-reduced-motion:reduce){.you{transition:none}.zone.flash{animation:none}}
+</style></head><body>
+<header class="band"><div class="wrap">
+<h1>Where should a mage quest next?</h1>
+<p class="lede">Every Alliance zone from 10 to 60 in World of Warcraft: Forever, with the quests worth your time and the famous ones worth doing anyway. Bars light up when a zone fits your level. Tap one to jump to it.</p>
+<div class="ruler" id="ruler"><div class="ticks" id="ticks"></div><div class="lanes" id="lanes"></div><div class="you" id="you"><b id="youL">You 11</b></div></div>
+<div class="key"><span><i></i>Questing zone</span><span><i class="k2"></i>Fits your level now</span><span><i class="k3"></i>Dungeon</span></div>
+</div></header>
+
+<div class="ctrl"><div class="wrap">
+<div class="lvl"><span>My level</span><button id="dn" aria-label="Level down">−</button><input id="lv" type="number" min="1" max="60" value="11" inputmode="numeric" aria-label="My level"><button id="up" aria-label="Level up">+</button></div>
+<div class="chips" role="group" aria-label="Quest filter">
+<button class="chip" data-f="all" aria-pressed="true">All quests</button>
+<button class="chip" data-f="xp" aria-pressed="false">Good XP</button>
+<button class="chip" data-f="fun" aria-pressed="false">Fun / famous</button>
+<button class="chip" data-f="mage" aria-pressed="false">Mage</button>
+</div>
+<label class="near"><input type="checkbox" id="near"> Only zones near my level</label>
+<span class="count" id="count"></span>
+</div></div>
+
+<main class="band"><div class="wrap">
+<h2>Mage checklist for the next few levels</h2>
+<div class="now-box">
+<div class="tip"><h3>Level 10: your staff quest</h3><p>Talk to Jennea Cannon in Stormwind's Wizard's Sanctum. "Speak with Jennea" ends with a Ley Staff or Ley Orb. Do it now if you haven't.</p></div>
+<div class="tip"><h3>Level 15: Manaweave Robe</h3><p>"Investigate the Blue Recluse" (Jennea). You gather materials in Loch Modan and Wynne Larson in Stormwind makes a +6 Int robe.</p></div>
+<div class="tip"><h3>Level 20: big spike</h3><p>Blizzard, Teleport: Stormwind and the "Research Access" quest for Study. Arcane Explosion comes at 14.</p></div>
+<div class="tip"><h3>Spec and pulls</h3><p>Frost is the safe leveling spec. Forever weakened Cone of Cold, Improved Blizzard and Flamestrike, so pull 3 to 4, not 10.</p></div>
+<div class="tip"><h3>Level 26: Astral Knot robe</h3><p>From High Sorcerer Andromath. Needs Ur's Treatise (Redridge) and Pristine Spider Silk (Duskwood), so plan those zones together.</p></div>
+<div class="tip"><h3>Save time</h3><p>Conjure your own food and water, rest in inns for rested XP, and train every even level. Grab every quest in a hub before you leave town.</p></div>
+</div>
+<h2>Zones</h2>
+<div class="grid" id="grid"></div>
+</div></main>
+
+<footer class="band"><div class="wrap">
+<p>Level ranges and new Forever quests come from Wowhead Forever and community guides as of early December 2026 (<a href="https://www.wowhead.com/forever/quests/classes/mage">Wowhead mage quests</a>, <a href="https://wow.gg/guides/wow-forever-leveling-alliance">wow.gg Alliance zones</a>, <a href="https://conquestcapped.com/guides/wow-forever/mage-class-quests/">mage class quests</a>, <a href="https://maxdps.com/forever/new-quests">new quests by zone</a>, <a href="https://warcraft.wiki.gg/wiki/WoW_Forever">Warcraft Wiki</a>). Guides disagree by a level or two on some ranges. Quests tagged "Classic" are well-known chains from the original zones; Forever kept those zones and added to them, but if one is missing in game, move on. Quest names link to a Wowhead Forever search.</p>
+</div></footer>
+
+<script>
+{
+const Z=[
+{n:'Westfall',c:'Eastern Kingdoms',lo:10,hi:20,v:'great',why:'The natural next stop from Elwynn. Sentinel Hill has a big stack of quests in one place, and the whole zone builds toward the Deadmines.',m:'Open farmland is perfect for kiting with Frostbolt and Frost Nova. Coastal murlocs come in packs, so nova and back off.',q:[['The Defias Brotherhood','fun','Classic. The zone story chain that ends at Edwin VanCleef in the Deadmines. Worth it for the story and the rewards.'],['Patrolling Westfall','xp','Classic. Kill quests you finish while doing everything else.'],['The People\'s Militia','xp','Classic. Three-part kill chain around Sentinel Hill.'],['Westfall Stew','xp','Classic. Easy drops from the animals you are killing anyway.'],['Poor Old Blanchy','fun','Classic. Feed the farmers\' horse. Tiny XP, a lot of charm.']]},
+{n:'Loch Modan',c:'Eastern Kingdoms',lo:10,hi:20,v:'great',why:'Compact, a quick hop from Ironforge, with the Thelsamar flight path. A good alternative or follow-up to Westfall.',m:'You need to come here anyway for the materials for your level 15 Manaweave Robe.',q:[['Gathering Materials','mage','Part of the Manaweave Robe chain (level 15).'],['Ironband\'s Excavation','xp','Classic. Short chain at the dig site, good XP for the walk.'],['Bingles\' Missing Supplies','xp','Classic. Easy pickups around the loch.']]},
+{n:'Hall of Thanes',c:'Ironforge',lo:13,hi:18,v:'great',dg:1,why:'New in Forever and the lowest-level dungeon for Alliance. Five quests, entered under Ironforge.',m:'Polymorph earns its keep in groups. Sheep the caster, then Frostbolt.',q:[['An Ancient Grudge','xp','New. Catacomb Cloak.'],['Important Heirlooms','xp','New. Dwarven Tome off-hand.'],['Old Ironforge Incursion','fun','New. Lore about old Ironforge.']]},
+{n:'Darkshore',c:'Kalimdor',lo:10,hi:20,v:'ok',why:'Long, linear coast with a lot of quests, but you need the boat from Menethil in the Wetlands, which is a dangerous run at 11.',m:'Fine for a mage. Baron Marinous drops an Arcane-friendly off-hand.',q:[['The Absent Minded Prospector','fun','Classic. A slow escort with a fun payoff; leads into Ironforge lore.'],['Buzzbox chain','xp','Classic. Robot mailbox chain that runs up the coast with kills you are already doing.'],['Baron Marinous','mage','New, level 21. Starts from a drop; rewards the Mathystra Channeling Orb.']]},
+{n:'Redridge Mountains',c:'Eastern Kingdoms',lo:15,hi:25,v:'great',why:'Lakeshire is a tight hub and the gnoll and orc quests stack well. Forever also adds a road fork from here to the new Riverglades zone.',m:'Gnolls in the hills are easy kiting. Pick up Ur\'s Treatise here for your level 26 robe.',q:[['Ur\'s Treatise on Shadow Magic','mage','Needed for the Astral Knot robe (level 26).'],['Blackrock Menace','xp','Classic. Bounty chain on the orcs north of the lake.'],['WANTED: Incinerator Gar\'im','xp','New, level 25. Good boots.'],['Messenger to Stormwind','fun','Classic. A run to the city that sets up the Redridge story.']]},
+{n:'The Deadmines',c:'Westfall',lo:18,hi:23,v:'great',dg:1,why:'Seven Alliance quests in one run, and the end of the Westfall story. The best dungeon under 25.',m:'Control-heavy fights; sheep and Frost Nova are useful.',q:[['The Defias Brotherhood (finale)','fun','Classic. Kill VanCleef and finish the chain.'],['Red Silk Bandanas','xp','Classic. Drops on the way through.'],['Collecting Memories','xp','Classic. Pick up in Stormwind first.']]},
+{n:'Duskwood',c:'Eastern Kingdoms',lo:20,hi:30,v:'great',why:'Darkshire is one of the best quest hubs of its level, and the zone\'s ghost stories are some of the most famous in the game.',m:'Undead and spiders are slow; kiting is easy. Pristine Spider Silk for your level 26 robe drops here.',q:[['Remember That I Love You','mage','New, level 22. Tarnished Locket, a top necklace for Frost mages.'],['The Legend of Stalvan','fun','Classic. The Stalvan Mistmantle story runs across Darkshire. Long, worth reading.'],['The Night Watch','xp','Classic. Kill chain in the east.'],['Mor\'Ladim','fun','Classic. A tough elite ghost from a sad story. Bring a friend.'],['Pristine Spider Silk','mage','Needed for the Astral Knot robe.']]},
+{n:'Wetlands',c:'Eastern Kingdoms',lo:20,hi:30,v:'great',why:'Forever added about 25 new quests from 21 to 34 here, plus the Excavation Site dungeon. Menethil is also your boat hub to Kalimdor.',m:'Raptors and crocolisks hit hard; lean on Frost Nova and range.',q:[['Bloom of the Heavens','xp','New, level 29.'],['Gleaning Our Future','xp','New, level 32. Ring or neck reward.'],['The Excavation Site quests','fun','New. Eight quests for the dungeon, most of them Alliance.']]},
+{n:'Excavation Site: Wetlands',c:'Wetlands',lo:26,hi:31,v:'great',dg:1,why:'New Forever dungeon tied into the new Wetlands quests.',m:'',q:[['Horrors in the Highland','xp','New, level 31.'],['Prehistoric Prism','xp','New, level 31. Staff reward.']]},
+{n:'Ashenvale',c:'Kalimdor',lo:20,hi:30,v:'ok',why:'Lots of quests and a pretty zone, but a long trip by boat. Good if Duskwood is crowded.',m:'',q:[['The Tower of Althalaxx','fun','Classic. A long, spooky chain spread over many levels.'],['Raene\'s Cleansing','xp','Classic. Chain around Astranaar.'],['Blackfathom Deeps quests','xp','Classic. Pick them up before the dungeon (24 to 32).']]},
+{n:'Hillsbrad Foothills',c:'Eastern Kingdoms',lo:22,hi:30,v:'ok',why:'Southshore has steady quests. In Forever it also starts the Alliance attunement for the new City of Dalaran dungeon.',m:'Dalaran is the mage city. The attunement is worth doing for that alone.',q:[['City of Dalaran attunement','mage','New. Starts in Southshore; unlocks the dungeon (28 to 33).'],['Southshore bounty quests','xp','Classic. Farmer and Syndicate kill quests.']]},
+{n:'The Stockade',c:'Stormwind',lo:24,hi:32,v:'ok',dg:1,why:'Six Alliance-only quests right next to your trainer. Short and easy to fit into a session.',m:'',q:[['Quell the Uprising','xp','Classic.'],['What Comes Around...','xp','Classic.']]},
+{n:'Stonetalon Mountains',c:'Kalimdor',lo:18,hi:27,v:'skip',why:'Few Alliance quests and a lot of travel. Skip unless you are already in Kalimdor.',m:'',q:[]},
+{n:'Thousand Needles',c:'Kalimdor',lo:25,hi:35,v:'ok',why:'The Shimmering Flats is a fun neutral hub. The rest is a long walk.',m:'',q:[['The Shimmering Flats racing quests','fun','Classic. Goblins versus gnomes, very silly.'],['Load Lightening','xp','Classic. Quick turn-ins at the Flats.']]},
+{n:'City of Dalaran',c:'Alterac Mountains',lo:28,hi:33,v:'great',dg:1,why:'New Forever dungeon inside the mage city. Needs the Southshore attunement first.',m:'Peak mage fantasy.',q:[['Heart of Disruption','mage','New, level 33. Shoulders or feet reward.']]},
+{n:'Gnomeregan',c:'Dun Morogh',lo:29,hi:38,v:'ok',dg:1,why:'Fourteen quests, most of them Alliance. Long dungeon; good if your group commits.',m:'',q:[['Gnomer quests from Ironforge','xp','Classic. Pick them up in Tinker Town before you go.']]},
+{n:'Alterac Mountains',c:'Eastern Kingdoms',lo:30,hi:40,v:'ok',why:'Forever put Dalaran here, so this zone matters more than in Classic.',m:'Syndicate and Shadow Mage camps are fine to kite.',q:[['Strahnbrad Mystery','fun','New, level 36. Starts from a dropped note.'],['The Web of Magic','mage','New, level 40.']]},
+{n:'Arathi Highlands',c:'Eastern Kingdoms',lo:30,hi:40,v:'ok',why:'Refuge Pointe has solid quests, but there are elites in Stromgarde. Do it in passing.',m:'',q:[['Stromgarde quests','xp','Classic. Group-friendly.']]},
+{n:'Desolace',c:'Kalimdor',lo:30,hi:40,v:'ok',why:'Open zone with centaur quests. Forever adds new centaur quests up to 45 and the road to Shen\'dralas.',m:'Wide open, good for small AoE pulls.',q:[['Kodo Graveyard','fun','Classic. Tame and escort a kodo.'],['Centaur quests (new)','xp','New. Run up to level 45.']]},
+{n:'Stranglethorn Vale',c:'Eastern Kingdoms',lo:30,hi:45,v:'great',why:'Huge quest count, Booty Bay, and the new Drowned City dungeon. Busy, but rewarding.',m:'Raptors and panthers kite well. Watch out for other players on PvP rules.',q:[['The Green Hills of Stranglethorn','fun','Classic. Collect pages to rebuild a book. A famous one.'],['Nesingwary hunt chains','xp','Classic. Tigers, panthers, raptors. Big XP.'],['Noise Complaints','xp','New, level 44.']]},
+{n:'The Drowned City',c:'Stranglethorn',lo:35,hi:40,v:'ok',dg:1,why:'New Forever dungeon. Enemy damage was cut about 30% in a November hotfix.',m:'',q:[['The Saltseer Captain','xp','New, level 40.']]},
+{n:'Dustwallow Marsh',c:'Kalimdor',lo:36,hi:45,v:'great',why:'Theramore is home to your level 30 and 35 class quests.',m:'Tabetha gives your wand (30) and Celestial staff or orb (35 to 40).',q:[['Mage\'s Wand (Journey to the Marsh)','mage','Level 30. Choose a wand for your school.'],['Celestial Power (Return to the Marsh)','mage','Level 35 to 40. Staff or orb.'],['The Missing Diplomat','fun','Classic. A long spy story that starts in Stormwind.']]},
+{n:'Riverglades',c:'Eastern Kingdoms',lo:36,hi:44,v:'great',why:'Brand-new zone with about 67 Alliance quests. Reach it from the fork on the Redridge to Burning Steppes road, or by ship from Tanaris.',m:'',q:[['Fit for a Princess','fun','New, level 38.'],['Saving Sunnyglade','xp','New, level 40. Wand reward.'],['WANTED: Ghostmaw','xp','New, level 42.']]},
+{n:'Badlands',c:'Eastern Kingdoms',lo:36,hi:45,v:'ok',why:'Open terrain and the archaeology chains that lead into Uldaman.',m:'Ogres and dragonkin are easy to kite in the open.',q:[['Uldaman setup quests','xp','Classic. Uldaman has 17 quests and more of them are Alliance.']]},
+{n:'Shen\'dralas',c:'Kalimdor',lo:40,hi:45,v:'ok',why:'New zone south of Desolace through the Valley of Bones. Quests unlock from about 35.',m:'',q:[['Corpsefeeder\'s Carapace','xp','New, level 45.']]},
+{n:'Tanaris',c:'Kalimdor',lo:42,hi:50,v:'great',why:'Gadgetzan is a big hub, with Zul\'Farrak and the ship to Riverglades.',m:'',q:[['Find OOX-17/TN!','fun','Classic. Escort a robot chicken. All three OOX quests together give a pet.'],['Wastewander Justice','xp','Classic. Bandit kills near Gadgetzan.']]},
+{n:'The Hinterlands',c:'Eastern Kingdoms',lo:43,hi:50,v:'ok',why:'Aerie Peak quests are good, and the zone is quiet.',m:'',q:[['Sharpbeak\'s Father / Sharpbeak','fun','Classic. A long gryphon chain.'],['Find OOX-09/HL!','fun','Classic. Second robot chicken.']]},
+{n:'Feralas',c:'Kalimdor',lo:42,hi:50,v:'ok',why:'Feathermoon Stronghold, Dire Maul later on.',m:'',q:[['Find OOX-22/FE!','fun','Classic. Third robot chicken.']]},
+{n:'Azshara',c:'Kalimdor',lo:46,hi:55,v:'great',why:'Forever added new quests and the Blackmaw Hold dungeon. Your level 50 and 60 class quests are here.',m:'Archmage Xylem lives here.',q:[['Destroy Morphaz','mage','Level 50. Glacial Spike, Arcane Crystal Pendant or Fire Ruby.'],['Fragmented Magic','mage','Level 60. Teaches Polymorph: Pig.'],['Murloc Thieves','xp','New, level 52.']]},
+{n:'Un\'Goro Crater',c:'Kalimdor',lo:50,hi:55,v:'great',why:'Dense quests, crystals and pylons, plus dinosaurs.',m:'Elementals here group up for AoE.',q:[['Linken chain','fun','Classic. A famous chain with a lot of in-jokes.'],['Chasing A-Me 01','fun','Classic. Escort a gorilla robot.'],['Microcrystal Contamination','xp','New, level 55.']]},
+{n:'Felwood',c:'Kalimdor',lo:49,hi:55,v:'ok',why:'Corruption and cleansing quests.',m:'',q:[['Corrupted Sabers','fun','Classic. Ends with a frostsaber cub follower.']]},
+{n:'Western Plaguelands',c:'Eastern Kingdoms',lo:52,hi:58,v:'great',why:'Chillwind Camp chains and one of the best stories in the game.',m:'Undead are slow; easy kiting.',q:[['In Dreams (Tirion Fordring chain)','fun','Classic. One of the best-loved quest chains in the game.']]},
+{n:'Eastern Plaguelands',c:'Eastern Kingdoms',lo:55,hi:60,v:'great',why:'Light\'s Hope Chapel and big quest XP for the last levels.',m:'',q:[['Pamela\'s Doll (Darrowshire)','fun','Classic. The Battle of Darrowshire is a classic tearjerker.']]},
+{n:'Mount Hyjal',c:'Kalimdor',lo:54,hi:60,v:'great',why:'New zone with a lot of quests. Its raids open December 9.',m:'',q:[['Return to Jereman','mage','New, level 60. Ring rated for Arcane mages.']]},
+{n:'Winterspring',c:'Kalimdor',lo:55,hi:60,v:'ok',why:'Everlook and frostsaber country.',m:'A classic place for mages to grind.',q:[]},
+{n:'Burning Steppes',c:'Eastern Kingdoms',lo:52,hi:58,v:'ok',why:'Some quests need groups; leave those for later.',m:'',q:[]},
+{n:'Silithus',c:'Kalimdor',lo:55,hi:60,v:'skip',why:'Late, and mostly reputation grinding.',m:'',q:[]}
+];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const wh=s=>'https://www.wowhead.com/forever/search?q='+encodeURIComponent(s);
+const MIN=10,MAX=60,pct=l=>((Math.max(MIN,Math.min(MAX,l))-MIN)/(MAX-MIN))*100;
+let lvl=11,f='all',near=false;
+try{const s=JSON.parse(localStorage.getItem('mageAtlas')||'{}');if(s.lvl)lvl=s.lvl;if(s.f)f=s.f;near=!!s.near}catch(e){}
+const save=()=>{try{localStorage.setItem('mageAtlas',JSON.stringify({lvl,f,near}))}catch(e){}};
+const fits=z=>lvl>=z.lo-2&&lvl<=z.hi-1;
+const isNear=z=>lvl>=z.lo-4&&lvl<=z.hi+1;
+// ruler
+$('#ticks').innerHTML=[10,15,20,25,30,35,40,45,50,55,60].map(t=>`<span style="left:${pct(t)}%">${t}</span>`).join('');
+const sorted=Z.slice().sort((a,b)=>a.lo-b.lo||a.hi-b.hi);
+const lanes=[];
+for(const z of sorted){let i=lanes.findIndex(e=>e<=z.lo-0.5);if(i<0){i=lanes.length;lanes.push(0)}lanes[i]=z.hi+0.5;z.lane=i}
+function ruler(){
+ $('#lanes').innerHTML=lanes.map((_,i)=>`<div class="lane">${sorted.filter(z=>z.lane===i).map(z=>`<button class="bar${z.dg?' dg':''}${fits(z)?' now':''}" data-id="${slug(z.n)}" style="left:${pct(z.lo)}%;width:calc(${pct(z.hi)-pct(z.lo)}% - 3px)" title="${esc(z.n)} ${z.lo}-${z.hi}">${esc(z.n)}</button>`).join('')}</div>`).join('');
+ $('#you').style.left=pct(lvl)+'%';$('#youL').textContent='You '+lvl;
+}
+function cards(){
+ let shown=0;
+ const html=sorted.filter(z=>!near||isNear(z)).map(z=>{
+  const qs=z.q.filter(q=>f==='all'||q[1]===f);
+  if(f!=='all'&&!qs.length&&!(f==='mage'&&z.m))return '';
+  shown++;
+  const vt={great:'Go here',ok:'Worth a look',skip:'Skippable'}[z.v];
+  return `<article class="zone${fits(z)?' hit':''}" id="${slug(z.n)}"><div class="zh"><h3>${esc(z.n)}</h3><span class="lv">${z.lo}–${z.hi}</span><span class="meta">${esc(z.c)}${z.dg?' · dungeon':''}</span><span class="vd ${z.v}">${vt}</span></div>
+  <p class="why">${esc(z.why)}</p>${z.m?`<p class="mg"><b>Mage:</b> ${esc(z.m)}</p>`:''}
+  ${qs.length?`<ul class="q">${qs.map(q=>`<li><span class="t ${q[1]}">${q[1]==='xp'?'XP':q[1]==='fun'?'Fun':'Mage'}</span><span><span class="qn"><a href="${wh(q[0])}" target="_blank" rel="noopener">${esc(q[0])}</a></span> · ${esc(q[2])}</span></li>`).join('')}</ul>`:''}
+  <a class="zl" href="${wh(z.n)}" target="_blank" rel="noopener">${esc(z.n)} on Wowhead Forever ↗</a></article>`}).join('');
+ $('#grid').innerHTML=html||'<div class="empty">No zones match. Turn off "Only zones near my level" or pick another filter.</div>';
+ $('#count').textContent=shown+' of '+Z.length+' zones';
+}
+function all(){ruler();cards();$('#lv').value=lvl;$('#near').checked=near;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===f));save()}
+const setL=v=>{v=parseInt(v,10);if(!isNaN(v)){lvl=Math.max(1,Math.min(60,v));all()}};
+$('#up').onclick=()=>setL(lvl+1);$('#dn').onclick=()=>setL(lvl-1);
+$('#lv').addEventListener('change',e=>setL(e.target.value));
+$('#near').addEventListener('change',e=>{near=e.target.checked;all()});
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{f=c.dataset.f;all()});
+$('#lanes').addEventListener('click',e=>{const b=e.target.closest('.bar');if(!b)return;let el=document.getElementById(b.dataset.id);if(!el){near=false;f='all';all();el=document.getElementById(b.dataset.id)}if(el){el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}});
+all();
+}
+</script>
+</body></html>

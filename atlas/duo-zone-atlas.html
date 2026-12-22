@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Duo zone atlas</title>
+<meta name="claude:search" content="An interactive leveling atlas for a two-player Night Elf Druid and Human Mage party in World of Warcraft: Forever. Set both levels to see which zones, quests and dungeons fit the pair, tick off finished zones and quests, and plan professions, gear and money, and check class errands and boat routes. Shows a schematic teal map of both continents and a level timeline of zone bars from 10 to 60, with quest cards below. Also: WoW duo quest guide, zone planner, party tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#08201f);--ink:light-dark(#0b2624,#e9f4f1);--mut:light-dark(#4a625f,#a3bab6);--card:light-dark(#eef4f2,#0f302e);--line:light-dark(#cddbd8,#23504c);--dru:light-dark(#a84a00,#ff9d4d);--mag:light-dark(#0a6884,#62d4f2);--gold:#ffd100;--good:light-dark(#0b2624,#e9f4f1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,48px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,48px)}h2{font-size:clamp(26px,3vw,34px);margin-bottom:16px}h3{font-size:23px}
+p{margin:0}a{color:inherit;text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{background:#0b3f45;color:#eefaf8}
+.top{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:stretch}
+.side{display:flex;flex-direction:column;gap:18px}
+.who{display:grid;gap:8px}
+.pl{display:flex;align-items:center;gap:8px;background:#072d32;border-radius:12px;padding:8px 8px 8px 14px}
+.pl b{flex:1;font-weight:600}.pl.d b{color:#ffa053}.pl.m b{color:#6fd9f5}
+.pl button{width:44px;height:44px;border:0;border-radius:9px;background:#15565d;font-size:21px}
+.pl output{width:34px;text-align:center;font-weight:700;font-size:21px}
+.gap{font-size:14px;color:#b9d6d3}
+.next{display:grid;gap:2px}.next h2{font-size:23px;margin-bottom:6px}
+.next a{display:block;padding:10px 0;border-top:1px solid #24656b;text-decoration:none}
+.next a:hover b{text-decoration:underline}.next b{font-size:18px}.next span{display:block;font-size:14px;color:#b9d6d3}
+.next i{font-style:normal;color:var(--gold);font-weight:700}
+#map{position:relative;min-height:640px;background:#072d32;border-radius:16px;overflow:hidden}
+#map svg{position:absolute;inset:0;width:100%;height:100%}
+.nd{position:absolute;transform:translate(-50%,-50%);border:1px solid #3c7b7e;background:#0f4a50;color:#cfe6e3;border-radius:9px;padding:3px 9px;font-size:14px;line-height:1.25;text-align:center;white-space:nowrap;min-height:42px}
+.nd small{display:block;font-size:13px;opacity:.85}
+.nd.now{background:#fff;color:#08302f;border-color:#fff;font-weight:600}.nd.now small{font-weight:500}
+.nd.here{background:#ffa053;color:#2b1300;border-color:#ffa053;font-weight:600}
+.nd.dg{border-style:dashed}.nd.done{opacity:.55;text-decoration:line-through}
+.nd.best::before{content:"!";position:absolute;top:-25px;left:50%;transform:translateX(-50%);font:700 30px/1 Marcellus,Georgia,serif;color:var(--gold);-webkit-text-stroke:1px var(--gold)}
+.tw{position:absolute;transform:translate(-50%,-50%);font-size:13px;color:#ffe37a;white-space:nowrap;padding:1px 5px;background:#072d32cc;border-radius:5px}
+.cap{position:absolute;bottom:10px;left:14px;font-size:13px;color:#a9cbc8;max-width:44%}
+.time{background:#072d32;color:#eefaf8}.time h2{margin-bottom:6px}.time .gap{margin-bottom:14px}
+#tl{overflow-x:auto;scrollbar-color:#3c7b7e transparent}#tl>div{position:relative;min-width:1080px;padding:30px 0 6px}
+.lane{position:relative;height:36px;margin-bottom:5px}.lane.u{height:26px}
+.tk{position:absolute;top:0;bottom:0;border-left:1px solid #17494e;font-size:13px;color:#a9cbc8;padding-left:5px}
+.bar{position:absolute;top:0;height:36px;border:1px solid #3c7b7e;background:#14555a;color:#dff0ee;border-radius:7px;padding:0 9px;font-size:14px;text-align:left;white-space:nowrap;overflow:clip}.bar span{position:sticky;left:9px;display:inline-block}
+.bar.dg{border-style:dashed;background:#0b3a40}.bar.now{background:#fff;color:#08302f;border-color:#fff;font-weight:600}.bar.dg.now{background:#c9e6e3}
+.bar.here{background:#ffa053;color:#2b1300;border-color:#ffa053;font-weight:600}.bar.done{opacity:.5;text-decoration:line-through}.bar:hover{border-color:var(--gold)}
+.un{position:absolute;top:0;font-size:13px;line-height:24px;white-space:nowrap;padding-left:7px;border-left:3px solid;color:#ffa053}.un.m{color:#6fd9f5}
+.me{--c:#ffa053;position:absolute;top:0;bottom:0;border-left:2px solid color-mix(in srgb,var(--c) 65%,transparent);margin-left:-2px;pointer-events:none;z-index:2}.me.m{--c:#6fd9f5;margin-left:0}
+.me b{position:absolute;top:0;left:0;background:var(--c);color:#10201f;font-size:13px;line-height:22px;padding:0 8px;border-radius:0 5px 5px 0;white-space:nowrap}.me.l b{left:auto;right:0;border-radius:5px 0 0 5px}
+.ctrl{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(4vw,16px)}
+.ctrl .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{min-height:44px;padding:0 15px;border:1px solid var(--line);border-radius:22px;background:var(--card);font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#count{margin-left:auto;font-size:14px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,500px),1fr));gap:16px;align-items:start}
+.z{background:var(--card);border-radius:14px;padding:18px 20px}
+.z.flash{animation:f 1.4s}@keyframes f{0%,40%{box-shadow:0 0 0 4px var(--gold)}}
+.zh{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}.zh b{font-weight:700}.zh span{font-size:14px;color:var(--mut)}
+.z>p{margin-top:8px}.duo{font-weight:500}
+.dn{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:6px}
+label{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;flex:none;margin:0;accent-color:#0f7d84}
+ul{list-style:none;margin:4px 0 0;padding:0}
+li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;border-top:1px solid var(--line);padding:4px 0}
+li label{justify-content:center;align-self:start}
+li>div{padding:9px 0;font-size:15px}li a{font-weight:600;text-decoration-color:var(--line)}
+li.tick a,li.tick b{text-decoration:line-through}li.tick{opacity:.6}
+.tg{font-weight:600;font-size:13px;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-left:4px;white-space:nowrap}.tg.druid{color:var(--dru)}.tg.mage{color:var(--mag)}
+.st{font-size:14px;text-align:right;padding:9px 0 9px 12px;white-space:nowrap;color:var(--mut)}
+.st b{display:block;color:var(--ink)}.st.no b{color:var(--mut);font-weight:500}
+.wh{display:inline-block;font-size:14px;color:var(--mut);padding-top:10px}
+.empty{padding:28px;background:var(--card);border-radius:14px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-top:1px solid var(--line)}
+th{font-weight:600;border:0}td:first-child{font:400 28px/1 Marcellus,Georgia,serif;width:64px}
+th.d,.cd{color:var(--dru)}th.m,.cm{color:var(--mag)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 32px}.sub{color:var(--mut);margin:-8px 0 12px}.todo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:0 32px}.todo li{grid-template-columns:44px minmax(0,1fr)}
+.bars{display:grid;gap:10px}.bars div{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 72px;gap:12px;align-items:center;font-size:15px}.bars i{display:block;height:16px;border-radius:4px;background:var(--line);overflow:hidden}.bars u{display:block;height:100%;background:var(--dru)}.bars.m u{background:var(--mag)}.bars b{text-align:right;white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:26px 48px;margin-bottom:28px}.two h3{font-size:20px;margin-bottom:12px}.two p{color:var(--mut);margin-top:12px}
+.four{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}.how h3{font-size:20px;margin-bottom:5px}.how p{color:var(--mut)}
+.alt{background:var(--card)}
+footer{background:#0b3f45;color:#cfe6e3;font-size:14px}footer p{max-width:85ch;margin-bottom:10px}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}#map{min-height:720px}}
+@media(min-width:560px) and (max-width:860px){.who{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){html{scroll-padding-top:16px}.ctrl{position:static}.nd{font-size:13px;padding:3px 6px}#count{margin:0;width:100%}.z{padding:16px 14px}
+table,tbody,tr,td{display:block}thead{display:none}tr{border-top:1px solid var(--line);padding:12px 0}td,td:first-child{border:0;padding:3px 0;width:auto}td.cd::before{content:"Druid: ";font-weight:600}td.cm::before{content:"Mage: ";font-weight:600}td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.z.flash{animation:none}}
+</style></head><body>
+<header class="band"><div class="wrap top">
+<div class="side">
+<h1>Duo zone atlas</h1>
+<div class="who">
+<div class="pl d"><b>Steezi, Druid</b><button data-p="d" data-s="-1" aria-label="Druid level down">−</button><output id="ld"></output><button data-p="d" data-s="1" aria-label="Druid level up">+</button></div>
+<div class="pl m"><b>Kaleb, Mage</b><button data-p="m" data-s="-1" aria-label="Mage level down">−</button><output id="lm"></output><button data-p="m" data-s="1" aria-label="Mage level up">+</button></div>
+</div>
+<p class="gap" id="gap"></p>
+<div class="next"><h2>Where to go next</h2><div id="next"></div></div>
+</div>
+<div id="map" role="group" aria-label="Schematic map of both continents. Tap a zone to jump to it."></div>
+</div></header>
+
+<section class="band time"><div class="wrap"><h2>Level timeline</h2>
+<p class="gap">Every zone from 10 to 60. White bars fit you both now, orange is where your Druid is, dashed bars are dungeons. Tap one to open its quests.</p>
+<div id="tl" tabindex="0" role="group" aria-label="Level timeline, scrolls sideways on small screens"><div id="tli"></div></div></div></section>
+
+<section class="band"><div class="wrap"><h2>Steezi's list before leaving Westfall</h2><p class="sub">From the last quest log. Tick things off as you go.</p><ul class="todo" id="todo"></ul></div></section>
+<section class="band alt"><div class="wrap"><h2>After Westfall: Loch Modan</h2><div class="how four">
+<div><h3>See</h3><p>Walk the Stonewrought Dam, dive the loch, visit Ironband's dig and the Farstrider Lodge, then take on Mo'grosh Stronghold together. Uncovering the whole map counts toward Explore Eastern Kingdoms.</p></div>
+<div><h3>Craft</h3><p>All the herbs you need next grow here, from Peacebloom up to Mageroyal, Briarthorn and Bruiseweed. The troggs and ogres are cloth for Kaleb. Ghak Healtouch teaches Alchemy in Thelsamar, and Warg Deepwater teaches fishing at the loch.</p></div>
+<div><h3>Gear up</h3><p>Kaleb gets the robe gems here, and WANTED: Chok'sul gives boots and a ring he can wear to 25. You pass through Ironforge, where Buliwyf Stonehand trains maces for you.</p></div>
+<div><h3>Earn</h3><p>Mageroyal, Briarthorn and Swiftthistle come from the same walk as your quests. Keep what Steezi needs, then sell the rest. The mines also hold Tin and Silver, if either of you ever swaps to Mining.</p></div>
+</div></div></section>
+
+<div class="ctrl"><div class="wrap" role="group" aria-label="Filters" id="chips"></div></div>
+<main>
+<section class="band"><div class="wrap"><h2 id="zt">Zones that fit you both</h2><div class="grid" id="grid"></div></div></section>
+<section class="band alt"><div class="wrap"><h2>Professions that feed each other</h2><div class="two"><div><h3 class="cd">Steezi, at last check</h3><div class="bars" id="pd"></div></div><div><h3 class="cm">Kaleb, recorded at level 11</h3><div class="bars m" id="pm"></div></div></div><div class="how">
+<div><h3 class="cd">Steezi: Herbalism and Alchemy</h3><p>At Alchemy 87 you can already learn Minor Mana, Minor Rejuvenation and Cerulean Dye. Elixir of Wisdom is three points away at 90, and Lesser Mana Potion comes at 120. Herbalism 60 is the bottleneck, so pick everything until Briarthorn at 70.</p></div>
+<div><h3 class="cm">Kaleb: Herbalism, plus Tailoring</h3><p>Tailoring is the best use of his open slot. It turns the cloth you both loot into bags and his own caster gear. It starts from zero, so save linen and wool now.</p></div>
+<div><h3>The Pearly set needs both of you</h3><p>Kaleb must tailor Pearly pieces himself, because they bind to the maker. Steezi's Alchemy is already high enough to brew the Cerulean Dye they need, from Frilled Lichen. They add Arcane damage, which fits his Arcane plan. Also save Small Lustrous Pearls.</p></div>
+<div><h3>Take turns on herbs</h3><p>You both pick herbs, so split the nodes. Let Kaleb send spare herbs to Steezi for potions, and sell the rest. Mageroyal opens at 50, Briarthorn at 70, Bruiseweed at 100.</p></div>
+<div><h3>Both: Cooking, First Aid, Fishing</h3><p>These don't use up a profession slot. Cooking builds the campfire, First Aid saves mana, and fishing catches the Oily Blackmouth used in some of Steezi's potions.</p></div>
+<div><h3>Camp together</h3><p>A basic campfire holds three extras. Steezi's Mana Well, which needs only Alchemy 20, restores mana for you both. It takes Cooking to light the fire. Reaching 150 in Alchemy or Tailoring also opens the Legacy system early.</p></div>
+</div></div></section>
+<section class="band"><div class="wrap"><h2>Fix the weapons first</h2><div class="two"><div><h3 class="cd">Steezi's weapon damage per second</h3><div class="bars" id="wd"></div><p>Gritroot Staff is the weakest thing you wear. A Heavy Copper Maul doubles it if you train two-handed maces first. After that, fill the empty relic slot with the Aquatic Form idol, which makes shapeshifting cheaper.</p></div>
+<div><h3 class="cm">Kaleb's wand damage per second</h3><div class="bars m" id="wm"></div><p>His last record, from level 11, shows no wand at all. If that is still true, a Greater Magic Wand is his best purchase. Look on the Auction House or ask an enchanter.</p></div></div>
+<h2>Gear worth chasing</h2>
+<table><thead><tr><th>Around</th><th class="d">Your Druid, bear and cat</th><th class="m">Kaleb's Mage</th></tr></thead><tbody id="gr"></tbody></table></div></section>
+<section class="band alt"><div class="wrap"><h2>Making money on the way</h2><div class="how four">
+<div><h3>What to save for</h3><p>Your first mount costs 100 gold at 40, or 90 if you are Honored with your home city. A second talent spec is another 50.</p></div>
+<div><h3>Waylaid Crates</h3><p>Keep the crates you find, fill them with crafted goods, and trade them at Three Corners in Redridge at 10, 73. They give Merchant's Favor for recipes, titles and mounts.</p></div>
+<div><h3>Sell to players first</h3><p>Herbs, potions and bags do better at the Auction House than at a vendor. Check any blue item before you sell it.</p></div>
+<div><h3>Take the pricey reward</h3><p>When no quest reward is an upgrade, choose the one that sells for the most.</p></div>
+</div></div></section>
+<section class="band"><div class="wrap"><h2>Adventures that cross the world</h2><div class="how">
+<div><h3>The Cozy Sleeping Bag</h3><p>A treasure hunt from level 14, and the best excuse to travel. It gives a stacking XP buff. The clues run in order: Burned-Out Remains in Westfall (37, 50), a Nailed Plank in the southern Barrens (46, 74), a camp and a dirt mound past Sun Rock Retreat in Stonetalon, a Carved Figurine on the Stonewrought Dam (49, 12), then a rooftop climb in Hillsbrad. Start it now, but expect to finish in the 20s.</p></div>
+<div><h3>Library books</h3><p>Books are scattered across the world. Hand them to Garion Wendell in Stormwind for rewards at 10, 20, 25 and 35. Kaleb's level 20 Study spell also starts here.</p></div>
+<div><h3>Explore every zone</h3><p>Each zone has its own exploration challenge, and finishing all of them earns a Legacy point. Clear the map before you move on.</p></div>
+</div></div></section>
+<section class="band alt"><div class="wrap"><h2>What each of you unlocks, and the errands that come with it</h2>
+<table><thead><tr><th>Level</th><th class="d">Your Druid</th><th class="m">Kaleb's Mage</th></tr></thead><tbody id="un"></tbody></table></div></section>
+<section class="band"><div class="wrap"><h2>Playing this pair</h2><div class="how">
+<div><h3>You hold them, Kaleb kills</h3><p>Start in Bear Form and give yourself a moment before Kaleb opens up. Train Swipe at 16 for groups. Your build leans Restoration, so shift out and heal once the pull is under control.</p></div>
+<div><h3>Two kinds of crowd control</h3><p>Kaleb can Polymorph humanoids and beasts. You have Entangling Roots, plus Hibernate at 18 for beasts and dragonkin. Lock down one enemy, fight the other.</p></div>
+<div><h3>Quests beat grinding</h3><p>You each get full quest XP, but kill XP is split and the group bonus only starts at three players. Take every shared quest in a hub before you leave.</p></div>
+<div><h3>Collect quests take longer</h3><p>Most quest drops are not shared, though the game steers them to whoever has fewer. Pick kill quests first when time is short.</p></div>
+<div><h3>Return to dungeons for gear</h3><p>Forever moved dungeon XP from the monsters to the quests, so the first run pays the most. After that, go back only for a specific drop. You can fill tank or healer.</p></div>
+<div><h3>Stay within two levels</h3><p>Quests open by level for each of you. If one gets ahead, use the class errands above to even things out.</p></div>
+</div></div></section>
+<section class="band alt"><div class="wrap"><h2>Getting around together</h2><div class="how four">
+<div><h3>Stormwind to Auberdine</h3><p>A direct ship leaves Stormwind Harbor, new in Forever. No Wetlands death run needed.</p></div>
+<div><h3>Auberdine loop</h3><p>One ship runs Auberdine, Menethil Harbor, Southshore, then back to Auberdine. It only goes in that direction.</p></div>
+<div><h3>Menethil to Theramore</h3><p>For Dustwallow Marsh, where Kaleb's level 30 wand quest starts.</p></div>
+<div><h3>Stormwind to Ironforge</h3><p>The Deeprun Tram. Loch Modan and the Hall of Thanes are both on the Ironforge side.</p></div>
+</div></div></section>
+</main>
+<footer class="band"><div class="wrap">
+<p>Checked December 21, 2026. Quest levels come from <a href="https://metaforge.app/wow-forever/database/quests?sub=Redridge+Mountains">MetaForge's Forever database</a>; zone ranges from <a href="https://wow.gg/guides/wow-forever-leveling-alliance">wow.gg</a>; dungeon ranges and quests from <a href="https://www.warcrafttavern.com/forever/guides/dungeons/">Warcraft Tavern</a>; class quests from <a href="https://conquestcapped.com/guides/wow-forever/druid-class-quests/">Conquest Capped</a>; ships from <a href="https://www.method.gg/wow-forever/all-travel-routes-in-wow-forever-boats-zeppelins">Method</a>; new quests and Westfall advice from <a href="https://games.gg/world-of-warcraft/guides/wow-forever-westfall-guide/">Games.gg</a> and <a href="https://maxdps.com/forever/new-quests">MaxDps</a>.</p>
+<p>Gear picks come from <a href="https://timesaver.gg/tools/wow-forever/leveling-gear/druid/feral">TimeSaver's feral</a> and <a href="https://timesaver.gg/tools/wow-forever/leveling-gear/mage/arcane">mage</a> leveling lists; profession ranks, equipment, quest progress and the Pearly recipes from your Codex character files, with potions from <a href="https://questing.wiki/wow-forever/professions/alchemy/">questing.wiki</a>; camping from <a href="https://games.gg/world-of-warcraft/guides/wow-forever-camping-system-explained/">Games.gg</a>; gold and costs from <a href="https://conquestcapped.com/guides/wow-forever/wow-forever-gold-making/">Conquest Capped</a>; the sleeping bag clues from <a href="https://www.warcrafttavern.com/forever/guides/cozy-sleeping-bag/">Warcraft Tavern</a>.</p>
+<p>Guides disagree by a level or two in places, and some published route advice was written before launch, so trust the in-game quest log over this page. The advice on what two of you can handle is a judgment from quest levels, not a tested result. Zones above 35 have lighter notes.</p>
+<p>Levels and ticks are saved in this browser only.</p>
+</div></footer>
+<script>
+{
+// Quest: [name, quest level, required level, tag, note, elite]. Tags: xp, duo, fun, druid, mage. 0 = level not confirmed.
+const Z=[
+{n:'Westfall',lo:10,hi:20,x:63,y:79,here:1,why:"Your Druid is questing here now. Kaleb has finished it, so his part is helping with the harder fights.",duo:"Finish the Defias story and pick up your Aquatic Form pendant half before you leave. The chain needs a quick stop in Lakeshire, which also unlocks the flight path for later.",q:[
+ ['Trial of the Sea Lion',0,16,'druid','Half the pendant is in a lockbox on the sea floor off the west coast at 18, 33. Steezi has this quest already, so dive before you leave. The other half is in Darkshore.'],
+ ['The Defias Brotherhood',0,14,'fun','Next for Steezi: Wiley the Black, upstairs at the Lakeshire inn. Goes through Lakeshire and Stormwind, and ends with VanCleef in the Deadmines. You each choose your own reward, and the Staff of Westfall suits both of you.'],
+ ['The Defias Traitor',0,0,'duo','The escort inside the Defias chain. Much of Moonbrook attacks, so bring Kaleb.'],
+ ["The People's Militia",17,9,'xp','Steezi is on part two: 15 Pillagers and 15 Looters.'],
+ ['Red Leather Bandanas',15,10,'xp','Steezi had 12 of 15. The same kills count for the Militia step.'],
+ ['Keeper of the Flame',16,10,'xp','At the lighthouse, close to the pendant dive.'],
+ ["The Coast Isn't Clear",19,10,'duo','Murlocs on the coast. They come in packs.'],
+ ['The Coastal Menace',20,15,'duo','A level 20 murloc. Easier as a pair.'],
+ ['A Dynamite Plan',16,9,'fun','Part of the new Toxic Soil chain from Alba Fairmoon. It ends at the Deadmines with a large XP reward.'],
+ ["Captain Sander's Hidden Treasure",16,10,'fun','A treasure map hunt along the shore.']]},
+{n:'Redridge Mountains',s:'Redridge',lo:16,hi:25,x:86,y:71,w:4,why:"A tight quest hub at Lakeshire, enough elites to stay useful into the mid 20s, and the Three Corners trading camp.",duo:"The natural stop after Loch Modan. Clear the gnoll and town quests first, then return for Stonewatch at 22 or higher.",q:[
+ ['The Lost Tools',16,15,'xp','Lakeshire. An early pickup by the lake.'],
+ ['Assessing the Threat',17,11,'xp','Gnoll kills that overlap with the next few quests.'],
+ ['The Price of Shoes',18,14,'xp','Sends you back toward Goldshire; do it when you train.'],
+ ['Redridge Goulash',18,15,'xp','Collect meat from animals you are killing anyway.'],
+ ['Underbelly Scales',18,14,'xp','Black dragon whelps. Rewards gloves or boots. Hibernate works on them from 18.'],
+ ['A Baying of Gnolls',20,15,'duo','Dense camps, much safer with two.'],
+ ['The Everstill Bridge',20,15,'xp','Bridge parts from gnolls. Glove or leg reward.'],
+ ['Blackrock Menace',21,18,'xp','Opens the orc chain north of the lake.'],
+ ['Howling in the Hills',25,15,'duo','You can pick it up now. Ring of Iron Will or boots.'],
+ ["WANTED: Incinerator Gar'im",25,16,'duo','New in Forever. Boots for either of you; the caster pair is a level 25 pick for Kaleb.',1],
+ ["Tharil'zun",25,18,'duo','Stonewatch. Pair it with Shadow Magic in one trip.',1],
+ ['Shadow Magic',23,18,'duo','Blackrock Shadowcasters in the same keep.',1],
+ ["Wanted: Gath'Ilzogg",26,15,'duo','Guides suggest a group. Ask for a third while you are in the keep.',1],
+ ['Missing In Action',25,19,'fun','The Corporal Keeshan escort, a classic. Guides suggest three players at 24.'],
+ ["Ur's Treatise on Shadow Magic",0,26,'mage',"From Ilgalar's tower, for Kaleb's level 26 robe."]]},
+{n:'Loch Modan',lo:10,hi:20,x:86,y:55,w:9,why:"Your pick after Westfall. A mountain lake, a giant dam, a dig site and an ogre stronghold, all new to both of you.",duo:"Good for all four goals: elite quests for two, caster gear for Kaleb, herbs for both of you, and a zone to explore. Redridge follows.",q:[
+ ['Manaweave Robe gems',0,15,'mage',"Six Charged Rift Gems from Miners' League Crates. Start with Jennea Cannon in Stormwind. +6 Intellect robe."],
+ ['Filthy Paws',15,9,'xp','Quick mine run near the dam.'],
+ ['Twisting the Knife',16,12,'xp','Trogg kills.'],
+ ["A Hunter's Challenge",17,11,'fun','A hunting quest from the Farstrider Lodge.'],
+ ["Ironband's Excavation",18,13,'xp','Dig site hub. Take Excavation Tools and Gathering Idols with it.'],
+ ['Mercenaries',19,15,'duo',"Ogres at Mo'grosh Stronghold.",1],
+ ["Vyrin's Revenge",20,15,'duo','The bear Ol\' Sooty. You tank, Kaleb burns.',1],
+ ['Silver of the Waves',20,13,'fun','Dive for a fishing toolbox near 45.6, 43.4, then find Khara Deepwater at 39.5, 39.2.'],
+ ["WANTED: Chok'sul",22,17,'duo',"The ogre boss of Mo'grosh. Leave it until 19 or 20. Boots and a ring that suit Kaleb to level 25.",1]]},
+{n:'Darkshore',lo:10,hi:20,x:15,y:24,w:3,why:"The biggest quest zone of its level. It ranks behind Redridge because it is a ship ride away and you may have done part of it.",duo:"Take Kaleb by ship from Stormwind. Skip what you have finished and work the southern half, where the 17 to 20 quests are.",q:[
+ ['Trial of the Sea Lion',0,16,'druid','The second pendant half is off the north coast at 49, 11.'],
+ ['Power over Poison',0,14,'druid','Cure Poison chain, finished around Auberdine and Cliffspring Falls.'],
+ ['WANTED: Murkdeep!',18,15,'duo','Guides say 18 or with a partner.'],
+ ['Fruit of the Sea',17,15,'xp','Crab kills along the shore.'],
+ ['The Blackwood Corrupted',18,15,'mage','Moonstone Wand is one of the rewards.'],
+ ["Tharnariun's Hope",18,10,'duo','A den mother bear with company.'],
+ ["Therylune's Escape",18,10,'fun',"Escort out of the Master's Glaive."],
+ ['The Sleeper Has Awakened',20,17,'fun','Escort a druid who keeps falling asleep. Suits you well.'],
+ ["Gyromast's Revenge",20,14,'duo','Elite fight for a small reward. Fun with two, skippable.',1],
+ ['Baron Marinous',21,17,'mage','New in Forever. Mathystra Channeling Orb.'],
+ ['The Absent Minded Prospector',24,15,'fun','Escort with ambushes. Its level is high, so wait until about 20.']]},
+{n:'Hall of Thanes',dg:1,lo:13,hi:20,loc:'Ironforge',town:1,why:"New Forever dungeon with five Alliance quests. You are near the top of its range, so do it soon or skip it.",duo:"Needs three more players.",q:[
+ ['Important Heirlooms',15,10,'mage','From Thom Filch at the entrance. Dwarven Tome off-hand.'],
+ ['An Ancient Grudge',15,10,'xp','From the ghost in the second room. Catacomb Cloak.'],
+ ['Old Ironforge Incursion',16,9,'fun',"Start at Gol'Bolar Quarry with Nip 'Em in the Bud."],
+ ['The Restless Dead',0,10,'xp','Picked up inside, up some stairs.']]},
+{n:'The Deadmines',s:'Deadmines',dg:1,lo:17,hi:26,loc:'Westfall',why:"The end of the Westfall story and the most useful early dungeon for you two.",duo:"Needs three more players. Aim for 18 to 20. Pick up the Stormwind quests first.",q:[
+ ['The Defias Brotherhood',0,14,'fun','Kaleb may have this one ready. You need to finish the Westfall chain, which you can do now.'],
+ ['Red Silk Bandanas',0,15,'xp','From Scout Riell at Sentinel Hill, after a short chain.'],
+ ['Collecting Memories',0,14,'xp','Wilder Thistlenettle, Stormwind. Done just outside the dungeon.'],
+ ['Oh Brother...',0,15,'xp','Same quest giver, same trip.'],
+ ['Underground Assault',0,15,'xp','Chain starts with Gnoarn in Ironforge.'],
+ ['The Unsent Letter',0,16,'fun','Drops from VanCleef at the end.']]},
+{n:'Ruins of Lordaeron',s:'Ruins of Lordaeron',dg:1,lo:15,hi:22,x:70,y:8,loc:'Tirisfal Glades',why:"New in Forever, but it sits beside Undercity. You go by ship to Southshore, then run through Silverpine.",duo:"Needs three more players and a long walk. Worth it if a group is already forming.",q:[
+ ['Remember That I Love You',22,15,'mage','Starts from a letter inside and ends in Duskwood. Tarnished Locket.'],
+ ['Bloodied Insignia',22,0,'xp','Drops inside; turn in at Stormwind.'],
+ ['Abominable Creatures',0,16,'xp','From Captain Truman, just inside.'],
+ ['Crest of Lordaeron',0,16,'fun','A hidden item in one of five spots.']]},
+{n:'Stonetalon Mountains',s:'Stonetalon',lo:18,hi:27,x:12,y:50,why:"Few Alliance quests and a lot of walking.",duo:"Only as a side trip from Ashenvale at 24 or 25.",q:[
+ ['Scramble',24,14,'fun','A step of the Cozy Sleeping Bag chain, on a hillside past Sun Rock Retreat.'],
+ ['Super Reaper 6000',21,16,'fun','Steal plans from the Venture Company.'],
+ ['Pridewings of Stonetalon',21,18,'xp','Picked up in Ashenvale.'],
+ ['On Guard in Stonetalon',21,17,'xp','Picked up in Ashenvale.']]},
+{n:'Duskwood',lo:20,hi:30,x:83,y:85,w:4,why:"Darkshire has more quests than any other zone in the 20s, and the best ghost stories in the game.",duo:"Your main home from 20 to 30. Watch for Stitches, a level 35 elite who walks the road to Darkshire.",q:[
+ ['Raven Hill',20,17,'xp','Starts the western half of the zone.'],
+ ['Eight-Legged Menaces',21,17,'xp','Spider kills on the way.'],
+ ["Ira's Dagger",24,18,'xp','New in Forever. Black Ravager wolves.'],
+ ["Grant's Shield",25,18,'xp','Part of the same new Valor family set.'],
+ ["Merrick's Bow",28,18,'duo','New in Forever. Splinter Fist ogres.'],
+ ['Pristine Spider Silk',0,26,'mage',"Eight needed for Kaleb's Astral Knot robe."],
+ ['Bride of the Embalmer',30,20,'fun','The Abercrombie story reaches its end.',1],
+ ['Look To The Stars',30,20,'fun','Madame Eva and a wandering ogre. Caster gloves or a belt.'],
+ ['Morbent Fel',32,20,'duo','Two or three players at about 30.',1],
+ ["Mor'Ladim",35,28,'duo','A sad story with a hard elite at the end. Come back at 32.',1]]},
+{n:'Ashenvale',lo:20,hi:30,x:27,y:37,w:2,why:"The druid homeland, straight south of Darkshore, with Blackfathom Deeps on its coast.",duo:"The alternative to Duskwood if you are already in Kalimdor. Horde players are more common here.",q:[
+ ['Trek to Ashenvale',19,15,'xp','Breadcrumb from Darkshore.'],
+ ['The Zoram Strand',19,14,'xp','Naga along the coast; the easiest start.'],
+ ["Bathran's Hair",20,20,'xp','Short, near the road.'],
+ ["Elune's Tear",22,20,'fun','A quick visit to a quiet lake.'],
+ ['Supplies to Auberdine',24,19,'duo','Escort that guides list as safe.'],
+ ['Mage Summoner',25,20,'duo','Light of Elune, a one-use lifesaver.'],
+ ['Culling the Threat',25,18,'duo','Dal Bloodclaw and his guards.'],
+ ["Raene's Cleansing",28,18,'fun','Long chain around Astranaar. Finish it at 27 or 28.'],
+ ['The Tower of Althalaxx',28,13,'fun','Starts in Darkshore. The finale wants 31 or a group.']]},
+{n:'Wetlands',lo:20,hi:30,x:79,y:42,w:2,why:"Forever added more than 25 quests here, plus a new dungeon.",duo:"Best from 23, when more of the elite quests come into reach.",q:[
+ ['The Greenwarden',21,20,'xp','Opens the Green Belt quests.'],
+ ['Claws from the Deep',22,20,'xp','Murlocs near Menethil.'],
+ ['Digging Through the Ooze',24,19,'xp','Slow drop, but a 10-slot bag.'],
+ ['The Cursed Crew',29,22,'duo','Undead sailors on the wrecks. Guides suggest two.'],
+ ['Lifting the Curse',30,22,'duo','Captain of the same ships. Guides suggest two.'],
+ ["Ormer's Revenge",29,22,'xp',"Raptor chain at Whelgar's Excavation."],
+ ['Bloom of the Heavens',29,22,'xp','New in Forever.'],
+ ["Defeat Nek'rosh",32,23,'duo','Two or three players.',1],
+ ['Gleaning Our Future',32,24,'duo','New in Forever. Ring or neck reward.',1]]},
+{n:'Hillsbrad Foothills',s:'Hillsbrad',lo:22,hi:30,x:66,y:30,why:"A small set of Alliance quests at Southshore, on the ship loop.",duo:"Pass through for the Dalaran key rather than staying.",q:[
+ ['WANTED: Syndicate Personnel',22,17,'xp','Kill quest you can stack with the rest.'],
+ ['Down the Coast',30,25,'xp','Murlocs and naga west of town.'],
+ ['An Alarming Request',0,30,'fun','Start of the Dalaran sewer key. Only one of you needs the key.']]},
+{n:'Blackfathom Deeps',dg:1,lo:24,hi:32,loc:'Ashenvale coast',why:"Five Alliance quests, most of them collected in Darnassus and Auberdine.",duo:"Needs three more players.",q:[
+ ['Researching the Corruption',0,18,'xp','Gershala Nightwhisper, Auberdine.'],
+ ['In Search of Thaelrid',0,20,'xp','Darnassus.'],
+ ['Twilight Falls',0,20,'xp','Darnassus. Ten pendants.'],
+ ['Knowledge in the Deeps',0,18,'xp','Ironforge.'],
+ ['Blackfathom Villainy',0,18,'fun','Given inside. Kill Twilight Lord Kelris.']]},
+{n:'The Stockade',dg:1,lo:24,hi:32,loc:'Stormwind',town:1,why:"Short, and right beside Kaleb's trainer.",duo:"Needs three more players.",q:[
+ ['Quell the Uprising',0,22,'xp','Warden Thelwater, outside.'],
+ ['The Color of Blood',0,22,'xp','Nikova Raskol, Old Town.'],
+ ['What Comes Around...',0,22,'xp','Guard Berton, Lakeshire.'],
+ ['Crime and Punishment',0,22,'xp','Councilman Millstipe, Darkshire.']]},
+{n:'Excavation Site: Wetlands',dg:1,lo:26,hi:33,loc:'Wetlands',why:"New Forever dungeon tied to the new Wetlands quests.",duo:"Needs three more players.",q:[
+ ['Horrors in the Highland',31,24,'druid',"Hornbeam Heft."],
+ ['Prehistoric Prism',31,24,'druid',"Healer's Staff, if you heal in dungeons."],
+ ['Fallen in the Fen',31,24,'xp','Dorin Songblade, Lakeshire.']]},
+{n:'Thousand Needles',lo:25,hi:35,x:25,y:83,why:"The Shimmering Flats racetrack is worth the trip.",duo:"Combine it with Kaleb's wand chain, which passes through at 30.",q:[
+ ['Shimmering Flats racing quests',0,0,'fun','Goblins against gnomes.'],
+ ['Get the Scoop',0,30,'mage',"Part of Kaleb's wand chain."]]},
+{n:'City of Dalaran',s:'Dalaran',dg:1,lo:28,hi:35,x:80,y:20,loc:'Alterac Mountains',why:"New Forever dungeon in the mage city.",duo:"Needs three more players. The sewer key needs level 30, and one key opens the gate for the whole group.",q:[
+ ['Heart of Disruption',33,30,'mage','Caster shoulders or boots.'],
+ ['Power Overwhelming',0,24,'xp','High Sorcerer Andromath, Stormwind.'],
+ ['A Green Sample',0,24,'xp','Shylamiir, Stormwind Park.']]},
+{n:'Gnomeregan',dg:1,lo:29,hi:38,loc:'Dun Morogh',why:"A long dungeon with a stack of Alliance quests from Ironforge.",duo:"Needs three more players.",q:[
+ ['The Grand Betrayal',0,25,'xp','High Tinker Mekkatorque, Ironforge.'],['Gyrodrillmatic Excavationators',0,20,'xp','Shoni, Stormwind.'],['Data Rescue',0,25,'xp','Castpipe, Ironforge.']]},
+{n:'Stranglethorn Vale',s:'Stranglethorn',lo:30,hi:45,x:70,y:94,w:4,why:"The biggest quest zone of the 30s, reached straight from Duskwood.",duo:"Hunting quests are quick with two. Expect Horde players.",q:[
+ ['Nesingwary hunting chains','0','0','xp','Tigers, panthers and raptors, ending with elites.'],['The Green Hills of Stranglethorn',0,0,'fun','Collect the lost pages of a book.']]},
+{n:'Arathi Highlands',s:'Arathi',lo:30,hi:40,x:87,y:33,why:"A modest set of quests at Refuge Pointe.",duo:"Stromgarde has elites that suit a pair. Kaleb also needs Witherbark Totem Sticks here.",q:[['Items of Power',0,30,'mage','Ten Witherbark Totem Sticks for the wand chain.']]},
+{n:'Alterac Mountains',lo:30,hi:40,why:"Matters more in Forever because Dalaran is here.",duo:"Visit between Hillsbrad and Dalaran.",q:[['Strahnbrad Mystery',36,0,'fun','New in Forever. Starts from a dropped note.']]},
+{n:'Desolace',lo:32,hi:40,x:12,y:63,why:"Open country with centaur quests.",duo:"A quieter alternative to Stranglethorn.",q:[['Kodo Graveyard',0,0,'fun','Tame an old kodo and walk it home.']]},
+{n:'The Drowned City',dg:1,lo:35,hi:42,loc:'Stranglethorn Vale',why:"New Forever dungeon.",duo:"Needs three more players.",q:[['The Saltseer Captain',40,34,'xp','Krazek, Booty Bay.']]},
+{n:'Dustwallow Marsh',s:'Dustwallow',lo:36,hi:45,x:34,y:70,why:"Theramore is a ship ride from Menethil.",duo:"Kaleb comes here at 30 for the wand and 35 for the staff.",q:[["Mage's Wand",0,30,'mage','From Tabetha. Has a Scarlet Monastery step that needs a group.'],['The Missing Diplomat',0,0,'fun','A long spy story that starts in Stormwind.']]},
+{n:'Badlands',lo:36,hi:45,why:"Open ground and the lead-in to Uldaman.",q:[]},
+{n:'Riverglades',lo:38,hi:44,w:2,why:"New Forever zone, reached by a road fork from Redridge.",duo:"Fresh content for both of you.",q:[['Fit for a Princess',38,0,'fun','New in Forever.'],['Saving Sunnyglade',40,0,'mage',"New in Forever. Neophyte's Wand."],['WANTED: Ghostmaw',42,0,'duo','New in Forever.']]},
+{n:"Shen'dralas",lo:38,hi:45,why:"New Forever zone south of Desolace. Some quests need centaur reputation.",q:[["Corpsefeeder's Carapace",45,0,'xp','New in Forever.']]},
+{n:'Tanaris',lo:42,hi:50,w:3,why:"Gadgetzan is a large hub, with Zul'Farrak nearby.",q:[['Wastewander Justice',0,0,'xp','Bandits near town.'],['Find OOX-17/TN!',0,0,'fun','Escort a robot chicken.']]},
+{n:'Feralas',lo:42,hi:50,w:2,why:"Forest zone with the second robot chicken.",q:[['Find OOX-22/FE!',0,0,'fun','Another chicken escort.']]},
+{n:'The Hinterlands',lo:43,hi:50,why:"Quiet, with Aerie Peak quests.",q:[['Sharpbeak',0,0,'fun','A long gryphon rescue.']]},
+{n:'Azshara',lo:46,hi:55,w:2,why:"Forever added quests here.",q:[['Destroy Morphaz',0,50,'mage',"Kaleb's level 50 class quest."]]},
+{n:'Felwood',lo:49,hi:55,why:"Corruption quests that suit a druid.",q:[['Corrupted Sabers',0,0,'fun','Ends with a cat companion.']]},
+{n:"Un'Goro Crater",lo:50,hi:55,w:3,why:"Dense quests and dinosaurs.",q:[['Torwa Pathfinder',0,50,'druid','Your level 50 class quest starts here.'],['Chasing A-Me 01',0,0,'fun','Escort a robot gorilla.']]},
+{n:'Western Plaguelands',lo:52,hi:58,w:2,why:"Chillwind Camp chains.",q:[['In Dreams',0,0,'fun','Finale of the Tirion Fordring story, which starts in Eastern Plaguelands.']]},
+{n:'Burning Steppes',lo:52,hi:58,why:"Some group quests near Blackrock Mountain.",q:[]},
+{n:'Mount Hyjal',lo:54,hi:60,w:2,why:"New Forever zone.",q:[]},
+{n:'Eastern Plaguelands',lo:55,hi:60,w:2,why:"A strong place to finish leveling.",q:[["Pamela's Doll",0,0,'fun','Start of the Darrowshire story.']]},
+{n:'Winterspring',lo:55,hi:60,why:"Everlook and frostsabers.",q:[]},
+{n:'Silithus',lo:55,hi:60,why:"Late, and mostly reputation work.",q:[]}
+];
+const U=[
+[15,"","Manaweave Robe quest. Jennea Cannon in Stormwind, then six gems from Loch Modan. +6 Intellect."],
+[16,"Aquatic Form. Teleport to Moonglade and see Dendrite Starblaze, then fetch pendant halves from the Westfall and Darkshore coasts. Also gives a belt or an idol.","Flamestrike."],
+[18,"Hibernate and Faerie Fire.","Amplify Magic."],
+[20,"Cat Form, now a quest: The Great Cat Spirit in southern Moonglade, then three relics from the Stormrage Barrow Dens. Also Rebirth, an in-combat resurrection that uses a reagent, and faster movement.","Blizzard, Ice Lance, Blink, Evocation and Teleport. Also the new Research Access quest for the Study spell, from Garion Wendell in Stormwind."],
+[24,"Rake and Ferocious Bite.","Counterspell."],
+[25,"Lacerate for bears, or Predatory Discipline for cats.","Shatter and Ice Block for Frost."],
+[26,"Dash.","Astral Knot robe. Ur's Treatise from Redridge, then eight Pristine Spider Silk from Duskwood."],
+[30,"Travel Form from the trainer.","Wand quest from Tabetha in Dustwallow Marsh. One step is in the Scarlet Monastery, so you will need a group."],
+[35,"","Celestial Stave or Orb chain, also from Tabetha. Runs to 40."],
+[40,"Dire Bear Form and Innervate.","Create Portal, which takes you along, and Ice Barrier."]];
+const T=[['Darnassus',13,8],['Moonglade',35,13],['Ironforge',64,51],['Stormwind',63,66]];
+// roads and ships as [x1,y1,x2,y2]
+const R=[[15,24,27,37],[27,37,12,50],[12,50,12,63],[63,66,63,79],[63,66,86,71],[63,66,83,85],[86,71,83,85],[63,79,83,85],[83,85,70,94],[63,66,64,51],[64,51,86,55],[86,55,79,42],[79,42,87,33],[87,33,66,30],[66,30,80,20],[66,30,70,8]];
+const S=[[13,8,15,24],[15,24,63,66],[15,24,79,42],[79,42,66,30],[66,30,15,24],[79,42,34,70]];
+const TAG={xp:'XP',duo:'Good for two',fun:'Story',druid:'Druid',mage:'Mage'};
+const F=[['now','Fits now'],['near','Next few levels'],['all','All to 60'],['|'],['any','Any quest'],['duo','Good for two'],['fun','Story'],['druid','Druid'],['mage','Mage']];
+const P={d:[[16,'Aquatic Form'],[20,'Cat Form'],[30,'Travel Form'],[40,'Dire Bear Form']],m:[[15,'Robe'],[20,'Blizzard, Blink'],[26,'Second robe'],[30,'Wand'],[35,'Staff'],[40,'Portals']]};
+const SH={"Un'Goro Crater":"Un'Goro",'Eastern Plaguelands':'E. Plaguelands','Western Plaguelands':'W. Plaguelands','Excavation Site: Wetlands':'Excavation Site'};
+const pc=l=>(l-10)/50*100;
+const TZ=Z.slice().sort((a,b)=>a.lo-b.lo||a.hi-b.hi),LN=[];
+for(const z of TZ){let i=LN.findIndex(e=>e<=z.lo);if(i<0)i=LN.length;LN[i]=z.hi;z.ln=i}
+const $=s=>document.querySelector(s),id=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const wh=s=>'https://www.wowhead.com/forever/search?q='+encodeURIComponent(s);
+let st={d:16,m:16,r:'now',t:'any',done:{westfall:[0,1]},tick:{}};
+try{Object.assign(st,JSON.parse(localStorage.getItem('duoAtlas')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('duoAtlas',JSON.stringify(st))}catch(e){}};
+const lo=()=>Math.min(st.d,st.m);
+const dn=z=>st.done[id(z.n)]||[0,0];
+const fit=z=>lo()>=z.lo&&lo()<=z.hi-1;
+const near=z=>lo()>=z.lo-6&&lo()<=z.hi-1;
+const key=(z,q)=>id(z.n)+'/'+id(q[0]);
+// difficulty bands follow in-game quest colours: within 2 is even, 3-4 above is hard, 5+ above is very hard, 5+ below is trivial
+function stat(q){
+ const L=+q[1],r=+q[2],own=q[3]==='druid'&&!L?st.d:q[3]==='mage'&&!L?st.m:lo();
+ if(r>own)return ['Opens at '+r,0];
+ if(!L)return r?['Open now',1]:['',0];
+ const g=L-lo();
+ return g>=5?['Too high yet',0]:g>=3?['Hard',.5]:g>=-2?['Good now',1]:g>=-4?['Easy',.5]:['Low XP',0];
+}
+const ready=z=>z.q.filter(q=>!st.tick[key(z,q)]&&stat(q)[1]>=.5).length;
+const score=z=>(z.w||0)*2+Math.min(6,ready(z))-(dn(z)[0]||dn(z)[1]?9:0);
+const here=()=>Z.find(z=>z.here&&!dn(z)[0]);
+const best=()=>Z.filter(z=>!z.dg&&z!==here()&&fit(z)&&!(dn(z)[0]&&dn(z)[1])).sort((a,b)=>score(b)-score(a)).slice(0,3);
+const vis=()=>Z.filter(z=>(st.r==='all'||(st.r==='near'?near(z):fit(z)))&&(st.t==='any'||z.q.some(q=>q[3]===st.t))).sort((a,b)=>st.r==='now'?((b===here())-(a===here()))||(!!a.dg-!!b.dg)||score(b)-score(a):a.lo-b.lo||a.hi-b.hi);
+function draw(){
+ const B=best(),line=(a,c)=>a.map(e=>`<line x1="${e[0]}" y1="${e[1]}" x2="${e[2]}" y2="${e[3]}" ${c} vector-effect="non-scaling-stroke"/>`).join('');
+ $('#todo').innerHTML=TD.map(t=>`<li class="${st.tick['todo/'+t[0]]?'tick':''}"><label><input type="checkbox" id="t-${t[0]}" data-q="todo/${t[0]}" aria-label="Done: ${esc(t[1])}"${st.tick['todo/'+t[0]]?' checked':''}></label><div><b>${esc(t[1])}</b><br>${esc(t[2])}</div></li>`).join('');
+ $('#ld').textContent=st.d;$('#lm').textContent=st.m;
+ const g=Math.abs(st.d-st.m);
+ $('#gap').textContent=g?`${st.d>st.m?'Your Druid is':"Kaleb's Mage is"} ${g} level${g>1?'s':''} ahead. Zones are matched to level ${lo()}${g>2?', so let the other catch up on class errands':''}.`:`Both level ${st.d}. Tap plus when someone levels and the atlas updates.`;
+ const D=Z.filter(z=>z.dg&&fit(z)&&!(dn(z)[0]&&dn(z)[1]));
+ const H=here();
+ $('#next').innerHTML=(H?`<a href="#${id(H.n)}" data-go="${id(H.n)}"><b>${esc(H.n)}, your Druid is here</b><span>Clear the Militia step and bandanas, get the pendant half, then see Wiley in Lakeshire.</span></a>`:'')+(B.map((z,i)=>`<a href="#${id(z.n)}" data-go="${id(z.n)}"><b>${i?'':'<i>! </i>'}${esc(z.n)}</b><span>${z.lo} to ${z.hi}. ${ready(z)} listed quests ready${dn(z)[0]||dn(z)[1]?', one of you is done':''}</span></a>`).join('')||'<p>No zone fits this level. Try "All to 60" below.</p>')+(D.length?`<a href="#${id(D[0].n)}" data-go="${id(D[0].n)}"><b>Dungeons in range</b><span>${D.map(z=>esc(z.n)).join(', ')}. Bring three more.</span></a>`:'');
+ $('#map').innerHTML=`<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M5 5Q13 1 21 5L30 7Q41 6 43 14Q46 26 43 36Q48 46 42 56Q46 68 41 78Q38 92 25 93Q11 91 9 80Q2 70 4 60Q1 48 6 40Q8 30 6 20Q1 12 5 5Z" fill="#14555a"/><path d="M58 9Q64 1 76 3Q92 3 94 12Q99 22 97 33Q95 40 91 44Q99 52 97 62Q99 74 95 84Q90 92 80 95Q74 101 64 98Q60 94 62 90Q53 86 55 76Q53 66 57 58Q55 50 62 44Q68 38 60 34Q55 28 59 20Q55 14 58 9Z" fill="#14555a"/>${line(R,'stroke="#4d9294" stroke-width="2"')}${line(S,'stroke="#8fe0ee" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"')}</svg>`
+ +T.map(t=>`<span class="tw" style="left:${t[1]}%;top:${t[2]}%">${t[0]}</span>`).join('')
+ +Z.filter(z=>z.x).map(z=>`<button class="nd${fit(z)&&!dn(z)[0]&&!dn(z)[1]?' now':''}${z.dg?' dg':''}${dn(z)[0]&&dn(z)[1]?' done':''}${B[0]===z?' best':''}${H===z?' here':''}" data-go="${id(z.n)}" style="left:${z.x}%;top:${z.y}%">${esc(z.s||z.n)}<small>${z.lo}–${z.hi}</small></button>`).join('')
+ +'<span class="cap">Orange: your Druid. White: fits now. Dotted: ships. Dashed: dungeons.</span>';
+ time();
+ $('#chips').innerHTML=F.map(f=>f[0]==='|'?'<span style="width:10px"></span>':`<button class="chip" data-f="${f[0]}" aria-pressed="${st.r===f[0]||st.t===f[0]}">${f[1]}</button>`).join('')+'<span id="count"></span>';
+ cards();
+}
+function time(){
+ const H=here(),un=k=>`<div class="lane u">${P[k].map(u=>`<span class="un ${k}" style="left:${pc(u[0])}%">${u[1]}</span>`).join('')}</div>`;
+ // the lower-level marker's flag points left so the two never cover each other
+ const me=(k,t)=>`<div class="me ${k}${(k==='d'?st.d<=st.m:st.m<st.d)&&st[k]>13||st[k]>55&&(k==='d'?st.d<=st.m:st.m<st.d)?' l':''}" style="left:${pc(st[k])}%"><b>${t} ${st[k]}</b></div>`;
+ $('#tli').innerHTML=[10,15,20,25,30,35,40,45,50,55].map(t=>`<div class="tk" style="left:${pc(t)}%"></div>`).join('')
+ +me('d','Steezi')+me('m','Kaleb')+un('d')+un('m')
+ +LN.map((_,i)=>`<div class="lane">${TZ.filter(z=>z.ln===i).map(z=>`<button class="bar${z.dg?' dg':''}${z===H?' here':dn(z)[0]&&dn(z)[1]?' done':fit(z)&&!dn(z)[0]&&!dn(z)[1]?' now':''}" data-go="${id(z.n)}" title="${esc(z.n)}, ${z.lo} to ${z.hi}" aria-label="${esc(z.n)}, levels ${z.lo} to ${z.hi}" style="left:${pc(z.lo)}%;width:calc(${pc(z.hi)-pc(z.lo)}% - 4px)"><span>${esc(SH[z.n]||z.n)}</span></button>`).join('')}</div>`).join('')
+ +`<div class="lane u">${[10,15,20,25,30,35,40,45,50,55].map(t=>`<span class="tk" style="left:${pc(t)}%;border:0">${t}</span>`).join('')}</div>`;
+}
+const center=()=>{const t=$('#tl');t.scrollLeft=pc(lo())/100*t.scrollWidth-t.clientWidth*.3};
+function cards(){
+ const V=vis();
+ $('#zt').textContent={now:'Zones that fit you both',near:'Now and the next few levels',all:'Every zone to 60'}[st.r];
+ $('#count').textContent=`${V.length} of ${Z.length} places`;
+ $('#grid').innerHTML=V.map(z=>{const i=id(z.n),d=dn(z);
+  return `<article class="z" id="${i}"><div class="zh"><h3>${esc(z.n)}</h3><b>${z.lo}–${z.hi}</b><span>${z.dg?'Dungeon, '+esc(z.loc):''}</span></div><p>${esc(z.why)}</p>${z.duo?`<p class="duo">${esc(z.duo)}</p>`:''}
+  <div class="dn"><label><input type="checkbox" id="dd-${i}" data-dn="${i}" data-k="0"${d[0]?' checked':''}>You finished it</label><label><input type="checkbox" id="dm-${i}" data-dn="${i}" data-k="1"${d[1]?' checked':''}>Kaleb finished it</label></div>
+  <ul>${z.q.filter(q=>st.t==='any'||q[3]===st.t).map(q=>{const s=stat(q),k=key(z,q);return `<li class="${st.tick[k]?'tick':''}"><label><input type="checkbox" id="q-${k.replace('/','-')}" data-q="${k}" aria-label="Done: ${esc(q[0])}"${st.tick[k]?' checked':''}></label><div><a href="${wh(q[0])}" target="_blank" rel="noopener">${esc(q[0])}</a> <span class="tg ${q[3]}">${TAG[q[3]]}${q[5]?', elite':''}</span><br>${esc(q[4])}</div><div class="st${s[1]?'':' no'}"><b>${s[0]}</b>${+q[1]?'Level '+q[1]:''}</div></li>`}).join('')}</ul>
+  <a class="wh" href="${wh(z.n)}" target="_blank" rel="noopener">${esc(z.n)} on Wowhead</a></article>`}).join('')||'<p class="empty">Nothing matches. Widen the range to "All to 60" or choose "Any quest".</p>';
+}
+const TD=[
+['swipe','Train Swipe and Rejuvenation Rank 3','Both open at 16. Codex puts them at about 14 silver each, with Swipe first.'],
+['militia',"The People's Militia, part two",'15 Defias Pillagers and 15 Defias Looters.'],
+['bandanas','Red Leather Bandanas','3 left at last check. The Militia kills drop them.'],
+['blanchy','Poor Old Blanchy','4 oats left at last check. The reward is an 8-slot bag.'],
+['pendant','Pendant half off the west coast','Trial of the Sea Lion, at 17.9, 33.0.'],
+['bag','Burned-Out Remains','At 37, 50. The first clue for the Cozy Sleeping Bag.'],
+['gills','Murloc Gills','6 left. Do it on the way to the pendant.'],
+['harvest','Harvesting the Harvesters','6 Golem Isosprings left. Only if the machines are on your way.'],
+['wiley','Wiley the Black in Lakeshire','Your current Defias Brotherhood step. Pick up the Lakeshire flight path too.'],
+['escort','The Defias Traitor escort','Opens later in the same chain. Ask Kaleb to come back for this one.']];
+const bars=(i,a,mx)=>$(i).innerHTML=a.map(x=>`<div><span>${esc(x[0])}</span><i><u style="width:${x[1]/(x[2]||mx)*100}%"></u></i><b>${x[1]}${x[2]?' / '+x[2]:''}</b></div>`).join('');
+const G=[
+[15,"Heavy Copper Maul (Auction House or a blacksmith). Ironforge Greathammer (Old Ironforge Incursion, Hall of Thanes). Blackened Defias gloves and leggings (Deadmines).","Greater Magic Wand (Enchanting), usable from 13. Golemheart Stave, Robes of the Disgraced Thane and the Deepblaze wand, all from the Hall of Thanes. Captain Sander's Sash (Westfall quest)."],
+[20,"Staff of Westfall (The Defias Brotherhood), good for both healing and Bear. Blackened Defias Armor (VanCleef) from level 17 covers your chest, so you can skip the Tunic. Smite's Mighty Hammer and First Mate Band (Deadmines). Bravo's Armbands (Underground Assault).","Staff of Westfall (The Defias Brotherhood), with 16 spell damage. Kimbra Boots and Minor Channeling Ring (WANTED: Chok'sul, Loch Modan). Emberstone Staff and Cookie's Stirring Rod (Deadmines). Pearly Gloves at 15, Sash at 17 and Circlet at 20 (Tailoring; patterns cost 30 Merchant's Favor each at Three Corners)."],
+[25,"Demonhide Bracers (Morganth, Redridge). Headbasher (The Fury Runs Deep, Stockade).","Incinerator's Boots (WANTED: Incinerator Gar'im, Redridge). Rod of the Sleepwalker and Gaze Dreamer Pants (Blackfathom Deeps)."],
+[30,"Humbert's Helm (Dun Garok, Hillsbrad). Manual Crowd Pummeler (Gnomeregan). Slitherwrap Girdle (City of Dalaran).","Violet Sorcerer's Robes and Ephemeral Grips (City of Dalaran). Glinteye Slippers (Excavation Site: Wetlands)."]];
+bars('#pd',[['Alchemy',87,150],['Herbalism',60,150],['First Aid',67,150],['Cooking',57,75]]);
+bars('#pm',[['Herbalism',23,75],['Cooking',23,75],['First Aid',13,75]]);
+bars('#wd',[['Gritroot Staff, now',5.4],['Heavy Copper Maul',10.8],['Staff of Westfall',15.2]],20);
+bars('#wm',[['Lesser Magic Wand',11.3],['Greater Magic Wand',17.5],['Deepblaze',18.5]],20);
+$('#gr').innerHTML=G.map(u=>`<tr><td>${u[0]}</td><td class="cd">${esc(u[1])}</td><td class="cm">${esc(u[2])}</td></tr>`).join('');
+$('#un').innerHTML=U.map(u=>`<tr><td>${u[0]}</td><td class="cd">${esc(u[1])}</td><td class="cm">${esc(u[2])}</td></tr>`).join('');
+document.querySelectorAll('#un td,#gr td').forEach(t=>{if(t.cellIndex)t.style.color='var(--ink)'});
+function go(i){if(!document.getElementById(i)){st.r='all';st.t='any';draw()}const e=document.getElementById(i);e.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')}
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]'),p=e.target.closest('[data-p]'),f=e.target.closest('[data-f]');
+ if(g){e.preventDefault();go(g.dataset.go)}
+ if(p){st[p.dataset.p]=Math.max(10,Math.min(60,st[p.dataset.p]+ +p.dataset.s));save();draw();center()}
+ if(f){const v=f.dataset.f;['now','near','all'].includes(v)?st.r=v:st.t=v;save();draw();$(`[data-f="${v}"]`).focus()}
+});
+document.addEventListener('change',e=>{
+ const c=e.target,t=c.dataset;
+ if(t.dn){const a=(st.done[t.dn]||[0,0]).slice();a[t.k]=+c.checked;st.done[t.dn]=a}
+ else if(t.q){if(c.checked)st.tick[t.q]=1;else delete st.tick[t.q]}else return;
+ const i=c.id,y=scrollY;save();draw();const n=document.getElementById(i);if(n)n.focus({preventScroll:true});scrollTo(0,y);
+});
+addEventListener('claude:export',e=>e.detail.setRows('#grid',Z.flatMap(z=>(z.q.length?z.q:[['',0,0,'','']]).map(q=>({Zone:z.n,Levels:z.lo+'-'+z.hi,Type:z.dg?'Dungeon':'Zone',Notes:[z.why,z.duo].filter(Boolean).join(' '),Quest:q[0],'Quest level':+q[1]||'','Opens at':+q[2]||'',Tag:TAG[q[3]]||'','Quest note':q[4],Done:st.tick[key(z,q)]?'yes':'','You finished zone':dn(z)[0]?'yes':'','Kaleb finished zone':dn(z)[1]?'yes':''})))));
+draw();center();
+}
+</script></body></html>
