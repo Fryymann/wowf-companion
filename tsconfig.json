@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "target": "ES2024", "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "module": "ESNext", "moduleResolution": "Bundler",
+    "strict": true, "noUncheckedIndexedAccess": true, "noUnusedLocals": true,
+    "erasableSyntaxOnly": true, "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true, "resolveJsonModule": true,
+    "noEmit": true, "skipLibCheck": true, "types": ["node", "vite/client"]
+  },
+  "include": ["app", "shared", "firebase", "fixtures", "tools", "e2e", "vitest.config.ts", "playwright.config.ts"]
+}

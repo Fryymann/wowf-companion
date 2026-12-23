@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.log
+.env*
+.firebase/
+test-results/
+playwright-report/
+# Raw exports and backups never belong in git
+/private/
+*.backup.json
