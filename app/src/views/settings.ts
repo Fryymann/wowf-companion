@@ -1,0 +1,36 @@
+import { readBackup } from '../backup.ts';
+import { h } from '../dom.ts';
+import { db } from '../firebase.ts';
+import { when } from '../format.ts';
+import { changed, signOut, state, testSignIn } from '../store.ts';
+
+const LAST = 'wowf-last-backup';
+let status = '';
+
+export function settingsView() {
+  const u = state.user;
+  return [h('header', { class: 'hero' }, h('h1', null, 'Settings')), h('div', { class: 'columns' },
+    h('section', { class: 'card' }, h('h2', null, 'Account'),
+      u ? [h('p', null, `Signed in as ${u.name}${u.role === 'admin' ? ' (admin)' : ''}.`),
+        !u.role && h('p', { class: 'message' }, `You are waiting for access. You can still look around. Give Ian this ID: ${u.uid}`),
+        h('button', { onclick: () => void signOut() }, 'Sign out')]
+      : [h('p', null, 'Anyone can look around. Sign in to make changes.'), h('p', { class: 'note' }, 'Test accounts, for the local emulator only:'),
+        h('div', { class: 'actions' }, [['ian', 'Ian'], ['kaleb', 'Kaleb'], ['stranger', 'Stranger']].map(([id, name]) =>
+          h('button', { onclick: () => void testSignIn(id!).catch((e: Error) => { status = e.message; changed(); }) }, `Sign in as ${name}`)))]),
+    u?.role === 'admin' && h('section', { class: 'card' }, h('h2', null, 'Backup'),
+      h('p', null, localStorage.getItem(LAST) ? `Last backup from this browser: ${when(localStorage.getItem(LAST))}.` : 'No backup from this browser yet.'),
+      h('button', { class: 'primary', onclick: () => void backup() }, 'Download backup')),
+    status && h('p', { role: 'status', class: 'message' }, status))];
+}
+
+async function backup() {
+  try {
+    const b = await readBackup(db);
+    const url = URL.createObjectURL(new Blob([JSON.stringify(b)], { type: 'application/json' }));
+    h('a', { href: url, download: `wowf-${b.exportedAt.slice(0, 10)}.backup.json` }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    localStorage.setItem(LAST, b.exportedAt);
+    status = `Backed up ${Object.keys(b.docs).length} records.`;
+  } catch (e) { status = `Backup failed: ${(e as Error).message}`; }
+  changed();
+}

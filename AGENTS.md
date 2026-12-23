@@ -1,0 +1,37 @@
+# Working on the WoW Forever companion
+
+Shared rules for Codex and Clyde. The design is in `docs/superpowers/specs/`.
+
+## Rules
+
+- **This repo is public.** Never commit email addresses, credentials, tokens, private links, raw browser exports or backups.
+- **Emulator only for now.** Nothing in release 1 contacts a real Firebase project. Do not add a deploy command, a real project ID or real sign-in without Ian's approval.
+- `companion/` and `atlas/` are the original apps. Read them, but do not change them.
+- Work on a branch and open a pull request. Do not push to `main` without Ian's approval.
+- Run every check below before asking for review.
+
+## Who owns what
+
+- **Codex:** character views, gear comparison, item and recipe adapters, companion import mapping.
+- **Clyde:** atlas, `shared/`, Firestore rules, hosting, atlas import.
+- **Both review:** changes to `shared/`, stable IDs and the import mapping.
+
+## How saving works
+
+Every change is a patch, whether it comes from a tap, a pasted reply or an import. `shared/src/merge.ts` decides what happens, and `app/src/save.ts` is the only code that writes. Do not add a second way to save.
+
+- A missing fact is unknown. A `null` value is known to be empty. Keep them apart.
+- Completing a quest, having it in the log and planning it are separate facts. One never sets another.
+- Use the game's quest ID. Use `legacy:<name>` only until the ID is confirmed.
+
+## Commands
+
+- `npm ci`: install. Needs Node 24 or later and Java 21 or later.
+- `npm run local`: run the app with test characters at http://127.0.0.1:5180
+- `npm run build`: check types and build
+- `npm test`: logic tests
+- `npm run test:rules`: access rule, saving and backup tests
+- `npm run test:e2e`: browser tests with two players. Needs Google Chrome.
+
+The last two and `npm run local` share the same ports, so run one at a time.
+`firebase-tools` stays on version 15 because version 16 needs Java 25.

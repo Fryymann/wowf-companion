@@ -1,0 +1,122 @@
+import { blockers, merge, resolveConflict, type Merge, type Outcome } from '../../../shared/src/merge.ts';
+import { undoPatch } from '../../../shared/src/undo.ts';
+import { patchFromText } from '../../../shared/src/validate.ts';
+import type { Patch } from '../../../shared/src/types.ts';
+import { dialog, h } from '../dom.ts';
+import { factName, factText, when } from '../format.ts';
+import { handoffText } from '../handoff.ts';
+import { canEdit, changed, discard, newId, queued, retry, sections, state, submit, watchHistory, type Update } from '../store.ts';
+
+const SAYS: Record<Outcome, string> = { apply: 'Will change', refresh: 'Seen again, later', same: 'Already saved', stale: 'Older than what is saved, so ignored', conflict: 'Unclear which is newer' };
+const DONE = { saved: 'Saved.', duplicate: 'This update was already saved. Nothing changed.', nothing: 'Nothing to change.', pending: 'Waiting to save. It will be sent when you are back online.',
+  failed: 'The server refused this update. See the message at the top.', review: 'The character changed since this preview. Please check it again.' };
+
+let text = '', errors: string[] = [], patch: Patch | null = null, message = '', busy = false;
+const settled = new Map<string, 'use' | 'keep'>();
+
+export function review(p: Patch) { discard(p.id); patch = p; settled.clear(); errors = []; message = ''; location.hash = `#/updates/${p.characterId}`; changed(); }
+
+export function updatesView(id: string) {
+  const c = state.characters.get(id);
+  watchHistory(id);
+  if (!c) return [h('p', { class: 'empty' }, 'Choose a character.')];
+  return [
+    h('header', { class: 'hero' }, h('div', null, h('h1', null, 'Updates'), h('p', null, c.name)),
+      h('button', { onclick: () => copy(id) }, 'Copy for Codex')),
+    h('div', { class: 'columns' },
+      h('section', { class: 'card wide' }, h('h2', null, 'Review an update'), message && h('p', { role: 'status', class: 'message' }, message), patch ? preview(patch) : pasteBox()),
+      h('section', { class: 'card wide' }, h('h2', null, 'History'), history(id))),
+  ];
+}
+
+function pasteBox() {
+  if (!state.user?.role) return h('p', { class: 'empty' }, 'Sign in as a player to add updates.');
+  return [
+    h('label', { for: 'patch-text' }, 'Paste the reply from Codex or Clyde, or an import file'),
+    h('textarea', { id: 'patch-text', rows: 8, value: text, oninput: (e: Event) => { text = (e.target as HTMLTextAreaElement).value; } }),
+    errors.length > 0 && h('ul', { class: 'errors', role: 'alert' }, errors.map(e => h('li', null, e))),
+    h('button', { class: 'primary', onclick: () => {
+      const r = patchFromText(text);
+      errors = r.errors; message = '';
+      if (r.patch && !state.characters.has(r.patch.characterId)) errors = [`There is no character called "${r.patch.characterId}".`];
+      else if (r.patch && !canEdit(r.patch.characterId)) errors = [`This update is for ${state.characters.get(r.patch.characterId)!.name}. You can only change your own characters.`];
+      else if (r.patch) { patch = r.patch; settled.clear(); location.hash = `#/updates/${patch.characterId}`; }
+      changed();
+    } }, 'Review'),
+  ];
+}
+
+function preview(p: Patch) {
+  const now = new Date().toISOString();
+  const s = sections(p.characterId), first = merge(s, p);
+  let chosen = p;
+  for (const r of blockers(first)) {
+    const choice = settled.get(`${r.change.section}/${r.change.key}`);
+    if (choice) chosen = resolveConflict(chosen, r.change.section, r.change.key, choice, now);
+  }
+  const m = merge(s, chosen), open = blockers(m).length;
+  const finish = (note: string) => { patch = null; text = ''; settled.clear(); message = note; busy = false; changed(); };
+  const apply = async (approved: Merge) => {
+    busy = true; changed();
+    const status = await submit(chosen, approved);
+    if (status === 'review') { discard(p.id); busy = false; message = DONE.review; settled.clear(); changed(); } else finish(DONE[status]);
+  };
+  return [
+    h('p', null, `For ${state.characters.get(p.characterId)?.name ?? p.characterId}`, p.preparedBy && `, prepared by ${p.preparedBy}`, ` · ${p.source}, ${when(p.observedAt)}`),
+    p.note && h('p', { class: 'note' }, p.note),
+    h('div', { class: 'scroll' }, h('table', null, h('thead', null, h('tr', null, ['Fact', 'Now', 'New', ''].map(x => h('th', { scope: 'col' }, x)))),
+      h('tbody', null, first.results.map(r => {
+        const key = `${r.change.section}/${r.change.key}`, choice = settled.get(key);
+        const choose = (v: 'use' | 'keep', label: string) => h('button', { id: `${v}-${key}`, 'aria-pressed': String(choice === v), onclick: () => { settled.set(key, v); changed(); } }, label);
+        const incoming = 'value' in r.change ? factText({ value: r.change.value, observedAt: null, source: p.source, confidence: r.change.confidence ?? 'confirmed', updateId: p.id }) : factText(r.after);
+        return h('tr', { class: r.outcome, 'data-fact': key }, h('th', { scope: 'row' }, factName(r.change.key)),
+          h('td', null, factText(r.before), r.before && h('small', null, when(r.before.observedAt))), h('td', null, incoming),
+          h('td', null, SAYS[r.outcome], r.outcome === 'conflict' && h('div', { class: 'choice' }, choose('keep', 'Keep current'), choose('use', 'Use new'))));
+      })))),
+    h('div', { class: 'actions' },
+      h('button', { onclick: () => finish('Update discarded.') }, 'Discard'),
+      h('button', { class: 'primary', disabled: busy || open > 0 || !m.changed.length, onclick: () => void apply(m) },
+        open ? `Settle ${open} first` : m.changed.length ? 'Apply' : 'Nothing to apply')),
+  ];
+}
+
+function history(id: string) {
+  if (!state.history.length) return h('p', { class: 'empty' }, 'No updates yet.');
+  return h('ul', { class: 'history' }, state.history.map(u => h('li', null,
+    h('div', null, h('b', null, u.undoes ? 'Undo' : u.changes.length === 1 ? factName(u.changes[0]!.key) : `${u.changes.length} facts`),
+      h('small', null, `${u.writerName}${u.preparedBy ? `, prepared by ${u.preparedBy}` : ''} · ${u.source} · ${u.recordedAt ? when(u.recordedAt.toDate().toISOString()) : 'saving'}`),
+      u.note && h('small', null, u.note),
+      u.changes.length <= 5 && u.changes.map(x => h('small', null, `${factName(x.key)}: ${factText(x.before)} → ${factText(x.after)}`))),
+    canEdit(id) && h('button', { onclick: () => undo(id, u), 'aria-label': `Undo ${u.changes.length === 1 ? factName(u.changes[0]!.key) : `${u.changes.length} facts`}` }, 'Undo'))));
+}
+
+function undo(id: string, u: Update) {
+  const { patch: p, skipped } = undoPatch({ ...u, characterId: id }, sections(id), newId());
+  const note = skipped.length ? ` ${skipped.length} changed again since, so ${skipped.length === 1 ? 'it was' : 'they were'} left alone.` : '';
+  if (!p.changes.length) { message = 'Nothing to undo. Everything in that update has changed since.'; changed(); return; }
+  void submit(p).then(s => { message = (s === 'saved' ? 'Undone.' : DONE[s]) + note; changed(); });
+}
+
+function copy(id: string) {
+  const area = h('textarea', { rows: 14, readonly: true, id: 'handoff', 'aria-label': 'Text for Codex', value: handoffText(state.characters.get(id)!, sections(id), new Date().toISOString(), newId()) });
+  const status = h('p', { role: 'status' });
+  dialog('Copy for Codex', [h('p', null, 'Paste this into your chat, along with what changed or a screenshot.'), area, status], close => [
+    h('button', { onclick: close }, 'Close'),
+    h('button', { class: 'primary', onclick: () => {
+      navigator.clipboard.writeText(area.value).then(() => { status.textContent = 'Copied.'; }, () => { area.select(); status.textContent = 'Could not copy. The text is selected, so press Ctrl+C.'; });
+    } }, 'Copy')]);
+}
+
+/** Changes from this browser that are not on the server yet. */
+export function queueBar() {
+  const items = queued();
+  const offline = !navigator.onLine;
+  if (!items.length && !offline) return null;
+  return h('aside', { class: 'queue', role: 'status' }, offline && h('p', null, 'You are offline. Changes are kept in this browser and sent when you reconnect.'),
+    items.map(i => h('div', { class: i.status, 'data-status': i.status },
+      h('span', null, `${state.characters.get(i.patch.characterId)?.name ?? i.patch.characterId}: ${i.patch.changes.map(c => factName(c.key)).slice(0, 3).join(', ')}${i.patch.changes.length > 3 ? '…' : ''} · `,
+        i.status === 'pending' ? 'waiting to save' : i.status === 'review' ? 'needs your decision' : `not saved (${i.error ?? 'unknown error'})`),
+      i.status === 'review' && h('button', { onclick: () => review(i.patch) }, 'Review'),
+      i.status !== 'review' && !offline && h('button', { onclick: () => void retry(i.patch.id) }, 'Retry'),
+      i.status !== 'pending' && h('button', { onclick: () => discard(i.patch.id) }, 'Discard'))));
+}

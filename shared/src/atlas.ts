@@ -5,7 +5,7 @@ export interface Quest {
   id: string; name: string; zone: string; level: number | null; opensAt: number | null;
   class?: string; tag: string; elite?: boolean; note?: string; source: string; checkedAt: string | null;
 }
-export type Readiness = 'done' | 'unknown' | 'locked' | 'too-hard' | 'hard' | 'good' | 'easy' | 'low-xp' | 'open';
+export type Readiness = 'done' | 'unknown' | 'unrated' | 'locked' | 'too-hard' | 'hard' | 'good' | 'easy' | 'low-xp' | 'open';
 
 export const levelOf = (s: Sections) => { const v = s.sheet?.level?.value; return typeof v === 'number' ? v : null; };
 export const isDone = (s: Sections, questId: string) => s.quests?.[`done.${questId}`]?.value === true;
@@ -16,7 +16,7 @@ export function readiness(q: Quest, s: Sections): Readiness {
   const level = levelOf(s);
   if (level === null) return 'unknown';
   if (q.opensAt !== null && q.opensAt > level) return 'locked';
-  if (q.level === null) return q.opensAt === null ? 'unknown' : 'open';
+  if (q.level === null) return q.opensAt === null ? 'unrated' : 'open';
   const gap = q.level - level;
   return gap >= 5 ? 'too-hard' : gap >= 3 ? 'hard' : gap >= -2 ? 'good' : gap >= -4 ? 'easy' : 'low-xp';
 }

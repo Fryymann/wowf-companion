@@ -18,6 +18,7 @@ describe('atlas', () => {
     expect(readiness(quest(12, 10), at(16))).toBe('easy');
     expect(readiness(quest(10, 5), at(16))).toBe('low-xp');
     expect(readiness(quest(null, 10), at(16))).toBe('open');
+    expect(readiness(quest(null, null), at(16))).toBe('unrated');
   });
   it('does not guess when the level is unknown', () => {
     expect(readiness(quest(15, 10), {})).toBe('unknown');

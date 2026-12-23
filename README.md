@@ -1,0 +1,16 @@
+# WoW Forever companion
+
+One app for Ian and Kaleb's World of Warcraft: Forever characters and zones. It is replacing the pages in `companion/` and `atlas/`.
+
+**Status:** release 1, which runs only on your own computer with test data. See the [design](docs/superpowers/specs/2026-12-22-unified-companion-app-design.md).
+
+## Try it
+
+```bash
+npm ci
+npm run local
+```
+
+Open http://127.0.0.1:5180, go to Settings and sign in as a test player. Everything resets when you stop it.
+
+Contributors, human or agent, start with [AGENTS.md](AGENTS.md).
