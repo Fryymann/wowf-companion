@@ -1,0 +1,21 @@
+/** Loads a backup into the local emulator: npm run emulate -- "npm run restore -- <file>" */
+import { readFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import { Timestamp, type Firestore } from 'firebase-admin/firestore';
+import { decode, type Backup } from '../shared/src/backup.ts';
+import { emulatorAdmin } from './emulator.ts';
+
+export async function restoreInto(db: Firestore, backup: Backup): Promise<number> {
+  if (backup.schema !== 1) throw new Error('This backup format is not supported.');
+  const writer = db.bulkWriter();
+  const entries = Object.entries(backup.docs);
+  for (const [path, data] of entries) void writer.create(db.doc(path), decode(data, (s, n) => new Timestamp(s, n)) as object);
+  await writer.close();
+  return entries.length;
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+  const file = process.argv[2];
+  if (!file) { console.error('Usage: npm run restore -- <backup.json>'); process.exit(2); }
+  console.log(`Restored ${await restoreInto(emulatorAdmin().db, JSON.parse(readFileSync(file, 'utf8')) as Backup)} documents.`);
+}
