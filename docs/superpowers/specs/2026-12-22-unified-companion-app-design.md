@@ -1,0 +1,221 @@
+# Design: one WoW Forever companion app
+
+- **Author:** Clyde, for Ian
+- **Date:** 2026-12-22
+- **Status:** Approved by Ian on 2026-12-22. Release 1 is in progress.
+- **Based on:** [the proposal](../../proposals/2026-12-21-unified-companion-app.md) and [Codex's review](../../proposals/2026-12-21-unified-companion-app-codex-review.md)
+
+## Summary
+
+One web app replaces the companion pages and both atlases. It shows the same live characters, quests and zones to everyone. Ian and Kaleb sign in with Google to make changes. Each edits only his own characters, and Ian is admin. It runs on Firebase Hosting and Firestore in the `doodcloud` project, with no server code.
+
+The first build is a small working slice on Ian's PC using test copies of two characters. It must prove sign-in, permissions, shared progress and conflict handling before anything goes to DoodCloud.
+
+## Decisions already made
+
+Ian decided:
+
+- Live progress lives in Firestore.
+- The app does not need to be private. This replaces his earlier choice of a private app. The repo stays public.
+- Only Ian and Kaleb can edit. Each edits only his own characters, and Ian is admin.
+- Each player syncs from his own home, without the other being online. Ian uses Windows and Kaleb uses NixOS.
+
+## Changes from the proposal
+
+1. **Anyone with the address can view the app.** Signing in is only for editing. Build plans therefore stay in git, as proposed.
+2. **Agents hand over updates as patches.** Codex cannot rely on reaching Firestore from its session. It prepares a small patch, and a player reviews and applies it in the app. The proposed `npm run progress` command waits until this path is proven.
+3. **The newest observation wins, not always the addon.** The addon wins only when times are equal or unclear. This stops an old upload from replacing something newer.
+4. **Plain TypeScript, no UI framework,** as Codex recommends.
+
+## Where things live
+
+| Git, deployed with the site | Firestore, live |
+| --- | --- |
+| Zones, quests, dungeons, recipes, travel | Level, gear, skills, quests, zone completion |
+| Build plans, gear targets, macros, class advice | Session goals and notes |
+| App code, access rules, tests | Update history, ownership, members |
+
+A change to a build plan appears after the next deploy. Anything needed right away during play goes in session goals instead.
+
+Everything except the member list can be read by anyone, including notes and history, so players should not put personal details in notes. Email addresses, credentials and tokens never go in git or in public records. The originals in `companion/` and `atlas/` stay unchanged and are not part of the built site.
+
+## Data model
+
+### Collections
+
+```text
+members/{uid}                      display name, role (admin or player)
+characters/{id}                    owner uid, name, class, race, edition, realm, game id if known
+characters/{id}/state/sheet        level, location, gear, skills, talents, spells
+characters/{id}/state/quests       quest log and completed quests
+characters/{id}/state/goals        session goals, route steps, zone flags, recipe goals, notes
+characters/{id}/updates/{id}       one permanent record per accepted update
+pairs/{id}                         two characters and their shared planning notes
+```
+
+Character IDs are stable and never change if a character is renamed.
+
+### Facts
+
+Each fact, such as level or one gear slot, is stored with where it came from:
+
+```json
+{ "value": 16, "observedAt": "2026-12-22T01:10:00Z", "source": "screenshot", "confidence": "confirmed", "updateId": "..." }
+```
+
+- A missing fact means **unknown**. A fact with a `null` value means **known to be empty**. The app shows these differently, so an unknown skill never appears as zero.
+- Sources are `player`, `screenshot`, `import` and, in phase two, `addon`.
+- Gear keeps the slot, item name, item ID if known, suffix and note.
+
+### Quests
+
+- Quests use the game's quest ID. Steps of a chain with the same name have different IDs.
+- A quest whose ID is not known yet uses a temporary `legacy:` key and appears on a to-fix list.
+- These stay separate, and one never sets another: quest completed, quest in the log, planning step ticked, zone marked done, recipe goal.
+- The atlas works out what is ready from level and quest facts.
+
+A tick in the atlas marks the quest complete for **one character**. The old duo atlas used one tick for both players. In a pair view, each player sees both marks but can change only his own. Both can edit the pair's planning notes.
+
+### Game data
+
+Zones, quests and recipes are files in `data/game/`. Each entry has a stable ID, a source and a last-checked date. Advice that names Steezi or Kaleb becomes class advice here, or moves to that character's or pair's plan file. The atlases' disagreements (Deadmines and Redridge levels) are checked against a Forever source and the result recorded.
+
+## How an update works
+
+Every change takes the same path, whether it is a tap, a pasted patch, an import or later the addon.
+
+1. Build a patch containing only the changed facts, with a unique ID.
+2. Check it against the shared schema.
+3. Compare each fact with what is stored now.
+4. Save the accepted facts and the history record together in one Firestore transaction.
+
+| Situation | Result |
+| --- | --- |
+| Same patch ID already saved | Nothing changes |
+| Same value | Nothing changes, or the observed time moves forward |
+| Newer observation | Applied |
+| Older observation | Not applied; the app says so |
+| Different value, with equal or unclear times | Shown as a conflict for the owner to settle |
+| Same, but one side is the addon (phase two) | The addon's value is kept for facts the game knows |
+
+A completed quest is never un-completed by a missing entry. Only an explicit correction does that. Undo creates a new update that restores the earlier values, so history is never rewritten.
+
+Firestore transactions need a connection. Offline, a change waits in the browser marked **pending**, and goes through the same checks when it is sent. Every change shows as saved, pending or failed, with a retry button.
+
+### Agent updates
+
+1. A player presses **Copy for Codex** (or Clyde). It copies the character's current state as text.
+2. The agent returns a patch in chat.
+3. The player pastes it into **Review update** and sees before and after for each fact.
+4. The player presses Apply. History records him as the writer, and separately where the information came from and which agent prepared it.
+
+Agents hold no credentials. A command-line version can follow later using the same checks.
+
+## Access
+
+- Anyone can view. Google sign-in is needed only to edit, and only people in `members` can.
+- Members are keyed by Firebase user ID, not email. A new person who signs in sees a "waiting for access" message and can still view. Ian confirms the account in the Firebase console and adds the member there. The app itself cannot add members.
+- Firestore Rules enforce all of this:
+  - Anyone can read characters, pairs and history. Only members can read the member list.
+  - Only the character's owner or an admin writes its state.
+  - Ownership and membership cannot be changed from the app.
+  - Each write must raise the revision by one, and include a matching history record carrying the real writer's ID.
+  - History records cannot be edited or deleted.
+  - Unexpected fields, oversized values and future observation times are refused.
+
+**Known limit:** rules do not re-check every newest-wins decision. The app does that. A player who bypassed the app could damage only his own characters and the shared pair notes, which is acceptable for two trusted people. Heavy traffic from strangers could also use up the free daily quota, and the app would stop loading live data until it resets.
+
+## Screens
+
+- **Now:** what to do this session, combining next actions, quests in the log and where to go next.
+- **Character:** gear with targets, build and spells, skills and professions, quest log, macros and session guide. A section appears only when that character has data for it.
+- **Atlas:** map, level timeline and zone cards for one character or a pair.
+- **Updates:** review a patch, settle conflicts, see history, undo.
+- **Settings:** sign out and, for Ian, export a backup.
+
+The duo atlas sets the visual style. Screens must work on a phone and with a keyboard. A level-up or quest tick takes one tap.
+
+Item lookup keeps using the Forever knowledge base through one small adapter, with a last-good copy cached in the browser. If it is down, saved gear names and links still work. We do not republish its data or the recipe export until the terms are confirmed. Recipes therefore move over in a later release, and the correction to Gray Woolen Robe moves with them.
+
+## Importing what exists
+
+The import is a separate, repeatable tool that runs on Ian's PC and shows a preview before saving. Running it twice changes nothing the second time.
+
+| Input | How it is treated |
+| --- | --- |
+| Repo profiles and roster | Old observations with their original dates where known |
+| Companion browser saves | Player edits, exported from each original browser |
+| Duo atlas ticks | Pair planning marks, not proof that either player finished a quest |
+| WoW Interactive Map saved file (Steezi) | Good evidence for level, quests, professions and recipes. Its empty gear, bags, money and XP are ignored, because they appear to be cleared at logout |
+
+Kaleb's level (11 or 16) and other conflicts go on a short list for each owner to answer. Unclear facts stay unknown. Raw browser exports stay outside the repo, because they can hold more than game data.
+
+## Repo layout
+
+```text
+app/          web app: views, state, sign-in
+shared/       schema, patch and conflict logic, used by the app and tools
+data/game/    zones, quests, recipes
+data/plans/   build plan per character and pair
+firebase/     rules, indexes, emulator settings
+tools/        import, backup, data checks
+fixtures/     sample characters for tests
+docs/         proposals, designs, decisions
+companion/    original, unchanged
+atlas/        original, unchanged
+AGENTS.md     shared rules for Codex and Clyde
+skills/       the character skill, updated for patches and plan files
+```
+
+`shared/` is plain logic with no Firebase or screen code, so it can be tested alone.
+
+**Who builds what:** Codex takes character views, gear comparison, the item and recipe adapters, and the companion import mapping. Clyde takes the atlas, `shared/`, rules, hosting and the atlas import. Each reviews the other's changes to `shared/`, stable IDs and the import mapping. Work goes on branches and through pull requests.
+
+## Releases
+
+1. **Slice, on Ian's PC only.** Test copies of Steezi and Kaleb Mart, one quest and one level, shown in both the character and atlas views.
+2. **Launch.** Set up DoodCloud, import Steezi and Kaleb Mart, and play one real session with it.
+3. **Everything else.** Wil, Ciri and Pinki, then item lookup and recipes, then retire the old pages.
+4. **Phase two: addon and sync,** with its own design. It sends the same patches as everything else, so the app does not need a second update path. Blizzard's policy on reading saved addon files must be confirmed first.
+
+Each release gets its own plan. The first plan covers only release 1.
+
+### Release 1 is done when tests show that
+
+- One player ticks a quest, and the other sees it in both views without reloading.
+- An agent patch built from **Copy for Codex** can be reviewed and applied.
+- A signed-out visitor and a signed-in stranger can view but cannot change anything.
+- Neither player can edit the other's character, and Ian as admin can edit both.
+- A stale patch, a repeated patch and an unclear conflict each behave as described above.
+- An offline change stays pending, then saves after reconnecting.
+- A sample old browser export imports correctly, and importing it twice changes nothing.
+- A backup restores into the emulator with the same data.
+
+### Before release 2
+
+- Ian approves adding Firebase to `doodcloud` and creating the database. Its location is permanent; the suggestion is `us-west1` (Oregon).
+- Rules pass their tests, and both real accounts are tried.
+- Every deploy command names `doodcloud`. A deploy script refuses any other project.
+- Ian and Kaleb export browser edits from the old pages.
+
+Billing is off, so the app must fit Firebase's free plan. Firebase's managed export needs the paid plan, so backups are JSON files that Ian downloads from Settings. The app shows the date of the last one.
+
+## Testing
+
+- **Shared logic:** unit tests for schema, conflicts, repeats and undo.
+- **Rules:** emulator tests for every allow and deny case above.
+- **App:** browser tests with two signed-in players at desktop and phone sizes.
+- **Data:** checks for unique IDs, sources and valid level ranges.
+
+The Firestore emulator needs Java, which is not installed on Ian's PC under WSL yet.
+
+## Not included
+
+Public sign-up, live map position, Auction House prices, in-app AI chat, and the addon itself, which gets its own design.
+
+## Still unverified
+
+- Whether the old atlases' browser data can be exported directly from the Claude artifact page. If not, the ticks are re-entered by hand.
+- The terms for the item catalog and recipe data.
+- Blizzard's current policy on reading saved addon files.
+- Where WoW keeps its files on Kaleb's NixOS PC. He launches it through Steam, so they are probably inside a Steam Proton folder.
