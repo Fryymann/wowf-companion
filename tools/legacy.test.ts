@@ -54,6 +54,18 @@ describe('quest IDs from old profiles', () => {
     expect(keys(r as ReturnType<typeof log>)).toEqual(['done.legacy:the-peoples-militia']);
     expect(r.toCheck).toHaveLength(1);
   });
+  it.each(["The People's Militia", 'Red Leather Bandanas', 'Odd Jobs'])('imports %s once and reports it when it was completed twice', name => {
+    const r = profileChanges({ ...profile('steezi'), questLog: {}, completedQuests: [name, name] }, find);
+    expect(parsePatch(importPatch('steezi', null, 'n', r.changes)).errors).toEqual([]);
+    expect(r.changes.filter(c => c.key.startsWith('done.'))).toHaveLength(1);
+    expect(r.toCheck).toEqual([expect.stringMatching(/completed 2 times/)]);
+  });
+  it('imports log entries it cannot tell apart once, and reports them', () => {
+    const same = { name: 'Odd Jobs', level: 10, objectives: [] };
+    const r = log(same, same);
+    expect(keys(r)).toHaveLength(1);
+    expect(r.toCheck).not.toEqual([]);
+  });
 });
 
 describe('old browser saves', () => {

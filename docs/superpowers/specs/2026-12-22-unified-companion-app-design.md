@@ -66,7 +66,7 @@ Each fact, such as level or one gear slot, is stored with where it came from:
 - A missing fact means **unknown**. A fact with a `null` value means **known to be empty**. The app shows these differently, so an unknown skill never appears as zero.
 - When the owner settles a conflict, the fact also gets a `settledAt` time. `observedAt` keeps saying when it was seen.
 - When Undo makes a fact unknown again, the section remembers which update removed it, so that undo can be undone too.
-- A history record stores its changes as `before` and `after` facts for each section.
+- A history record stores its changes as `before` and `after` facts for each section. Older records hold a `changes` list, and the app reads both.
 - Sources are `player`, `screenshot`, `import` and, in phase two, `addon`.
 - Gear keeps the slot, item name, item ID if known, suffix and note.
 
@@ -104,7 +104,7 @@ Every change takes the same path, whether it is a tap, a pasted patch, an import
 
 A completed quest is never un-completed by a missing entry. Only an explicit correction does that. Undo creates a new update that restores the earlier values, so history is never rewritten.
 
-Firestore transactions need a connection. Offline, a change waits in the browser marked **pending**, and goes through the same checks when it is sent. What the player approved is stored with the change and checked on every attempt. If a fact has changed since, the player reviews the original update again. Every change shows as saved, pending or failed, with a retry button.
+Firestore transactions need a connection. Offline, a change waits in the browser marked **pending**, and goes through the same checks when it is sent. What the player saw and approved is stored with the change and checked on every attempt, including values they chose to keep. If a fact has changed since, the player reviews the original update again. Every change shows as saved, pending or failed, with a retry button.
 
 ### Agent updates
 
@@ -153,7 +153,7 @@ The import is a separate, repeatable tool that runs on Ian's PC and shows a prev
 | Duo atlas ticks | Pair planning marks, not proof that either player finished a quest |
 | WoW Interactive Map saved file (Steezi) | Good evidence for level, quests, professions and recipes. Its empty gear, bags, money and XP are ignored, because they appear to be cleared at logout |
 
-Kaleb's level (11 or 16) and other conflicts go on a short list for each owner to answer. Unclear facts stay unknown. Raw browser exports stay outside the repo, because they can hold more than game data.
+Kaleb's level (11 or 16) and other conflicts go on a short list for each owner to answer. Unclear facts stay unknown. If an old page lists a completed quest title more than once, it is saved once and listed to check. Raw browser exports stay outside the repo, because they can hold more than game data.
 
 ## Repo layout
 

@@ -113,5 +113,5 @@ export function settle(current: Sections, patch: Patch, choices: Choices, now: s
   }, patch);
 }
 
-/** What a person approved, in a form that can be stored and compared with what a save would do. */
+/** What a person saw, in a form that can be stored and compared with what a save would do. */
 export const planOf = (m: Merge) => m.results.map(r => [r.outcome, r.before, r.after]) as unknown as Json;

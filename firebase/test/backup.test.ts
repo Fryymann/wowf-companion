@@ -1,9 +1,10 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { initializeTestEnvironment, type RulesTestEnvironment } from '@firebase/rules-unit-testing';
-import type { Firestore } from 'firebase/firestore';
+import { doc, getDoc, type Firestore } from 'firebase/firestore';
 import { afterAll, beforeAll, expect, it } from 'vitest';
 import { readBackup } from '../../app/src/backup.ts';
+import { fromHistory, type StoredHistory } from '../../shared/src/history.ts';
 import type { Backup } from '../../shared/src/backup.ts';
 import { emulatorAdmin } from '../../tools/emulator.ts';
 import { restoreInto } from '../../tools/restore.ts';
@@ -24,6 +25,14 @@ it('restores a backup exactly, after a trip through a file', async () => {
   await env.clearFirestore();
   await restoreInto(emulatorAdmin().db, before);
   expect((await readBackup(db)).docs).toEqual(before.docs);
+});
+it('restores a backup made before history used maps, and can still read its history', async () => {
+  const backup = JSON.parse(readFileSync('fixtures/old-history-backup.json', 'utf8')) as Backup;
+  const db = env.authenticatedContext('ian').firestore() as unknown as Firestore;
+  await env.clearFirestore();
+  await restoreInto(emulatorAdmin().db, backup);
+  const record = await getDoc(doc(db, 'characters/steezi/updates/old-update-0001'));
+  expect(fromHistory(record.data() as StoredHistory)).toMatchObject([{ section: 'sheet', key: 'level', before: null, after: { value: 16 } }]);
 });
 it('refuses to run its admin tools outside the emulator', () => {
   const { FIRESTORE_EMULATOR_HOST: _, ...rest } = process.env;

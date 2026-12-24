@@ -52,9 +52,9 @@ function preview(p: Patch) {
   const chosen = settle(s, p, settled, now);
   const m = merge(s, chosen), open = blockers(m).length;
   const finish = (note: string) => { patch = null; text = ''; settled.clear(); message = note; busy = false; changed(); };
-  const apply = async (approved: Merge) => {
+  const apply = async (seen: Merge) => {
     busy = true; changed();
-    const status = await submit(chosen, { plan: planOf(approved), original: p });
+    const status = await submit(chosen, { plan: planOf(seen), original: p });
     if (status === 'review') { discard(p.id); busy = false; message = DONE.review; settled.clear(); changed(); } else finish(DONE[status]);
   };
   return [
@@ -71,7 +71,7 @@ function preview(p: Patch) {
       })))),
     h('div', { class: 'actions' },
       h('button', { onclick: () => finish('Update discarded.') }, 'Discard'),
-      h('button', { class: 'primary', disabled: busy || open > 0 || !m.changed.length, onclick: () => void apply(m) },
+      h('button', { class: 'primary', disabled: busy || open > 0 || !m.changed.length, onclick: () => void apply(first) },
         open ? `Settle ${open} first` : m.changed.length ? 'Apply' : 'Nothing to apply')),
   ];
 }

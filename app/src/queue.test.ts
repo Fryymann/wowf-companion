@@ -1,15 +1,15 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { SaveQueue, type Approval, type SaveResult } from './queue.ts';
-import type { Json, Patch } from '../../shared/src/types.ts';
+import type { Patch } from '../../shared/src/types.ts';
 
 const patch = (id: string): Patch => ({ schema: 1, id, characterId: 'steezi', source: 'player', observedAt: null, changes: [{ section: 'sheet', key: 'level', value: 16 }] });
-let store: Map<string, string>, online: boolean, sent: string[], plans: (Json | undefined)[], reply: (p: Patch) => Promise<SaveResult>;
+let store: Map<string, string>, online: boolean, sent: string[], approvals: (Approval | undefined)[], reply: (p: Patch) => Promise<SaveResult>;
 const storage = () => ({ getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v) });
 const make = (uid = 'ian', timeoutMs = 50) => new SaveQueue({
   uid, storage: storage(), online: () => online, timeoutMs, changed: () => {},
-  send: (p, plan) => { sent.push(p.id); plans.push(plan); return reply(p); },
+  send: (p, approval) => { sent.push(p.id); approvals.push(approval); return reply(p); },
 });
-beforeEach(() => { store = new Map(); online = true; sent = []; plans = []; reply = async () => ({ status: 'saved' }); });
+beforeEach(() => { store = new Map(); online = true; sent = []; approvals = []; reply = async () => ({ status: 'saved' }); });
 
 describe('SaveQueue', () => {
   it('clears a change once it is saved', async () => {
@@ -63,14 +63,14 @@ describe('SaveQueue', () => {
       await make().add(patch('aaaaaaaa'), approval);
       online = true;
       await make().flush();
-      expect(plans).toEqual([approval.plan]);
+      expect(approvals).toEqual([approval]);
     });
     it('is still checked against what was approved on Retry', async () => {
       reply = async () => { throw Object.assign(new Error('no'), { code: 'permission-denied' }); };
       const q = make();
       await q.add(patch('aaaaaaaa'), approval);
       await q.retry('aaaaaaaa');
-      expect(plans).toEqual([approval.plan, approval.plan]);
+      expect(approvals).toEqual([approval, approval]);
     });
     it('keeps the original patch for a fresh review', async () => {
       reply = async () => ({ status: 'review' });

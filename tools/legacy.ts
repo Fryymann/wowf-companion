@@ -64,11 +64,12 @@ export function profileChanges(p: OldProfile, find: QuestFinder): { changes: Cha
     toCheck.push(`${q.name}, in the log: ${q.objectives.join('; ') || 'no objectives'}`);
     return stepKey(q);
   };
-  const doneKey = (name: string) => {
-    const { key, certain } = find(name);
-    if (!certain) toCheck.push(`${name}, completed: the old page did not say which step`);
-    return key;
-  };
+  const done = Map.groupBy((p.completedQuests ?? []).map(name => ({ name, ...find(name) })), q => q.key);
+  for (const same of done.values()) {
+    const { name, certain } = same[0]!;
+    if (same.length > 1) toCheck.push(`${name}, completed ${same.length} times: the old page did not say which steps, so it is saved once`);
+    else if (!certain) toCheck.push(`${name}, completed: the old page did not say which step`);
+  }
   const changes = [
     change('sheet', 'level', p.level),
     ...(p.location ? [change('sheet', 'location', p.location)] : []),
@@ -76,8 +77,9 @@ export function profileChanges(p: OldProfile, find: QuestFinder): { changes: Cha
       change('sheet', `gear.${slot}`, gear(name, p.equipmentNotes?.[slot]), UNCERTAIN.test(`${name} ${p.equipmentNotes?.[slot] ?? ''}`))),
     ...Object.entries(p.skills).map(([name, ranks]) => change('sheet', `skill.${name}`, ranks)),
     ...Object.values(p.spellbook ?? {}).flatMap(tab => Object.entries(tab).map(([name, rank]) => change('sheet', `spell.${name}`, rank))),
-    ...log.map(x => change('quests', `log.${logKey(x)}`, { title: x.q.name, level: x.q.level, objectives: x.q.objectives })),
-    ...(p.completedQuests ?? []).map(name => change('quests', `done.${doneKey(name)}`, true)),
+    // Entries that look exactly alike share a key, so only one is saved. logKey has already listed them to check.
+    ...[...new Map(log.map(x => [logKey(x), x.q]))].map(([key, q]) => change('quests', `log.${key}`, { title: q.name, level: q.level, objectives: q.objectives })),
+    ...[...done.keys()].map(key => change('quests', `done.${key}`, true)),
     ...(p.craftingProgress?.learnedRecipes ?? []).map(id => change('goals', `recipe.${id}`, 'learned')),
     ...(p.note ? [change('goals', 'note', p.note)] : []),
   ];

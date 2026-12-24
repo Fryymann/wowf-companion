@@ -173,4 +173,8 @@ describe('history records', () => {
     expect(fromHistory(h)).toEqual(expect.arrayContaining(applied));
     expect(fromHistory(h)).toHaveLength(3);
   });
+  it('from before the change to maps can still be read', () => {
+    const changes = [{ section: 'sheet' as const, key: 'level', before: fact(16), after: fact(17) }];
+    expect(fromHistory({ changes })).toEqual(changes);
+  });
 });

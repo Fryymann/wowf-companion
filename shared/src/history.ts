@@ -7,6 +7,9 @@ type SectionFacts = Partial<Record<SectionName, NonNullable<Sections[SectionName
  */
 export interface History { before: SectionFacts; after: SectionFacts }
 
+/** Records from before the change to maps hold a list instead. A backup can still bring those back. */
+export type StoredHistory = History | { changes: AppliedChange[] };
+
 export function toHistory(applied: AppliedChange[]): History {
   const h: History = { before: {}, after: {} };
   for (const { section, key, before, after } of applied) {
@@ -17,7 +20,9 @@ export function toHistory(applied: AppliedChange[]): History {
   return h;
 }
 
-export function fromHistory({ before, after }: History): AppliedChange[] {
+export function fromHistory(h: StoredHistory): AppliedChange[] {
+  if ('changes' in h) return h.changes;
+  const { before, after } = h;
   return SECTIONS.flatMap(section => {
     const was = before[section] ?? {}, now = after[section] ?? {};
     return [...new Set([...Object.keys(was), ...Object.keys(now)])].sort()

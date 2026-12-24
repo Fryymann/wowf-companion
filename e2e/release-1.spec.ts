@@ -153,15 +153,36 @@ test('a choice approved offline is asked again if the fact changed meanwhile', a
   await expect(page.getByRole('button', { name: 'Settle 1 first' })).toBeDisabled();
 });
 
+test('keeping a value offline is asked again if that value changed meanwhile', async ({ page, browser }, info) => {
+  await signIn(page, 'Ian'); await go(page, 'updates/steezi');
+  const other = await player(browser, 'Ian', info.project.use);
+  await go(other, 'character/steezi');
+  await paste(page, patch(18, { observedAt: null, changes: [{ section: 'sheet', key: 'level', value: 18 }, { section: 'sheet', key: 'gear.Wand', value: { name: 'Test Idol' } }] }));
+  await page.getByRole('button', { name: 'Keep current' }).click();
+  await page.context().setOffline(true);
+  await page.getByRole('button', { name: 'Apply' }).click();
+  await expect(page.locator('[data-status=pending]')).toContainText('Wand');
+  await other.getByRole('button', { name: 'Level up' }).click();
+  await expect(level(other)).toContainText('16');
+  await expect(other.locator('[data-status]')).toHaveCount(0);
+  await page.context().setOffline(false);
+  await expect(page.locator('[data-status=review]')).toContainText('needs your decision', { timeout: 20_000 });
+  await expect(other.getByText('Test Idol')).toHaveCount(0);
+  await page.locator('[data-status=review]').getByRole('button', { name: 'Review' }).click();
+  await expect(page.locator('[data-fact="sheet/level"]')).toContainText('16');
+  await expect(page.getByRole('button', { name: 'Settle 1 first' })).toBeDisabled();
+});
+
 test('an undo that made a fact unknown can itself be undone', async ({ page }) => {
   await signIn(page, 'Ian'); await go(page, 'updates/steezi');
-  await paste(page, patch(0, { changes: [{ section: 'sheet', key: 'gear.Relic', value: { name: 'Test Idol' } }] }));
+  await paste(page, patch(0, { changes: [{ section: 'sheet', key: 'gear.Wand', value: { name: 'Test Idol' } }] }));
   await page.getByRole('button', { name: 'Apply' }).click();
   await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
-  const undo = page.getByRole('button', { name: 'Undo Relic' });
+  const undo = page.getByRole('button', { name: 'Undo Wand' });
   await expect(undo).toHaveCount(1); await undo.first().click();
   await expect(undo).toHaveCount(2);
   await go(page, 'character/steezi'); await expect(level(page)).toBeVisible(); await expect(page.getByText('Test Idol')).toHaveCount(0);
+  await expect(page.getByText('Wand', { exact: true })).toHaveCount(0); // Unknown, so not listed. A known-empty slot would be.
   await go(page, 'updates/steezi'); await undo.first().click();
   await expect(undo).toHaveCount(3);
   await go(page, 'character/steezi'); await expect(page.getByText('Test Idol')).toBeVisible();

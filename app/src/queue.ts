@@ -2,7 +2,10 @@ import type { Json, Patch } from '../../shared/src/types.ts';
 
 export interface SaveResult { status: 'saved' | 'duplicate' | 'nothing' | 'review' }
 export type ItemStatus = 'pending' | 'failed' | 'review';
-/** What a person saw and approved. Every attempt is checked against it, and `original` is what they review again if it no longer holds. */
+/**
+ * What a person saw and approved. `plan` is what `original` would have done when they looked, so it covers every row,
+ * including values they chose to keep. Every attempt is checked against it, and `original` is reviewed again if it no longer holds.
+ */
 export interface Approval { plan: Json; original: Patch }
 export interface QueueItem { patch: Patch; status: ItemStatus; error?: string; approval?: Approval }
 
@@ -17,7 +20,7 @@ interface Options {
   uid: string;
   storage: Pick<Storage, 'getItem' | 'setItem'>;
   online: () => boolean;
-  send: (patch: Patch, approved?: Json) => Promise<SaveResult>;
+  send: (patch: Patch, approval?: Approval) => Promise<SaveResult>;
   changed: () => void;
   timeoutMs?: number;
 }
@@ -72,7 +75,7 @@ export class SaveQueue {
       const timeout = new Promise<never>((_, no) => {
         timer = setTimeout(() => no(Object.assign(new Error('No answer yet'), { code: 'timeout' })), this.o.timeoutMs ?? 10_000);
       });
-      const { status } = await Promise.race([this.o.send(item.patch, item.approval?.plan), timeout]);
+      const { status } = await Promise.race([this.o.send(item.patch, item.approval), timeout]);
       this.set(id, status === 'review' ? { status: 'review' } : null);
       return status;
     } catch (e) {

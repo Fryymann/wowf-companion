@@ -1,6 +1,6 @@
 import { onAuthStateChanged, signInWithEmailAndPassword, signOut as firebaseSignOut } from 'firebase/auth';
 import { collection, doc, limit, onSnapshot, orderBy, query, type Timestamp } from 'firebase/firestore';
-import { fromHistory, type History } from '../../shared/src/history.ts';
+import { fromHistory, type StoredHistory } from '../../shared/src/history.ts';
 import { blockers, merge } from '../../shared/src/merge.ts';
 import { SECTIONS, type AppliedChange, type Change, type Facts, type Patch, type Removed, type Sections } from '../../shared/src/types.ts';
 import { auth, db } from './firebase.ts';
@@ -75,7 +75,7 @@ export function watchHistory(id: string) {
   stopHistory(); historyFor = id; state.history = [];
   if (!id) return;
   stopHistory = onSnapshot(query(collection(db, `characters/${id}/updates`), orderBy('recordedAt', 'desc'), limit(20)), snap => {
-    state.history = snap.docs.map(d => ({ id: d.id, ...d.data(), changes: fromHistory(d.data() as History) }) as Update);
+    state.history = snap.docs.map(d => ({ id: d.id, ...d.data(), changes: fromHistory(d.data() as StoredHistory) }) as Update);
     changed();
   }, fail);
 }
@@ -111,7 +111,7 @@ export function start() {
         me.role = m?.role ?? null;
         if (m) me.name = m.name;
         if (m && !queue) {
-          queue = new SaveQueue({ uid: user.uid, storage: localStorage, online: () => navigator.onLine, changed, send: (p, approved) => savePatch(db, me, p, approved) });
+          queue = new SaveQueue({ uid: user.uid, storage: localStorage, online: () => navigator.onLine, changed, send: (p, approval) => savePatch(db, me, p, approval) });
           void queue.flush();
         }
         if (!m) queue = null;

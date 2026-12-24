@@ -75,23 +75,41 @@ describe('savePatch', () => {
     const p = patch([level(17)], { observedAt: T2 });
     const preview = merge({}, p);
     await savePatch(db, ian, patch([level(16)]));
-    expect((await savePatch(db, ian, p, planOf(preview))).status).toBe('review');
+    expect((await savePatch(db, ian, p, { plan: planOf(preview), original: p })).status).toBe('review');
     expect(await sheet()).toMatchObject({ facts: { level: { value: 16 } } });
   });
   it('does not overwrite a value that arrived while an approved choice was waiting offline', async () => {
     await savePatch(db, ian, patch([level(16)]));
     const store = new Map<string, string>();
     let online = false;
-    const make = () => new SaveQueue({ uid: 'ian', online: () => online, changed: () => {}, send: (p, plan) => savePatch(db, ian, p, plan),
+    const make = () => new SaveQueue({ uid: 'ian', online: () => online, changed: () => {}, send: (p, approval) => savePatch(db, ian, p, approval),
       storage: { getItem: k => store.get(k) ?? null, setItem: (k, v) => void store.set(k, v) } });
     const original = patch([level(17)], { observedAt: null });
     const chosen = { ...original, changes: [{ ...level(17), settledAt: T2 }] };
-    await make().add(chosen, { plan: planOf(merge({ sheet: (await sheet())!.facts }, chosen)), original });
+    await make().add(chosen, { plan: planOf(merge({ sheet: (await sheet())!.facts }, original)), original });
     await savePatch(db, ian, patch([level(18)], { observedAt: T2 }));
     online = true;
     await make().flush();
     expect(await sheet()).toMatchObject({ facts: { level: { value: 18 } } });
     expect(make().items).toMatchObject([{ status: 'review', approval: { original: { changes: [level(17)] } } }]);
+  });
+  it('asks again if a fact the owner chose to keep has changed, and saves nothing else', async () => {
+    await savePatch(db, ian, patch([level(16)]));
+    const place: Change = { section: 'sheet', key: 'location', value: 'Westfall' };
+    const original = patch([level(17), place], { observedAt: null });
+    const chosen = { ...original, changes: [place] };
+    const approval = { plan: planOf(merge({ sheet: (await sheet())!.facts }, original)), original };
+    await savePatch(db, ian, patch([level(18)], { observedAt: T2 }));
+    expect((await savePatch(db, ian, chosen, approval)).status).toBe('review');
+    expect((await sheet())!.facts.location).toBeUndefined();
+  });
+  it('saves the rest when a kept fact has not changed', async () => {
+    await savePatch(db, ian, patch([level(16)]));
+    const place: Change = { section: 'sheet', key: 'location', value: 'Westfall' };
+    const original = patch([level(17), place], { observedAt: null });
+    const approval = { plan: planOf(merge({ sheet: (await sheet())!.facts }, original)), original };
+    expect((await savePatch(db, ian, { ...original, changes: [place] }, approval)).status).toBe('saved');
+    expect(await sheet()).toMatchObject({ facts: { level: { value: 16 }, location: { value: 'Westfall' } } });
   });
   it('refuses a malformed patch before it reaches the server', async () => {
     await expect(savePatch(db, ian, patch([level('lots' as never)]))).rejects.toMatchObject({ code: 'invalid-argument' });
