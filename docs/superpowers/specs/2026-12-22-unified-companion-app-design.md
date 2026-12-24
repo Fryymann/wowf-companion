@@ -128,7 +128,7 @@ Agents hold no credentials. A command-line version can follow later using the sa
   - History records cannot be edited or deleted.
   - Unexpected fields on a record, too many facts and a future observation time on the history record are refused.
 
-**Known limits:** rules do not re-check every newest-wins decision, and they cannot loop, so they do not check the contents or time of each fact. The app checks both on every save, including changes read back from browser storage. A player who bypassed the app could damage only his own characters and the shared pair notes, which is acceptable for two trusted people. Heavy traffic from strangers could also use up the free daily quota, and the app would stop loading live data until it resets.
+**Known limits in release 1:** rules do not re-check every newest-wins decision, and they cannot loop, so they do not check the contents or time of each fact. The app checks both on every save, including changes read back from browser storage. A player who bypassed the app could damage only his own characters and the shared pair notes, which is acceptable only while the app runs in the emulator. Ian decided on 2026-12-24 that the server must also check each fact before the app is used for real (see "Before release 2"). Heavy traffic from strangers could also use up the free daily quota, and the app would stop loading live data until it resets.
 
 ## Screens
 
@@ -199,6 +199,7 @@ Each release gets its own plan. The first plan covers only release 1.
 ### Before release 2
 
 - Ian approves adding Firebase to `doodcloud` and creating the database. Its location is permanent; the suggestion is `us-west1` (Oregon).
+- The server checks the contents and time of every changed fact, and refuses a write that skips the app's checks. Emulator tests cover each refusal. The method still needs a design: rules cannot loop, and Cloud Functions need the paid plan. Options to test are checking a limited number of changed facts per write in the rules, or storing each fact as its own document.
 - Rules pass their tests, and both real accounts are tried.
 - Every deploy command names `doodcloud`. A deploy script refuses any other project.
 - Ian and Kaleb export browser edits from the old pages.

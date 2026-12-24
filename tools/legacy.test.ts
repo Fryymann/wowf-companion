@@ -89,5 +89,14 @@ describe('old browser saves', () => {
     expect(odd.changes).toEqual([{ section: 'goals', key: 'route.redridge', value: true }]);
     expect(odd.notImported).toEqual([expect.stringMatching(/route/i)]);
   });
+  it('reads recipe and material edits saved one by one, where null means removed', () => {
+    const { changes, notImported } = browserSaveChanges({ version: 2, recipeEdits: { 2331: 'learned', 2332: null }, checkedEdits: { 0: true, 2: false } });
+    expect(changes).toEqual([
+      { section: 'goals', key: 'recipe.2331', value: 'learned' },
+      { section: 'goals', key: 'recipe.2332', value: null },
+    ]);
+    expect(notImported).toEqual([expect.stringContaining('Ticked crafting materials')]);
+  });
+
   it('refuses the older format', () => expect(() => browserSaveChanges({ level: 5 })).toThrow(/version 2/));
 });

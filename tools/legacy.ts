@@ -91,17 +91,18 @@ export function browserSaveChanges(input: unknown): { changes: Change[]; notImpo
   const s = input as Record<string, never> & {
     version?: number; level?: number; location?: string; note?: string; gear?: Record<string, string>; itemIds?: Record<string, number | string>;
     skills?: Record<string, [number, number]>; recipeTargets?: Record<string, string>; checked?: unknown[]; soloSteps?: unknown[];
+    recipeEdits?: Record<string, string | null>; checkedEdits?: Record<string, boolean | null>;
   };
   if (s?.version !== 2) throw new Error('This save is not in the version 2 format. Open the old page, change and save any field, then export again.');
   const notImported: string[] = [];
-  if (s.checked?.length) notImported.push('Ticked crafting materials: the old page saved positions in a list, not names.');
+  if (s.checked?.length || Object.keys(s.checkedEdits ?? {}).length) notImported.push('Ticked crafting materials: the old page saved positions in a list, not names.');
   const isStage = (id: unknown): id is string => typeof id === 'string' && /^[a-z0-9-]{1,80}$/.test(id);
   const stages = [...new Set(s.soloSteps ?? [])];
   const oddStages = stages.filter(id => !isStage(id));
   if (oddStages.length) notImported.push(`Route stages with an unexpected ID: ${oddStages.join(', ')}.`);
   const orphanIds = Object.keys(s.itemIds ?? {}).filter(slot => s.gear?.[slot] === undefined);
   if (orphanIds.length) notImported.push(`Item IDs without a gear name: ${orphanIds.join(', ')}.`);
-  const known = ['version', 'level', 'location', 'note', 'gear', 'itemIds', 'skills', 'recipeTargets', 'checked', 'soloSteps'];
+  const known = ['version', 'level', 'location', 'note', 'gear', 'itemIds', 'skills', 'recipeTargets', 'checked', 'soloSteps', 'recipeEdits', 'checkedEdits'];
   for (const key of Object.keys(s).filter(k => !known.includes(k))) notImported.push(`Unknown field: ${key}.`);
   return {
     notImported,
@@ -110,7 +111,8 @@ export function browserSaveChanges(input: unknown): { changes: Change[]; notImpo
       ...(s.location !== undefined ? [change('sheet', 'location', s.location)] : []),
       ...Object.entries(s.gear ?? {}).map(([slot, name]) => change('sheet', `gear.${slot}`, gear(name, undefined, Number(s.itemIds?.[slot]) || undefined))),
       ...Object.entries(s.skills ?? {}).map(([name, ranks]) => change('sheet', `skill.${name}`, ranks.map(Number))),
-      ...Object.entries(s.recipeTargets ?? {}).map(([id, goal]) => change('goals', `recipe.${id}`, goal)),
+      // Older saves hold the whole list as recipeTargets. Newer ones hold only the edits, with null for a removed target.
+      ...Object.entries({ ...s.recipeTargets, ...s.recipeEdits }).map(([id, goal]) => change('goals', `recipe.${id}`, goal)),
       // The page lists only ticked stages, so a missing one is unknown, not unticked.
       ...stages.filter(isStage).map(id => change('goals', `route.${id}`, true)),
       ...(s.note !== undefined ? [change('goals', 'note', s.note)] : []),
