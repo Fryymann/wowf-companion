@@ -41,21 +41,38 @@ service cloud.firestore {
           && section in getAfter(updatePath(id)).data.sections;
       }
 
+      // The record must hold exactly the facts that changed, with their true values before and after.
+      // Rules cannot loop, so they do not check what each fact contains. The app checks that on every save.
+      function recorded(section, was, now) {
+        let update = getAfter(updatePath(request.resource.data.lastUpdateId)).data;
+        let before = update.before[section];
+        let after = update.after[section];
+        let touched = now.diff(was).affectedKeys();
+        return touched.size() > 0 && touched.size() <= 1000
+          && before.keys().toSet() == touched.intersection(was.keys().toSet())
+          && after.keys().toSet() == touched.intersection(now.keys().toSet())
+          && was.diff(before).unchangedKeys() == before.keys().toSet()
+          && now.diff(after).unchangedKeys() == after.keys().toSet();
+      }
+
       match /state/{section} {
         allow read: if true;
-        allow create: if validState() && request.resource.data.revision == 1;
-        allow update: if validState() && request.resource.data.revision == resource.data.revision + 1;
+        allow create: if validState() && request.resource.data.revision == 1
+          && recorded(section, {}, request.resource.data.facts);
+        allow update: if validState() && request.resource.data.revision == resource.data.revision + 1
+          && recorded(section, resource.data.facts, request.resource.data.facts);
         allow delete: if false;
 
         function validState() {
           let d = request.resource.data;
           return canEdit(characterId)
             && section in ['sheet', 'quests', 'goals']
-            && d.keys().hasOnly(['revision', 'lastUpdateId', 'facts'])
+            && d.keys().hasOnly(['revision', 'lastUpdateId', 'facts', 'removed'])
             && d.keys().hasAll(['revision', 'lastUpdateId', 'facts'])
             && d.revision is int
             && d.facts is map
             && d.facts.size() <= 5000
+            && (!('removed' in d) || (d.removed is map && d.removed.size() <= 5000 && !d.removed.keys().hasAny(d.facts.keys())))
             && matchesNewUpdate(section);
         }
       }
@@ -73,8 +90,8 @@ service cloud.firestore {
         }
         function validUpdate(d) {
           return updateId.matches('^[A-Za-z0-9_-]{8,64}$')
-            && d.keys().hasOnly(['writerUid', 'writerName', 'source', 'observedAt', 'recordedAt', 'sections', 'changes', 'preparedBy', 'note', 'undoes'])
-            && d.keys().hasAll(['writerUid', 'writerName', 'source', 'observedAt', 'recordedAt', 'sections', 'changes'])
+            && d.keys().hasOnly(['writerUid', 'writerName', 'source', 'observedAt', 'recordedAt', 'sections', 'before', 'after', 'preparedBy', 'note', 'undoes'])
+            && d.keys().hasAll(['writerUid', 'writerName', 'source', 'observedAt', 'recordedAt', 'sections', 'before', 'after'])
             && d.writerUid == request.auth.uid
             && d.writerName is string && d.writerName.size() <= 60
             && d.source in ['player', 'screenshot', 'import', 'addon']
@@ -83,7 +100,8 @@ service cloud.firestore {
             && d.sections is list && d.sections.size() > 0
             && d.sections.hasOnly(['sheet', 'quests', 'goals'])
             && savedWith(d, 'sheet') && savedWith(d, 'quests') && savedWith(d, 'goals')
-            && d.changes is list && d.changes.size() <= 1000
+            && d.before is map && d.before.keys().toSet() == d.sections.toSet()
+            && d.after is map && d.after.keys().toSet() == d.sections.toSet()
             && optionalText(d, 'preparedBy', 60) && optionalText(d, 'note', 1000) && optionalText(d, 'undoes', 64);
         }
       }

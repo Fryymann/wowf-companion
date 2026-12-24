@@ -1,4 +1,4 @@
-import { blockers, merge, resolveConflict, type Merge, type Outcome } from '../../../shared/src/merge.ts';
+import { blockers, madeAbout, merge, planOf, settle, type Choices, type Merge, type Outcome } from '../../../shared/src/merge.ts';
 import { undoPatch } from '../../../shared/src/undo.ts';
 import { patchFromText } from '../../../shared/src/validate.ts';
 import type { Patch } from '../../../shared/src/types.ts';
@@ -12,7 +12,7 @@ const DONE = { saved: 'Saved.', duplicate: 'This update was already saved. Nothi
   failed: 'The server refused this update. See the message at the top.', review: 'The character changed since this preview. Please check it again.' };
 
 let text = '', errors: string[] = [], patch: Patch | null = null, message = '', busy = false;
-const settled = new Map<string, 'use' | 'keep'>();
+const settled: Choices = new Map();
 
 export function review(p: Patch) { discard(p.id); patch = p; settled.clear(); errors = []; message = ''; location.hash = `#/updates/${p.characterId}`; changed(); }
 
@@ -49,16 +49,12 @@ function pasteBox() {
 function preview(p: Patch) {
   const now = new Date().toISOString();
   const s = sections(p.characterId), first = merge(s, p);
-  let chosen = p;
-  for (const r of blockers(first)) {
-    const choice = settled.get(`${r.change.section}/${r.change.key}`);
-    if (choice) chosen = resolveConflict(chosen, r.change.section, r.change.key, choice, now);
-  }
+  const chosen = settle(s, p, settled, now);
   const m = merge(s, chosen), open = blockers(m).length;
   const finish = (note: string) => { patch = null; text = ''; settled.clear(); message = note; busy = false; changed(); };
   const apply = async (approved: Merge) => {
     busy = true; changed();
-    const status = await submit(chosen, approved);
+    const status = await submit(chosen, { plan: planOf(approved), original: p });
     if (status === 'review') { discard(p.id); busy = false; message = DONE.review; settled.clear(); changed(); } else finish(DONE[status]);
   };
   return [
@@ -66,8 +62,8 @@ function preview(p: Patch) {
     p.note && h('p', { class: 'note' }, p.note),
     h('div', { class: 'scroll' }, h('table', null, h('thead', null, h('tr', null, ['Fact', 'Now', 'New', ''].map(x => h('th', { scope: 'col' }, x)))),
       h('tbody', null, first.results.map(r => {
-        const key = `${r.change.section}/${r.change.key}`, choice = settled.get(key);
-        const choose = (v: 'use' | 'keep', label: string) => h('button', { id: `${v}-${key}`, 'aria-pressed': String(choice === v), onclick: () => { settled.set(key, v); changed(); } }, label);
+        const key = `${r.change.section}/${r.change.key}`, choice = madeAbout(settled, r);
+        const choose = (v: 'use' | 'keep', label: string) => h('button', { id: `${v}-${key}`, 'aria-pressed': String(choice === v), onclick: () => { settled.set(key, { choice: v, before: r.before }); changed(); } }, label);
         const incoming = 'value' in r.change ? factText({ value: r.change.value, observedAt: null, source: p.source, confidence: r.change.confidence ?? 'confirmed', updateId: p.id }) : factText(r.after);
         return h('tr', { class: r.outcome, 'data-fact': key }, h('th', { scope: 'row' }, factName(r.change.key)),
           h('td', null, factText(r.before), r.before && h('small', null, when(r.before.observedAt))), h('td', null, incoming),
@@ -116,7 +112,7 @@ export function queueBar() {
     items.map(i => h('div', { class: i.status, 'data-status': i.status },
       h('span', null, `${state.characters.get(i.patch.characterId)?.name ?? i.patch.characterId}: ${i.patch.changes.map(c => factName(c.key)).slice(0, 3).join(', ')}${i.patch.changes.length > 3 ? '…' : ''} · `,
         i.status === 'pending' ? 'waiting to save' : i.status === 'review' ? 'needs your decision' : `not saved (${i.error ?? 'unknown error'})`),
-      i.status === 'review' && h('button', { onclick: () => review(i.patch) }, 'Review'),
+      i.status === 'review' && h('button', { onclick: () => review(i.approval?.original ?? i.patch) }, 'Review'),
       i.status !== 'review' && !offline && h('button', { onclick: () => void retry(i.patch.id) }, 'Retry'),
       i.status !== 'pending' && h('button', { onclick: () => discard(i.patch.id) }, 'Discard'))));
 }

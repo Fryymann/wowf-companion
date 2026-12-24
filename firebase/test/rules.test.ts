@@ -37,7 +37,7 @@ function save(uid: string | null, character: string, o: Opts = {}) {
   if (o.update !== null) {
     b.set(doc(db, `characters/${character}/updates/${id}`), {
       writerUid: uid ?? 'nobody', writerName: 'Someone', source: 'player', recordedAt: serverTimestamp(), observedAt: null,
-      sections: o.sections ?? [section], changes: [{ section, key: 'level', before: null, after: fact(id) }], ...o.update,
+      sections: o.sections ?? [section], before: { [section]: id === 'update-0001' ? {} : { level: fact('update-0001') } }, after: { [section]: { level: fact(id) } }, ...o.update,
     });
   }
   return b.commit();
@@ -129,10 +129,31 @@ describe('how a save must look', () => {
   });
   it('accepts a save that covers all three sections', async () => {
     const db = as('kaleb'), b = writeBatch(db), id = 'update-0001';
-    for (const s of ['sheet', 'quests', 'goals']) b.set(doc(db, `characters/kaleb-mart/state/${s}`), { revision: 1, lastUpdateId: id, facts: {} });
+    for (const s of ['sheet', 'quests', 'goals']) b.set(doc(db, `characters/kaleb-mart/state/${s}`), { revision: 1, lastUpdateId: id, facts: { x: fact(id) } });
     b.set(doc(db, `characters/kaleb-mart/updates/${id}`), { writerUid: 'kaleb', writerName: 'Kaleb', source: 'import', recordedAt: serverTimestamp(),
-      observedAt: null, sections: ['sheet', 'quests', 'goals'], changes: [], preparedBy: 'Codex', note: 'n', undoes: 'update-0000' });
+      observedAt: null, sections: ['sheet', 'quests', 'goals'], before: { sheet: {}, quests: {}, goals: {} },
+      after: { sheet: { x: fact(id) }, quests: { x: fact(id) }, goals: { x: fact(id) } }, preparedBy: 'Codex', note: 'n', undoes: 'update-0000' });
     await assertSucceeds(b.commit());
+  });
+  describe('history that disagrees with the saved facts', () => {
+    const second = (update: object, state: object = {}) => save('ian', 'steezi', { id: 'update-0002', revision: 2, update, state });
+    const old = fact('update-0001'), now = fact('update-0002');
+    beforeEach(() => assertSucceeds(save('ian', 'steezi')));
+    it('accepts a true record', () => assertSucceeds(second({})));
+    it('refuses a wrong new value', () => assertFails(second({ after: { sheet: { level: { ...now, value: 60 } } } })));
+    it('refuses a wrong earlier value', () => assertFails(second({ before: { sheet: { level: { ...old, value: 3 } } } })));
+    it('refuses to call a changed fact new', () => assertFails(second({ before: { sheet: {} } })));
+    it('refuses to leave out a change', () => assertFails(second({}, { facts: { level: now, location: now } })));
+    it('refuses to hide a removed fact', () => assertFails(second({ before: { sheet: {} }, after: { sheet: { location: now } } }, { facts: { location: now } })));
+    it('refuses to list a change that did not happen', () => assertFails(second({ after: { sheet: { level: now, location: now } } })));
+    it('refuses a save that changes nothing', () => assertFails(second({ before: { sheet: {} }, after: { sheet: {} } }, { facts: { level: old } })));
+    it('refuses records for sections that were not saved', () => assertFails(second({ after: { sheet: { level: now }, goals: { note: now } } })));
+    it('accepts a removal only with a record of it', async () => {
+      const gone = { facts: {}, removed: { level: 'update-0002' } };
+      await assertFails(second({}, gone));
+      await assertSucceeds(second({ after: { sheet: {} } }, gone));
+    });
+    it('refuses a fact that is both saved and removed', () => assertFails(second({}, { removed: { level: 'update-0002' } })));
   });
   it('keeps history and state permanent', async () => {
     await assertSucceeds(save('ian', 'steezi'));

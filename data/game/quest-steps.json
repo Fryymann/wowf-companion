@@ -1,0 +1,14 @@
+[
+  {
+    "id": "13",
+    "title": "The People's Militia",
+    "objectives": ["Defias Pillager", "Defias Looter"],
+    "source": "companion/characters/steezi/profile.js and the quest IDs in tools/extract-atlas.ts"
+  },
+  {
+    "id": "65",
+    "title": "The Defias Brotherhood",
+    "objectives": ["Wiley the Black"],
+    "source": "companion/characters/steezi/profile.js and the quest IDs in tools/extract-atlas.ts"
+  }
+]

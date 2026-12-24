@@ -46,6 +46,11 @@ const FACTS: Record<SectionName, [RegExp, Check][]> = {
   ],
 };
 
+const factFor = (section: unknown, key: unknown) => (SECTIONS.includes(section as SectionName) && typeof key === 'string'
+  ? FACTS[section as SectionName].find(([re]) => re.test(key)) : undefined);
+const CONFIDENCE = ['confirmed', 'uncertain'];
+const updateId = (v: unknown) => typeof v === 'string' && /^[A-Za-z0-9_-]{8,64}$/.test(v);
+
 function timeError(v: unknown, now: number): string | null {
   if (v === null) return null;
   if (typeof v !== 'string' || !/^\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d(\.\d+)?)?(Z|[+-]\d\d:\d\d)$/.test(v) || Number.isNaN(Date.parse(v))) {
@@ -54,19 +59,32 @@ function timeError(v: unknown, now: number): string | null {
   return Date.parse(v) > now + CLOCK_SLACK_MS ? 'is in the future' : null;
 }
 
+function isFact(v: unknown, check: Check, now: number): boolean {
+  return isObj(v) && only(v, ['value', 'observedAt', 'settledAt', 'source', 'confidence', 'updateId'])
+    && v.value !== undefined && check(v.value as Json) && !timeError(v.observedAt, now)
+    && (v.settledAt === undefined || (v.settledAt !== null && !timeError(v.settledAt, now)))
+    && SOURCES.includes(v.source as never) && CONFIDENCE.includes(v.confidence as string) && updateId(v.updateId);
+}
+
+type Checked = { patch: Patch | null; errors: string[] };
 /** Checks a patch from outside the app: pasted text, an import file or, later, the addon. */
-export function parsePatch(input: unknown, now = Date.now()): { patch: Patch | null; errors: string[] } {
+export const parsePatch = (input: unknown, now = Date.now()): Checked => check(input, now, false);
+/** Checks a patch at the moment it is saved. Also allows what only the app adds: undo and settled conflicts. */
+export const checkPatch = (input: unknown, now = Date.now()): Checked => check(input, now, true);
+
+function check(input: unknown, now: number, fromApp: boolean): Checked {
   const errors: string[] = [];
   const need = (ok: boolean, message: string) => { if (!ok) errors.push(message); };
   if (!isObj(input)) return { patch: null, errors: ['The patch is not an object.'] };
 
-  need(only(input, ['schema', 'id', 'characterId', 'source', 'observedAt', 'preparedBy', 'note', 'changes']), 'The patch has fields the app does not know.');
+  need(only(input, ['schema', 'id', 'characterId', 'source', 'observedAt', 'preparedBy', 'note', 'changes', ...(fromApp ? ['undoes'] : [])]), 'The patch has fields the app does not know.');
   need(input.schema === 1, 'schema must be 1.');
-  need(typeof input.id === 'string' && /^[A-Za-z0-9_-]{8,64}$/.test(input.id), 'id must be 8 to 64 letters, digits, - or _.');
+  need(updateId(input.id), 'id must be 8 to 64 letters, digits, - or _.');
   need(typeof input.characterId === 'string' && /^[a-z0-9-]{1,60}$/.test(input.characterId), 'characterId is missing or malformed.');
   need(SOURCES.includes(input.source as never), `source must be one of ${SOURCES.join(', ')}.`);
   need(optional(input.preparedBy, text(60)), 'preparedBy is too long.');
   need(optional(input.note, text(1000)), 'note is too long.');
+  need(input.undoes === undefined || updateId(input.undoes), 'undoes must be an update id.');
   const when = timeError(input.observedAt, now);
   if (when) errors.push(`observedAt ${when}.`);
 
@@ -76,29 +94,38 @@ export function parsePatch(input: unknown, now = Date.now()): { patch: Patch | n
   for (const c of changes.slice(0, MAX_CHANGES)) {
     if (!isObj(c)) { errors.push('A change is not an object.'); continue; }
     const label = `${String(c.section)}/${String(c.key)}`;
-    need(only(c, ['section', 'key', 'value', 'observedAt', 'confidence']), `${label} has fields the app does not know.`);
+    const restoring = fromApp && 'restore' in c;
+    need(only(c, restoring ? ['section', 'key', 'restore', 'expect'] : ['section', 'key', 'value', 'observedAt', 'confidence', ...(fromApp ? ['settledAt'] : [])]), `${label} has fields the app does not know.`);
     need(!seen.has(label), `${label} appears twice.`);
     seen.add(label);
-    const known = SECTIONS.includes(c.section as SectionName) && typeof c.key === 'string'
-      ? FACTS[c.section as SectionName].find(([re]) => re.test(c.key as string)) : undefined;
+    const known = factFor(c.section, c.key);
     if (!known) { errors.push(`${label} is not a fact the app knows.`); continue; }
+    if (restoring) {
+      need(updateId(c.expect), `${label} does not say which update it undoes.`);
+      need(c.restore === null || isFact(c.restore, known[1], now), `${label} would put back a fact that does not fit.`);
+      continue;
+    }
     need(c.value !== undefined && known[1](c.value as Json), `${label} has a value that does not fit.`);
-    need(c.confidence === undefined || c.confidence === 'confirmed' || c.confidence === 'uncertain', `${label} confidence must be confirmed or uncertain.`);
+    need(c.confidence === undefined || CONFIDENCE.includes(c.confidence as string), `${label} confidence must be confirmed or uncertain.`);
     if (c.observedAt !== undefined) {
       const e = timeError(c.observedAt, now);
       if (e) errors.push(`${label} observedAt ${e}.`);
+    }
+    if (c.settledAt !== undefined) {
+      const e = c.settledAt === null ? 'is missing' : timeError(c.settledAt, now);
+      if (e) errors.push(`${label} settledAt ${e}.`);
     }
     if (c.value === false && (c.key as string).startsWith('done.')) {
       need(input.source === 'player', `${label}: only a player correction can un-complete a quest.`);
     }
   }
   if (errors.length) return { patch: null, errors };
-  const { schema, id, characterId, source, observedAt, preparedBy, note } = input as unknown as Patch;
+  const { schema, id, characterId, source, observedAt, preparedBy, note, undoes } = input as unknown as Patch;
   return {
     errors,
     patch: {
       schema, id, characterId, source, observedAt,
-      ...(preparedBy !== undefined && { preparedBy }), ...(note !== undefined && { note }),
+      ...(preparedBy !== undefined && { preparedBy }), ...(note !== undefined && { note }), ...(undoes !== undefined && { undoes }),
       changes: changes as unknown as Change[],
     },
   };

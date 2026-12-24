@@ -13,13 +13,17 @@ export interface Fact {
   value: Json;
   /** ISO time the value was true in game, or null if nobody knows. */
   observedAt: string | null;
+  /** When the owner chose this value over a conflicting one. Kept apart from when it was seen. */
+  settledAt?: string;
   source: Source;
   confidence: Confidence;
   updateId: string;
 }
 
 export type Facts = Record<string, Fact>;
-export type Sections = Partial<Record<SectionName, Facts>>;
+/** For facts made unknown by Undo: the update that removed each one, so that can be undone too. */
+export type Removed = Partial<Record<SectionName, Record<string, string>>>;
+export type Sections = Partial<Record<SectionName, Facts>> & { removed?: Removed };
 
 export interface ValueChange {
   section: SectionName;
@@ -28,14 +32,14 @@ export interface ValueChange {
   observedAt?: string | null;
   confidence?: Confidence;
   /** Set by the app when the owner chose this value over a conflicting one. */
-  settled?: true;
+  settledAt?: string;
 }
 /** Used only by undo. Puts back an earlier fact, or null to make it unknown. */
 export interface RestoreChange {
   section: SectionName;
   key: string;
   restore: Fact | null;
-  /** Only restore while the fact still comes from this update. */
+  /** Only restore while this update is still the last one to change the fact. */
   expect: string;
 }
 export type Change = ValueChange | RestoreChange;

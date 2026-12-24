@@ -1,9 +1,10 @@
 import { onAuthStateChanged, signInWithEmailAndPassword, signOut as firebaseSignOut } from 'firebase/auth';
 import { collection, doc, limit, onSnapshot, orderBy, query, type Timestamp } from 'firebase/firestore';
-import { blockers, merge, type Merge } from '../../shared/src/merge.ts';
-import { SECTIONS, type AppliedChange, type Change, type Facts, type Patch, type Sections } from '../../shared/src/types.ts';
+import { fromHistory, type History } from '../../shared/src/history.ts';
+import { blockers, merge } from '../../shared/src/merge.ts';
+import { SECTIONS, type AppliedChange, type Change, type Facts, type Patch, type Removed, type Sections } from '../../shared/src/types.ts';
 import { auth, db } from './firebase.ts';
-import { SaveQueue, type QueueItem } from './queue.ts';
+import { SaveQueue, type Approval, type QueueItem } from './queue.ts';
 import { savePatch } from './save.ts';
 
 export interface Character { id: string; ownerUid: string; name: string; race: string; class: string }
@@ -54,9 +55,9 @@ export const isPending = (id: string, section: string, key: string) => queued().
   i.status === 'pending' && i.patch.characterId === id && i.patch.changes.some(c => c.section === section && c.key === key));
 
 export const newId = () => crypto.randomUUID();
-export function submit(patch: Patch, preview?: Merge) {
+export function submit(patch: Patch, approval?: Approval) {
   if (!queue || !canEdit(patch.characterId)) throw new Error('You can only change your own characters.');
-  return queue.add(patch, preview);
+  return queue.add(patch, approval);
 }
 /** A tap on the screen: the player says this is true right now. */
 export const tap = (characterId: string, ...changes: Change[]) =>
@@ -74,7 +75,7 @@ export function watchHistory(id: string) {
   stopHistory(); historyFor = id; state.history = [];
   if (!id) return;
   stopHistory = onSnapshot(query(collection(db, `characters/${id}/updates`), orderBy('recordedAt', 'desc'), limit(20)), snap => {
-    state.history = snap.docs.map(d => ({ id: d.id, ...d.data() }) as Update);
+    state.history = snap.docs.map(d => ({ id: d.id, ...d.data(), changes: fromHistory(d.data() as History) }) as Update);
     changed();
   }, fail);
 }
@@ -86,7 +87,8 @@ export function start() {
     for (const id of state.characters.keys()) {
       if (watched.has(id)) continue;
       watched.set(id, onSnapshot(collection(db, `characters/${id}/state`), s => {
-        state.saved.set(id, Object.fromEntries(SECTIONS.map(n => [n, (s.docs.find(d => d.id === n)?.data().facts ?? {}) as Facts])));
+        const field = (name: string) => Object.fromEntries(SECTIONS.map(n => [n, s.docs.find(d => d.id === n)?.data()[name] ?? {}]));
+        state.saved.set(id, { ...field('facts') as Record<string, Facts>, removed: field('removed') as Removed });
         changed();
       }, fail));
     }
@@ -109,7 +111,7 @@ export function start() {
         me.role = m?.role ?? null;
         if (m) me.name = m.name;
         if (m && !queue) {
-          queue = new SaveQueue({ uid: user.uid, storage: localStorage, online: () => navigator.onLine, changed, send: (p, preview) => savePatch(db, me, p, preview) });
+          queue = new SaveQueue({ uid: user.uid, storage: localStorage, online: () => navigator.onLine, changed, send: (p, approved) => savePatch(db, me, p, approved) });
           void queue.flush();
         }
         if (!m) queue = null;

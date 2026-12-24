@@ -6,5 +6,6 @@
   "skills": { "Herbalism": [64, 150] },
   "recipeTargets": { "2331": "wanted" },
   "checked": [0, 2],
+  "soloSteps": ["farm-loop", "defias-outdoors"],
   "note": "Meet at Thelsamar"
 }

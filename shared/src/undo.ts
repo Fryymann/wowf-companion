@@ -1,3 +1,4 @@
+import { lastUpdate } from './merge.ts';
 import type { AppliedChange, Patch, Sections } from './types.ts';
 
 /** Builds a new update that puts back what an earlier one replaced. History itself is never rewritten. */
@@ -6,7 +7,7 @@ export function undoPatch(
 ): { patch: Patch; skipped: string[] } {
   const skipped: string[] = [];
   const changes = update.changes.flatMap(({ section, key, before }) => {
-    if (current[section]?.[key]?.updateId !== update.id) {
+    if (lastUpdate(current, section, key) !== update.id) {
       skipped.push(`${section}/${key}`);
       return [];
     }

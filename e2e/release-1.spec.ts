@@ -133,6 +133,40 @@ test('an offline change stays pending, then saves after reconnecting', async ({ 
   await expect(page.locator('[data-status]')).toHaveCount(0);
 });
 
+test('a choice approved offline is asked again if the fact changed meanwhile', async ({ page, browser }, info) => {
+  await signIn(page, 'Ian'); await go(page, 'updates/steezi');
+  const other = await player(browser, 'Ian', info.project.use);
+  await go(other, 'character/steezi');
+  await paste(page, patch(18, { observedAt: null }));
+  await page.getByRole('button', { name: 'Use new' }).click();
+  await page.context().setOffline(true);
+  await page.getByRole('button', { name: 'Apply' }).click();
+  await expect(page.locator('[data-status=pending]')).toContainText('Level');
+  await other.getByRole('button', { name: 'Level up' }).click();
+  await expect(level(other)).toContainText('16');
+  await expect(other.locator('[data-status]')).toHaveCount(0);
+  await page.context().setOffline(false);
+  await expect(page.locator('[data-status=review]')).toContainText('needs your decision', { timeout: 20_000 });
+  await expect(level(other)).toContainText('16');
+  await page.locator('[data-status=review]').getByRole('button', { name: 'Review' }).click();
+  await expect(page.locator('[data-fact="sheet/level"]')).toContainText('16');
+  await expect(page.getByRole('button', { name: 'Settle 1 first' })).toBeDisabled();
+});
+
+test('an undo that made a fact unknown can itself be undone', async ({ page }) => {
+  await signIn(page, 'Ian'); await go(page, 'updates/steezi');
+  await paste(page, patch(0, { changes: [{ section: 'sheet', key: 'gear.Relic', value: { name: 'Test Idol' } }] }));
+  await page.getByRole('button', { name: 'Apply' }).click();
+  await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
+  const undo = page.getByRole('button', { name: 'Undo Relic' });
+  await expect(undo).toHaveCount(1); await undo.first().click();
+  await expect(undo).toHaveCount(2);
+  await go(page, 'character/steezi'); await expect(level(page)).toBeVisible(); await expect(page.getByText('Test Idol')).toHaveCount(0);
+  await go(page, 'updates/steezi'); await undo.first().click();
+  await expect(undo).toHaveCount(3);
+  await go(page, 'character/steezi'); await expect(page.getByText('Test Idol')).toBeVisible();
+});
+
 test('an old browser save imports once, however often it is applied', async ({ page }) => {
   const out = execFileSync('node', ['tools/import-browser-save.ts', 'steezi', 'fixtures/old-browser-save.json', '2026-12-21T00:00:00Z'], { stdio: ['ignore', 'pipe', 'ignore'] }).toString();
   await signIn(page, 'Ian'); await go(page, 'updates/steezi');

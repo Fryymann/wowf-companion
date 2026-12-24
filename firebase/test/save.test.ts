@@ -3,7 +3,9 @@ import { initializeTestEnvironment, type RulesTestEnvironment } from '@firebase/
 import { collection, doc, getDoc, getDocs, setDoc, type Firestore } from 'firebase/firestore';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { savePatch } from '../../app/src/save.ts';
-import { merge } from '../../shared/src/merge.ts';
+import { merge, planOf } from '../../shared/src/merge.ts';
+import { undoPatch } from '../../shared/src/undo.ts';
+import { SaveQueue } from '../../app/src/queue.ts';
 import type { Change, Patch } from '../../shared/src/types.ts';
 
 let env: RulesTestEnvironment, db: Firestore;
@@ -38,7 +40,7 @@ describe('savePatch', () => {
     expect(await sheet()).toMatchObject({ revision: 1, lastUpdateId: p.id, facts: { level: { value: 16 } } });
     const saved = (await getDoc(doc(db, `characters/steezi/updates/${p.id}`))).data();
     expect(saved).toMatchObject({ writerUid: 'ian', preparedBy: 'Codex', sections: ['sheet', 'quests'] });
-    expect(saved!.changes).toHaveLength(2);
+    expect(saved).toMatchObject({ before: { sheet: {}, quests: {} }, after: { sheet: { level: { value: 16 } }, quests: { 'done.153': { value: true } } } });
   });
   it('ignores a repeated patch, even sent twice at once', async () => {
     const p = patch([level(16)]);
@@ -73,7 +75,42 @@ describe('savePatch', () => {
     const p = patch([level(17)], { observedAt: T2 });
     const preview = merge({}, p);
     await savePatch(db, ian, patch([level(16)]));
-    expect((await savePatch(db, ian, p, preview)).status).toBe('review');
+    expect((await savePatch(db, ian, p, planOf(preview))).status).toBe('review');
     expect(await sheet()).toMatchObject({ facts: { level: { value: 16 } } });
+  });
+  it('does not overwrite a value that arrived while an approved choice was waiting offline', async () => {
+    await savePatch(db, ian, patch([level(16)]));
+    const store = new Map<string, string>();
+    let online = false;
+    const make = () => new SaveQueue({ uid: 'ian', online: () => online, changed: () => {}, send: (p, plan) => savePatch(db, ian, p, plan),
+      storage: { getItem: k => store.get(k) ?? null, setItem: (k, v) => void store.set(k, v) } });
+    const original = patch([level(17)], { observedAt: null });
+    const chosen = { ...original, changes: [{ ...level(17), settledAt: T2 }] };
+    await make().add(chosen, { plan: planOf(merge({ sheet: (await sheet())!.facts }, chosen)), original });
+    await savePatch(db, ian, patch([level(18)], { observedAt: T2 }));
+    online = true;
+    await make().flush();
+    expect(await sheet()).toMatchObject({ facts: { level: { value: 18 } } });
+    expect(make().items).toMatchObject([{ status: 'review', approval: { original: { changes: [level(17)] } } }]);
+  });
+  it('refuses a malformed patch before it reaches the server', async () => {
+    await expect(savePatch(db, ian, patch([level('lots' as never)]))).rejects.toMatchObject({ code: 'invalid-argument' });
+    expect(await history()).toBe(0);
+  });
+  it('saves an undo that removes a fact, and an undo of that undo', async () => {
+    const p = patch([level(16)]);
+    await savePatch(db, ian, p);
+    const read = async () => { const d = (await sheet())!; return { sheet: d.facts, removed: { sheet: d.removed ?? {} } }; };
+    const undo = async (of: Patch, before: object | null, after: object | null) => {
+      const u = undoPatch({ id: of.id, characterId: 'steezi', changes: [{ section: 'sheet', key: 'level', before, after }] as never }, await read(), `undo-${of.id}`).patch;
+      expect((await savePatch(db, ian, u)).status).toBe('saved');
+      return u;
+    };
+    const fact = (await sheet())!.facts.level;
+    const u1 = await undo(p, null, fact);
+    expect(await sheet()).toMatchObject({ facts: {}, removed: { level: u1.id } });
+    await undo(u1, fact, null);
+    expect(await sheet()).toMatchObject({ revision: 3, facts: { level: { value: 16 } } });
+    expect((await sheet())!.removed).toBeUndefined();
   });
 });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parsePatch, patchFromText } from '../src/validate.ts';
+import { checkPatch, parsePatch, patchFromText } from '../src/validate.ts';
 
 const NOW = Date.parse('2026-12-22T12:00:00Z');
 const good = { schema: 1, id: 'patch-0001', characterId: 'steezi', source: 'screenshot', observedAt: '2026-12-22T10:00:00Z',
@@ -46,6 +46,30 @@ describe('parsePatch', () => {
   });
   it('does not accept app-only fields from pasted text', () => {
     expect(bad({ changes: [{ section: 'sheet', key: 'level', restore: null }] })).not.toEqual([]);
+  });
+});
+
+describe('checkPatch, used on every save', () => {
+  const fact = { value: 16, observedAt: null, source: 'player', confidence: 'confirmed', updateId: 'patch-0000' };
+  const check = (c: object, more = {}) => checkPatch({ ...good, ...more, changes: [{ section: 'sheet', key: 'level', ...c }] }, NOW).errors;
+  it('accepts what the app itself makes', () => {
+    expect(check({ value: 17, settledAt: '2026-12-22T11:00:00Z' })).toEqual([]);
+    expect(check({ restore: null, expect: 'patch-0000' }, { undoes: 'patch-0000' })).toEqual([]);
+    expect(check({ restore: { ...fact, settledAt: '2026-12-22T11:00:00Z' }, expect: 'patch-0000' })).toEqual([]);
+  });
+  it('refuses malformed values, times and restored facts', () => {
+    expect(check({ value: 'lots' })).not.toEqual([]);
+    expect(check({ value: 17, settledAt: 'later' })).not.toEqual([]);
+    expect(check({ value: 17, settledAt: '2026-12-23T11:00:00Z' })).not.toEqual([]);
+    expect(check({ restore: null })).not.toEqual([]);
+    expect(check({ restore: { ...fact, value: 99 }, expect: 'patch-0000' })).not.toEqual([]);
+    expect(check({ restore: { ...fact, source: 'rumour' }, expect: 'patch-0000' })).not.toEqual([]);
+    expect(check({ restore: { ...fact, extra: 1 }, expect: 'patch-0000' })).not.toEqual([]);
+    expect(check({ restore: { value: 16 }, expect: 'patch-0000' })).not.toEqual([]);
+  });
+  it('keeps app-only fields out of pasted text', () => {
+    expect(bad({ undoes: 'patch-0000' })).not.toEqual([]);
+    expect(bad({ changes: [{ section: 'sheet', key: 'level', value: 17, settledAt: null }] })).not.toEqual([]);
   });
 });
 

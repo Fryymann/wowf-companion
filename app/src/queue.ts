@@ -1,15 +1,23 @@
-import type { Merge } from '../../shared/src/merge.ts';
-import type { Patch } from '../../shared/src/types.ts';
+import type { Json, Patch } from '../../shared/src/types.ts';
 
 export interface SaveResult { status: 'saved' | 'duplicate' | 'nothing' | 'review' }
 export type ItemStatus = 'pending' | 'failed' | 'review';
-export interface QueueItem { patch: Patch; status: ItemStatus; error?: string }
+/** What a person saw and approved. Every attempt is checked against it, and `original` is what they review again if it no longer holds. */
+export interface Approval { plan: Json; original: Patch }
+export interface QueueItem { patch: Patch; status: ItemStatus; error?: string; approval?: Approval }
+
+/** Enough to show an item safely. The save itself checks the whole patch. */
+function isItem(v: unknown): v is QueueItem {
+  const { patch: p, status } = (v ?? {}) as Partial<QueueItem>;
+  return ['pending', 'failed', 'review'].includes(status!) && typeof p?.id === 'string' && typeof p.characterId === 'string'
+    && Array.isArray(p.changes) && p.changes.every(c => typeof (c as unknown as { key?: unknown } | null)?.key === 'string');
+}
 
 interface Options {
   uid: string;
   storage: Pick<Storage, 'getItem' | 'setItem'>;
   online: () => boolean;
-  send: (patch: Patch, preview?: Merge) => Promise<SaveResult>;
+  send: (patch: Patch, approved?: Json) => Promise<SaveResult>;
   changed: () => void;
   timeoutMs?: number;
 }
@@ -28,16 +36,19 @@ export class SaveQueue {
 
   /** Read fresh each time, because another tab may have changed it. */
   get items(): QueueItem[] {
-    try { return JSON.parse(this.o.storage.getItem(this.key) ?? '[]') as QueueItem[]; } catch { return []; }
+    try {
+      const stored: unknown = JSON.parse(this.o.storage.getItem(this.key) ?? '[]');
+      return Array.isArray(stored) ? stored.filter(isItem) : [];
+    } catch { return []; }
   }
   private write(items: QueueItem[]) { this.o.storage.setItem(this.key, JSON.stringify(items)); this.o.changed(); }
   private set(id: string, next: Partial<QueueItem> | null) {
     this.write(this.items.flatMap(i => (i.patch.id !== id ? [i] : next ? [{ ...i, ...next }] : [])));
   }
 
-  async add(patch: Patch, preview?: Merge): Promise<SaveResult['status'] | ItemStatus> {
-    this.write([...this.items.filter(i => i.patch.id !== patch.id), { patch, status: 'pending' }]);
-    return this.inTurn(() => this.send(patch.id, preview));
+  async add(patch: Patch, approval?: Approval): Promise<SaveResult['status'] | ItemStatus> {
+    this.write([...this.items.filter(i => i.patch.id !== patch.id), { patch, status: 'pending', ...(approval && { approval }) }]);
+    return this.inTurn(() => this.send(patch.id));
   }
   flush(): Promise<void> {
     return this.inTurn(async () => {
@@ -52,7 +63,7 @@ export class SaveQueue {
     this.running = next.catch(() => {});
     return next;
   }
-  private async send(id: string, preview?: Merge): Promise<SaveResult['status'] | ItemStatus> {
+  private async send(id: string): Promise<SaveResult['status'] | ItemStatus> {
     const item = this.items.find(i => i.patch.id === id);
     if (!item) return 'duplicate';
     if (!this.o.online()) return 'pending';
@@ -61,7 +72,7 @@ export class SaveQueue {
       const timeout = new Promise<never>((_, no) => {
         timer = setTimeout(() => no(Object.assign(new Error('No answer yet'), { code: 'timeout' })), this.o.timeoutMs ?? 10_000);
       });
-      const { status } = await Promise.race([this.o.send(item.patch, preview), timeout]);
+      const { status } = await Promise.race([this.o.send(item.patch, item.approval?.plan), timeout]);
       this.set(id, status === 'review' ? { status: 'review' } : null);
       return status;
     } catch (e) {

@@ -1,9 +1,9 @@
-import type { Sections } from '../../shared/src/types.ts';
+import { SECTIONS, type Sections } from '../../shared/src/types.ts';
 
 /** The text a player gives an agent: what is known, and exactly how to answer. */
 export function handoffText(c: { id: string; name: string; race: string; class: string }, s: Sections, now: string, id: string): string {
-  const facts = Object.fromEntries(Object.entries(s).map(([section, all]) => [section,
-    Object.fromEntries(Object.entries(all).sort(([a], [b]) => a.localeCompare(b)).map(([k, f]) =>
+  const facts = Object.fromEntries(SECTIONS.map(section => [section,
+    Object.fromEntries(Object.entries(s[section] ?? {}).sort(([a], [b]) => a.localeCompare(b)).map(([k, f]) =>
       [k, { value: f.value, observedAt: f.observedAt, ...(f.confidence === 'uncertain' && { confidence: f.confidence }) }]))]));
   const example = { schema: 1, id, characterId: c.id, source: 'screenshot', observedAt: now, preparedBy: 'Codex', note: 'What this is based on',
     changes: [{ section: 'sheet', key: 'level', value: 17 }] };
