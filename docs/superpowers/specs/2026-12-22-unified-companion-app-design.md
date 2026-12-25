@@ -2,7 +2,7 @@
 
 - **Author:** Clyde, for Ian
 - **Date:** 2026-12-22
-- **Status:** Approved by Ian on 2026-12-22. Release 1 is in progress.
+- **Status:** Approved by Ian on 2026-12-22. Release 1 is built. The release order changed on 2026-12-24, and [release 2 has its own spec](2026-12-24-release-2-design.md).
 - **Based on:** [the proposal](../../proposals/2026-12-21-unified-companion-app.md) and [Codex's review](../../proposals/2026-12-21-unified-companion-app-codex-review.md)
 
 ## Summary
@@ -140,7 +140,7 @@ Agents hold no credentials. A command-line version can follow later using the sa
 
 The duo atlas sets the visual style. Screens must work on a phone and with a keyboard. A level-up or quest tick takes one tap.
 
-Item lookup keeps using the Forever knowledge base through one small adapter, with a last-good copy cached in the browser. If it is down, saved gear names and links still work. We do not republish its data or the recipe export until the terms are confirmed. Recipes therefore move over in a later release, and the correction to Gray Woolen Robe moves with them.
+Item lookup keeps using the Forever knowledge base through one small adapter, with a last-good copy cached in the browser. If it is down, saved gear names and links still work. We do not republish its data or the recipe export until the terms are confirmed. The full recipe catalog therefore moves over in release 3, and the correction to Gray Woolen Robe moves with it. Release 2 has a short cooking list in our own words.
 
 ## Importing what exists
 
@@ -179,8 +179,8 @@ skills/       the character skill, updated for patches and plan files
 ## Releases
 
 1. **Slice, on Ian's PC only.** Test copies of Steezi and Kaleb Mart, one quest and one level, shown in both the character and atlas views.
-2. **Launch.** Set up DoodCloud, import Steezi and Kaleb Mart, and play one real session with it.
-3. **Everything else.** Wil, Ciri and Pinki, then item lookup and recipes, then retire the old pages.
+2. **Launch with four characters.** Set up DoodCloud, import Steezi, Kaleb Mart, Wil Jones and Ciri, and add gear targets, the cooking guide and the macro reference. Play one real session with it. See the [release 2 spec](2026-12-24-release-2-design.md).
+3. **Everything else.** Item lookup, the full recipe catalog, Pinki, and Kaleb's Dwarf Hunter with Ian's Dwarf Shaman. Then retire the old pages.
 4. **Phase two: addon and sync,** with its own design. It sends the same patches as everything else, so the app does not need a second update path. Blizzard's policy on reading saved addon files must be confirmed first.
 
 Each release gets its own plan. The first plan covers only release 1.
@@ -199,7 +199,7 @@ Each release gets its own plan. The first plan covers only release 1.
 ### Before release 2
 
 - Ian approves adding Firebase to `doodcloud` and creating the database. Its location is permanent; the suggestion is `us-west1` (Oregon).
-- The server checks the contents and time of every changed fact, and refuses a write that skips the app's checks. Emulator tests cover each refusal. The method still needs a design: rules cannot loop, and Cloud Functions need the paid plan. Options to test are checking a limited number of changed facts per write in the rules, or storing each fact as its own document.
+- The server checks the contents and time of every changed fact, and refuses a write that skips the app's checks. Emulator tests cover each refusal. Rules cannot loop, and Cloud Functions need the paid plan. The two options listed here earlier and a third were measured on 2026-12-24. The [release 2 spec](2026-12-24-release-2-design.md#how-the-server-checks-each-fact) has the results and the choice.
 - Rules pass their tests, and both real accounts are tried.
 - Every deploy command names `doodcloud`. A deploy script refuses any other project.
 - Ian and Kaleb export browser edits from the old pages.
