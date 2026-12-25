@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Macro reference · World of Warcraft Forever</title>
+<link rel="stylesheet" href="shared/guide.css">
+</head>
+<body class="g-page g-panel">
+<main>
+  <nav class="g-links" aria-label="Pages"><a href="steezi.html">Steezi</a><a href="wil-jones.html">Wil</a><a href="kaleb-mart.html">Kaleb</a><a href="ciri-beezi.html">Ciri</a><a href="cooking.html">Cooking</a></nav>
+  <h1>Macros</h1>
+  <p>Copy one that is ready, or learn how to write your own.</p>
+  <div class="g-tools">
+    <label for="find">Search macros, commands and conditions</label>
+    <input id="find" type="search" autocomplete="off" placeholder="Polymorph, focus, or /petattack">
+    <div class="g-row" role="group" aria-label="Show macros for" id="classes"></div>
+    <p class="g-meta" id="count" role="status"></p>
+  </div>
+  <div class="g-links"><a href="#ready">Ready to copy</a><a href="#write">How macros work</a><a href="#commands">Commands</a><a href="#conditions">Conditions</a><a href="#fix">Fix a macro</a><a href="#test">Try these in game</a></div>
+
+  <h2 id="ready">Ready to copy</h2>
+  <p class="g-meta">Confirmed by source means a WoW Forever site publishes this macro or the same pattern with the same spell. Nobody has pressed these for us in game yet.</p>
+  <div id="macros"></div>
+  <p id="none" hidden>No macro matches. Try fewer words, or press Everything.</p>
+
+  <h2 id="write">How macros work</h2>
+  <div class="g-grid" id="basics"></div>
+  <h3>Which number is my druid form?</h3>
+  <p id="form-text"></p>
+  <div class="g-item g-macro" id="form-check"></div>
+
+  <h2 id="commands">Commands</h2>
+  <div id="command-list"></div>
+  <p class="g-meta" id="slots" style="margin-top:14px"></p>
+
+  <h2 id="conditions">Conditions</h2>
+  <p>These go inside square brackets, before the spell.</p>
+  <div id="condition-list"></div>
+  <p class="g-meta" id="not-here" style="margin-top:14px"></p>
+
+  <h2 id="fix">Fix a macro that does not work</h2>
+  <div class="g-grid" id="fixes"></div>
+
+  <h2 id="test">Try these in game</h2>
+  <p>Press each one and tell Clyde or Codex what happened. We will mark it as tested.</p>
+  <ul class="g-steps" id="tests"></ul>
+  <p class="g-src" id="sources" style="margin-top:22px"></p>
+</main>
+<noscript><p>Turn on JavaScript to see the macros.</p></noscript>
+<script src="shared/macros.js"></script>
+<script src="shared/guide.js"></script>
+<script>
+"use strict";
+const {el,link,tag,macroData:data,macroCard,copyExact,plain,statusText} = wowGuide;
+const byId = id => document.getElementById(id);
+const ref = data.reference;
+const classes = [["","Everything"],["druid","Druid"],["mage","Mage"],["hunter","Hunter"],["all","Everyone"]];
+const asked = new URLSearchParams(location.search).get("class");
+let chosen = classes.some(([id]) => id === asked) ? asked : "";
+const cards = data.macros.map(macro => [macro,macroCard(macro),plain([macro.name,macro.class,macro.what,macro.how,macro.code].join(" "))]);
+byId("macros").append(...cards.map(([,card]) => card));
+const terms = (groups,target) => {
+  const rows = [];
+  for (const [title,entries] of groups) {
+    const list = el("dl");
+    const block = el("section","",el("h3","",title),list);
+    for (const entry of entries) {
+      const name = el("dt","",entry.syntax), text = el("dd","",entry.text,entry.status === "unverified" && tag("unverified",statusText.unverified));
+      list.append(name,text);
+      rows.push([[name,text],plain(entry.syntax + " " + entry.text),block]);
+    }
+    byId(target).append(block);
+  }
+  return rows;
+};
+const lines = [...terms(ref.commands,"command-list"),...terms(ref.conditions,"condition-list")];
+function search() {
+  const words = plain(byId("find").value).split(/\s+/).filter(Boolean);
+  const match = text => words.every(word => text.includes(word));
+  let shown = 0;
+  for (const [macro,card,text] of cards) { card.hidden = !((!chosen || macro.class === chosen || macro.class === "all") && match(text)); shown += !card.hidden; }
+  const open = new Set();
+  let found = 0;
+  for (const [parts,text,block] of lines) { const hit = match(text); parts.forEach(part => { part.hidden = !hit; }); if (hit) { open.add(block); found++; } }
+  for (const [,,block] of lines) block.hidden = !open.has(block);
+  byId("none").hidden = shown > 0;
+  byId("count").textContent = shown + " macros" + (words.length ? ", " + found + " commands and conditions" : "");
+  for (const button of byId("classes").children) button.setAttribute("aria-pressed",String(button.dataset.id === chosen));
+}
+byId("classes").append(...classes.map(([id,label]) => {
+  const button = el("button","g-btn",label);
+  button.type = "button";
+  button.dataset.id = id;
+  button.addEventListener("click",() => { chosen = id; search(); });
+  return button;
+}));
+byId("find").addEventListener("input",search);
+byId("basics").append(...ref.basics.map(([title,text]) => el("section","g-item",el("h3","",title),el("p","",text))));
+byId("form-text").append(ref.form.text,tag(ref.form.status,statusText[ref.form.status]));
+const formCopy = el("button","g-btn","Copy form check");
+formCopy.type = "button";
+formCopy.addEventListener("click",() => copyExact(ref.form.code,formCopy));
+byId("form-check").append(el("pre","",el("code","",ref.form.code)),formCopy);
+byId("slots").textContent = ref.slots;
+byId("not-here").textContent = ref.notHere;
+byId("fixes").append(...ref.fixes.map(([title,text]) => el("section","g-item",el("h3","",title),el("p","",text))));
+byId("tests").append(...ref.testList.map(id => { const macro = data.macros.find(row => row.id === id); return el("li","",el("strong","",macro.name + ". "),macro.what); }));
+byId("sources").append("Checked on December 24, 2026. Sources: ",...Object.values(data.sources).flatMap(([label,url],index) => [index ? ", " : "",link(label,url)]),".");
+search();
+</script>
+</body>
+</html>
