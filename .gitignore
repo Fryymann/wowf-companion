@@ -8,3 +8,6 @@ playwright-report/
 # Raw exports and backups never belong in git
 /private/
 *.backup.json
+# Agent worktrees and local agent settings
+/.claude/worktrees/
+/.claude/settings.local.json

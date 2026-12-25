@@ -13,4 +13,4 @@ npm run local
 
 Open http://127.0.0.1:5180, go to Settings and sign in as a test player. Everything resets when you stop it.
 
-Contributors, human or agent, start with [AGENTS.md](AGENTS.md).
+Contributors, human or agent, start with [CONTRIBUTING.md](CONTRIBUTING.md), then [AGENTS.md](AGENTS.md).

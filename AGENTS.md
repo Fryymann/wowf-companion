@@ -1,6 +1,6 @@
 # Working on the WoW Forever companion
 
-Shared rules for Codex and Clyde. The design is in `docs/superpowers/specs/`.
+Shared rules for every agent and person working here. Read [CONTRIBUTING.md](CONTRIBUTING.md) first: it covers which account to use, setup, branches and worktrees. The design is in `docs/superpowers/specs/`.
 
 ## Rules
 
