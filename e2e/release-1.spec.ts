@@ -49,13 +49,14 @@ test('a level-up takes one tap and changes what the other player’s atlas says'
   await expect(kaleb.getByTestId('zone-redridge-mountains')).toContainText('Fits now');
 });
 
-test('an agent patch built from Copy for Codex can be reviewed, applied and undone', async ({ page }) => {
+test('an agent patch built from Copy for chat can be reviewed, applied and undone', async ({ page }) => {
   await signIn(page, 'Ian'); await go(page, 'updates/steezi');
-  await page.getByRole('button', { name: 'Copy for Codex' }).click();
-  const text = await page.getByRole('textbox', { name: 'Text for Codex' }).inputValue();
+  await page.getByRole('button', { name: 'Copy for chat' }).click();
+  const text = await page.getByRole('textbox', { name: 'Text for chat' }).inputValue();
   expect(text).toContain('"gear.Main hand"');
   await page.getByRole('button', { name: 'Close' }).click();
   const reply = JSON.parse(text.slice(text.lastIndexOf('Example:') + 8)) as Patch;
+  reply.preparedBy = 'Codex';
   await paste(page, `Nice, 17!\n\`\`\`json\n${JSON.stringify(reply)}\n\`\`\``);
   const row = page.locator('[data-fact="sheet/level"]');
   await expect(row).toContainText('15'); await expect(row).toContainText('17'); await expect(row).toContainText('Will change');
@@ -228,7 +229,7 @@ test('works by keyboard, keeps focus, and fits the screen', async ({ page }, inf
   const problems: string[] = [];
   page.on('pageerror', e => problems.push(e.message));
   await signIn(page, 'Ian');
-  for (const hash of ['character/steezi', 'atlas/steezi-kaleb', 'updates/steezi', 'settings/']) {
+  for (const hash of ['character/steezi', 'atlas/steezi-kaleb', 'cooking/steezi', 'macros/steezi', 'updates/steezi', 'settings/']) {
     await go(page, hash); await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), hash).toBeLessThanOrEqual(0);
     await page.screenshot({ path: `test-results/shots/${info.project.name}-${hash.split('/')[0]}.png`, fullPage: true });

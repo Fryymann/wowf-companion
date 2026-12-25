@@ -1,0 +1,58 @@
+import { execFileSync } from 'node:child_process';
+import { expect, test, type Page } from '@playwright/test';
+import macros from '../data/game/macros.json' with { type: 'json' };
+
+const DOCS = 'http://127.0.0.1:8180/emulator/v1/projects/demo-wowf/databases/(default)/documents';
+test.beforeEach(async () => { await fetch(DOCS, { method: 'DELETE' }); execFileSync('node', ['fixtures/seed.ts']); });
+const signIn = async (page: Page) => {
+  await page.goto('/#/settings/'); await page.getByRole('button', { name: 'Sign in as Ian' }).click();
+  await expect(page.getByText('Signed in as Ian')).toBeVisible();
+};
+
+test('the next cooking step follows the saved skill', async ({ page }) => {
+  await signIn(page); await page.goto('/#/cooking/steezi');
+  const next = page.getByTestId('cooking-next');
+  await page.getByRole('button', { name: 'Update', exact: true }).click();
+  await page.getByLabel('Skill now').fill('200');
+  await page.getByLabel('Highest you can reach').selectOption('150');
+  await page.getByRole('button', { name: 'Save' }).click();
+  await expect(page.getByText('Enter a whole number from 1 to 150.')).toBeVisible();
+  await page.getByLabel('Skill now').fill('104');
+  await page.getByRole('button', { name: 'Save' }).click();
+  await expect(page.getByTestId('cooking')).toContainText('104 / 150');
+  await expect(next).toContainText('At 104, cook Redridge Goulash or Seasoned Wolf Kabob');
+  await page.reload();
+  await expect(next).toContainText('At 104');
+});
+
+test('recipes and macros can be searched, and typing keeps its place', async ({ page }) => {
+  await page.goto('/#/cooking/steezi');
+  await page.getByLabel(/Find a recipe/).pressSequentially('boar ribs');
+  await expect(page.getByLabel(/Find a recipe/)).toBeFocused();
+  await expect(page.getByTestId('recipes').getByRole('listitem')).toHaveCount(2);
+  await page.goto('/#/macros/steezi');
+  await expect(page.getByRole('button', { name: 'Druid', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('[data-macro^="mage-"]')).toHaveCount(0);
+  await page.getByLabel(/Search macros/).fill('/petattack');
+  await expect(page.getByTestId('commands').getByRole('term')).toHaveCount(1);
+  await page.getByRole('button', { name: 'Everything' }).click();
+  await expect(page.locator('[data-macro="hunter-mark-attack"]')).toBeVisible();
+});
+
+test('every macro copies exactly the text it shows', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/#/macros/steezi'); await page.getByRole('button', { name: 'Everything' }).click();
+  await expect(page.locator('[data-macro]')).toHaveCount(macros.macros.length);
+  const wrong = await page.evaluate(async list => {
+    const bad: string[] = [];
+    for (const { id, code } of list) {
+      const card = document.querySelector(`[data-macro="${id}"]`)!;
+      card.querySelector('button')!.click();
+      await new Promise(done => setTimeout(done, 20));
+      const copied = (await navigator.clipboard.readText()).replaceAll('\r\n', '\n');
+      if (copied !== code || card.querySelector('code')!.textContent !== code) bad.push(id);
+    }
+    return bad;
+  }, macros.macros);
+  expect(wrong).toEqual([]);
+});

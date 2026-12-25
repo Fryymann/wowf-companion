@@ -1,0 +1,253 @@
+{
+  "character": "steezi",
+  "macroClass": "druid",
+  "checkedAt": "2026-12-24",
+  "gear": [
+    {
+      "slot": "Main hand",
+      "itemId": 2042,
+      "name": "Staff of Westfall",
+      "level": null,
+      "why": "+48 healing, +16 spell damage, +5 Intellect and +6 Spirit. Guaranteed once the quest is done.",
+      "source": "The Defias Brotherhood, already in your log. Kill VanCleef in the Deadmines and turn in his head to Gryan Stoutmantle.",
+      "stopgap": "Keep Sturdy Quarterstaff.",
+      "links": [
+        "https://www.wowhead.com/forever/item=2042"
+      ],
+      "second": {
+        "itemId": 7230,
+        "name": "Smite’s Mighty Hammer",
+        "level": 18,
+        "why": "+11 Strength and +4 Agility for Bear and Cat. If it drops, take Tunic of Westfall from the quest instead of the staff.",
+        "source": "Mr. Smite in the Deadmines. You need two-handed maces trained.",
+        "links": [
+          "https://www.wowhead.com/forever/item=7230"
+        ]
+      }
+    },
+    {
+      "slot": "Chest",
+      "itemId": 10399,
+      "name": "Blackened Defias Armor",
+      "level": 19,
+      "why": "+11 Stamina, +4 Strength and +3 Agility with 92 armor. Good for Bear Form.",
+      "source": "Edwin VanCleef in the Deadmines.",
+      "stopgap": "Keep Gnoll War Harness.",
+      "links": [
+        "https://www.wowhead.com/forever/item=10399"
+      ],
+      "second": {
+        "itemId": 2041,
+        "name": "Tunic of Westfall",
+        "level": null,
+        "why": "+11 Agility and +5 Stamina. Better for Cat Form.",
+        "source": "The Defias Brotherhood. It is the other reward for the same quest as the staff.",
+        "links": [
+          "https://www.wowhead.com/forever/item=2041"
+        ]
+      }
+    },
+    {
+      "slot": "Back",
+      "itemId": 5193,
+      "name": "Cape of the Brotherhood",
+      "level": 20,
+      "why": "+6 Agility and +3 Stamina.",
+      "source": "Edwin VanCleef in the Deadmines.",
+      "stopgap": "Heavy Runed Cloak, level 20, from Morg Gnarltree in Duskwood. About 58 silver for +3 Stamina and +3 Spirit.",
+      "links": [
+        "https://www.wowhead.com/forever/item=5193"
+      ]
+    },
+    {
+      "slot": "Legs",
+      "itemId": 5199,
+      "name": "Smelting Pants",
+      "level": 16,
+      "why": "69 armor, +5 Stamina and +4 Spirit.",
+      "source": "Gilnid in the Deadmines.",
+      "stopgap": "Keep Harvester’s Pants.",
+      "links": [
+        "https://www.wowhead.com/forever/item=5199"
+      ],
+      "second": {
+        "itemId": 4831,
+        "name": "Stalking Pants",
+        "level": 21,
+        "why": "76 armor, +6 Agility and +6 Stamina.",
+        "source": "Wenna Silkbeard in the Wetlands. About 79 silver. Stock may be limited.",
+        "links": [
+          "https://www.wowhead.com/forever/item=4831"
+        ]
+      }
+    },
+    {
+      "slot": "Wrists",
+      "itemId": 4795,
+      "name": "Bear Bracers",
+      "level": 20,
+      "why": "+5 Stamina. You can buy them today.",
+      "source": "Bernard Brubaker in Redridge or Antonio Perelli, who walks the road in Elwynn. Stock may be limited.",
+      "stopgap": "Keep Bandit Bracers if their suffix has Stamina or Agility.",
+      "links": [
+        "https://www.wowhead.com/forever/item=4795"
+      ],
+      "second": {
+        "itemId": 4794,
+        "name": "Wolf Bracers",
+        "level": 20,
+        "why": "+4 Agility and +2 Stamina. Better for Cat Form.",
+        "source": "Same vendors as Bear Bracers.",
+        "links": [
+          "https://www.wowhead.com/forever/item=4794"
+        ]
+      }
+    },
+    {
+      "slot": "Ring 1",
+      "itemId": 1319,
+      "name": "Ring of Iron Will",
+      "level": null,
+      "why": "+4 Stamina and +2 Spirit in an empty slot.",
+      "source": "Howling in the Hills, a Redridge quest you can take from level 15. It is a level 25 quest, so bring Kaleb.",
+      "stopgap": "Any ring with Stamina.",
+      "links": [
+        "https://www.wowhead.com/forever/item=1319"
+      ]
+    },
+    {
+      "slot": "Shoulders",
+      "itemId": 4251,
+      "name": "Hillman’s Shoulders",
+      "level": 21,
+      "why": "65 armor, +5 Stamina and +3 Spirit in an empty slot.",
+      "source": "Leatherworking 105 from a trainer. Check the Auction House or ask a leatherworker.",
+      "stopgap": "Double-Stitched Woolen Shoulders, level 17. Wil can make them at Tailoring 85. +4 Stamina and +4 spell power.",
+      "links": [
+        "https://www.wowhead.com/forever/item=4251"
+      ],
+      "second": {
+        "itemId": 7352,
+        "name": "Earthen Leather Shoulders",
+        "level": 22,
+        "why": "67 armor and +7 Stamina.",
+        "source": "Leatherworking 110. Check the Auction House.",
+        "links": [
+          "https://www.wowhead.com/forever/item=7352"
+        ]
+      }
+    },
+    {
+      "slot": "Hands",
+      "itemId": 7285,
+      "name": "Nimble Leather Gloves",
+      "level": 19,
+      "why": "+4 Agility and +4 Stamina.",
+      "source": "Leatherworking 95 from a trainer. Check the Auction House, or have Ciri make them later.",
+      "stopgap": "Keep Hunting Gloves.",
+      "links": [
+        "https://www.wowhead.com/forever/item=7285"
+      ],
+      "second": {
+        "itemId": 4253,
+        "name": "Toughened Leather Gloves",
+        "level": 22,
+        "why": "+6 Agility, +6 Strength and +3 Stamina.",
+        "source": "Leatherworking 110 from a trainer. Check the Auction House.",
+        "links": [
+          "https://www.wowhead.com/forever/item=4253"
+        ]
+      }
+    },
+    {
+      "slot": "Waist",
+      "itemId": 4249,
+      "name": "Dark Leather Belt",
+      "level": 20,
+      "why": "+4 Agility and +4 Stamina.",
+      "source": "Leatherworking 100 from a trainer. Check the Auction House.",
+      "stopgap": "Keep your current belt until you check its tooltip.",
+      "links": [
+        "https://www.wowhead.com/forever/item=4249"
+      ],
+      "second": {
+        "itemId": 6468,
+        "name": "Deviate Scale Belt",
+        "level": 18,
+        "why": "+6 Stamina, +5 Agility and +3 Strength.",
+        "source": "Leatherworking 90 from a Wailing Caverns quest pattern. Check the Auction House.",
+        "links": [
+          "https://www.wowhead.com/forever/item=6468"
+        ]
+      }
+    },
+    {
+      "slot": "Feet",
+      "itemId": 2949,
+      "name": "Mariner Boots",
+      "level": null,
+      "why": "59 armor, +6 Stamina and +1 Agility.",
+      "source": "Return the Statuette, a level 25 Wetlands quest you can take from level 20.",
+      "stopgap": "Keep Fine Leather Boots. They are good.",
+      "links": [
+        "https://www.wowhead.com/forever/item=2949"
+      ]
+    },
+    {
+      "slot": "Relic",
+      "itemId": 263411,
+      "name": "Idol of Shifting Tides",
+      "level": null,
+      "why": "Shapeshifting costs 40 less mana. Your current relic may already be this one, so check its tooltip.",
+      "source": "The last Aquatic Form quest.",
+      "stopgap": "Keep your current relic.",
+      "links": [
+        "https://www.wowhead.com/forever/item=263411"
+      ]
+    },
+    {
+      "slot": "Ring 2",
+      "itemId": 1156,
+      "name": "Lavishly Jeweled Ring",
+      "level": 17,
+      "why": "+6 Intellect and +2 Agility for healing.",
+      "source": "Gilnid in the Deadmines. Let Kaleb take the first one.",
+      "links": [
+        "https://www.wowhead.com/forever/item=1156"
+      ]
+    }
+  ],
+  "keep": [],
+  "gearNotes": [
+    "One Deadmines run covers the staff, chest, cloak and legs, and finishes two quests in your log.",
+    "No helm, necklace or trinket worth chasing turned up for levels 20 to 25. The good leather helms bind to the leatherworker who makes them."
+  ],
+  "cooking": {
+    "writtenFor": [95, 150],
+    "next": [
+      "Learn Westfall Stew. You own the recipe and it needs only 75.",
+      "Learn Dry Pork Ribs from any trainer and cook it to 100 with boar ribs. It gives +3 Strength.",
+      "At 100, finish the Redridge Goulash quest. You have 4 of 5 Crisp Spider Meat and need 5 Tough Condor Meat."
+    ],
+    "foods": [1017, 3666, 2687, 733]
+  },
+  "rotation": [
+    "Keep Mark of the Wild on both of you. When you’re tanking, start in Bear Form and establish threat before Kaleb opens up.",
+    "Use Rejuvenation for incoming damage, Healing Touch when you have time to cast, and Regrowth if health is dropping quickly.",
+    "Ask Kaleb to Polymorph an extra enemy. Use Bear Form and Growl if you need to pull a mob off him, then shift out once you can safely heal."
+  ],
+  "milestones": [
+    {
+      "level": "20",
+      "goal": "Cat Form quest, Claw, Rip, Shred, Prowl, Rebirth and Healing Touch Rank 4"
+    },
+    {
+      "level": "22",
+      "goal": "Rejuvenation Rank 4 and Soothe Animal"
+    },
+    {
+      "level": "24",
+      "goal": "Ferocious Bite and Remove Curse"
+    }
+  ]
+}
