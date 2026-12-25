@@ -20,6 +20,34 @@ Ian decided:
 - Only Ian and Kaleb can edit. Each edits only his own characters, and Ian is admin.
 - Each player syncs from his own home, without the other being online. Ian uses Windows and Kaleb uses NixOS.
 
+## Direction: one format, many paths
+
+Ian set this aim on 2026-12-25. It guides what comes after release 2. Nothing already built needs a rewrite.
+
+**The companion shows what is possible, and helps track what the player chose. It does not force a path.**
+
+**Every character has the same structure.** Class, race, professions, level and zones change the content, not the format.
+
+| Section | The same for everyone | What varies |
+| --- | --- | --- |
+| Gear | Every slot, what is worn, options to get next | Armor and weapon types, useful stats, class slots such as Wand or Relic |
+| Abilities and talents | What is known, what comes next, talent options | The class |
+| Professions | Skill, what can be made, what to do next | The professions chosen |
+| Zones and quests | Where to go at this level, what is done | Race, faction, level and class quests |
+| Macros | Ready to copy, and how to write one | The class |
+
+A class can add something small of its own, such as a hunter's pet or a druid's forms, inside this structure. It does not get its own kind of page.
+
+**Options come before advice.**
+
+- Show more than one good option where there is one, and say what each is good for.
+- A recommendation is labeled as one and gives its reason. For example, Skinning goes well with Leatherworking, but any two professions are allowed.
+- An unusual choice is never shown as an error.
+
+**Four things stay separate:** what is possible, what we suggest, what the player chose, and what is done. A suggestion never becomes a choice by itself, and a choice never counts as done. Next steps follow the player's choice first, and use our suggestion only where nothing is chosen.
+
+**Where this stands:** saved progress already works the same way for every class. What is missing is a way to save most choices, because only recipes can be marked as wanted. The plan files hold one suggested path per character, with a second gear pick for some slots. After release 2, choices come first, then more options per class, race and profession.
+
 ## Changes from the proposal
 
 1. **Anyone with the address can view the app.** Signing in is only for editing. Build plans therefore stay in git, as proposed.
