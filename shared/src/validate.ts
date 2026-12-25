@@ -77,14 +77,18 @@ function check(input: unknown, now: number, fromApp: boolean): Checked {
   const need = (ok: boolean, message: string) => { if (!ok) errors.push(message); };
   if (!isObj(input)) return { patch: null, errors: ['The patch is not an object.'] };
 
-  need(only(input, ['schema', 'id', 'characterId', 'source', 'observedAt', 'preparedBy', 'note', 'changes', ...(fromApp ? ['undoes'] : [])]), 'The patch has fields the app does not know.');
+  need(only(input, ['schema', 'id', 'characterId', 'source', 'observedAt', 'preparedBy', 'note', 'changes', ...(fromApp ? ['undoes', 'part', 'parts'] : [])]), 'The patch has fields the app does not know.');
   need(input.schema === 1, 'schema must be 1.');
-  need(updateId(input.id), 'id must be 8 to 64 letters, digits, - or _.');
+  // Shorter for updates from outside, because a large one is saved in parts and each adds its number to the ID.
+  const longest = fromApp ? 64 : 60;
+  need(updateId(input.id) && (input.id as string).length <= longest, `id must be 8 to ${longest} letters, digits, - or _.`);
   need(typeof input.characterId === 'string' && /^[a-z0-9-]{1,60}$/.test(input.characterId), 'characterId is missing or malformed.');
   need(SOURCES.includes(input.source as never), `source must be one of ${SOURCES.join(', ')}.`);
   need(optional(input.preparedBy, text(60)), 'preparedBy is too long.');
   need(optional(input.note, text(1000)), 'note is too long.');
   need(input.undoes === undefined || updateId(input.undoes), 'undoes must be an update id.');
+  need((input.part === undefined && input.parts === undefined)
+    || (int(2, MAX_CHANGES)(input.parts as Json) && int(1, input.parts as number)(input.part as Json)), 'The part number does not fit.');
   const when = timeError(input.observedAt, now);
   if (when) errors.push(`observedAt ${when}.`);
 
@@ -120,12 +124,12 @@ function check(input: unknown, now: number, fromApp: boolean): Checked {
     }
   }
   if (errors.length) return { patch: null, errors };
-  const { schema, id, characterId, source, observedAt, preparedBy, note, undoes } = input as unknown as Patch;
+  const { schema, id, characterId, source, observedAt, preparedBy, note, undoes, part, parts } = input as unknown as Patch;
   return {
     errors,
     patch: {
       schema, id, characterId, source, observedAt,
-      ...(preparedBy !== undefined && { preparedBy }), ...(note !== undefined && { note }), ...(undoes !== undefined && { undoes }),
+      ...(preparedBy !== undefined && { preparedBy }), ...(note !== undefined && { note }), ...(undoes !== undefined && { undoes }), ...(part !== undefined && { part, parts }),
       changes: changes as unknown as Change[],
     },
   };

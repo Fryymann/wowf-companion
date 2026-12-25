@@ -2,6 +2,13 @@ rules_version = '2';
 
 // Anyone can view. Only members can save, and only to characters they own, unless they are admin.
 // Members, characters and pairs are set up by an admin outside the app.
+//
+// One save writes three kinds of document together, and each checks the others:
+//   state/{section}                 all facts, and the list of the ones this save changed
+//   updates/{id}                    who, when, source and note
+//   updates/{id}/changes/{slip}     one changed fact, before and after
+// Rules cannot loop, so each fact gets its own slip and its own check. Firebase allows 10 document
+// lookups for one write, which leaves room for 7 slips.
 service cloud.firestore {
   match /databases/{database}/documents {
     function memberPath(uid) { return /databases/$(database)/documents/members/$(uid); }
@@ -25,55 +32,56 @@ service cloud.firestore {
       allow write: if false;
     }
 
+    // Lets a backup read every slip in one query. History is public already.
+    match /{path=**}/changes/{slip} {
+      allow read: if true;
+    }
+
     match /characters/{characterId} {
       allow read: if true;
       allow write: if false;
 
       function updatePath(id) { return /databases/$(database)/documents/characters/$(characterId)/updates/$(id); }
+      function slipPath(id, slip) { return /databases/$(database)/documents/characters/$(characterId)/updates/$(id)/changes/$(slip); }
       function statePath(s) { return /databases/$(database)/documents/characters/$(characterId)/state/$(s); }
-
-      // State and its history record must be saved together, and the record must be new.
-      function matchesNewUpdate(section) {
-        let id = request.resource.data.lastUpdateId;
-        return id is string
-          && !exists(updatePath(id))
-          && existsAfter(updatePath(id))
-          && section in getAfter(updatePath(id)).data.sections;
-      }
-
-      // The record must hold exactly the facts that changed, with their true values before and after.
-      // Rules cannot loop, so they do not check what each fact contains. The app checks that on every save.
-      function recorded(section, was, now) {
-        let update = getAfter(updatePath(request.resource.data.lastUpdateId)).data;
-        let before = update.before[section];
-        let after = update.after[section];
-        let touched = now.diff(was).affectedKeys();
-        return touched.size() > 0 && touched.size() <= 1000
-          && before.keys().toSet() == touched.intersection(was.keys().toSet())
-          && after.keys().toSet() == touched.intersection(now.keys().toSet())
-          && was.diff(before).unchangedKeys() == before.keys().toSet()
-          && now.diff(after).unchangedKeys() == after.keys().toSet();
-      }
+      function slipName(section, key) { return section + '|' + key.replace('/', '_'); }
 
       match /state/{section} {
         allow read: if true;
-        allow create: if validState() && request.resource.data.revision == 1
-          && recorded(section, {}, request.resource.data.facts);
-        allow update: if validState() && request.resource.data.revision == resource.data.revision + 1
-          && recorded(section, resource.data.facts, request.resource.data.facts);
+        allow create: if validState(request.resource.data, {}, {}, 0);
+        allow update: if validState(request.resource.data, resource.data.facts, resource.data.get('removed', {}), resource.data.revision);
         allow delete: if false;
 
-        function validState() {
-          let d = request.resource.data;
+        function validState(d, facts, removed, revision) {
           return canEdit(characterId)
             && section in ['sheet', 'quests', 'goals']
-            && d.keys().hasOnly(['revision', 'lastUpdateId', 'facts', 'removed'])
-            && d.keys().hasAll(['revision', 'lastUpdateId', 'facts'])
-            && d.revision is int
-            && d.facts is map
+            && d.keys().hasOnly(['revision', 'lastUpdateId', 'facts', 'removed', 'changed'])
+            && d.keys().hasAll(['revision', 'lastUpdateId', 'facts', 'changed'])
+            && d.revision == revision + 1
             && d.facts.size() <= 5000
-            && (!('removed' in d) || (d.removed is map && d.removed.size() <= 5000 && !d.removed.keys().hasAny(d.facts.keys())))
-            && matchesNewUpdate(section);
+            && !exists(updatePath(d.lastUpdateId))
+            && d.changed is list && d.changed.toSet() == d.facts.diff(facts).affectedKeys()
+            && validRemoved(d.get('removed', {}), removed, d)
+            && hasSlips(d, d.changed);
+        }
+        // Remembers which update made a fact unknown. The slips check the entries for this save.
+        function validRemoved(now, was, d) {
+          return now.size() <= 5000
+            && !now.keys().hasAny(d.facts.keys())
+            && now.diff(was).affectedKeys().hasOnly(d.changed);
+        }
+        function slip(d, key) {
+          return getAfter(slipPath(d.lastUpdateId, slipName(section, key))).data.after == d.facts.get(key, null);
+        }
+        function hasSlips(d, keys) {
+          return keys.size() > 0 && keys.size() <= 7
+            && slip(d, keys[0])
+            && (keys.size() < 2 || slip(d, keys[1]))
+            && (keys.size() < 3 || slip(d, keys[2]))
+            && (keys.size() < 4 || slip(d, keys[3]))
+            && (keys.size() < 5 || slip(d, keys[4]))
+            && (keys.size() < 6 || slip(d, keys[5]))
+            && (keys.size() < 7 || slip(d, keys[6]));
         }
       }
 
@@ -83,28 +91,126 @@ service cloud.firestore {
         allow update, delete: if false;
 
         function savedWith(d, section) {
-          return !(section in d.sections) || getAfter(statePath(section)).data.lastUpdateId == updateId;
+          return !(section in d.changed)
+            || (getAfter(statePath(section)).data.lastUpdateId == updateId && getAfter(statePath(section)).data.changed == d.changed[section]);
         }
         function optionalText(d, field, max) {
           return !(field in d) || (d[field] is string && d[field].size() <= max);
         }
+        function validPart(d) {
+          return (!('part' in d) && !('parts' in d))
+            || (d.part is int && d.parts is int && d.part >= 1 && d.part <= d.parts && d.parts >= 2 && d.parts <= 1000);
+        }
         function validUpdate(d) {
           return updateId.matches('^[A-Za-z0-9_-]{8,64}$')
-            && d.keys().hasOnly(['writerUid', 'writerName', 'source', 'observedAt', 'recordedAt', 'sections', 'before', 'after', 'preparedBy', 'note', 'undoes'])
-            && d.keys().hasAll(['writerUid', 'writerName', 'source', 'observedAt', 'recordedAt', 'sections', 'before', 'after'])
+            && d.keys().hasOnly(['writerUid', 'writerName', 'source', 'observedAt', 'recordedAt', 'changed', 'preparedBy', 'note', 'undoes', 'part', 'parts'])
+            && d.keys().hasAll(['writerUid', 'writerName', 'source', 'observedAt', 'recordedAt', 'changed'])
             && d.writerUid == request.auth.uid
             && d.writerName is string && d.writerName.size() <= 60
             && d.source in ['player', 'screenshot', 'import', 'addon']
             && d.recordedAt == request.time
-            && (d.observedAt == null || (d.observedAt is timestamp && d.observedAt <= request.time + duration.value(5, 'm')))
-            && d.sections is list && d.sections.size() > 0
-            && d.sections.hasOnly(['sheet', 'quests', 'goals'])
+            && (d.observedAt == null || pastTime(d.observedAt))
+            && d.changed is map && d.changed.size() > 0 && d.changed.keys().hasOnly(['sheet', 'quests', 'goals'])
             && savedWith(d, 'sheet') && savedWith(d, 'quests') && savedWith(d, 'goals')
-            && d.before is map && d.before.keys().toSet() == d.sections.toSet()
-            && d.after is map && d.after.keys().toSet() == d.sections.toSet()
-            && optionalText(d, 'preparedBy', 60) && optionalText(d, 'note', 1000) && optionalText(d, 'undoes', 64);
+            && optionalText(d, 'preparedBy', 60) && optionalText(d, 'note', 1000) && optionalText(d, 'undoes', 64)
+            && validPart(d);
+        }
+
+        match /changes/{slip} {
+          allow read: if true;
+          allow create: if canEdit(characterId) && !exists(updatePath(updateId)) && validSlip(request.resource.data);
+          allow update, delete: if false;
+
+          function validSlip(d) {
+            let state = getAfter(statePath(d.section)).data;
+            let update = getAfter(updatePath(updateId)).data;
+            let was = exists(statePath(d.section)) ? get(statePath(d.section)).data : {'facts': {}};
+            let old = was.facts.get(d.key, null);
+            return d.keys().hasOnly(['section', 'key', 'before', 'after']) && d.keys().hasAll(['section', 'key', 'before', 'after'])
+              && slip == slipName(d.section, d.key)
+              && state.lastUpdateId == updateId && d.key in state.changed
+              && d.before == old && d.after == state.facts.get(d.key, null)
+              && ('undoes' in update
+                ? undoes(d, old, was, state, get(slipPath(update.undoes, slip)).data)
+                : d.after != null && validFact(d.section, d.key, d.after, old, updateId, update));
+          }
+          // Undo puts back exactly what the earlier update replaced, and only while nothing has touched the fact since.
+          function undoes(d, old, was, state, undone) {
+            return old == undone.after
+              && (old != null || was.get('removed', {}).get(d.key, '') == getAfter(updatePath(updateId)).data.undoes)
+              && (undone.before == null
+                ? d.after == null && state.get('removed', {}).get(d.key, '') == updateId
+                : d.after != null && d.after.updateId == updateId && d.after.diff(undone.before).affectedKeys().hasOnly(['updateId']));
+          }
         }
       }
+    }
+
+    // ---------- One fact ----------
+    // These match shared/src/validate.ts, which gives the player a clearer message first.
+
+    function pastTime(t) { return t is timestamp && t <= request.time + duration.value(5, 'm'); }
+    function text(v, max) { return v is string && v.size() <= max; }
+    function whole(v, low, high) { return v is int && v >= low && v <= high; }
+
+    function validFact(section, key, f, old, updateId, update) {
+      return f.keys().hasOnly(['value', 'observedAt', 'settledAt', 'source', 'confidence', 'updateId'])
+        && f.keys().hasAll(['value', 'observedAt', 'source', 'confidence', 'updateId'])
+        && f.updateId == updateId && f.source == update.source && f.confidence in ['confirmed', 'uncertain']
+        && (f.observedAt == null || pastTime(f.observedAt))
+        && (!('settledAt' in f) || pastTime(f.settledAt))
+        && (section == 'sheet' ? sheetValue(key, f.value) : section == 'quests' ? questValue(key, f.value, f.source) : goalValue(key, f.value))
+        && (old == null || wins(section, f, old, lastSeen(old)));
+    }
+
+    // Newest wins. An equal or unknown time needs the owner's decision, recorded as settledAt.
+    function lastSeen(f) { return 'settledAt' in f && (f.observedAt == null || f.settledAt > f.observedAt) ? f.settledAt : f.observedAt; }
+    function wins(section, f, old, seen) {
+      return 'settledAt' in f
+        || (f.observedAt != null && seen != null && f.observedAt > seen)
+        || (f.observedAt != null && seen == null && f.value == old.value)
+        || (section != 'goals' && f.source == 'addon' && old.source != 'addon' && (f.observedAt == null || seen == null || f.observedAt == seen));
+    }
+
+    function sheetValue(key, v) {
+      return key == 'level' ? whole(v, 1, 60)
+        : key == 'location' ? text(v, 120)
+        : key.matches("^gear\\.(Head|Neck|Shoulders|Back|Chest|Shirt|Tabard|Wrists|Hands|Waist|Legs|Feet|Ring 1|Ring 2|Trinket 1|Trinket 2|Main hand|Off-hand|Wand|Relic)$") ? gear(v)
+        : key.matches("^skill\\.[A-Za-z][A-Za-z0-9 :,'’()/-]{0,79}$") ? skill(v)
+        : key.matches("^talent\\.[A-Za-z][A-Za-z0-9 :,'’()/-]{0,79}$") ? whole(v, 0, 5)
+        : key.matches("^spell\\.[A-Za-z][A-Za-z0-9 :,'’()/-]{0,79}$") && text(v, 60);
+    }
+    function questValue(key, v, source) {
+      return key.matches('^done\\.([0-9]{1,9}|legacy:[a-z0-9-]{1,80})$') ? v is bool && (v || source == 'player')
+        : key.matches('^log\\.([0-9]{1,9}|legacy:[a-z0-9-]{1,80})$') && logEntry(v);
+    }
+    function goalValue(key, v) {
+      return key.matches('^zone\\.[a-z0-9-]{1,60}$') || key.matches('^route\\.[a-z0-9-]{1,80}$') ? v is bool
+        : key.matches('^recipe\\.[0-9]{1,9}$') ? v == null || v in ['wanted', 'learned']
+        : key.matches('^session\\.[a-z0-9-]{1,60}$') ? v == null || text(v, 1000)
+        : key == 'note' && text(v, 4000);
+    }
+    function gear(v) {
+      return v == null || (v is map && v.keys().hasOnly(['name', 'itemId', 'suffix', 'note'])
+        && text(v.name, 120) && v.name.size() > 0
+        && (!('itemId' in v) || whole(v.itemId, 1, 1000000000))
+        && (!('suffix' in v) || text(v.suffix, 120)) && (!('note' in v) || text(v.note, 500)));
+    }
+    function skill(v) {
+      return v is list && v.size() == 2 && whole(v[0], 0, 1000) && whole(v[1], 0, 1000) && v[0] <= v[1];
+    }
+    function logEntry(v) {
+      return v == null || (v is map && v.keys().hasOnly(['title', 'level', 'objectives'])
+        && text(v.title, 200) && v.title.size() > 0
+        && (!('level' in v) || whole(v.level, 0, 100))
+        && (!('objectives' in v) || objectives(v.objectives)));
+    }
+    function line(o, i) { return o.size() <= i || text(o[i], 300); }
+    function objectives(o) {
+      return o is list && o.size() <= 20
+        && line(o, 0) && line(o, 1) && line(o, 2) && line(o, 3) && line(o, 4) && line(o, 5) && line(o, 6)
+        && line(o, 7) && line(o, 8) && line(o, 9) && line(o, 10) && line(o, 11) && line(o, 12) && line(o, 13)
+        && line(o, 14) && line(o, 15) && line(o, 16) && line(o, 17) && line(o, 18) && line(o, 19);
     }
   }
 }

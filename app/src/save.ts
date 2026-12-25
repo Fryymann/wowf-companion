@@ -1,12 +1,13 @@
 import { doc, getDocFromServer, runTransaction, serverTimestamp, Timestamp, type Firestore } from 'firebase/firestore';
-import { toHistory } from '../../shared/src/history.ts';
+import { changedKeys, eachFact, loadFact, MAX_FACTS_PER_SAVE, slipName, storeFact, type StoredFact } from '../../shared/src/history.ts';
 import { blockers, merge, planOf, sameValue } from '../../shared/src/merge.ts';
 import { checkPatch } from '../../shared/src/validate.ts';
-import { isRestore, SECTIONS, type Facts, type Patch, type Sections } from '../../shared/src/types.ts';
+import { isRestore, SECTIONS, type Fact, type Patch, type Sections } from '../../shared/src/types.ts';
 import type { Approval, SaveResult } from './queue.ts';
 
-interface StateDoc { revision: number; lastUpdateId: string; facts: Facts; removed?: Record<string, string> }
+interface StateDoc { revision: number; lastUpdateId: string; facts: Record<string, StoredFact<Timestamp>>; removed?: Record<string, string> }
 
+const toStore = (f: Fact) => storeFact(f, Timestamp.fromMillis);
 const latest = (patch: Patch) => {
   const times = patch.changes.flatMap(c => (isRestore(c) ? [] : [c.observedAt === undefined ? patch.observedAt : c.observedAt]))
     .filter(t => t !== null).map(t => Date.parse(t));
@@ -14,7 +15,8 @@ const latest = (patch: Patch) => {
 };
 
 /**
- * The only way the app saves. Facts and their history record go in together or not at all.
+ * The only way the app saves. Facts, the history record and one slip per changed fact go in together or not at all.
+ * The access rules check every slip, so one save can change only a few facts. `splitPatch` cuts up larger updates.
  * Pass what a person approved, and the save stops for another look if anything they saw has changed.
  */
 export async function savePatch(db: Firestore, writer: { uid: string; name: string }, input: Patch, approval?: Approval): Promise<SaveResult> {
@@ -43,25 +45,34 @@ function attempt(db: Firestore, writer: { uid: string; name: string }, patch: Pa
     if (update.exists()) return { status: 'duplicate' };
 
     const stored = Object.fromEntries(SECTIONS.map((s, i) => [s, states[i]!.data() as StateDoc | undefined]));
-    const current: Sections = Object.fromEntries(SECTIONS.map(s => [s, stored[s]?.facts ?? {}]));
+    const current: Sections = Object.fromEntries(SECTIONS.map(s => [s, eachFact(stored[s]?.facts ?? {}, loadFact)]));
     current.removed = Object.fromEntries(SECTIONS.map(s => [s, stored[s]?.removed ?? {}]));
     const m = merge(current, patch);
     if (blockers(m).length || (approved && !sameValue(planOf(merge(current, approved.original)), approved.plan))) return { status: 'review' };
     if (!m.changed.length) return { status: 'nothing' };
 
+    if (m.applied.length > MAX_FACTS_PER_SAVE) {
+      throw Object.assign(new Error(`One save can change at most ${MAX_FACTS_PER_SAVE} facts.`), { code: 'invalid-argument' });
+    }
+
+    const changed = changedKeys(m.applied);
     for (const s of m.changed) {
       const removed = m.next.removed?.[s] ?? {};
       tx.set(doc(db, `${base}/state/${s}`), {
-        revision: (stored[s]?.revision ?? 0) + 1, lastUpdateId: patch.id, facts: m.next[s]!, ...(Object.keys(removed).length && { removed }),
+        revision: (stored[s]?.revision ?? 0) + 1, lastUpdateId: patch.id, facts: eachFact(m.next[s]!, toStore), changed: changed[s]!, ...(Object.keys(removed).length && { removed }),
       });
     }
     tx.set(updateRef, {
       writerUid: writer.uid, writerName: writer.name, source: patch.source,
-      observedAt: latest(patch), recordedAt: serverTimestamp(), sections: m.changed, ...toHistory(m.applied),
+      observedAt: latest(patch), recordedAt: serverTimestamp(), changed,
       ...(patch.preparedBy && { preparedBy: patch.preparedBy }),
       ...(patch.note && { note: patch.note }),
       ...(patch.undoes && { undoes: patch.undoes }),
+      ...(patch.part && { part: patch.part, parts: patch.parts }),
     });
+    for (const { section, key, before, after } of m.applied) {
+      tx.set(doc(updateRef, 'changes', slipName(section, key)), { section, key, before: before && toStore(before), after: after && toStore(after) });
+    }
     return { status: 'saved' };
   });
 }

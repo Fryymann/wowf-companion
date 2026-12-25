@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { fromHistory, toHistory } from '../src/history.ts';
 import { blockers, merge, resolveConflict, settle, type Choices } from '../src/merge.ts';
 import { undoPatch } from '../src/undo.ts';
 import type { Fact, Patch, Sections } from '../src/types.ts';
@@ -157,24 +156,5 @@ describe('undo', () => {
     const p = patch(17, T3);
     const u = undoPatch(record(p, at16), merge(at16, p).next, 'undo-0001').patch;
     expect(merge({ sheet: { level: fact(18, T3, 'later') } }, u).results[0]!.outcome).toBe('stale');
-  });
-});
-
-describe('history records', () => {
-  it('keep added, changed and removed facts apart, and read back the same', () => {
-    const applied = [
-      { section: 'sheet' as const, key: 'level', before: fact(16), after: fact(17) },
-      { section: 'sheet' as const, key: 'location', before: null, after: fact('Westfall') },
-      { section: 'quests' as const, key: 'done.153', before: fact(true), after: null },
-    ];
-    const h = toHistory(applied);
-    expect(Object.keys(h.before.sheet!)).toEqual(['level']);
-    expect(h.after).toEqual({ sheet: { level: fact(17), location: fact('Westfall') }, quests: {} });
-    expect(fromHistory(h)).toEqual(expect.arrayContaining(applied));
-    expect(fromHistory(h)).toHaveLength(3);
-  });
-  it('from before the change to maps can still be read', () => {
-    const changes = [{ section: 'sheet' as const, key: 'level', before: fact(16), after: fact(17) }];
-    expect(fromHistory({ changes })).toEqual(changes);
   });
 });

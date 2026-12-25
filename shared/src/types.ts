@@ -56,6 +56,9 @@ export interface Patch {
   preparedBy?: string;
   note?: string;
   undoes?: string;
+  /** Set by the app when a large update is saved in parts. */
+  part?: number;
+  parts?: number;
   changes: Change[];
 }
 

@@ -2,7 +2,7 @@
 
 - **Author:** Clyde, for Ian
 - **Date:** 2026-12-24
-- **Status:** Approved by Ian on 2026-12-24. Building on the local emulator only. Nothing here is built yet except the trial rules in `firebase/spikes/fact-checks/`.
+- **Status:** Approved by Ian on 2026-12-24. Building on the local emulator only. The server checks, undo rules and splitting are built. Data files, screens and the wider import are next.
 - **Extends:** [the approved design](2026-12-22-unified-companion-app-design.md)
 
 ## Goal
@@ -44,8 +44,10 @@ The trial refused all 16 bad facts and all 9 attempts to cheat with the slips th
 
 - A save with more than 7 facts, such as an import, is split into numbered parts. Each part is a complete update. If one part fails, the others stay saved, and running the import again skips what is already there.
 - The check that nothing changed since the player approved it looks at the facts in that part.
-- Undo writes a new update as now. The rules allow an older value, or a removed fact, only when it matches the slip being undone. **The trial does not cover undo yet.** It is the first thing to build.
-- Backups include the slips. Older backups still restore.
+- Undo writes a new update as now. The rules allow an older value, or a removed fact, only when it matches the slip being undone and nothing has touched the fact since. This was built first, because the trial did not cover it.
+- A slip is named after its fact, with `_` in place of `/`, because Firestore does not allow `/` in a name and some skill names have one.
+- Opening the history reads the slips of the last 20 updates, once each.
+- Backups include the slips. Older backups still restore, and are turned into slips on the way in.
 
 ### What the emulator cannot prove
 

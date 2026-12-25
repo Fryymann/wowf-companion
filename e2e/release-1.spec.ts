@@ -199,6 +199,19 @@ test('an old browser save imports once, however often it is applied', async ({ p
   await expect(page.getByText('Gardening Gloves')).toBeVisible(); await expect(level(page)).toContainText('16');
 });
 
+test('a large update saves in parts, and one part can be undone', async ({ page }) => {
+  await signIn(page, 'Ian'); await go(page, 'updates/steezi');
+  await paste(page, patch(0, { changes: Array.from({ length: 9 }, (_, i) => ({ section: 'goals' as const, key: `route.stage-${i + 1}`, value: true })) }));
+  await expect(page.getByText('This saves in 2 parts.')).toBeVisible();
+  await page.getByRole('button', { name: 'Apply' }).click();
+  await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
+  await expect(page.getByText('part 1 of 2')).toBeVisible(); await expect(page.getByText('part 2 of 2')).toBeVisible();
+  await page.getByRole('button', { name: 'Undo 7 facts' }).click();
+  await expect(page.getByText('Undone.')).toBeVisible();
+  await go(page, 'updates/kaleb-mart'); await go(page, 'updates/steezi');
+  await expect(page.getByRole('button', { name: 'Undo 7 facts' })).toHaveCount(2);
+});
+
 test('a downloaded backup restores the same data', async ({ page }) => {
   await signIn(page, 'Ian');
   const waiting = page.waitForEvent('download');

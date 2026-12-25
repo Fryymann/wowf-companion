@@ -1,31 +1,33 @@
-import { SECTIONS, type AppliedChange, type SectionName, type Sections } from './types.ts';
+import { SECTIONS, type AppliedChange, type Fact, type SectionName } from './types.ts';
 
-type SectionFacts = Partial<Record<SectionName, NonNullable<Sections[SectionName]>>>;
+/** The rules look up one slip for each changed fact, and Firebase allows 10 lookups for one write. */
+export const MAX_FACTS_PER_SAVE = 7;
+
 /**
- * How a history record stores its changes. A fact only in `after` was added, and one only in `before` was removed.
- * Maps let the access rules compare a whole record with the saved facts, which they cannot do with a list.
+ * Each changed fact has its own history record, called a slip, so the access rules can check it alone.
+ * Names cannot contain "/", which some skill names do. No fact key contains "_", so two keys never share a name.
  */
-export interface History { before: SectionFacts; after: SectionFacts }
+export const slipName = (section: SectionName, key: string) => `${section}|${key.replaceAll('/', '_')}`;
 
-/** Records from before the change to maps hold a list instead. A backup can still bring those back. */
-export type StoredHistory = History | { changes: AppliedChange[] };
-
-export function toHistory(applied: AppliedChange[]): History {
-  const h: History = { before: {}, after: {} };
-  for (const { section, key, before, after } of applied) {
-    const was = (h.before[section] ??= {}), now = (h.after[section] ??= {});
-    if (before) was[key] = before;
-    if (after) now[key] = after;
-  }
-  return h;
+/** Which facts an update changed. The rules compare this with the slips and the saved facts. */
+export type ChangedKeys = Partial<Record<SectionName, string[]>>;
+export function changedKeys(applied: AppliedChange[]): ChangedKeys {
+  const changed: ChangedKeys = {};
+  for (const { section, key } of applied) (changed[section] ??= []).push(key);
+  return changed;
 }
+export const inOrder = (changes: AppliedChange[]) => [...changes].sort((a, b) =>
+  SECTIONS.indexOf(a.section) - SECTIONS.indexOf(b.section) || (a.key < b.key ? -1 : 1));
 
-export function fromHistory(h: StoredHistory): AppliedChange[] {
-  if ('changes' in h) return h.changes;
-  const { before, after } = h;
-  return SECTIONS.flatMap(section => {
-    const was = before[section] ?? {}, now = after[section] ?? {};
-    return [...new Set([...Object.keys(was), ...Object.keys(now)])].sort()
-      .map(key => ({ section, key, before: was[key] ?? null, after: now[key] ?? null }));
-  });
+/** Rules can only compare real timestamps, so facts hold them in Firestore and ISO text everywhere else. */
+export type StoredFact<T> = Omit<Fact, 'observedAt' | 'settledAt'> & { observedAt: T | null; settledAt?: T };
+export function storeFact<T>(fact: Fact, time: (ms: number) => T): StoredFact<T> {
+  const { observedAt, settledAt, ...rest } = fact;
+  return { ...rest, observedAt: observedAt === null ? null : time(Date.parse(observedAt)), ...(settledAt && { settledAt: time(Date.parse(settledAt)) }) };
 }
+export function loadFact(stored: StoredFact<{ toMillis(): number }>): Fact {
+  const { observedAt, settledAt, ...rest } = stored, iso = (t: { toMillis(): number }) => new Date(t.toMillis()).toISOString();
+  return { ...rest, observedAt: observedAt && iso(observedAt), ...(settledAt && { settledAt: iso(settledAt) }) };
+}
+export const eachFact = <A, B>(facts: Record<string, A>, f: (fact: A) => B): Record<string, B> =>
+  Object.fromEntries(Object.entries(facts).map(([k, v]) => [k, f(v)]));
