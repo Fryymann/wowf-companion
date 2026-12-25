@@ -10,6 +10,12 @@ Shared rules for every agent and person working here. Read [CONTRIBUTING.md](CON
 - Work on a branch and open a pull request. Do not push to `main` without Ian's approval.
 - Run every check below before asking for review.
 
+## What we are aiming for
+
+The companion helps two players design their own characters while they play. It explains what works together and why. The aim is strong enough to have fun, not the best possible build.
+
+Every character uses the same structure, and class, race, professions and zones fill it with different content. Show what is possible and track what the player chose. Label suggestions as suggestions, and never force a path. See "Direction" in the [design doc](docs/superpowers/specs/2026-12-22-unified-companion-app-design.md).
+
 ## Who owns what
 
 - **Codex:** character views, gear comparison, item and recipe adapters, companion import mapping.
