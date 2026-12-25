@@ -24,7 +24,25 @@ Ian decided:
 
 Ian set this aim on 2026-12-25. It guides what comes after release 2. Nothing already built needs a rewrite.
 
-**The companion shows what is possible, and helps track what the player chose. It does not force a path.**
+**The companion helps Ian and Kaleb design their own characters while they play.** Anyone can look up a finished build and follow it. This is for playing the way they want without the pain of not knowing what works together. It shows what is possible, and helps track what the player chose. It does not force a path.
+
+**What good looks like**
+
+- **Formidable, not maxed out.** A character should be strong enough that the game is fun. "Good enough for what you are doing" is a real answer, and the best possible item is not the goal.
+- **Finding things is half the fun.** Point to gear and recipes worth hunting, and where to look. Do not turn the game into a checklist.
+- **No PvP.** Leave out PvP advice.
+- **Dungeons for people new to them.** Explain what each player's job is, what to bring, what to watch for, and when the two of them are ready.
+- **Plain words.** Say why something works, so the player can make the next choice alone.
+
+**It starts from what the player wants to do,** such as "a bear who can take hits and still heal". Everything else connects to that:
+
+1. **How the class works:** which abilities help each other, and what that makes possible.
+2. **Talents:** which ones support the idea, and what each choice gives up.
+3. **Gear and items:** which stats and effects help, so the player can judge any drop, not only the ones we list.
+4. **Professions and recipes:** what they can make that is useful to this character.
+5. **Macros:** buttons that make the idea easier and more fun to play. This is a main feature, not an extra.
+
+The idea can change at any time, and nothing is lost when it does.
 
 **Every character has the same structure.** Class, race, professions, level and zones change the content, not the format.
 
@@ -34,7 +52,8 @@ Ian set this aim on 2026-12-25. It guides what comes after release 2. Nothing al
 | Abilities and talents | What is known, what comes next, talent options | The class |
 | Professions | Skill, what can be made, what to do next | The professions chosen |
 | Zones and quests | Where to go at this level, what is done | Race, faction, level and class quests |
-| Macros | Ready to copy, and how to write one | The class |
+| Macros | Ready to copy, and how to write one | The class, and what the player wants to do |
+| Dungeons | Each player's job, what to bring, when they are ready | Class, level and who is in the group |
 
 A class can add something small of its own, such as a hunter's pet or a druid's forms, inside this structure. It does not get its own kind of page.
 
@@ -46,7 +65,7 @@ A class can add something small of its own, such as a hunter's pet or a druid's 
 
 **Four things stay separate:** what is possible, what we suggest, what the player chose, and what is done. A suggestion never becomes a choice by itself, and a choice never counts as done. Next steps follow the player's choice first, and use our suggestion only where nothing is chosen.
 
-**Where this stands:** saved progress already works the same way for every class. What is missing is a way to save most choices, because only recipes can be marked as wanted. The plan files hold one suggested path per character, with a second gear pick for some slots. After release 2, choices come first, then more options per class, race and profession.
+**Where this stands:** saved progress already works the same way for every class. What is missing is a way to save most choices, because only recipes can be marked as wanted. The plan files hold one suggested path per character, with a second gear pick for some slots. Nothing yet explains how a class's abilities, talents and gear work together, and there is no dungeon help. After release 2, the player's idea for the character and their choices come first, because the rest builds on them.
 
 ## Changes from the proposal
 
