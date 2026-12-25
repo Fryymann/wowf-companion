@@ -1,0 +1,26 @@
+[
+  {
+    "id": "westfall",
+    "name": "Westfall",
+    "minLevel": 10,
+    "maxLevel": 20,
+    "source": "atlas/duo-zone-atlas.html",
+    "checkedAt": null
+  },
+  {
+    "id": "redridge-mountains",
+    "name": "Redridge Mountains",
+    "minLevel": 16,
+    "maxLevel": 25,
+    "source": "atlas/duo-zone-atlas.html",
+    "checkedAt": null
+  },
+  {
+    "id": "loch-modan",
+    "name": "Loch Modan",
+    "minLevel": 10,
+    "maxLevel": 20,
+    "source": "atlas/duo-zone-atlas.html",
+    "checkedAt": null
+  }
+]

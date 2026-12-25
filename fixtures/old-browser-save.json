@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "level": 16,
+  "gear": { "Hands": "Gardening Gloves", "Waist": "" },
+  "itemIds": { "Hands": 6000 },
+  "skills": { "Herbalism": [64, 150] },
+  "recipeTargets": { "2331": "wanted" },
+  "checked": [0, 2],
+  "soloSteps": ["farm-loop", "defias-outdoors"],
+  "note": "Meet at Thelsamar"
+}

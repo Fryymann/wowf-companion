@@ -1,0 +1,110 @@
+rules_version = '2';
+
+// Anyone can view. Only members can save, and only to characters they own, unless they are admin.
+// Members, characters and pairs are set up by an admin outside the app.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function memberPath(uid) { return /databases/$(database)/documents/members/$(uid); }
+    function isMember() { return request.auth != null && exists(memberPath(request.auth.uid)); }
+
+    function canEdit(characterId) {
+      return isMember()
+        && exists(/databases/$(database)/documents/characters/$(characterId))
+        && (get(/databases/$(database)/documents/characters/$(characterId)).data.ownerUid == request.auth.uid
+          || get(memberPath(request.auth.uid)).data.role == 'admin');
+    }
+
+    match /members/{uid} {
+      allow get: if request.auth != null && (request.auth.uid == uid || isMember());
+      allow list: if isMember();
+      allow write: if false;
+    }
+
+    match /pairs/{pairId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /characters/{characterId} {
+      allow read: if true;
+      allow write: if false;
+
+      function updatePath(id) { return /databases/$(database)/documents/characters/$(characterId)/updates/$(id); }
+      function statePath(s) { return /databases/$(database)/documents/characters/$(characterId)/state/$(s); }
+
+      // State and its history record must be saved together, and the record must be new.
+      function matchesNewUpdate(section) {
+        let id = request.resource.data.lastUpdateId;
+        return id is string
+          && !exists(updatePath(id))
+          && existsAfter(updatePath(id))
+          && section in getAfter(updatePath(id)).data.sections;
+      }
+
+      // The record must hold exactly the facts that changed, with their true values before and after.
+      // Rules cannot loop, so they do not check what each fact contains. The app checks that on every save.
+      function recorded(section, was, now) {
+        let update = getAfter(updatePath(request.resource.data.lastUpdateId)).data;
+        let before = update.before[section];
+        let after = update.after[section];
+        let touched = now.diff(was).affectedKeys();
+        return touched.size() > 0 && touched.size() <= 1000
+          && before.keys().toSet() == touched.intersection(was.keys().toSet())
+          && after.keys().toSet() == touched.intersection(now.keys().toSet())
+          && was.diff(before).unchangedKeys() == before.keys().toSet()
+          && now.diff(after).unchangedKeys() == after.keys().toSet();
+      }
+
+      match /state/{section} {
+        allow read: if true;
+        allow create: if validState() && request.resource.data.revision == 1
+          && recorded(section, {}, request.resource.data.facts);
+        allow update: if validState() && request.resource.data.revision == resource.data.revision + 1
+          && recorded(section, resource.data.facts, request.resource.data.facts);
+        allow delete: if false;
+
+        function validState() {
+          let d = request.resource.data;
+          return canEdit(characterId)
+            && section in ['sheet', 'quests', 'goals']
+            && d.keys().hasOnly(['revision', 'lastUpdateId', 'facts', 'removed'])
+            && d.keys().hasAll(['revision', 'lastUpdateId', 'facts'])
+            && d.revision is int
+            && d.facts is map
+            && d.facts.size() <= 5000
+            && (!('removed' in d) || (d.removed is map && d.removed.size() <= 5000 && !d.removed.keys().hasAny(d.facts.keys())))
+            && matchesNewUpdate(section);
+        }
+      }
+
+      match /updates/{updateId} {
+        allow read: if true;
+        allow create: if canEdit(characterId) && validUpdate(request.resource.data);
+        allow update, delete: if false;
+
+        function savedWith(d, section) {
+          return !(section in d.sections) || getAfter(statePath(section)).data.lastUpdateId == updateId;
+        }
+        function optionalText(d, field, max) {
+          return !(field in d) || (d[field] is string && d[field].size() <= max);
+        }
+        function validUpdate(d) {
+          return updateId.matches('^[A-Za-z0-9_-]{8,64}$')
+            && d.keys().hasOnly(['writerUid', 'writerName', 'source', 'observedAt', 'recordedAt', 'sections', 'before', 'after', 'preparedBy', 'note', 'undoes'])
+            && d.keys().hasAll(['writerUid', 'writerName', 'source', 'observedAt', 'recordedAt', 'sections', 'before', 'after'])
+            && d.writerUid == request.auth.uid
+            && d.writerName is string && d.writerName.size() <= 60
+            && d.source in ['player', 'screenshot', 'import', 'addon']
+            && d.recordedAt == request.time
+            && (d.observedAt == null || (d.observedAt is timestamp && d.observedAt <= request.time + duration.value(5, 'm')))
+            && d.sections is list && d.sections.size() > 0
+            && d.sections.hasOnly(['sheet', 'quests', 'goals'])
+            && savedWith(d, 'sheet') && savedWith(d, 'quests') && savedWith(d, 'goals')
+            && d.before is map && d.before.keys().toSet() == d.sections.toSet()
+            && d.after is map && d.after.keys().toSet() == d.sections.toSet()
+            && optionalText(d, 'preparedBy', 60) && optionalText(d, 'note', 1000) && optionalText(d, 'undoes', 64);
+        }
+      }
+    }
+  }
+}

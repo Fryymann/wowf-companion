@@ -64,12 +64,16 @@ Each fact, such as level or one gear slot, is stored with where it came from:
 ```
 
 - A missing fact means **unknown**. A fact with a `null` value means **known to be empty**. The app shows these differently, so an unknown skill never appears as zero.
+- When the owner settles a conflict, the fact also gets a `settledAt` time. `observedAt` keeps saying when it was seen.
+- When Undo makes a fact unknown again, the section remembers which update removed it, so that undo can be undone too.
+- A history record stores its changes as `before` and `after` facts for each section. Older records hold a `changes` list, and the app reads both.
 - Sources are `player`, `screenshot`, `import` and, in phase two, `addon`.
 - Gear keeps the slot, item name, item ID if known, suffix and note.
 
 ### Quests
 
 - Quests use the game's quest ID. Steps of a chain with the same name have different IDs.
+- Steps that share a title are told apart by their objectives, using `data/game/quest-steps.json`. An unclear step keeps its own key, and the importer lists it for the owner to check.
 - A quest whose ID is not known yet uses a temporary `legacy:` key and appears on a to-fix list.
 - These stay separate, and one never sets another: quest completed, quest in the log, planning step ticked, zone marked done, recipe goal.
 - The atlas works out what is ready from level and quest facts.
@@ -100,7 +104,7 @@ Every change takes the same path, whether it is a tap, a pasted patch, an import
 
 A completed quest is never un-completed by a missing entry. Only an explicit correction does that. Undo creates a new update that restores the earlier values, so history is never rewritten.
 
-Firestore transactions need a connection. Offline, a change waits in the browser marked **pending**, and goes through the same checks when it is sent. Every change shows as saved, pending or failed, with a retry button.
+Firestore transactions need a connection. Offline, a change waits in the browser marked **pending**, and goes through the same checks when it is sent. What the player saw and approved is stored with the change and checked on every attempt, including values they chose to keep. If a fact has changed since, the player reviews the original update again. Every change shows as saved, pending or failed, with a retry button.
 
 ### Agent updates
 
@@ -120,10 +124,11 @@ Agents hold no credentials. A command-line version can follow later using the sa
   - Only the character's owner or an admin writes its state.
   - Ownership and membership cannot be changed from the app.
   - Each write must raise the revision by one, and include a matching history record carrying the real writer's ID.
+  - The history record must list exactly the facts that changed, with their true values before and after.
   - History records cannot be edited or deleted.
-  - Unexpected fields, oversized values and future observation times are refused.
+  - Unexpected fields on a record, too many facts and a future observation time on the history record are refused.
 
-**Known limit:** rules do not re-check every newest-wins decision. The app does that. A player who bypassed the app could damage only his own characters and the shared pair notes, which is acceptable for two trusted people. Heavy traffic from strangers could also use up the free daily quota, and the app would stop loading live data until it resets.
+**Known limits in release 1:** rules do not re-check every newest-wins decision, and they cannot loop, so they do not check the contents or time of each fact. The app checks both on every save, including changes read back from browser storage. A player who bypassed the app could damage only his own characters and the shared pair notes, which is acceptable only while the app runs in the emulator. Ian decided on 2026-12-24 that the server must also check each fact before the app is used for real (see "Before release 2"). Heavy traffic from strangers could also use up the free daily quota, and the app would stop loading live data until it resets.
 
 ## Screens
 
@@ -148,7 +153,7 @@ The import is a separate, repeatable tool that runs on Ian's PC and shows a prev
 | Duo atlas ticks | Pair planning marks, not proof that either player finished a quest |
 | WoW Interactive Map saved file (Steezi) | Good evidence for level, quests, professions and recipes. Its empty gear, bags, money and XP are ignored, because they appear to be cleared at logout |
 
-Kaleb's level (11 or 16) and other conflicts go on a short list for each owner to answer. Unclear facts stay unknown. Raw browser exports stay outside the repo, because they can hold more than game data.
+Kaleb's level (11 or 16) and other conflicts go on a short list for each owner to answer. Unclear facts stay unknown. If an old page lists a completed quest title more than once, it is saved once and listed to check. Raw browser exports stay outside the repo, because they can hold more than game data.
 
 ## Repo layout
 
@@ -194,6 +199,7 @@ Each release gets its own plan. The first plan covers only release 1.
 ### Before release 2
 
 - Ian approves adding Firebase to `doodcloud` and creating the database. Its location is permanent; the suggestion is `us-west1` (Oregon).
+- The server checks the contents and time of every changed fact, and refuses a write that skips the app's checks. Emulator tests cover each refusal. The method still needs a design: rules cannot loop, and Cloud Functions need the paid plan. Options to test are checking a limited number of changed facts per write in the rules, or storing each fact as its own document.
 - Rules pass their tests, and both real accounts are tried.
 - Every deploy command names `doodcloud`. A deploy script refuses any other project.
 - Ian and Kaleb export browser edits from the old pages.

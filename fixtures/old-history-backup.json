@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "exportedAt": "2026-12-22T12:00:00.000Z",
+  "docs": {
+    "characters/steezi": { "ownerUid": "ian", "name": "Steezi", "race": "Human", "class": "Rogue" },
+    "characters/steezi/state/sheet": {
+      "revision": 1,
+      "lastUpdateId": "old-update-0001",
+      "facts": { "level": { "value": 16, "observedAt": "2026-12-21T10:00:00.000Z", "source": "player", "confidence": "confirmed", "updateId": "old-update-0001" } }
+    },
+    "characters/steezi/updates/old-update-0001": {
+      "writerUid": "ian",
+      "writerName": "Ian",
+      "source": "player",
+      "observedAt": { "$time": [1798020000, 0] },
+      "recordedAt": { "$time": [1798020060, 0] },
+      "sections": ["sheet"],
+      "changes": [
+        {
+          "section": "sheet",
+          "key": "level",
+          "before": null,
+          "after": { "value": 16, "observedAt": "2026-12-21T10:00:00.000Z", "source": "player", "confidence": "confirmed", "updateId": "old-update-0001" }
+        }
+      ]
+    }
+  }
+}
