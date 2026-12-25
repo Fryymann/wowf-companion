@@ -179,8 +179,9 @@ describe('how a save must look', () => {
       ['a removal marker for a fact that is saved', { state: { removed: { level: SECOND } } }],
       ['a removal marker for a fact that did not change', { state: { removed: { location: SECOND } } }],
     ];
-    it.each(cases)('refuses %s', (_, o) => assertFails(second(o)));
-    it('accepts the same save when it is true', () => assertSucceeds(second()));
+    // The same `now` in the state and the slips, so each case is wrong in one way only.
+    it.each(cases)('refuses %s', (_, o) => assertFails(second({ now: { level: now }, ...o })));
+    it('accepts the same save when it is true', () => assertSucceeds(second({ now: { level: now }, slips: { 'sheet|level': slip } })));
   });
 });
 
@@ -294,6 +295,14 @@ describe('undo', () => {
       await assertFails(again('update-0005', 5, { state: { removed: { location: FOURTH } } }));
       await assertSucceeds(again('update-0005', 5));
       await assertFails(again('update-0006', 6));
+    });
+    it('can only be undone by naming the latest removal', async () => {
+      const add = (id: string, revision: number, undoes: string) => save('ian', 'steezi', { id, revision, was: { level: two }, now: { level: two, location: { ...place, updateId: id } }, update: { undoes } });
+      await assertSucceeds(removal());
+      await assertSucceeds(add('update-0005', 5, FOURTH));
+      await assertSucceeds(save('ian', 'steezi', { id: 'update-0006', revision: 6, was: { level: two, location: { ...place, updateId: 'update-0005' } }, now: { level: two }, state: { removed: { location: 'update-0006' } }, update: { undoes: 'update-0005' } }));
+      await assertFails(add('update-0007', 7, FOURTH));
+      await assertSucceeds(add('update-0007', 7, 'update-0006'));
     });
     it('cannot be undone by the wrong update after it was removed', async () => {
       await assertSucceeds(removal());
