@@ -2,7 +2,7 @@
 
 - **Author:** Clyde, for Ian
 - **Date:** 2026-12-24
-- **Status:** Waiting for Ian's approval. Nothing here is built except the trial rules in `firebase/spikes/fact-checks/`.
+- **Status:** Approved by Ian on 2026-12-24. Building on the local emulator only. Nothing here is built yet except the trial rules in `firebase/spikes/fact-checks/`.
 - **Extends:** [the approved design](2026-12-22-unified-companion-app-design.md)
 
 ## Goal
