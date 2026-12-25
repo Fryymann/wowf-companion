@@ -1,16 +1,16 @@
 {
   "character": "steezi",
   "macroClass": "druid",
-  "checkedAt": "2026-12-24",
+  "checkedAt": "2026-12-25",
   "gear": [
     {
       "slot": "Main hand",
       "itemId": 2042,
       "name": "Staff of Westfall",
       "level": null,
-      "why": "+48 healing, +16 spell damage, +5 Intellect and +6 Spirit. Guaranteed once the quest is done.",
+      "why": "+48 healing, +16 spell damage, +5 Intellect and +6 Spirit. It also has more than twice the weapon damage of your quarterstaff, and weapon damage counts in Bear and Cat Form. Good for all three roles.",
       "source": "The Defias Brotherhood, already in your log. Kill VanCleef in the Deadmines and turn in his head to Gryan Stoutmantle.",
-      "stopgap": "Keep Sturdy Quarterstaff.",
+      "stopgap": "Your quarterstaff is a level 8 weapon. If the Deadmines will wait, a weapon vendor in Stormwind (Marda or Gunther Weller) sells Long Staff for about 99 silver at level 20.",
       "links": [
         "https://www.wowhead.com/forever/item=2042"
       ],
@@ -66,7 +66,7 @@
       "level": 16,
       "why": "69 armor, +5 Stamina and +4 Spirit.",
       "source": "Gilnid in the Deadmines.",
-      "stopgap": "Keep Harvester’s Pants.",
+      "stopgap": "Keep Smith’s Trousers. Their Agility and Strength are better for Cat Form anyway.",
       "links": [
         "https://www.wowhead.com/forever/item=5199"
       ],
@@ -144,7 +144,7 @@
       "level": 19,
       "why": "+4 Agility and +4 Stamina.",
       "source": "Leatherworking 95 from a trainer. Check the Auction House, or have Ciri make them later.",
-      "stopgap": "Keep Hunting Gloves.",
+      "stopgap": "Keep Black Whelp Gloves.",
       "links": [
         "https://www.wowhead.com/forever/item=7285"
       ],
@@ -223,11 +223,11 @@
     "No helm, necklace or trinket worth chasing turned up for levels 20 to 25. The good leather helms bind to the leatherworker who makes them."
   ],
   "cooking": {
-    "writtenFor": [95, 150],
+    "writtenFor": [130, 150],
     "next": [
-      "Learn Westfall Stew. You own the recipe and it needs only 75.",
-      "Learn Dry Pork Ribs from any trainer and cook it to 100 with boar ribs. It gives +3 Strength.",
-      "At 100, finish the Redridge Goulash quest. You have 4 of 5 Crisp Spider Meat and need 5 Tough Condor Meat."
+      "Buy the Expert Cookbook from Shandrina at Mystral Lake in Ashenvale. You need it to pass 150.",
+      "Cook Goblin Deviled Clams from Redridge until then. They give +5 Stamina, which helps every role.",
+      "Curiously Tasty Omelet opens at 130 too. It is also +5 Stamina."
     ],
     "foods": [1017, 3666, 2687, 733]
   },
@@ -239,7 +239,7 @@
   "milestones": [
     {
       "level": "20",
-      "goal": "Cat Form quest, Claw, Rip, Shred, Prowl, Rebirth and Healing Touch Rank 4"
+      "goal": "Shred and Rebirth, if your trainer still offers them"
     },
     {
       "level": "22",
@@ -247,7 +247,11 @@
     },
     {
       "level": "24",
-      "goal": "Ferocious Bite and Remove Curse"
+      "goal": "Ferocious Bite, Swipe Rank 2, Regrowth Rank 3 and Remove Curse"
+    },
+    {
+      "level": "28",
+      "goal": "Swiftmend, an instant heal, on the suggested talents"
     }
   ]
 }

@@ -74,6 +74,32 @@
       "status": "source"
     },
     {
+      "id": "druid-regrowth",
+      "class": "druid",
+      "name": "Mouseover Regrowth",
+      "level": 12,
+      "code": "#showtooltip Regrowth\n/cast [@mouseover,help,nodead][help,nodead][@player] Regrowth",
+      "what": "Heals the friend under your mouse. If there is none, it heals your friendly target, then you.",
+      "how": "Works the same way as Mouseover Rejuvenation, so all your heals behave alike.",
+      "sources": [
+        "comp"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "druid-healing-touch",
+      "class": "druid",
+      "name": "Mouseover Healing Touch",
+      "level": 1,
+      "code": "#showtooltip Healing Touch\n/cast [@mouseover,help,nodead][help,nodead][@player] Healing Touch",
+      "what": "Heals the friend under your mouse. If there is none, it heals your friendly target, then you.",
+      "how": "Works the same way as Mouseover Rejuvenation. It is slow, so start it early.",
+      "sources": [
+        "comp"
+      ],
+      "status": "unverified"
+    },
+    {
       "id": "druid-leave-form-heal",
       "class": "druid",
       "name": "Leave form and heal",
@@ -88,6 +114,46 @@
       "status": "source"
     },
     {
+      "id": "druid-heal-not-bear",
+      "class": "druid",
+      "name": "Leave Cat Form and heal, but never from Bear",
+      "level": 20,
+      "code": "#showtooltip Healing Touch\n/stopmacro [form:1]\n/cancelform [form]\n/cast [@mouseover,help,nodead][help,nodead][@player] Healing Touch",
+      "what": "Drops Cat Form and heals the friend under your mouse, your target, or you. In Bear Form it does nothing.",
+      "how": "Use this in place of the other drop and heal macro if you press it by accident while tanking. Bear is form 1.",
+      "sources": [
+        "fdbDruid",
+        "wikiCond"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "druid-enter-bear",
+      "class": "druid",
+      "name": "Go Bear, and stay Bear",
+      "level": 10,
+      "code": "#showtooltip Bear Form\n/cast [noform:1] Bear Form",
+      "what": "Goes to Bear Form. Pressing it again does nothing, so you cannot drop out by mistake.",
+      "how": "The normal Bear Form button takes you out of the form on a second press. This one does not.",
+      "sources": [
+        "fdbDruid"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "druid-enter-cat",
+      "class": "druid",
+      "name": "Go Cat, and stay Cat",
+      "level": 20,
+      "code": "#showtooltip Cat Form\n/cast [noform:3] Cat Form",
+      "what": "Goes to Cat Form. Pressing it again does nothing.",
+      "how": "Cat is form 3 when you also have Bear and Aquatic Form.",
+      "sources": [
+        "fdbDruid"
+      ],
+      "status": "unverified"
+    },
+    {
       "id": "druid-bear",
       "class": "druid",
       "name": "Bear Form, then Maul or Swipe",
@@ -95,6 +161,19 @@
       "code": "#showtooltip\n/startattack [form:1,harm,nodead]\n/cast [form:1,mod:shift] Swipe; [form:1] Maul; Bear Form",
       "what": "Turns you into a bear. Once you are one, it uses Maul, or Swipe while you hold Shift.",
       "how": "One button for tanking. Swipe needs level 16. Bear is form 1 because it is the first form you learn.",
+      "sources": [
+        "fdbDruid"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "druid-bear-group",
+      "class": "druid",
+      "name": "Bear Form for groups: Swipe, or Maul with Shift",
+      "level": 16,
+      "code": "#showtooltip\n/startattack [form:1,harm,nodead]\n/cast [form:1,mod:shift] Maul; [form:1] Swipe; Bear Form",
+      "what": "Turns you into a bear. Once you are one, it uses Swipe, or Maul while you hold Shift.",
+      "how": "Use this when two or more enemies are on you. The other Bear macro uses Maul first, which spends the rage Swipe needs. This is that macro with the two buttons swapped.",
       "sources": [
         "fdbDruid"
       ],
@@ -232,7 +311,7 @@
       "sources": [
         "fdbDruid"
       ],
-      "status": "source"
+      "status": "tested"
     },
     {
       "id": "druid-cure",
@@ -272,6 +351,20 @@
         "fdbMage"
       ],
       "status": "source"
+    },
+    {
+      "id": "mage-polymorph-moon",
+      "class": "mage",
+      "name": "Moon and Polymorph in one press",
+      "level": 8,
+      "code": "#showtooltip Polymorph\n/tm [harm,nodead] !5\n/cast [harm,nodead] Polymorph",
+      "what": "Puts a moon on your target and casts Polymorph on it.",
+      "how": "The moon tells your tank which enemy to leave alone. Press it again to renew Polymorph, and the moon stays.",
+      "sources": [
+        "fdb",
+        "fdbMage"
+      ],
+      "status": "unverified"
     },
     {
       "id": "mage-polymorph-focus",
@@ -624,6 +717,59 @@
         "fdb"
       ],
       "status": "source"
+    },
+    {
+      "id": "all-marks-click",
+      "class": "all",
+      "name": "Skull mark, or moon with Shift",
+      "level": 1,
+      "code": "/tm [mod:shift] !5; !8",
+      "what": "Click to put a skull on your target. Shift and click for a moon.",
+      "how": "Made for clicking. It marks your target, not the enemy under your mouse. In our group, skull means kill first and moon means Polymorph or control.",
+      "sources": [
+        "fdb",
+        "wikiCond"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "all-cook-bandage",
+      "class": "all",
+      "name": "Cooking, or First Aid with Shift",
+      "level": 1,
+      "code": "#showtooltip\n/cast [mod:shift] First Aid; Cooking",
+      "what": "Click to open Cooking. Shift and click for First Aid.",
+      "how": "Change the two names to any professions you have, such as Alchemy.",
+      "sources": [
+        "wikiCond"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "all-eat-drink",
+      "class": "all",
+      "name": "Eat, or drink with Shift",
+      "level": 1,
+      "code": "#showtooltip\n/use [mod:shift] Refreshing Spring Water; Tough Jerky",
+      "what": "Click to eat. Shift and click to drink.",
+      "how": "Change both names to the food and drink in your bags. The names must match exactly.",
+      "sources": [
+        "wikiCond"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "all-moon",
+      "class": "all",
+      "name": "Put a moon on the control target",
+      "level": 1,
+      "code": "/tm [@mouseover,exists,nodead][] !5",
+      "what": "Puts the moon marker on your mouseover or target.",
+      "how": "In our group, moon means Polymorph or control, so nobody hits it. This is the skull macro with the number changed.",
+      "sources": [
+        "fdb"
+      ],
+      "status": "unverified"
     },
     {
       "id": "all-skull",
@@ -1215,7 +1361,8 @@
   "tryFirst": [
     "druid-cat-prowl",
     "druid-leave-form-heal",
-    "druid-bear",
+    "druid-enter-bear",
+    "druid-heal-not-bear",
     "mage-missiles",
     "mage-polymorph-focus",
     "mage-shoot",
