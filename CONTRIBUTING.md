@@ -30,13 +30,13 @@ Each computer has its own key. Never copy a private key to another computer, and
 
 2. If the computer has no key for this account, Ian creates one with `ssh-keygen -t ed25519` and adds the `.pub` file to the account on GitHub. An agent should ask, not do this itself.
 
-3. Clone, and set the author for this repo only:
+3. Clone, and set the author for this repo only. Replace `NOREPLY-ADDRESS` with the account's noreply address:
 
    ```bash
    git clone git@github.com-fryymann:Fryymann/wowf-companion.git
    cd wowf-companion
    git config user.name Fryymann
-   git config user.email <the account's noreply address>
+   git config user.email "NOREPLY-ADDRESS"
    ```
 
    The noreply address is on GitHub under Settings, Emails. A computer's default address may be a real one, and a pushed commit makes it public for good.
@@ -53,14 +53,16 @@ If SSH fails, stop and tell Ian. Do not switch to another account or key to get 
 
 ## 3. One agent, one branch, one folder
 
-- **Start from the current base branch.** Until release 1 merges, that is `release-1-slice`, not `main`. `main` has only the design and the original pages.
+- **Start from the current base branch.** Until release 2 merges into `main`, that is `release-1-slice`. `main` has release 1, and release 2 work collects on `release-1-slice` first.
 - **Name branches `<who>/<topic>`,** for example `codex/recipe-adapter`. Everyone shares one account, so the branch name shows who did the work.
 - **One writer per branch.** To change someone else's branch, ask them, or open a pull request into it. Clyde writes to `release-1-slice`.
 - **Never share a working folder.** Two agents on one computer each use their own clone or worktree. Do not edit, clean up, unlock or remove a worktree you did not create.
 
+  This example is for Codex working on `recipe-adapter`. Replace both with your own name and topic:
+
   ```bash
   git fetch origin
-  git worktree add .claude/worktrees/<topic> -b <who>/<topic> origin/release-1-slice
+  git worktree add ".claude/worktrees/recipe-adapter" -b "codex/recipe-adapter" origin/release-1-slice
   ```
 
   Then run `npm ci` in the new folder.
