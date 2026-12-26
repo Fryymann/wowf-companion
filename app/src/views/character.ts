@@ -2,6 +2,7 @@ import { GEAR_SLOTS } from '../../../shared/src/validate.ts';
 import type { Fact, GearItem, QuestLogEntry, Sections } from '../../../shared/src/types.ts';
 import { dialog, h } from '../dom.ts';
 import { when } from '../format.ts';
+import { byName, byQuestLevel } from '../order.ts';
 import { canEdit, isPending, sections, state, tap } from '../store.ts';
 
 const title = (f: Fact | undefined) => (f ? `${f.source}, ${when(f.observedAt)}` : 'Nobody has reported this yet');
@@ -26,7 +27,7 @@ export function characterView(id: string) {
       h('section', { class: 'card' }, h('h2', null, 'Quest log'), questLog(id, s, edit)),
       h('section', { class: 'card' }, h('h2', null, 'Gear'), h('ul', { class: 'rows' }, GEAR_SLOTS.filter(x => s.sheet?.[`gear.${x}`]).map(slot => gearRow(id, slot, s, edit))),
         edit && h('button', { onclick: () => editGear(id, '', undefined) }, 'Add another slot')),
-      h('section', { class: 'card' }, h('h2', null, 'Skills'), h('ul', { class: 'rows' }, pick(s, 'sheet', 'skill.').map(([name, f]) => {
+      h('section', { class: 'card' }, h('h2', null, 'Skills'), h('ul', { class: 'rows' }, pick(s, 'sheet', 'skill.').sort(byName).map(([name, f]) => {
         const [rank, cap] = f.value as [number, number];
         return h('li', { title: title(f) }, h('span', null, name), h('b', null, `${rank} / ${cap}`));
       })))),
@@ -34,7 +35,7 @@ export function characterView(id: string) {
 }
 
 function questLog(id: string, s: Sections, edit: boolean) {
-  const log = pick(s, 'quests', 'log.').filter(([, f]) => f.value !== null);
+  const log = pick(s, 'quests', 'log.').filter(([, f]) => f.value !== null).sort(byQuestLevel);
   if (!log.length) return h('p', { class: 'empty' }, 'No quests recorded.');
   return h('ul', { class: 'quests' }, log.map(([quest, f]) => {
     const q = f.value as unknown as QuestLogEntry, done = s.quests?.[`done.${quest}`]?.value === true;
