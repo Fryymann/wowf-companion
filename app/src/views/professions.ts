@@ -18,7 +18,8 @@ export function professionsView(id: string) {
   const s = sections(id), plans = PLANS.get(id)?.professions ?? [];
   const first = plans[0]?.id ?? PROFESSIONS.find(x => professionSkill(s, x.name))?.id ?? PROFESSIONS[0]!.id;
   const p = PROFESSIONS.find(x => x.id === (open.get(id) ?? first))!, plan = plans.find(x => x.id === p.id);
-  const skill = professionSkill(s, p.name), rank = skill?.[0] ?? null, herbalism = professionSkill(s, 'Herbalism')?.[0] ?? null;
+  const skill = professionSkill(s, p.name), rank = skill?.[0] ?? null, gather: Gather = { herb: professionSkill(s, 'Herbalism')?.[0] ?? null, mine: professionSkill(s, 'Mining')?.[0] ?? null };
+  const gathering = p.partner ? professionSkill(s, p.partner) : null;
   const learned = marked(s.goals, 'learned'), wanted = marked(s.goals, 'wanted');
   const level = typeof s.sheet?.level?.value === 'number' ? s.sheet.level.value : null;
   const recipe = (r: number) => p.recipes.find(x => x.id === r)!;
@@ -38,7 +39,7 @@ export function professionsView(id: string) {
     return h('div', { class: `actions${isPending(id, 'goals', `recipe.${r.id}`) ? ' pending' : ''}` }, !learned.has(r.id) && button('wanted', wanted.has(r.id), 'Want it'), button('learned', learned.has(r.id), 'I know it'));
   };
   const use = (r: Recipe) => [r.effect, r.level > 1 && `use from level ${r.level}`].filter(Boolean).join(', ');
-  const materials = (need: [number, string][]) => h('ul', { class: 'materials' }, need.map(([n, name]) => h('li', null, h('b', null, `${n} ${name}`), h('small', null, source(p.ingredients[name], herbalism)))));
+  const materials = (need: [number, string][]) => h('ul', { class: 'materials' }, need.map(([n, name]) => h('li', null, h('b', null, `${n} ${name}`), h('small', null, source(p.ingredients[name], gather)))));
 
   const snapshot = PLANS.get(id)?.snapshot;
   // A fact the player chose to keep stays a conflict, so conflicts alone do not bring the offer back.
@@ -55,7 +56,8 @@ export function professionsView(id: string) {
     h('div', { class: 'columns' },
       h('section', { class: 'card', 'data-testid': 'profession-next' }, h('h2', null, 'What to make next'), plan?.note && !skill && h('p', { class: 'note' }, plan.note),
         steps ? steps.length ? steps.map(x => stepView(p, x, materials)) : h('p', null, skill[0] >= 300 ? 'You have reached the top.' : `This guide has nothing for ${skill[0]}.`)
-          : h('p', null, `This ${p.name} skill is not recorded, so there is no next step yet. ${canEdit(id) ? 'Press Update to enter it. ' : ''}The table below covers every skill.`)),
+          : h('p', null, `This ${p.name} skill is not recorded, so there is no next step yet. ${canEdit(id) ? 'Press Update to enter it. ' : ''}The table below covers every skill.`),
+        gathering && gathering[0] >= gathering[1] && gathering[1] > 0 && gathering[1] < 300 && h('p', { class: 'note' }, `${p.partner} is at its limit of ${gathering[1]}. Learn the next rank from a ${p.partner} trainer to keep gaining points.`)),
       usable.length > 0 && h('section', { class: 'card', 'data-testid': 'use' }, h('h2', null, 'Make these to use'), h('ul', null, usable.map(u => h('li', null, h('b', null, u.recipe.name), ' ', ready(u.recipe),
         h('small', null, `For: ${u.who}. ${use(u.recipe)}.`), h('small', null, u.why))))),
       chase.length > 0 && h('section', { class: 'card wide', 'data-testid': 'chase' }, h('h2', null, 'Recipes to chase'), h('p', null, 'Suggestions, best first. Mark any recipe below with Want it and it joins this list.'),
@@ -68,24 +70,25 @@ export function professionsView(id: string) {
         h('thead', null, h('tr', null, ['Skill', 'Make', 'Tip'].map(x => h('th', { scope: 'col' }, x)))),
         h('tbody', null, p.stages.map(x => h('tr', { class: rank !== null && rank >= x.from && rank < x.to && 'now' }, h('th', { scope: 'row' }, `${x.from}–${x.to}`), h('td', null, x.make.map(i => `${recipe(i).name} (${recipe(i).skill})`).join(', ')), h('td', null, x.tip)))))),
         h('h3', null, 'When your skill stops going up'), h('ul', null, p.ranks.map(r => h('li', null, h('b', null, `${r.name}, up to ${r.cap}`), h('small', null, r.need))))),
-      h('section', { class: 'card wide' }, h('h2', null, 'All recipes in this guide'), search('profession-search', 'Find a recipe, an ingredient or a zone', p.id === 'alchemy' ? 'Mana, Briarthorn or Redridge' : 'Bag, Wool Cloth or Westfall', find, t => { find = t; changed(); }),
+      h('section', { class: 'card wide' }, h('h2', null, 'All recipes in this guide'), search('profession-search', 'Find a recipe, an ingredient or a zone', p.hint, find, t => { find = t; changed(); }),
         h('p', { class: 'empty', role: 'status' }, `${found.length} of ${p.recipes.length} recipes, ${parts.length} ingredients`),
         h('ul', { class: 'tiles', 'data-testid': 'recipes' }, found.map(r => h('li', null, h('b', null, r.name), ' ', ready(r),
           h('small', null, `${use(r)}.${r.binds ? ' Only the player who makes it can use it.' : ''}`),
-          h('small', null, `${p.name} ${r.skill}${r.skillFrom ? ' (from a guide)' : ''}. ${r.grey > r.skill ? `Easy points until ${r.yellow}, none from ${r.grey}.` : 'It never gives points.'}${rank !== null && rank >= r.skill && r.grey > r.skill ? ` At ${rank}: ${POINTS[difficulty(r, rank)].toLowerCase()}.` : ''}`),
-          h('small', null, `${r.ingredients.map(([n, x]) => `${n} ${x}`).join(', ')}${r.makes > 1 ? `. Makes ${r.makes}` : ''}`), h('small', null, r.learn.text), mark(r, 'all')))),
-        h('h3', null, 'Where to get ingredients'), h('ul', { class: 'tiles', 'data-testid': 'ingredients' }, parts.map(([name, i]) => h('li', null, h('b', null, name), h('small', null, source(i, herbalism)))))),
+          h('small', null, `${p.name} ${r.skill}${r.skillFrom ? ' (from a guide)' : ''}. ${r.grey > r.skill ? `${r.yellow > r.skill ? `Easy points until ${r.yellow}, none` : 'Not always a point, and none'} from ${r.grey}.` : 'It never gives points.'}${rank !== null && rank >= r.skill && r.grey > r.skill ? ` At ${rank}: ${POINTS[difficulty(r, rank)].toLowerCase()}.` : ''}`),
+          h('small', null, `${r.ingredients.map(([n, x]) => `${n} ${x}`).join(', ')}${r.makes > 1 ? `. Makes ${r.makes}` : ''}${r.tools ? `. Needs ${r.tools.join(', ')}` : ''}`), h('small', null, r.learn.text), mark(r, 'all')))),
+        h('h3', null, 'Where to get ingredients'), h('ul', { class: 'tiles', 'data-testid': 'ingredients' }, parts.map(([name, i]) => h('li', null, h('b', null, name), h('small', null, source(i, gather)))))),
       h('section', { class: 'card' }, h('h2', null, 'Trainers'), h('ul', null, p.trainers.map(t => h('li', null, h('b', null, t.name), h('small', null, `Teaches ${t.rank} · ${t.zone} · ${t.where}`))))),
       h('section', { class: 'card' }, h('h2', null, 'Good to know'), h('ul', null, p.tips.map(t => h('li', null, t))))),
     h('p', { class: 'note' }, `Checked ${p.checkedAt}. Sources: `, links(Object.values(p.sources)), '. “From Classic” means nobody has confirmed that part for Forever yet.'),
   ];
 }
 
-/** Where an ingredient comes from, and whether this character can pick it. An unknown Herbalism says only what it takes. */
-function source(i: Ingredient | undefined, herbalism: number | null) {
+type Gather = { herb: number | null; mine: number | null };
+/** Where an ingredient comes from, and whether this character can gather it. An unknown skill says only what it takes. */
+function source(i: Ingredient | undefined, have: Gather) {
   if (!i) return '';
-  const pick = i.herb && `Herbalism ${i.herb}${herbalism === null ? '' : herbalism >= i.herb ? ', so you can pick it' : `, and you have ${herbalism}`}.`;
-  return [pick, i.get, i.classic && '(From Classic.)'].filter(Boolean).join(' ');
+  const takes = (skill: string, at: number | undefined, now: number | null) => at && `${skill} ${at}${now === null ? '' : now >= at ? ', so you can gather it' : `, and you have ${now}`}.`;
+  return [takes('Herbalism', i.herb, have.herb), takes('Mining', i.mine, have.mine), i.get, i.classic && '(From Classic.)'].filter(Boolean).join(' ');
 }
 
 function stepView(p: Profession, { rank, blocked, make }: Step, materials: (need: [number, string][]) => Node) {
@@ -94,6 +97,7 @@ function stepView(p: Profession, { rank, blocked, make }: Step, materials: (need
   const { recipe: r, until, crafts, sure, known, others } = make;
   return h('div', { class: 'step' }, h('p', null, h('b', null, `Make ${r.name} until ${until}`)),
     h('small', null, `${sure ? `${crafts} of them, because each one gives a point` : `At least ${crafts}, because not every one gives a point`}.${known ? '' : ` ${r.learn.text}`}`),
+    r.tools && h('small', null, `You need: ${r.tools.join(', ')}.`),
     h('h3', null, `What to gather for ${sure ? '' : 'at least '}${crafts}`), materials(shopping(p, r, crafts)),
     others.length > 0 && h('small', null, `${list(others.map(o => o.name))} would work too.`));
 }

@@ -1,6 +1,8 @@
 {
   "id": "alchemy",
   "name": "Alchemy",
+  "hint": "Mana, Briarthorn or Redridge",
+  "partner": "Herbalism",
   "checkedAt": "2026-12-25",
   "sources": {
     "recipes": {"name": "Recipe export, build 1.60.1.71346", "url": "https://github.com/ExcEssIv3/profit#recipe-data"},

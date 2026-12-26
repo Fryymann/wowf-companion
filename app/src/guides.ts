@@ -1,10 +1,14 @@
 import alchemy from '../../data/game/alchemy.json';
 import cooking from '../../data/game/cooking.json';
+import engineering from '../../data/game/engineering.json';
+import leatherworking from '../../data/game/leatherworking.json';
 import macros from '../../data/game/macros.json';
 import tailoring from '../../data/game/tailoring.json';
 import ciri from '../../data/plans/ciri-beezi.json';
 import kaleb from '../../data/plans/kaleb-mart.json';
+import philip from '../../data/plans/philip-fore.json';
 import steezi from '../../data/plans/steezi.json';
+import toki from '../../data/plans/toki-ironlung.json';
 import wil from '../../data/plans/wil-jones.json';
 import type { Cooking, Link, Macros, Plan } from '../../shared/src/guides.ts';
 import type { Profession } from '../../shared/src/professions.ts';
@@ -13,8 +17,8 @@ import { h } from './dom.ts';
 export const COOKING = cooking as unknown as Cooking;
 export const MACROS = macros as unknown as Macros;
 /** Every profession guide. Adding one here is all it takes to show it. */
-export const PROFESSIONS = [alchemy, tailoring] as unknown as Profession[];
-export const PLANS = new Map(([ciri, kaleb, steezi, wil] as unknown as Plan[]).map(p => [p.character, p]));
+export const PROFESSIONS = [alchemy, engineering, leatherworking, tailoring] as unknown as Profession[];
+export const PLANS = new Map(([ciri, kaleb, philip, steezi, toki, wil] as unknown as Plan[]).map(p => [p.character, p]));
 
 export const links = (list: Link[]) => list.flatMap((l, i) => [i ? ', ' : '', h('a', { href: l.url, target: '_blank', rel: 'noopener' }, l.name)]);
 /** Kept outside the page, because every keystroke redraws it. */

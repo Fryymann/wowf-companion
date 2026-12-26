@@ -1,9 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import alchemyData from '../../data/game/alchemy.json';
 import tailoringData from '../../data/game/tailoring.json';
+import engineeringData from '../../data/game/engineering.json';
+import leatherworkingData from '../../data/game/leatherworking.json';
 import ciri from '../../data/plans/ciri-beezi.json';
 import kaleb from '../../data/plans/kaleb-mart.json';
+import philip from '../../data/plans/philip-fore.json';
 import steezi from '../../data/plans/steezi.json';
+import toki from '../../data/plans/toki-ironlung.json';
 import wil from '../../data/plans/wil-jones.json';
 import type { Plan } from '../src/guides.ts';
 import { merge } from '../src/merge.ts';
@@ -11,11 +15,13 @@ import { chaseList, difficulty, marked, nextSteps, professionSkill, shopping, ty
 import { parsePatch } from '../src/validate.ts';
 
 const alchemy = alchemyData as unknown as Profession, tailoring = tailoringData as unknown as Profession;
-const plans = [ciri, kaleb, steezi, wil] as unknown as Plan[];
+const engineering = engineeringData as unknown as Profession, leatherworking = leatherworkingData as unknown as Profession;
+const all = [alchemy, engineering, leatherworking, tailoring];
+const plans = [ciri, kaleb, philip, steezi, toki, wil] as unknown as Plan[];
 const none = new Set<number>();
 const named = (p: Profession, name: string) => p.recipes.find(r => r.name === name)!;
 
-describe.each([alchemy, tailoring].map(p => [p.name, p] as const))('%s data', (_, p) => {
+describe.each(all.map(p => [p.name, p] as const))('%s data', (_, p) => {
   const ids = new Set(p.recipes.map(r => r.id));
   it('has unique recipes with sensible skills, a way to learn each, and a place to get every ingredient', () => {
     expect(ids.size).toBe(p.recipes.length); expect(new Set(p.recipes.map(r => r.name)).size).toBe(p.recipes.length);
@@ -49,18 +55,17 @@ describe.each([alchemy, tailoring].map(p => [p.name, p] as const))('%s data', (_
     for (const s of p.sell) expect(ids.has(s.recipe) && !!s.why && !!s.check, String(s.recipe)).toBe(true);
     for (const s of Object.values(p.sources)) expect(s.url).toMatch(/^https:/);
   });
-  it('does not name one of our characters', () => expect(JSON.stringify(p)).not.toMatch(/Kaleb|Steezi|Ciri|Wil Jones/));
+  it('does not name one of our characters', () => expect(JSON.stringify(p)).not.toMatch(/Kaleb|Steezi|Ciri|Wil Jones|Toki|Philip/));
 });
 
 it('plans name only recipes from their profession, each with a reason', () => {
   for (const plan of plans) for (const x of plan.professions ?? []) {
-    const p = [alchemy, tailoring].find(y => y.id === x.id)!;
+    const p = all.find(y => y.id === x.id)!;
     for (const c of [...x.chase, ...x.use]) expect(p.recipes.some(r => r.id === c.recipe) && !!c.why, `${plan.character} ${c.recipe}`).toBe(true);
   }
 });
-it('a plan’s screenshot facts are a valid update for that character, and saving them leaves nothing to offer', () => {
-  const p = (steezi as unknown as Plan).snapshot!;
-  expect(parsePatch(p).errors).toEqual([]); expect(p.characterId).toBe('steezi');
+it.each(plans.filter(p => p.snapshot).map(p => [p.character, p.snapshot!] as const))('the screenshot facts for %s are a valid update, and saving them leaves nothing to offer', (id, p) => {
+  expect(parsePatch(p).errors).toEqual([]); expect(p.characterId).toBe(id);
   const m = merge({}, p);
   expect(m.applied).toHaveLength(p.changes.length);
   expect(merge(m.next, p).applied).toEqual([]);
@@ -91,6 +96,13 @@ describe('next steps', () => {
     expect(at(150, 150, null)).toEqual(['Expert']);
     expect(at(300, 300, 60)).toEqual([]);
   });
+  it('take a leatherworker at 41 to the trainer’s recipes', () => {
+    const known = marked(merge({}, toki.snapshot as never).next.goals, 'learned');
+    const [step] = nextSteps(leatherworking, [41, 75], known, 10);
+    expect(step!.make).toMatchObject({ recipe: { name: 'Embossed Leather Gloves' }, until: 70, crafts: 29, sure: true, known: false });
+    expect(shopping(leatherworking, step!.make!.recipe, 29)).toEqual([[87, 'Light Leather'], [58, 'Coarse Thread']]);
+    expect(nextSteps(leatherworking, [50, 75], known, 10)[0]!.rank).toMatchObject({ name: 'Journeyman' });
+  });
   it('prefer a bought recipe only once the player knows it', () => {
     const at = (learned: number[]) => nextSteps(tailoring, [260, 300], new Set(learned), 60)[0]!.make!.recipe.id;
     expect(at([18444])).toBe(18444);
@@ -99,6 +111,9 @@ describe('next steps', () => {
 
 it('shopping turns bolts back into cloth, and rounds up recipes that make two', () => {
   expect(shopping(tailoring, named(tailoring, 'Small Silk Pack'), 2)).toEqual([[24, 'Silk Cloth'], [4, 'Heavy Leather'], [6, 'Fine Thread']]);
+  // Leather is skinned, so a list never asks for scraps to make it from. Bolts and powder do become bars and stones.
+  expect(shopping(leatherworking, named(leatherworking, 'Dark Leather Belt'), 2)).toEqual([[12, 'Light Leather'], [4, 'Coarse Thread'], [2, 'Medium Hide'], [2, 'Salt'], [4, 'Fine Thread'], [2, 'Gray Dye']]);
+  expect(shopping(engineering, named(engineering, 'Rough Copper Bomb'), 4)).toEqual([[8, 'Copper Bar'], [8, 'Rough Stone'], [4, 'Linen Cloth']]);
   const r = { ...named(alchemy, 'Fire Oil'), ingredients: [[3, 'Fire Oil']] as [number, string][] };
   expect(shopping(alchemy, r, 1)).toEqual([[4, 'Firefin Snapper'], [2, 'Empty Vial']]);
 });
