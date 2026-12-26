@@ -1,0 +1,427 @@
+{
+  "checkedAt": "2026-12-26",
+  "sources": {
+    "fdb": {
+      "name": "ForeverDB stats, read from the game client",
+      "url": "https://foreverdb.net/stats"
+    },
+    "hotfix": {
+      "name": "Blizzard hotfixes",
+      "url": "https://worldofwarcraft.blizzard.com/en-gb/news/24315281/wow-forever-hotfixes-november-25-2026"
+    },
+    "amr": {
+      "name": "Ask Mr. Robot, measured Spirit",
+      "url": "https://www.askmrrobot.com/forever/mechanics/spirit-mana-regeneration"
+    },
+    "tavern": {
+      "name": "Warcraft Tavern stats",
+      "url": "https://www.warcrafttavern.com/forever/guides/stats/"
+    },
+    "cat": {
+      "name": "Wowhead feral",
+      "url": "https://www.wowhead.com/forever/guide/classes/druid/feral/stat-priority-pve-dps"
+    },
+    "bear": {
+      "name": "Wowhead bear",
+      "url": "https://www.wowhead.com/forever/guide/classes/druid/feral/stat-priority-pve-tank"
+    },
+    "enh": {
+      "name": "Icy Veins enhancement",
+      "url": "https://www.icy-veins.com/wow-forever/enhancement-shaman-melee-dps-pve-stat-priority"
+    },
+    "frost": {
+      "name": "Icy Veins frost mage",
+      "url": "https://www.icy-veins.com/wow-forever/frost-mage-ranged-dps-pve-stat-priority"
+    },
+    "hunter": {
+      "name": "Icy Veins hunter",
+      "url": "https://www.icy-veins.com/wow-forever/beast-mastery-hunter-ranged-dps-pve-stat-priority"
+    },
+    "buffs": {
+      "name": "Foreverbase world buffs",
+      "url": "https://foreverbase.org/en/raids/world-buffs/"
+    },
+    "classic": {
+      "name": "Eternadex attributes",
+      "url": "https://eternadex.com/en/attribute/"
+    }
+  },
+  "stats": [
+    {
+      "id": "strength",
+      "name": "Strength",
+      "what": "Makes your melee hits harder by raising attack power."
+    },
+    {
+      "id": "agility",
+      "name": "Agility",
+      "what": "Helps you land critical hits with weapons and dodge attacks, and adds a little armor."
+    },
+    {
+      "id": "stamina",
+      "name": "Stamina",
+      "what": "Gives you more health. It works the same for every class."
+    },
+    {
+      "id": "intellect",
+      "name": "Intellect",
+      "what": "Gives you a bigger mana pool and more critical hits with spells. It does not make a normal spell hit harder."
+    },
+    {
+      "id": "spirit",
+      "name": "Spirit",
+      "what": "Brings mana and health back between fights. Mana from Spirit stops for about 5 seconds each time you spend mana."
+    },
+    {
+      "id": "attackPower",
+      "name": "Attack power",
+      "what": "Raises weapon damage. Every 14 points add 1 damage per second."
+    },
+    {
+      "id": "spellDamage",
+      "name": "Spell damage",
+      "what": "Makes each damage spell hit harder. Slow spells get more of it than quick ones."
+    },
+    {
+      "id": "healing",
+      "name": "Healing",
+      "what": "Makes each heal bigger. In Forever, healing gear also carries about a third as much spell damage, listed as its own line."
+    },
+    {
+      "id": "armor",
+      "name": "Armor",
+      "what": "Cuts damage from weapons and claws. It does nothing against spells."
+    },
+    {
+      "id": "critRating",
+      "name": "Critical strike rating",
+      "what": "More critical hits with weapons and spells alike. 14 rating is 1% at any level."
+    },
+    {
+      "id": "hitRating",
+      "name": "Hit rating",
+      "what": "Fewer misses with weapons and spells alike. 10 rating is 1% at any level."
+    }
+  ],
+  "classes": [
+    {
+      "id": "druid",
+      "name": "Druid",
+      "lowValue": [],
+      "attackPerStrength": 2,
+      "attackPerAgility": 0,
+      "catAttackPerAgility": 1,
+      "rangedPerAgility": 0,
+      "block": false,
+      "agilityPerDodge": 20,
+      "agilityPerCrit": [4.9, 4.9, 5.1, 5.1, 5.4, 5.4, 5.6, 5.6, 5.9, 6.3, 6.6, 6.6, 6.8, 6.8, 7.3, 7.3, 7.6, 7.8, 7.8, 8.8, 8.8, 9, 9.3, 9.3, 9.8, 9.8, 10, 10.2, 10.2, 11.2, 11.5, 11.5, 11.7, 11.9, 12.2, 12.4, 12.7, 12.7, 12.9, 13.9, 14.1, 14.1, 14.4, 14.6, 15.1, 15.4, 15.4, 15.6, 15.8, 16.8, 17.1, 17.3, 17.6, 17.6, 18.1, 18.3, 18.6, 18.8, 19, 20],
+      "intellectPerCrit": [6.9, 7.2, 7.5, 7.8, 8.1, 8.4, 8.7, 8.7, 9.1, 10, 10.6, 11.6, 12.2, 13.1, 14.4, 15, 15.9, 16.6, 17.5, 19, 19.7, 20.6, 21.2, 22.5, 23.4, 24, 25, 25.6, 26.9, 28.4, 29.1, 30.3, 31, 31.8, 33.1, 33.8, 34.7, 35.6, 36.5, 38.5, 39.1, 40.3, 41, 42.2, 43.1, 44.1, 45, 45.9, 47.2, 48.8, 49.8, 51, 51.5, 52.9, 54.1, 54.9, 55.9, 56.8, 58.1, 59.9],
+      "builds": [
+        {
+          "name": "Bear Form, tanking",
+          "want": [
+            {
+              "stat": "stamina",
+              "why": "The most health for each point, and it helps against every kind of damage."
+            },
+            {
+              "stat": "armor",
+              "why": "Bear Form multiplies the armor on your gear, so leather with high armor is worth more to you."
+            },
+            {
+              "stat": "agility",
+              "why": "Dodge, armor and critical hits together."
+            },
+            {
+              "stat": "strength",
+              "why": "More damage, which helps hold attention."
+            }
+          ],
+          "skip": "Intellect and Spirit do nothing while you tank. You only need enough mana to change form."
+        },
+        {
+          "name": "Cat Form, damage",
+          "want": [
+            {
+              "stat": "strength",
+              "why": "2 attack power for each point."
+            },
+            {
+              "stat": "agility",
+              "why": "1 attack power for each point in Cat Form, plus critical hits. About as good as Strength."
+            },
+            {
+              "stat": "stamina",
+              "why": "Room for mistakes when you fight alone."
+            }
+          ],
+          "skip": "Spell damage and healing do not affect claws."
+        },
+        {
+          "name": "Healing and casting",
+          "want": [
+            {
+              "stat": "healing",
+              "why": "Bigger heals for the same mana."
+            },
+            {
+              "stat": "spellDamage",
+              "why": "Bigger Wrath and Moonfire."
+            },
+            {
+              "stat": "intellect",
+              "why": "More casts before you run out."
+            },
+            {
+              "stat": "spirit",
+              "why": "Less time drinking between fights."
+            }
+          ],
+          "skip": "Strength and attack power do nothing for spells."
+        }
+      ],
+      "notes": [
+        "Weapon damage counts in Bear and Cat Form in Forever. Compare the damage per second on the tooltip, because the weapon’s own speed does not matter in a form."
+      ]
+    },
+    {
+      "id": "shaman",
+      "name": "Shaman",
+      "lowValue": [],
+      "attackPerStrength": 2,
+      "attackPerAgility": 0,
+      "catAttackPerAgility": 0,
+      "rangedPerAgility": 0,
+      "block": true,
+      "agilityPerDodge": 20,
+      "agilityPerCrit": [6.1, 6.1, 6.4, 6.4, 6.7, 6.7, 6.7, 7, 7, 7.3, 7.3, 7.6, 7.6, 7.9, 8.2, 8.5, 8.5, 8.8, 8.8, 9.4, 9.4, 9.7, 9.7, 10, 10.3, 10.6, 10.6, 10.9, 10.9, 11.5, 11.5, 11.8, 12.1, 12.1, 12.7, 13, 13, 13.3, 13.3, 13.9, 14.2, 14.2, 14.5, 14.9, 15.2, 15.5, 15.7, 16.1, 16.1, 16.7, 17, 17.3, 17.3, 17.6, 18.2, 18.5, 18.8, 18.8, 19.1, 19.7],
+      "intellectPerCrit": [7.8, 8.1, 8.5, 8.5, 8.9, 9.3, 9.6, 10, 10.4, 10.4, 11.1, 11.8, 13, 13.7, 14.8, 15.6, 16.3, 17.4, 18.1, 19.3, 20, 20.7, 21.8, 22.6, 23.7, 24.4, 25.2, 26.3, 27, 28.2, 29.2, 30, 31.2, 31.8, 33, 34.1, 34.8, 36, 36.6, 38.2, 38.9, 39.7, 40.8, 41.8, 42.9, 44.1, 44.8, 45.9, 46.9, 48.1, 49.3, 50, 51.5, 52.4, 53.8, 54.3, 55.6, 57.1, 57.8, 59.2],
+      "builds": [
+        {
+          "name": "Enhancement, melee",
+          "want": [
+            {
+              "stat": "strength",
+              "why": "2 attack power for each point."
+            },
+            {
+              "stat": "intellect",
+              "why": "Mana for shocks and totems. With the Mental Dexterity talent, each point can also give up to 1 attack power."
+            },
+            {
+              "stat": "stamina",
+              "why": "You fight up close, so health matters."
+            },
+            {
+              "stat": "agility",
+              "why": "Critical hits, dodge and armor, but no attack power for a shaman."
+            }
+          ],
+          "skip": "Do not trade a clearly better weapon for a few points of anything here."
+        },
+        {
+          "name": "Elemental, casting",
+          "want": [
+            {
+              "stat": "spellDamage",
+              "why": "Bigger Lightning Bolts and shocks."
+            },
+            {
+              "stat": "intellect",
+              "why": "More casts, and more critical hits with spells."
+            },
+            {
+              "stat": "stamina",
+              "why": "Room for mistakes."
+            },
+            {
+              "stat": "spirit",
+              "why": "Less time drinking between fights."
+            }
+          ],
+          "skip": "Strength and attack power do nothing for spells."
+        },
+        {
+          "name": "Restoration, healing",
+          "want": [
+            {
+              "stat": "healing",
+              "why": "Bigger heals for the same mana."
+            },
+            {
+              "stat": "intellect",
+              "why": "More casts before you run out."
+            },
+            {
+              "stat": "spirit",
+              "why": "Less time drinking between fights."
+            },
+            {
+              "stat": "stamina",
+              "why": "Room for mistakes."
+            }
+          ],
+          "skip": "Strength and attack power do nothing for heals."
+        }
+      ],
+      "notes": [
+        "A better weapon is the biggest upgrade for a melee shaman. Look at damage per second first, then stats.",
+        "A shield adds a lot of armor and lets you block. A two-handed weapon gives that up for bigger hits."
+      ]
+    },
+    {
+      "id": "mage",
+      "name": "Mage",
+      "lowValue": [
+        "strength",
+        "agility",
+        "attackPower",
+        "healing"
+      ],
+      "attackPerStrength": 1,
+      "attackPerAgility": 0,
+      "catAttackPerAgility": 0,
+      "rangedPerAgility": 0,
+      "block": false,
+      "agilityPerDodge": 20,
+      "agilityPerCrit": [11.1, 11.1, 11.1, 11.7, 11.7, 11.7, 11.7, 11.7, 11.7, 12.2, 12.2, 12.2, 12.2, 12.2, 12.8, 12.8, 12.8, 12.8, 12.8, 13.3, 13.3, 13.3, 13.3, 13.9, 13.9, 13.9, 13.9, 13.9, 14.5, 14.5, 14.5, 14.5, 15, 15, 15, 15.6, 15.6, 15.6, 15.6, 16.1, 16.1, 16.1, 16.1, 16.7, 16.7, 16.7, 17.2, 17.2, 17.2, 17.8, 17.8, 17.8, 18.3, 18.3, 18.3, 18.9, 18.9, 18.9, 19.5, 19.5],
+      "intellectPerCrit": [5.2, 5.4, 5.6, 6, 6.2, 6.5, 6.7, 6.9, 7.3, 7.5, 8.1, 9.2, 9.8, 11.7, 12.7, 13.3, 14.2, 15, 15.8, 16.9, 17.5, 18.6, 19.2, 20.2, 21.1, 21.9, 22.9, 25.2, 26.2, 27.3, 27.9, 29, 29.8, 30.6, 31.6, 32.5, 33.6, 34.4, 35.5, 36.2, 37, 39.5, 40.5, 41.5, 42.6, 43.3, 44.4, 45.5, 46.5, 47.4, 48.3, 49.3, 50.3, 51.5, 52.6, 55.2, 56.5, 57.1, 58.5, 59.5],
+      "builds": [
+        {
+          "name": "Any mage, while leveling",
+          "want": [
+            {
+              "stat": "spellDamage",
+              "why": "The only stat here that makes every normal hit bigger. Damage for one school, such as Arcane, helps only that school."
+            },
+            {
+              "stat": "intellect",
+              "why": "More casts, and more critical hits with spells."
+            },
+            {
+              "stat": "stamina",
+              "why": "Cloth stops very little, so health is your safety."
+            },
+            {
+              "stat": "spirit",
+              "why": "Less time drinking. Better for Arcane, which has talents that use it during a fight."
+            }
+          ],
+          "skip": "Strength, Agility and attack power do almost nothing for a mage."
+        }
+      ],
+      "notes": [
+        "A wand’s damage per second matters more than its stats if you finish enemies with it. Spell damage does not make a wand hit harder.",
+        "Conjured water makes Spirit less important for you than for most casters."
+      ]
+    },
+    {
+      "id": "hunter",
+      "name": "Hunter",
+      "lowValue": [
+        "strength",
+        "spellDamage",
+        "healing"
+      ],
+      "attackPerStrength": 1,
+      "attackPerAgility": 1,
+      "catAttackPerAgility": 0,
+      "rangedPerAgility": 2,
+      "block": false,
+      "agilityPerDodge": 26,
+      "agilityPerCrit": [4.6, 4.8, 5, 5.4, 5.6, 5.8, 6, 6.2, 6.6, 6.8, 7.4, 8.4, 9.2, 10, 11, 11.6, 12.4, 13.4, 14.2, 15.2, 15.8, 16.8, 17.6, 18.6, 19.4, 20.2, 21.2, 22, 23, 24, 24.6, 25.6, 26.6, 27.4, 28.4, 29.2, 30.2, 31.2, 32.2, 33, 33.8, 34.8, 35.8, 36.8, 37.7, 38.6, 39.5, 40.8, 41.8, 42.7, 43.7, 44.6, 45.7, 46.7, 47.8, 48.5, 49.8, 50.8, 52.1, 52.9],
+      "intellectPerCrit": [14.3, 15, 15, 15.7, 15.7, 16.4, 16.4, 17.2, 17.2, 17.9, 17.9, 18.6, 20, 20, 21.4, 21.4, 22.1, 23.6, 23.6, 25, 25.7, 25.7, 27.2, 27.9, 28.6, 29.3, 30, 30.7, 31.4, 32.9, 33.6, 33.6, 35, 35.7, 37.2, 37.9, 37.9, 39.2, 40, 41.5, 42.2, 42.2, 43.5, 44.2, 45.7, 46.5, 47.2, 48.5, 49.3, 50.8, 51.5, 52.1, 53.5, 54.3, 55.9, 56.5, 57.1, 58.5, 59.2, 60.6],
+      "builds": [
+        {
+          "name": "Shooting with a pet",
+          "want": [
+            {
+              "stat": "agility",
+              "why": "2 ranged attack power for each point, plus critical hits. Nothing else does as much for you."
+            },
+            {
+              "stat": "attackPower",
+              "why": "The same power without the critical hits."
+            },
+            {
+              "stat": "intellect",
+              "why": "Mana for shots and Mend Pet."
+            },
+            {
+              "stat": "stamina",
+              "why": "For when an enemy leaves your pet and comes to you."
+            }
+          ],
+          "skip": "Strength helps only your melee hits. Spell damage does not help your shots."
+        }
+      ],
+      "notes": [
+        "A better gun or bow is the biggest upgrade. Compare weapon damage first, then stats.",
+        "Your pet gets 10% of your attack power and all of your critical strike chance, so your gear helps it too."
+      ]
+    }
+  ],
+  "sheet": [
+    {
+      "title": "Green numbers",
+      "text": "Something is adding to your own number. It can be gear or a buff that will run out."
+    },
+    {
+      "title": "Hit Chance",
+      "text": "Takes away from your chance to miss. Against an enemy of your own level you miss about 5% of weapon attacks and 4% of spells, so more than that is wasted there. Higher level enemies are harder to hit."
+    },
+    {
+      "title": "Critical Strike",
+      "text": "The chance for a bigger hit. A critical weapon hit does double damage, and most spells do one and a half times."
+    },
+    {
+      "title": "Haste",
+      "text": "You attack and cast faster. Almost no gear has it, so a high number is usually a buff."
+    },
+    {
+      "title": "Defense and weapon skills",
+      "text": "These rise as you fight. Below your maximum, you get hit or miss more often. A weapon type you have never used starts at 1, so train it on easy enemies."
+    },
+    {
+      "title": "Dodge and Block",
+      "text": "Dodge avoids the whole attack. Block needs a shield and stops part of it."
+    },
+    {
+      "title": "Armor",
+      "text": "The percentage it stops depends on the enemy’s level, so the same armor protects you less as enemies get stronger."
+    },
+    {
+      "title": "Resistances",
+      "text": "Lower the damage from one kind of magic. Do not give up other stats for them while leveling."
+    }
+  ],
+  "buffs": [
+    {
+      "name": "Rallying Cry of the Dragonslayer",
+      "adds": "+140 attack power, +80 spell damage and healing, +10% critical strike",
+      "lasts": "2 hours"
+    },
+    {
+      "name": "Might of Stormwind",
+      "adds": "+15% haste, +300 health, 10 mana every 5 seconds",
+      "lasts": "1 hour"
+    },
+    {
+      "name": "Songflower Serenade",
+      "adds": "+15 to every main stat, +5% critical strike",
+      "lasts": "1 hour"
+    }
+  ],
+  "tips": [
+    "On a weapon, look at damage per second before the stats.",
+    "At low levels a few points matter a lot. The same Agility or Intellect gives less critical strike with every level you gain, so replace old gear.",
+    "Gear with two stats you use beats gear with one big stat you do not.",
+    "If you die often, take Stamina. If you drink often, take Intellect or Spirit. If fights drag on, take damage."
+  ],
+  "unknown": [
+    "How much dodge Agility gives below level 60. At 60 it is 1% for 20 Agility, or 26 for a hunter.",
+    "How much health Spirit brings back.",
+    "The exact share of damage armor stops. Sites use the Classic formula.",
+    "How much of your spell damage a quick spell uses. The numbers here use the Classic rule, which is its cast time out of 3.5 seconds."
+  ]
+}

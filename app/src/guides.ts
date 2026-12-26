@@ -1,6 +1,7 @@
 import alchemy from '../../data/game/alchemy.json';
 import cooking from '../../data/game/cooking.json';
 import macros from '../../data/game/macros.json';
+import stats from '../../data/game/stats.json';
 import tailoring from '../../data/game/tailoring.json';
 import ciri from '../../data/plans/ciri-beezi.json';
 import kaleb from '../../data/plans/kaleb-mart.json';
@@ -8,10 +9,12 @@ import steezi from '../../data/plans/steezi.json';
 import wil from '../../data/plans/wil-jones.json';
 import type { Cooking, Link, Macros, Plan } from '../../shared/src/guides.ts';
 import type { Profession } from '../../shared/src/professions.ts';
+import type { Stats } from '../../shared/src/stats.ts';
 import { h } from './dom.ts';
 
 export const COOKING = cooking as unknown as Cooking;
 export const MACROS = macros as unknown as Macros;
+export const STATS = stats as unknown as Stats;
 /** Every profession guide. Adding one here is all it takes to show it. */
 export const PROFESSIONS = [alchemy, tailoring] as unknown as Profession[];
 export const PLANS = new Map(([ciri, kaleb, steezi, wil] as unknown as Plan[]).map(p => [p.character, p]));
