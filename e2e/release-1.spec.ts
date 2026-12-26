@@ -199,6 +199,82 @@ test('an old browser save imports once, however often it is applied', async ({ p
   await expect(page.getByText('Gardening Gloves')).toBeVisible(); await expect(level(page)).toContainText('16');
 });
 
+test('a large update saves in parts, and one part can be undone', async ({ page }) => {
+  await signIn(page, 'Ian'); await go(page, 'updates/steezi');
+  await paste(page, patch(0, { changes: Array.from({ length: 9 }, (_, i) => ({ section: 'goals' as const, key: `route.stage-${i + 1}`, value: true })) }));
+  await expect(page.getByText('This saves in 2 parts.')).toBeVisible();
+  await page.getByRole('button', { name: 'Apply' }).click();
+  await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
+  await expect(page.getByText('part 1 of 2')).toBeVisible(); await expect(page.getByText('part 2 of 2')).toBeVisible();
+  await page.getByRole('button', { name: 'Undo 7 facts' }).click();
+  await expect(page.getByText('Undone.')).toBeVisible();
+  await go(page, 'updates/kaleb-mart'); await go(page, 'updates/steezi');
+  await expect(page.getByRole('button', { name: 'Undo 7 facts' })).toHaveCount(2);
+});
+
+test('parts that need another look stay in this browser, and only their rows are asked again', async ({ page, browser }, info) => {
+  await signIn(page, 'Ian'); await go(page, 'updates/steezi');
+  const other = await player(browser, 'Ian', info.project.use);
+  await go(other, 'updates/steezi');
+  const large = patch(0, { observedAt: new Date(Date.now() - 60_000).toISOString(), changes: [
+    { section: 'sheet', key: 'gear.Wand', value: { name: 'First Wand' } }, { section: 'sheet', key: 'gear.Relic', value: { name: 'First Relic' } },
+    ...Array.from({ length: 15 }, (_, i) => ({ section: 'goals' as const, key: `route.stage-${i + 1}`, value: true }))] });
+  await paste(page, large);
+  await expect(page.getByText('This saves in 3 parts.')).toBeVisible();
+  await page.context().setOffline(true);
+  await page.getByRole('button', { name: 'Apply' }).click();
+  await expect(page.locator('[data-status=pending]')).toHaveCount(3);
+  // Someone else changes a fact in parts 1 and 3 while they wait.
+  await paste(other, patch(0, { observedAt: null, changes: [{ section: 'sheet', key: 'gear.Wand', value: { name: 'Other Wand' } }, { section: 'goals', key: 'route.stage-15', value: false }] }));
+  await other.getByRole('button', { name: 'Apply' }).click();
+  await expect(other.getByText('Saved.', { exact: true })).toBeVisible();
+  await page.context().setOffline(false);
+  const waiting = page.locator('[data-status=review]');
+  await expect(waiting).toHaveCount(2, { timeout: 20_000 });
+  await waiting.first().getByRole('button', { name: 'Review' }).click();
+  await expect(page.locator('[data-fact]')).toHaveCount(7);
+  // Opening the review does not use up the saved copy.
+  await page.reload();
+  await expect(waiting).toHaveCount(2);
+  await waiting.first().getByRole('button', { name: 'Review' }).click();
+  await page.getByRole('button', { name: 'Use new' }).click();
+  await page.getByRole('button', { name: 'Apply' }).click();
+  // The next part opens by itself, with only its own rows.
+  await expect(page.locator('[data-fact]')).toHaveCount(3);
+  await expect(page.locator('[data-fact="goals/route.stage-15"]')).toBeVisible();
+  await expect(waiting).toHaveCount(1);
+  await page.getByRole('button', { name: 'Keep current' }).click();
+  await page.getByRole('button', { name: 'Apply' }).click();
+  await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
+  await expect(waiting).toHaveCount(0);
+  await go(page, 'character/steezi'); await expect(page.getByText('First Wand')).toBeVisible();
+});
+
+test('keeping every current value finishes a waiting part and opens the next', async ({ page, browser }, info) => {
+  await signIn(page, 'Ian'); await go(page, 'updates/steezi');
+  const other = await player(browser, 'Ian', info.project.use);
+  await go(other, 'updates/steezi');
+  const stages = (...n: number[]) => n.map(i => ({ section: 'goals' as const, key: `route.stage-${i}`, value: true }));
+  await paste(page, patch(0, { observedAt: new Date(Date.now() - 60_000).toISOString(), changes: stages(1, 2, 3, 4, 5, 6, 7, 8) }));
+  await page.context().setOffline(true);
+  await page.getByRole('button', { name: 'Apply' }).click();
+  await expect(page.locator('[data-status=pending]')).toHaveCount(2);
+  await paste(other, patch(0, { observedAt: null, changes: stages(1, 8).map(c => ({ ...c, value: false })) }));
+  await other.getByRole('button', { name: 'Apply' }).click();
+  await expect(other.getByText('Saved.', { exact: true })).toBeVisible();
+  await page.context().setOffline(false);
+  const waiting = page.locator('[data-status=review]');
+  await expect(waiting).toHaveCount(2, { timeout: 20_000 });
+  await waiting.nth(1).getByRole('button', { name: 'Review' }).click();
+  await expect(page.locator('[data-fact]')).toHaveCount(1);
+  await page.getByRole('button', { name: 'Keep current' }).click();
+  await page.getByRole('button', { name: 'Finish' }).click();
+  await expect(waiting).toHaveCount(1);
+  await expect(page.locator('[data-fact]')).toHaveCount(7);
+  await page.reload();
+  await expect(waiting).toHaveCount(1);
+});
+
 test('a downloaded backup restores the same data', async ({ page }) => {
   await signIn(page, 'Ian');
   const waiting = page.waitForEvent('download');

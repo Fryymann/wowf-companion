@@ -3,12 +3,13 @@ import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { Timestamp, type Firestore } from 'firebase-admin/firestore';
 import { decode, type Backup } from '../shared/src/backup.ts';
+import { upgradeDocs } from '../shared/src/upgrade.ts';
 import { emulatorAdmin } from './emulator.ts';
 
 export async function restoreInto(db: Firestore, backup: Backup): Promise<number> {
   if (backup.schema !== 1) throw new Error('This backup format is not supported.');
   const writer = db.bulkWriter();
-  const entries = Object.entries(backup.docs);
+  const entries = Object.entries(upgradeDocs(backup.docs));
   for (const [path, data] of entries) void writer.create(db.doc(path), decode(data, (s, n) => new Timestamp(s, n)) as object);
   await writer.close();
   return entries.length;

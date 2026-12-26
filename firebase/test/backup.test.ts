@@ -3,8 +3,8 @@ import { readFileSync } from 'node:fs';
 import { initializeTestEnvironment, type RulesTestEnvironment } from '@firebase/rules-unit-testing';
 import { doc, getDoc, type Firestore } from 'firebase/firestore';
 import { afterAll, beforeAll, expect, it } from 'vitest';
+import { savePatch } from '../../app/src/save.ts';
 import { readBackup } from '../../app/src/backup.ts';
-import { fromHistory, type StoredHistory } from '../../shared/src/history.ts';
 import type { Backup } from '../../shared/src/backup.ts';
 import { emulatorAdmin } from '../../tools/emulator.ts';
 import { restoreInto } from '../../tools/restore.ts';
@@ -22,17 +22,21 @@ it('restores a backup exactly, after a trip through a file', async () => {
   const db = env.authenticatedContext('ian').firestore() as unknown as Firestore;
   const before = JSON.parse(JSON.stringify(await readBackup(db))) as Backup;
   expect(Object.keys(before.docs).length).toBeGreaterThan(8);
+  expect(Object.keys(before.docs).some(path => path.includes('/changes/'))).toBe(true);
   await env.clearFirestore();
   await restoreInto(emulatorAdmin().db, before);
   expect((await readBackup(db)).docs).toEqual(before.docs);
 });
-it('restores a backup made before history used maps, and can still read its history', async () => {
+it('restores a backup made before history used slips', async () => {
   const backup = JSON.parse(readFileSync('fixtures/old-history-backup.json', 'utf8')) as Backup;
   const db = env.authenticatedContext('ian').firestore() as unknown as Firestore;
   await env.clearFirestore();
-  await restoreInto(emulatorAdmin().db, backup);
-  const record = await getDoc(doc(db, 'characters/steezi/updates/old-update-0001'));
-  expect(fromHistory(record.data() as StoredHistory)).toMatchObject([{ section: 'sheet', key: 'level', before: null, after: { value: 16 } }]);
+  await restoreInto(emulatorAdmin().db, { ...backup, docs: { ...backup.docs, 'members/ian': { name: 'Ian', role: 'admin' } } });
+  const slip = await getDoc(doc(db, 'characters/steezi/updates/old-update-0001/changes/sheet|level'));
+  expect(slip.data()).toMatchObject({ section: 'sheet', key: 'level', before: null, after: { value: 16 } });
+  // Its facts now hold real timestamps, so the rules accept a newer value on top.
+  const next = { schema: 1 as const, id: 'newer-0001', characterId: 'steezi', source: 'player' as const, observedAt: '2026-12-23T10:00:00.000Z', changes: [{ section: 'sheet' as const, key: 'level', value: 17 }] };
+  expect((await savePatch(db, { uid: 'ian', name: 'Ian' }, next)).status).toBe('saved');
 });
 it('refuses to run its admin tools outside the emulator', () => {
   const { FIRESTORE_EMULATOR_HOST: _, ...rest } = process.env;

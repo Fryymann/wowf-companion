@@ -97,6 +97,7 @@ characters/{id}/state/sheet        level, location, gear, skills, talents, spell
 characters/{id}/state/quests       quest log and completed quests
 characters/{id}/state/goals        session goals, route steps, zone flags, recipe goals, notes
 characters/{id}/updates/{id}       one permanent record per accepted update
+characters/{id}/updates/{id}/changes/{fact}   one changed fact, before and after
 pairs/{id}                         two characters and their shared planning notes
 ```
 
@@ -113,7 +114,7 @@ Each fact, such as level or one gear slot, is stored with where it came from:
 - A missing fact means **unknown**. A fact with a `null` value means **known to be empty**. The app shows these differently, so an unknown skill never appears as zero.
 - When the owner settles a conflict, the fact also gets a `settledAt` time. `observedAt` keeps saying when it was seen.
 - When Undo makes a fact unknown again, the section remembers which update removed it, so that undo can be undone too.
-- A history record stores its changes as `before` and `after` facts for each section. Older records hold a `changes` list, and the app reads both.
+- A history record lists the facts it changed. Each one has its own small record below it, called a slip, with the fact before and after. Restoring an older backup turns its history into slips.
 - Sources are `player`, `screenshot`, `import` and, in phase two, `addon`.
 - Gear keeps the slot, item name, item ID if known, suffix and note.
 
@@ -171,11 +172,12 @@ Agents hold no credentials. A command-line version can follow later using the sa
   - Only the character's owner or an admin writes its state.
   - Ownership and membership cannot be changed from the app.
   - Each write must raise the revision by one, and include a matching history record carrying the real writer's ID.
-  - The history record must list exactly the facts that changed, with their true values before and after.
+  - The history record must list exactly the facts that changed, with a slip for each giving its true value before and after.
+  - Each changed fact must have an allowed name, value, source and time, and must be newer than the one it replaces, settled by the owner, or a true undo.
   - History records cannot be edited or deleted.
   - Unexpected fields on a record, too many facts and a future observation time on the history record are refused.
 
-**Known limits in release 1:** rules do not re-check every newest-wins decision, and they cannot loop, so they do not check the contents or time of each fact. The app checks both on every save, including changes read back from browser storage. A player who bypassed the app could damage only his own characters and the shared pair notes, which is acceptable only while the app runs in the emulator. Ian decided on 2026-12-24 that the server must also check each fact before the app is used for real (see "Before release 2"). Heavy traffic from strangers could also use up the free daily quota, and the app would stop loading live data until it resets.
+**Known limits:** the rules cannot tell whether an allowed value is true, so a player could still save a wrong level for their own character. One save can change at most 7 facts, and the app splits larger ones. The rules rely on Firebase limits that the emulator does not fully enforce, so they need one test in the real project (see the [release 2 spec](2026-12-24-release-2-design.md#what-the-emulator-cannot-prove)). Heavy traffic from strangers could also use up the free daily quota, and the app would stop loading live data until it resets.
 
 ## Screens
 
