@@ -15,6 +15,10 @@ if (!characterId || !file) {
 try {
   const { changes, notImported } = browserSaveChanges(JSON.parse(readFileSync(file, 'utf8')));
   for (const line of notImported) console.error(`Not imported: ${line}`);
+  if (!changes.length) {
+    console.error('No importable changes in this file, so there is nothing to paste.');
+    process.exit(0);
+  }
   const { patch, errors } = parsePatch(importPatch(characterId, when, 'Old companion page, saved in the browser', changes));
   if (!patch) throw new Error(errors.join('\n'));
   if (!when) console.error('No time given, so anything that differs from the app will need your decision.');
