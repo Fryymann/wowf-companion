@@ -181,7 +181,7 @@ service cloud.firestore {
     function sheetValue(key, v) {
       return key == 'level' ? whole(v, 1, 60)
         : key == 'location' ? text(v, 120)
-        : key.matches("^gear\\.(Head|Neck|Shoulders|Back|Chest|Shirt|Tabard|Wrists|Hands|Waist|Legs|Feet|Ring 1|Ring 2|Trinket 1|Trinket 2|Main hand|Off-hand|Wand|Relic)$") ? gear(v)
+        : key.matches("^gear\\.(Head|Neck|Shoulders|Back|Chest|Shirt|Tabard|Wrists|Hands|Waist|Legs|Feet|Ring 1|Ring 2|Trinket 1|Trinket 2|Main hand|Off-hand|Ranged|Wand|Relic)$") ? gear(v)
         : key.matches("^skill\\.[A-Za-z][A-Za-z0-9 :,'’()/-]{0,79}$") ? skill(v)
         : key.matches("^talent\\.[A-Za-z][A-Za-z0-9 :,'’()/-]{0,79}$") ? whole(v, 0, 5)
         : key.matches("^spell\\.[A-Za-z][A-Za-z0-9 :,'’()/-]{0,79}$") && text(v, 60);

@@ -1,0 +1,226 @@
+{
+  "character": "kaleb-mart",
+  "macroClass": "mage",
+  "checkedAt": "2026-12-24",
+  "gear": [
+    {
+      "slot": "Wand",
+      "itemId": 5198,
+      "name": "Cookie’s Stirring Rod",
+      "level": 17,
+      "why": "About 22 damage per second, against 17.5 for Greater Magic Wand.",
+      "source": "Cookie in the Deadmines.",
+      "stopgap": "Greater Magic Wand, level 13. Buy this today if the slot is still empty. An enchanter makes it from 1 Simple Wood and 2 Lesser Magic Essence.",
+      "links": [
+        "https://www.wowhead.com/forever/item=5198"
+      ],
+      "second": {
+        "itemId": 6677,
+        "name": "Spellcrafter Wand",
+        "level": 17,
+        "why": "+4 spell power and about 20 damage per second. The trip is long, so do it only if you are going there.",
+        "source": "Retrieval for Mauren, a level 26 Stonetalon Mountains quest you can take from level 17.",
+        "links": [
+          "https://www.wowhead.com/forever/item=6677"
+        ]
+      }
+    },
+    {
+      "slot": "Main hand",
+      "itemId": 2042,
+      "name": "Staff of Westfall",
+      "level": null,
+      "why": "+16 spell damage, +5 Intellect and +6 Spirit. Guaranteed once the quest is done.",
+      "source": "The Defias Brotherhood. Start the chain with Gryan Stoutmantle in Westfall at level 14 or later and finish it by killing VanCleef in the Deadmines.",
+      "stopgap": "Golemheart Stave, level 13, from Plunder in the Hall of Thanes. +18 spell power.",
+      "links": [
+        "https://www.wowhead.com/forever/item=2042"
+      ],
+      "second": {
+        "itemId": 271095,
+        "name": "Fang of Magmatus",
+        "level": 13,
+        "why": "+18 spell power and +4 Intellect. This is what Wil uses.",
+        "source": "Magmatus in the Hall of Thanes. Use it with a caster off-hand such as Dwarven Tome.",
+        "links": [
+          "https://www.wowhead.com/forever/item=271095"
+        ]
+      }
+    },
+    {
+      "slot": "Shoulders",
+      "itemId": 4315,
+      "name": "Reinforced Woolen Shoulders",
+      "level": 19,
+      "why": "+4 Intellect and +5 spell power in an empty slot.",
+      "source": "Tailoring 95. The pattern is a world drop, so check the Auction House for the pattern or the finished shoulders.",
+      "stopgap": "Double-Stitched Woolen Shoulders, level 17. Wil can learn them from a trainer at Tailoring 85 and make them from 3 Bolts of Woolen Cloth and 2 Fine Thread.",
+      "links": [
+        "https://www.wowhead.com/forever/item=4315"
+      ]
+    },
+    {
+      "slot": "Chest",
+      "itemId": 2585,
+      "name": "Gray Woolen Robe",
+      "level": 16,
+      "why": "+5 Intellect and +4 spell power. The starter gown gives +2 and +2.",
+      "source": "Tailoring 80. The pattern is a world drop, so check the Auction House.",
+      "stopgap": "Keep Apprentice Wizard’s Gown until this is cheap.",
+      "links": [
+        "https://www.wowhead.com/forever/item=2585"
+      ],
+      "second": {
+        "itemId": 5766,
+        "name": "Lesser Wizard’s Robe",
+        "level": 22,
+        "why": "+8 Intellect and +5 spell power.",
+        "source": "Tailoring 110 from a trainer. 2 Bolts of Silk Cloth, 2 Fine Thread and 2 Spider’s Silk.",
+        "links": [
+          "https://www.wowhead.com/forever/item=5766"
+        ]
+      }
+    },
+    {
+      "slot": "Feet",
+      "itemId": 4320,
+      "name": "Spidersilk Boots",
+      "level": 20,
+      "why": "+7 spell power, +4 Intellect and +4 Stamina.",
+      "source": "Tailoring 100 from a trainer. 2 Bolts of Silk Cloth, 4 Medium Leather, 4 Spider’s Silk and 1 Iridescent Pearl. They can be traded.",
+      "stopgap": "Woolen Boots, level 14. Wil can already learn them from a trainer (Tailoring 70).",
+      "links": [
+        "https://www.wowhead.com/forever/item=4320"
+      ]
+    },
+    {
+      "slot": "Ring 1",
+      "itemId": 1449,
+      "name": "Minor Channeling Ring",
+      "level": 17,
+      "why": "+5 spell power and +2 Intellect.",
+      "source": "WANTED: Chok’sul, a level 22 Loch Modan quest you can take from level 17. Bring a group. Kimbra Boots are the other reward.",
+      "stopgap": "Any ring with Intellect or Stamina.",
+      "links": [
+        "https://www.wowhead.com/forever/item=1449"
+      ]
+    },
+    {
+      "slot": "Back",
+      "itemId": 4311,
+      "name": "Heavy Woolen Cloak",
+      "level": 16,
+      "why": "+4 spell power and +4 Spirit.",
+      "source": "Tailoring 80. The pattern is a world drop, so check the Auction House.",
+      "stopgap": "Pearl-clasped Cloak, level 14. Wil can already learn it from a trainer (Tailoring 70). It needs 3 Bolts of Woolen Cloth, 2 Fine Thread and 1 Small Lustrous Pearl.",
+      "links": [
+        "https://www.wowhead.com/forever/item=4311"
+      ]
+    },
+    {
+      "slot": "Waist",
+      "itemId": 4828,
+      "name": "Nightwind Belt",
+      "level": 22,
+      "why": "+6 Intellect and +3 Stamina.",
+      "source": "Charys Yserian in Stormwind. About 34 silver. Stock may be limited.",
+      "stopgap": "Captain Sander’s Sash from Captain Sander’s Hidden Treasure in Westfall. +2 Stamina and +2 Spirit.",
+      "links": [
+        "https://www.wowhead.com/forever/item=4828"
+      ]
+    },
+    {
+      "slot": "Hands",
+      "itemId": 4318,
+      "name": "Gloves of Meditation",
+      "level": 21,
+      "why": "+5 spell power and +7 Spirit.",
+      "source": "Tailoring 105 from a trainer. 4 Bolts of Woolen Cloth, 3 Fine Thread and 1 Elixir of Wisdom. They can be traded.",
+      "stopgap": "Any cheap cloth gloves with Intellect.",
+      "links": [
+        "https://www.wowhead.com/forever/item=4318"
+      ]
+    },
+    {
+      "slot": "Legs",
+      "itemId": 273289,
+      "name": "Ogre Loincloth",
+      "level": 17,
+      "why": "+6 spell power and +6 Stamina.",
+      "source": "Rhahk’Zor, the first Deadmines boss.",
+      "stopgap": "Colorful Kilt, level 14, if one is cheap at the Auction House. +5 spell power and +5 Spirit.",
+      "links": [
+        "https://www.wowhead.com/forever/item=273289"
+      ]
+    },
+    {
+      "slot": "Wrists",
+      "itemId": 271096,
+      "name": "Aetherwisp Bracers",
+      "level": 13,
+      "why": "+3 spell power and more armor than green bracers.",
+      "source": "Faldrim Anvilmar in the Hall of Thanes.",
+      "stopgap": "Any cheap cloth bracers with Intellect or Stamina.",
+      "links": [
+        "https://www.wowhead.com/forever/item=271096"
+      ]
+    },
+    {
+      "slot": "Head",
+      "itemId": 4373,
+      "name": "Shadow Goggles",
+      "level": null,
+      "why": "+5 Intellect and +6 Spirit in an empty slot.",
+      "source": "Engineering 120. The recipe is a world drop, so check the Auction House for the finished goggles. Expect to need about level 19.",
+      "stopgap": "Leave the slot empty.",
+      "links": [
+        "https://www.wowhead.com/forever/item=4373"
+      ]
+    },
+    {
+      "slot": "Ring 2",
+      "itemId": 1156,
+      "name": "Lavishly Jeweled Ring",
+      "level": 17,
+      "why": "+6 Intellect.",
+      "source": "Gilnid in the Deadmines.",
+      "links": [
+        "https://www.wowhead.com/forever/item=1156"
+      ]
+    }
+  ],
+  "keep": [],
+  "gearNotes": [
+    "Kaleb is not a tailor. Pearly and Pristine pieces bind to whoever crafts them, so they are off this list. Spidersilk Boots, Gloves of Meditation and the woolen pieces can be traded, so Wil can make those for him.",
+    "One Deadmines run covers the wand, a ring, the legs and the staff quest.",
+    "No necklace or trinket worth chasing turned up for levels 20 to 25."
+  ],
+  "cooking": {
+    "writtenFor": [23, 75],
+    "next": [
+      "Check your Cooking skill first. The last snapshot shows 23 of 75.",
+      "Cook to 50 with Charred Wolf Meat or Brilliant Smallfish, then learn Journeyman Cooking.",
+      "At 80, buy the Smoked Sagefish recipe. It is the best spell damage food at this level."
+    ],
+    "foods": [21072, 2683, 1082]
+  },
+  "rotation": [
+    "Open with Frostbolt when a slow helps. In a duo, give your partner time to get the target’s attention.",
+    "Use Arcane Missiles when Missile Barrage lights up or when you can channel safely.",
+    "Polymorph a second enemy before it reaches you. Shoot to finish low-health enemies and save mana."
+  ],
+  "milestones": [
+    {
+      "level": "20",
+      "goal": "Blink, Evocation, Mana Shield, Polymorph Rank 2, Frostbolt Rank 4, and teleports to Stormwind and Ironforge. Arcane Blast if you have the talent points"
+    },
+    {
+      "level": "22",
+      "goal": "Fire Blast Rank 3, Scorch, Frost Ward and Arcane Explosion Rank 2"
+    },
+    {
+      "level": "24",
+      "goal": "Counterspell. Put its macro on your bar the same day"
+    }
+  ]
+}

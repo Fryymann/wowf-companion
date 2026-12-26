@@ -189,7 +189,7 @@ describe('what a fact may hold', () => {
   const one = (section: string, key: string, value: unknown, more: Data = {}) => save('ian', 'steezi', { section, now: { [key]: fact(FIRST, value, more) } });
   const LONG = Array.from({ length: 20 }, () => 'x'.repeat(300));
   const good: [string, string, unknown][] = [
-    ['sheet', 'level', 60], ['sheet', 'location', 'Westfall'], ['sheet', 'gear.Main hand', { name: 'Staff', itemId: 2042, suffix: 'of the Owl', note: 'n' }], ['sheet', 'gear.Head', null],
+    ['sheet', 'level', 60], ['sheet', 'location', 'Westfall'], ['sheet', 'gear.Main hand', { name: 'Staff', itemId: 2042, suffix: 'of the Owl', note: 'n' }], ['sheet', 'gear.Head', null], ['sheet', 'gear.Ranged', { name: 'Fine Shortbow' }],
     ['sheet', 'skill.Cooking', [95, 150]], ['sheet', 'talent.Nature’s Grasp', 5], ['sheet', 'spell.Mark of the Wild', 'Rank 1'], ['sheet', 'spell.Bear/Cat Form', 'learned'],
     ['quests', 'done.153', true], ['quests', 'done.legacy:some-quest', false], ['quests', 'log.13', { title: 'A quest', level: 20, objectives: LONG }], ['quests', 'log.13', null],
     ['goals', 'zone.westfall', true], ['goals', 'route.farm-loop', false], ['goals', 'recipe.733', 'learned'], ['goals', 'session.next', 'Cook'], ['goals', 'note', 'n'],

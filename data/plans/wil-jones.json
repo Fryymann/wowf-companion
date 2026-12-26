@@ -1,0 +1,240 @@
+{
+  "character": "wil-jones",
+  "macroClass": "mage",
+  "checkedAt": "2026-12-24",
+  "gear": [
+    {
+      "slot": "Shoulders",
+      "itemId": 4315,
+      "name": "Reinforced Woolen Shoulders",
+      "level": 19,
+      "why": "+4 Intellect and +5 spell power in an empty slot.",
+      "source": "Tailoring 95. The pattern is a world drop, so check the Auction House for the pattern or the finished shoulders.",
+      "stopgap": "Double-Stitched Woolen Shoulders, level 17. Wil can learn them from a trainer at Tailoring 85 and make them from 3 Bolts of Woolen Cloth and 2 Fine Thread.",
+      "links": [
+        "https://www.wowhead.com/forever/item=4315"
+      ]
+    },
+    {
+      "slot": "Head",
+      "itemId": 253957,
+      "name": "Pearly Circlet",
+      "level": 20,
+      "why": "+11 Arcane spell damage and +10 Stamina in an empty slot.",
+      "source": "Tailoring 100. Pattern from Mivin Shadowweave at Three Corners for 30 Merchant’s Favor. It binds to the crafter, so only Wil can wear the one he makes.",
+      "stopgap": "Leave the slot empty. Spend the silver on Tailoring instead.",
+      "links": [
+        "https://www.wowhead.com/forever/item=253957"
+      ],
+      "second": {
+        "itemId": 253949,
+        "name": "Pristine Circlet",
+        "level": 20,
+        "why": "+6 damage to every school and +10 Stamina. Better than Pearly if you cast a lot of Frost or Fire.",
+        "source": "Tailoring 100. Pattern from Mivin Shadowweave for 30 Merchant’s Favor. Binds to the crafter.",
+        "links": [
+          "https://www.wowhead.com/forever/item=253949"
+        ]
+      }
+    },
+    {
+      "slot": "Back",
+      "itemId": 4311,
+      "name": "Heavy Woolen Cloak",
+      "level": 16,
+      "why": "+4 spell power and +4 Spirit.",
+      "source": "Tailoring 80. The pattern is a world drop, so check the Auction House.",
+      "stopgap": "Pearl-clasped Cloak, level 14. Wil can already learn it from a trainer (Tailoring 70). It needs 3 Bolts of Woolen Cloth, 2 Fine Thread and 1 Small Lustrous Pearl.",
+      "links": [
+        "https://www.wowhead.com/forever/item=4311"
+      ]
+    },
+    {
+      "slot": "Chest",
+      "itemId": 2585,
+      "name": "Gray Woolen Robe",
+      "level": 16,
+      "why": "+5 Intellect and +4 spell power. The starter gown gives +2 and +2.",
+      "source": "Tailoring 80. The pattern is a world drop, so check the Auction House.",
+      "stopgap": "Keep Apprentice Wizard’s Gown until this is cheap.",
+      "links": [
+        "https://www.wowhead.com/forever/item=2585"
+      ],
+      "second": {
+        "itemId": 5766,
+        "name": "Lesser Wizard’s Robe",
+        "level": 22,
+        "why": "+8 Intellect and +5 spell power.",
+        "source": "Tailoring 110 from a trainer. 2 Bolts of Silk Cloth, 2 Fine Thread and 2 Spider’s Silk.",
+        "links": [
+          "https://www.wowhead.com/forever/item=5766"
+        ]
+      }
+    },
+    {
+      "slot": "Ring 1",
+      "itemId": 1449,
+      "name": "Minor Channeling Ring",
+      "level": 17,
+      "why": "+5 spell power and +2 Intellect.",
+      "source": "WANTED: Chok’sul, a level 22 Loch Modan quest you can take from level 17. Bring a group. Kimbra Boots are the other reward.",
+      "stopgap": "Any ring with Intellect or Stamina.",
+      "links": [
+        "https://www.wowhead.com/forever/item=1449"
+      ],
+      "second": {
+        "itemId": 1156,
+        "name": "Lavishly Jeweled Ring",
+        "level": 17,
+        "why": "+6 Intellect.",
+        "source": "Gilnid in the Deadmines.",
+        "links": [
+          "https://www.wowhead.com/forever/item=1156"
+        ]
+      }
+    },
+    {
+      "slot": "Feet",
+      "itemId": 4320,
+      "name": "Spidersilk Boots",
+      "level": 20,
+      "why": "+7 spell power, +4 Intellect and +4 Stamina.",
+      "source": "Tailoring 100 from a trainer. 2 Bolts of Silk Cloth, 4 Medium Leather, 4 Spider’s Silk and 1 Iridescent Pearl. They can be traded.",
+      "stopgap": "Pearly Boots, level 12, Tailoring 60, if you have spare Favor. +6 Arcane spell damage.",
+      "links": [
+        "https://www.wowhead.com/forever/item=4320"
+      ]
+    },
+    {
+      "slot": "Wand",
+      "itemId": 5198,
+      "name": "Cookie’s Stirring Rod",
+      "level": 17,
+      "why": "About 22 damage per second, against 17.5 for Greater Magic Wand.",
+      "source": "Cookie in the Deadmines.",
+      "stopgap": "Keep Greater Magic Wand.",
+      "links": [
+        "https://www.wowhead.com/forever/item=5198"
+      ],
+      "second": {
+        "itemId": 6677,
+        "name": "Spellcrafter Wand",
+        "level": 17,
+        "why": "+4 spell power and about 20 damage per second. The trip is long, so do it only if you are going there.",
+        "source": "Retrieval for Mauren, a level 26 Stonetalon Mountains quest you can take from level 17.",
+        "links": [
+          "https://www.wowhead.com/forever/item=6677"
+        ]
+      }
+    },
+    {
+      "slot": "Waist",
+      "itemId": 253933,
+      "name": "Pearly Sash",
+      "level": 17,
+      "why": "+7 Arcane spell damage, +5 Stamina and +4 Intellect.",
+      "source": "Tailoring 85. Pattern from Mivin Shadowweave at Three Corners for 30 Merchant’s Favor. Binds to the crafter.",
+      "stopgap": "Keep Disciple’s Sash. Buy Pearly Circlet first if you can afford only one pattern.",
+      "links": [
+        "https://www.wowhead.com/forever/item=253933"
+      ],
+      "second": {
+        "itemId": 4828,
+        "name": "Nightwind Belt",
+        "level": 22,
+        "why": "+6 Intellect and +3 Stamina.",
+        "source": "Charys Yserian in Stormwind. About 34 silver. Stock may be limited.",
+        "links": [
+          "https://www.wowhead.com/forever/item=4828"
+        ]
+      }
+    },
+    {
+      "slot": "Hands",
+      "itemId": 253921,
+      "name": "Pearly Gloves",
+      "level": 15,
+      "why": "+7 Arcane spell damage, +4 Stamina and +3 Intellect.",
+      "source": "Tailoring 75. Pattern from Mivin Shadowweave at Three Corners for 30 Merchant’s Favor. Binds to the crafter.",
+      "stopgap": "Keep Ritual Gloves of Fiery Wrath.",
+      "links": [
+        "https://www.wowhead.com/forever/item=253921"
+      ],
+      "second": {
+        "itemId": 4318,
+        "name": "Gloves of Meditation",
+        "level": 21,
+        "why": "+5 spell power and +7 Spirit.",
+        "source": "Tailoring 105 from a trainer. 4 Bolts of Woolen Cloth, 3 Fine Thread and 1 Elixir of Wisdom. They can be traded.",
+        "links": [
+          "https://www.wowhead.com/forever/item=4318"
+        ]
+      }
+    },
+    {
+      "slot": "Legs",
+      "itemId": 273289,
+      "name": "Ogre Loincloth",
+      "level": 17,
+      "why": "+6 spell power and +6 Stamina.",
+      "source": "Rhahk’Zor, the first Deadmines boss.",
+      "stopgap": "Colorful Kilt, level 14, if one is cheap at the Auction House. +5 spell power and +5 Spirit.",
+      "links": [
+        "https://www.wowhead.com/forever/item=273289"
+      ]
+    },
+    {
+      "slot": "Wrists",
+      "itemId": 271096,
+      "name": "Aetherwisp Bracers",
+      "level": 13,
+      "why": "+3 spell power and more armor than green bracers.",
+      "source": "Faldrim Anvilmar in the Hall of Thanes.",
+      "stopgap": "Any cheap cloth bracers with Intellect or Stamina.",
+      "links": [
+        "https://www.wowhead.com/forever/item=271096"
+      ]
+    }
+  ],
+  "keep": [
+    {
+      "slots": [
+        "Main hand",
+        "Off-hand"
+      ],
+      "text": "Keep Fang of Magmatus and Dwarven Tome. Together they give +21 spell power and +4 Intellect, which beats Staff of Westfall (+16 spell damage, +5 Intellect)."
+    }
+  ],
+  "gearNotes": [
+    "Tailoring is your best gear source. Tailoring 85 gives you shoulders to wear today. Tailoring 100 opens the circlet and Spidersilk Boots.",
+    "No necklace or trinket worth chasing turned up for levels 19 to 24. Use quest rewards."
+  ],
+  "cooking": {
+    "writtenFor": [62, 75],
+    "next": [
+      "Learn Journeyman Cooking now. You are at 62 of 75 and it unlocks at 50.",
+      "Cook Coyote Steak or Goretusk Liver Pie to 75, or buy a stack of Raw Longjaw Mud Snapper.",
+      "At 75, learn Crab Cake. At 100, buy the Redridge Goulash recipe."
+    ],
+    "foods": [21072, 1082, 2683]
+  },
+  "rotation": [
+    "Open with Frostbolt Rank 3.",
+    "Use Arcane Missiles Rank 2 on a Missile Barrage proc.",
+    "Finish with Shoot or Fire Blast Rank 2."
+  ],
+  "milestones": [
+    {
+      "level": "20",
+      "goal": "Blink, Evocation, Mana Shield, Polymorph Rank 2, Frostbolt Rank 4, and teleports to Stormwind and Ironforge. Arcane Blast if you have the talent points"
+    },
+    {
+      "level": "22",
+      "goal": "Fire Blast Rank 3, Scorch, Frost Ward and Arcane Explosion Rank 2"
+    },
+    {
+      "level": "24",
+      "goal": "Counterspell. Put its macro on your bar the same day"
+    }
+  ]
+}
