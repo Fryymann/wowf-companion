@@ -2,7 +2,7 @@
 
 - **Author:** Clyde, for Ian
 - **Date:** 2026-12-24
-- **Status:** Approved by Ian on 2026-12-24. Building on the local emulator only. The server checks, undo rules and splitting are built. Data files, screens and the wider import are next.
+- **Status:** Approved by Ian on 2026-12-24. Building on the local emulator only. The server checks, undo rules, splitting, data files, and the cooking and macro screens are built. The next steps and gear screens and the wider import are next.
 - **Extends:** [the approved design](2026-12-22-unified-companion-app-design.md)
 
 ## Goal
@@ -85,7 +85,7 @@ A `null` level means nobody has confirmed it. The page then says so and does not
 `npm test` checks the files:
 
 - IDs are unique, and every reference points to something that exists.
-- Every gear slot is one the app knows, and has a reason and a source.
+- Every gear slot is one the app knows, and has a reason and a source. Release 2 adds the slot `Ranged`, which hunters need.
 - Levels are 1 to 60, or `null`.
 - Every macro is at most 255 characters and has a status of `source`, `tested` or `unverified`. A `source` macro has a link.
 
@@ -95,7 +95,7 @@ The three screens follow the pages Ian has now. Each works on a phone and with a
 
 - **Next steps,** at the top of a character. The first three gear picks the character does not have, ready ones first, and the next thing to cook. Both follow the saved level, gear and Cooking skill.
 - **Gear.** Every slot with its pick, the reason, where to get it, a cheap option until then, and the second pick. **Mark equipped** saves the item as worn, through the normal save path. A player who has only picked an item up does not press it, so the sheet never claims an upgrade is worn before it is.
-- **Cooking.** What to cook at each skill, foods worth keeping, recipe search and trainers. An unknown skill shows as unknown, never as zero.
+- **Cooking.** What to cook at each skill, foods worth keeping, recipe search and trainers. The player can update the skill here. An unknown skill shows as unknown, never as zero.
 - **Macros.** Search, a class filter, and a copy button that gives exactly the text shown. Each macro shows its status.
 
 `Copy for Codex` becomes `Copy for chat`.

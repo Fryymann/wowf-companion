@@ -1,0 +1,180 @@
+{
+  "character": "ciri-beezi",
+  "macroClass": "hunter",
+  "checkedAt": "2026-12-24",
+  "gear": [
+    {
+      "slot": "Feet",
+      "itemId": 252425,
+      "name": "Dark Leather Boots",
+      "level": 10,
+      "why": "+4 Agility and +4 Stamina. The best thing you can make before 15.",
+      "source": "Leatherworking 35 from a trainer. 24 Light Leather, 2 Cured Light Hide and 1 Gray Dye. They bind to the crafter, and that is you.",
+      "stopgap": "Handstitched Leather Boots, level 3.",
+      "links": [
+        "https://www.wowhead.com/forever/item=252425"
+      ]
+    },
+    {
+      "slot": "Chest",
+      "itemId": 4243,
+      "name": "Fine Leather Tunic",
+      "level": 12,
+      "why": "+4 Agility and +3 Stamina.",
+      "source": "Leatherworking 60 from a trainer. 3 Cured Light Hide, 6 Light Leather and 4 Coarse Thread.",
+      "stopgap": "Embossed Leather Vest, level 7, Leatherworking 35. 8 Light Leather and 4 Coarse Thread.",
+      "links": [
+        "https://www.wowhead.com/forever/item=4243"
+      ]
+    },
+    {
+      "slot": "Ranged",
+      "itemId": 11303,
+      "name": "Fine Shortbow",
+      "level": 11,
+      "why": "About 6.2 damage per second and +1 Agility.",
+      "source": "Rallic Finn in Elwynn Forest, or Landria in Darnassus. You can buy it after you leave the island.",
+      "stopgap": "The best bow or gun a vendor on Zephras Isle sells. Which ones they stock is unverified.",
+      "links": [
+        "https://www.wowhead.com/forever/item=11303"
+      ],
+      "second": {
+        "itemId": 11304,
+        "name": "Fine Longbow",
+        "level": 14,
+        "why": "+4 Attack Power and about 7.4 damage per second.",
+        "source": "William MacGregor in Westfall or Cliff Hadin in Loch Modan.",
+        "links": [
+          "https://www.wowhead.com/forever/item=11304"
+        ]
+      }
+    },
+    {
+      "slot": "Hands",
+      "itemId": 4239,
+      "name": "Embossed Leather Gloves",
+      "level": 8,
+      "why": "+1 Agility and +1 Stamina for almost nothing.",
+      "source": "Leatherworking 40 from a trainer. 3 Light Leather and 2 Coarse Thread.",
+      "links": [
+        "https://www.wowhead.com/forever/item=4239"
+      ]
+    },
+    {
+      "slot": "Legs",
+      "itemId": 7282,
+      "name": "Light Leather Pants",
+      "level": 14,
+      "why": "+5 Agility and +3 Stamina.",
+      "source": "Leatherworking 70 from a trainer. 10 Light Leather, 1 Cured Light Hide and 1 Fine Thread.",
+      "stopgap": "Handstitched Leather Pants, level 5, Leatherworking 15.",
+      "links": [
+        "https://www.wowhead.com/forever/item=7282"
+      ]
+    },
+    {
+      "slot": "Waist",
+      "itemId": 4246,
+      "name": "Fine Leather Belt",
+      "level": 11,
+      "why": "+2 Agility and +2 Stamina.",
+      "source": "Leatherworking 55 from a trainer. 6 Light Leather and 2 Coarse Thread.",
+      "stopgap": "Handstitched Leather Belt, level 5, Leatherworking 25.",
+      "links": [
+        "https://www.wowhead.com/forever/item=4246"
+      ]
+    },
+    {
+      "slot": "Wrists",
+      "itemId": 7281,
+      "name": "Light Leather Bracers",
+      "level": 9,
+      "why": "+1 Agility and +1 Strength.",
+      "source": "Leatherworking 45 from a trainer. 6 Light Leather and 4 Coarse Thread.",
+      "links": [
+        "https://www.wowhead.com/forever/item=7281"
+      ]
+    },
+    {
+      "slot": "Back",
+      "itemId": 2308,
+      "name": "Fine Leather Cloak",
+      "level": 10,
+      "why": "+2 Stamina.",
+      "source": "Leatherworking 50 from a trainer. 10 Light Leather and 2 Fine Thread.",
+      "stopgap": "Embossed Leather Cloak, level 8, Leatherworking 40.",
+      "links": [
+        "https://www.wowhead.com/forever/item=2308"
+      ],
+      "second": {
+        "itemId": 3511,
+        "name": "Cloak of the People’s Militia",
+        "level": null,
+        "why": "+2 Agility.",
+        "source": "Red Leather Bandanas in Westfall, from level 10.",
+        "links": [
+          "https://www.wowhead.com/forever/item=3511"
+        ]
+      }
+    },
+    {
+      "slot": "Main hand",
+      "itemId": 1566,
+      "name": "Edge of the People’s Militia",
+      "level": null,
+      "why": "+5 Stamina and a big step up in melee damage.",
+      "source": "The People’s Militia quests in Westfall, from level 9. You need two-handed swords trained.",
+      "stopgap": "Keep your current weapon. Your bow matters more.",
+      "links": [
+        "https://www.wowhead.com/forever/item=1566"
+      ],
+      "second": {
+        "itemId": 5200,
+        "name": "Impaling Harpoon",
+        "level": 20,
+        "why": "+7 Agility, and it is the polearm you wanted.",
+        "source": "Captain Greenskin in the Deadmines. Hunters can train polearms at 20.",
+        "links": [
+          "https://www.wowhead.com/forever/item=5200"
+        ]
+      }
+    }
+  ],
+  "keep": [],
+  "gearNotes": [
+    "Skin everything. You need about 45 Light Leather for the boots, gloves, belt, tunic and bracers.",
+    "Quest rewards on Zephras Isle are not in the item database yet. If one beats something here, take it and send a screenshot."
+  ],
+  "cooking": {
+    "writtenFor": null,
+    "next": [
+      "Learn Cooking from Zerril Softbreeze in Shen’dar Village if you have not already. Your skill is not recorded.",
+      "Cook the eggs and meat you loot. Herb Baked Egg needs only a Small Egg and Mild Spices.",
+      "Do Restocking the Larders and Crab Season. They teach Skywall Souffle (25) and Pincer Bites (35)."
+    ],
+    "foods": [2680, 263509, 2684]
+  },
+  "rotation": [
+    "Start at full range. Send your pet once you have one, and give it a moment to get the enemy’s attention.",
+    "Hunter’s Mark, then Serpent Sting, then let Auto Shot work. Use Arcane Shot when you have the mana.",
+    "Concussive Shot when something runs at you. Raptor Strike if it arrives."
+  ],
+  "milestones": [
+    {
+      "level": "10",
+      "goal": "Taming the Beast and Training the Beast in Valanaar. Aspect of the Hawk is also trained at 10"
+    },
+    {
+      "level": "12",
+      "goal": "Mend Pet, Wing Clip and Distracting Shot"
+    },
+    {
+      "level": "14",
+      "goal": "Eagle Eye and Scare Beast"
+    },
+    {
+      "level": "13–15",
+      "goal": "Finish the island and meet up with Kaleb"
+    }
+  ]
+}

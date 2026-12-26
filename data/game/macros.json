@@ -1,0 +1,1372 @@
+{
+  "checkedAt": "2026-12-24",
+  "sources": {
+    "fdb": {
+      "name": "ForeverDB macros",
+      "url": "https://foreverdb.net/macros"
+    },
+    "fdbDruid": {
+      "name": "ForeverDB druid",
+      "url": "https://foreverdb.net/macros/druid"
+    },
+    "fdbMage": {
+      "name": "ForeverDB mage",
+      "url": "https://foreverdb.net/macros/mage"
+    },
+    "fdbHunter": {
+      "name": "ForeverDB hunter",
+      "url": "https://foreverdb.net/macros/hunter"
+    },
+    "comp": {
+      "name": "Forever Macro Compendium",
+      "url": "https://github.com/Eightylol/Forever-Macros"
+    },
+    "codexDruid": {
+      "name": "Forever Codex druid",
+      "url": "https://wowforevercodex.com/classes/druid/macros"
+    },
+    "codexMage": {
+      "name": "Forever Codex mage",
+      "url": "https://wowforevercodex.com/classes/mage/macros"
+    },
+    "codexHunter": {
+      "name": "Forever Codex hunter",
+      "url": "https://wowforevercodex.com/classes/hunter/macros"
+    },
+    "tsDruid": {
+      "name": "Timesaver druid",
+      "url": "https://timesaver.gg/guides/wow-forever/druid/macros"
+    },
+    "tsMage": {
+      "name": "Timesaver mage",
+      "url": "https://timesaver.gg/guides/wow-forever/mage/macros"
+    },
+    "tsHunter": {
+      "name": "Timesaver hunter",
+      "url": "https://timesaver.gg/guides/wow-forever/hunter/macros"
+    },
+    "tc": {
+      "name": "Forever macro guide and fixes",
+      "url": "https://wow-forever-talent-calculator.com/guides/macros"
+    },
+    "wikiCond": {
+      "name": "Warcraft Wiki conditions",
+      "url": "https://warcraft.wiki.gg/wiki/Macro_conditionals"
+    },
+    "wikiCmd": {
+      "name": "Warcraft Wiki commands",
+      "url": "https://warcraft.wiki.gg/wiki/Macro_commands"
+    }
+  },
+  "macros": [
+    {
+      "id": "druid-rejuvenation",
+      "class": "druid",
+      "name": "Mouseover Rejuvenation",
+      "level": 4,
+      "code": "#showtooltip Rejuvenation\n/cast [@mouseover,help,nodead][help,nodead][@player] Rejuvenation",
+      "what": "Heals the friend under your mouse. If there is none, it heals your friendly target, then you.",
+      "how": "Point at your partner’s party frame and press it. You keep your own target the whole time. Change the spell name in both places to make a Regrowth or Healing Touch version.",
+      "sources": [
+        "comp",
+        "codexDruid"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "druid-regrowth",
+      "class": "druid",
+      "name": "Mouseover Regrowth",
+      "level": 12,
+      "code": "#showtooltip Regrowth\n/cast [@mouseover,help,nodead][help,nodead][@player] Regrowth",
+      "what": "Heals the friend under your mouse. If there is none, it heals your friendly target, then you.",
+      "how": "Works the same way as Mouseover Rejuvenation, so all your heals behave alike.",
+      "sources": [
+        "comp"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "druid-healing-touch",
+      "class": "druid",
+      "name": "Mouseover Healing Touch",
+      "level": 1,
+      "code": "#showtooltip Healing Touch\n/cast [@mouseover,help,nodead][help,nodead][@player] Healing Touch",
+      "what": "Heals the friend under your mouse. If there is none, it heals your friendly target, then you.",
+      "how": "Works the same way as Mouseover Rejuvenation. It is slow, so start it early.",
+      "sources": [
+        "comp"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "druid-leave-form-heal",
+      "class": "druid",
+      "name": "Leave form and heal",
+      "level": 1,
+      "code": "#showtooltip Healing Touch\n/cancelform [form]\n/cast [@mouseover,help,nodead][help,nodead][@player] Healing Touch",
+      "what": "Drops Bear or Cat Form, then casts Healing Touch on your mouseover, your friendly target, or you.",
+      "how": "Put it on a bar you can see in Bear Form. Bash first if something is hitting you. You leave the form even if the heal then fails, and it may take a second press.",
+      "sources": [
+        "fdbDruid",
+        "comp"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "druid-heal-not-bear",
+      "class": "druid",
+      "name": "Leave Cat Form and heal, but never from Bear",
+      "level": 20,
+      "code": "#showtooltip Healing Touch\n/stopmacro [form:1]\n/cancelform [form]\n/cast [@mouseover,help,nodead][help,nodead][@player] Healing Touch",
+      "what": "Drops Cat Form and heals the friend under your mouse, your target, or you. In Bear Form it does nothing.",
+      "how": "Use this in place of the other drop and heal macro if you press it by accident while tanking. Bear is form 1.",
+      "sources": [
+        "fdbDruid",
+        "wikiCond"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "druid-enter-bear",
+      "class": "druid",
+      "name": "Go Bear, and stay Bear",
+      "level": 10,
+      "code": "#showtooltip Bear Form\n/cast [noform:1] Bear Form",
+      "what": "Goes to Bear Form. Pressing it again does nothing, so you cannot drop out by mistake.",
+      "how": "The normal Bear Form button takes you out of the form on a second press. This one does not.",
+      "sources": [
+        "fdbDruid"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "druid-enter-cat",
+      "class": "druid",
+      "name": "Go Cat, and stay Cat",
+      "level": 20,
+      "code": "#showtooltip Cat Form\n/cast [noform:3] Cat Form",
+      "what": "Goes to Cat Form. Pressing it again does nothing.",
+      "how": "Cat is form 3 when you also have Bear and Aquatic Form.",
+      "sources": [
+        "fdbDruid"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "druid-bear",
+      "class": "druid",
+      "name": "Bear Form, then Maul or Swipe",
+      "level": 10,
+      "code": "#showtooltip\n/startattack [form:1,harm,nodead]\n/cast [form:1,mod:shift] Swipe; [form:1] Maul; Bear Form",
+      "what": "Turns you into a bear. Once you are one, it uses Maul, or Swipe while you hold Shift.",
+      "how": "One button for tanking. Swipe needs level 16. Bear is form 1 because it is the first form you learn.",
+      "sources": [
+        "fdbDruid"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "druid-bear-group",
+      "class": "druid",
+      "name": "Bear Form for groups: Swipe, or Maul with Shift",
+      "level": 16,
+      "code": "#showtooltip\n/startattack [form:1,harm,nodead]\n/cast [form:1,mod:shift] Maul; [form:1] Swipe; Bear Form",
+      "what": "Turns you into a bear. Once you are one, it uses Swipe, or Maul while you hold Shift.",
+      "how": "Use this when two or more enemies are on you. The other Bear macro uses Maul first, which spends the rage Swipe needs. This is that macro with the two buttons swapped.",
+      "sources": [
+        "fdbDruid"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "druid-growl",
+      "class": "druid",
+      "name": "Mouseover Growl",
+      "level": 10,
+      "code": "#showtooltip Growl\n/cast [@mouseover,harm,nodead][harm,nodead] Growl",
+      "what": "Taunts the enemy under your mouse, or your target.",
+      "how": "Point at the enemy chasing your partner and press it. You must be in Bear Form.",
+      "sources": [
+        "comp",
+        "fdbDruid"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "druid-bash",
+      "class": "druid",
+      "name": "Bash from any form",
+      "level": 14,
+      "code": "#showtooltip Bash\n/cast [noform:1] Bear Form\n/cast [form:1] Bash",
+      "what": "Goes to Bear Form if you are not in it, then stuns your target.",
+      "how": "Press twice from caster form. The first press shifts and the second stuns. Good before an emergency heal.",
+      "sources": [
+        "comp"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "druid-cat-prowl",
+      "class": "druid",
+      "name": "Cat Form, then Prowl",
+      "level": 20,
+      "code": "#showtooltip Prowl\n/cast [noform:3] Cat Form; !Prowl",
+      "what": "Goes to Cat Form. The next press starts Prowl, and extra presses do not cancel it.",
+      "how": "Uses form 3, which is right if you have Bear, Aquatic and Cat. If you skipped Aquatic Form, change the 3 to a 2. See the form check under How macros work.",
+      "sources": [
+        "tsDruid",
+        "comp"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "druid-cat-attack",
+      "class": "druid",
+      "name": "Claw, or Shred with Shift",
+      "level": 20,
+      "code": "#showtooltip\n/startattack\n/cast [mod:shift] Shred; Claw",
+      "what": "Starts your auto-attack and uses Claw. Hold Shift for Shred.",
+      "how": "Use Shred when you are behind the target, such as when your partner has its attention. Do not press this from Prowl if you want a stealth opener.",
+      "sources": [
+        "fdbDruid"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "druid-feral-charge",
+      "class": "druid",
+      "name": "Feral Charge",
+      "level": 20,
+      "code": "#showtooltip Feral Charge\n/cast Feral Charge\n/startattack",
+      "what": "Charges your target and starts attacking.",
+      "how": "Only if you took the Feral Charge talent.",
+      "sources": [
+        "fdbDruid"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "druid-break-roots",
+      "class": "druid",
+      "name": "Shift again to break roots",
+      "level": 20,
+      "code": "#showtooltip\n/cast [form:1] Bear Form; [form:3] Cat Form",
+      "what": "Recasts the form you are already in, which clears roots and slows.",
+      "how": "Costs mana each press, so keep it on its own key. Change the 3 to a 2 if Cat is your second form.",
+      "sources": [
+        "comp"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "druid-roots",
+      "class": "druid",
+      "name": "Entangling Roots on a second enemy",
+      "level": 8,
+      "code": "#showtooltip Entangling Roots\n/cast [@mouseover,harm,nodead][@focus,harm,nodead][harm,nodead] Entangling Roots",
+      "what": "Roots the enemy under your mouse, then your focus, then your target.",
+      "how": "Keep fighting your target and point at the extra one. Change the spell to Hibernate for beasts from level 18.",
+      "sources": [
+        "comp",
+        "codexDruid"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "druid-faerie-fire",
+      "class": "druid",
+      "name": "Faerie Fire",
+      "level": 18,
+      "code": "#showtooltip Faerie Fire\n/cast [@mouseover,harm,nodead][harm,nodead] Faerie Fire",
+      "what": "Lowers the armor of the enemy under your mouse, or your target.",
+      "how": "In Forever the same spell works in caster, Bear and Cat Form.",
+      "sources": [
+        "comp"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "druid-revive",
+      "class": "druid",
+      "name": "Rebirth in combat, Revive after",
+      "level": 12,
+      "code": "#showtooltip\n/cast [combat,@mouseover,help,dead][combat,help,dead] Rebirth; [@mouseover,help,dead][help,dead] Revive",
+      "what": "Brings back a dead friend. It picks Rebirth during a fight and Revive after it.",
+      "how": "Point at the body or the party frame. Rebirth needs level 20 and a reagent.",
+      "sources": [
+        "fdbDruid",
+        "comp"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "druid-buffs",
+      "class": "druid",
+      "name": "Mark of the Wild, or Thorns with Shift",
+      "level": 6,
+      "code": "#showtooltip\n/cast [mod:shift,@mouseover,help,nodead][mod:shift,help,nodead][mod:shift,@player] Thorns; [@mouseover,help,nodead][help,nodead][@player] Mark of the Wild",
+      "what": "Buffs your mouseover, your friendly target, or you. Hold Shift for Thorns.",
+      "how": "Point at each party frame in turn before a dungeon.",
+      "sources": [
+        "fdbDruid"
+      ],
+      "status": "tested"
+    },
+    {
+      "id": "druid-cure",
+      "class": "druid",
+      "name": "Cure Poison",
+      "level": 14,
+      "code": "#showtooltip Cure Poison\n/cast [@mouseover,help,nodead][help,nodead][@player] Cure Poison",
+      "what": "Cures your mouseover, your friendly target, or you.",
+      "how": "Cure Poison comes from a class quest at 14.",
+      "sources": [
+        "fdbDruid"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "druid-travel",
+      "class": "druid",
+      "name": "Hearthstone, or Moonglade with Shift",
+      "level": 10,
+      "code": "#showtooltip\n/cast [mod:shift] Teleport: Moonglade\n/use [nomod] Hearthstone",
+      "what": "Uses your Hearthstone. Hold Shift to teleport to Moonglade.",
+      "how": "Moonglade is your way to the druid trainer and the Cat Form quest.",
+      "sources": [
+        "fdbDruid"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "mage-polymorph",
+      "class": "mage",
+      "name": "Polymorph a second enemy",
+      "level": 8,
+      "code": "#showtooltip Polymorph\n/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Polymorph",
+      "what": "Polymorphs your focus. With no focus, it uses the enemy under your mouse, then your target.",
+      "how": "Set the extra enemy as your focus before the pull. Keep damage off it, because any hit wakes it.",
+      "sources": [
+        "fdbMage"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "mage-polymorph-moon",
+      "class": "mage",
+      "name": "Moon and Polymorph in one press",
+      "level": 8,
+      "code": "#showtooltip Polymorph\n/tm [harm,nodead] !5\n/cast [harm,nodead] Polymorph",
+      "what": "Puts a moon on your target and casts Polymorph on it.",
+      "how": "The moon tells your tank which enemy to leave alone. Press it again to renew Polymorph, and the moon stays.",
+      "sources": [
+        "fdb",
+        "fdbMage"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "mage-polymorph-focus",
+      "class": "mage",
+      "name": "Set focus and Polymorph",
+      "level": 8,
+      "code": "#showtooltip Polymorph\n/focus [mod:shift,@mouseover,harm,nodead][mod:shift]\n/cast [@focus,harm,nodead][] Polymorph",
+      "what": "With Shift, makes your mouseover or target the focus and Polymorphs it. Without Shift, Polymorphs the focus again.",
+      "how": "Shift and press on the pull. Press it alone each time the sheep is about to break.",
+      "sources": [
+        "fdbMage"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "mage-counterspell",
+      "class": "mage",
+      "name": "Counterspell right now",
+      "level": 24,
+      "code": "#showtooltip Counterspell\n/stopcasting\n/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Counterspell",
+      "what": "Stops your own cast and interrupts your focus, your mouseover, or your target.",
+      "how": "Press it once, when you see the enemy cast. Spamming it cancels your own spells.",
+      "sources": [
+        "fdbMage",
+        "codexMage"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "mage-frost-nova",
+      "class": "mage",
+      "name": "Frost Nova right now",
+      "level": 10,
+      "code": "#showtooltip Frost Nova\n/stopcasting\n/cast Frost Nova",
+      "what": "Stops your cast and freezes everything near you.",
+      "how": "Press it when something reaches you, then step back and keep casting.",
+      "sources": [
+        "fdbMage",
+        "tsMage"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "mage-blink",
+      "class": "mage",
+      "name": "Blink right now",
+      "level": 20,
+      "code": "#showtooltip Blink\n/stopcasting\n/cast Blink",
+      "what": "Stops your cast and Blinks.",
+      "how": "Face the way you want to go first.",
+      "sources": [
+        "fdbMage",
+        "codexMage"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "mage-shoot",
+      "class": "mage",
+      "name": "Wand that never turns off",
+      "level": 1,
+      "code": "#showtooltip Shoot\n/cast !Shoot",
+      "what": "Starts your wand. Pressing it again does not stop it.",
+      "how": "You need a wand in the ranged slot. Use it to finish enemies and save mana.",
+      "sources": [
+        "fdbMage",
+        "tc"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "mage-missiles",
+      "class": "mage",
+      "name": "Arcane Missiles without clipping",
+      "level": 8,
+      "code": "#showtooltip Arcane Missiles\n/cast [nochanneling:Arcane Missiles] Arcane Missiles",
+      "what": "Casts Arcane Missiles, and does nothing while you are already channeling it.",
+      "how": "Lets you press early for the next cast without cutting the current one short.",
+      "sources": [
+        "wikiCond"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "mage-blizzard",
+      "class": "mage",
+      "name": "Blizzard at your mouse",
+      "level": 20,
+      "code": "#showtooltip Blizzard\n/cast [@cursor] Blizzard",
+      "what": "Drops Blizzard where your mouse points, with no extra click.",
+      "how": "Point first, then press. Change the spell to Flamestrike for a version that works from level 16.",
+      "sources": [
+        "fdbMage",
+        "tsMage"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "mage-ward",
+      "class": "mage",
+      "name": "Mana Shield and wards",
+      "level": 20,
+      "code": "#showtooltip\n/cast [mod:shift] Fire Ward; [mod:ctrl] Frost Ward; Mana Shield",
+      "what": "Mana Shield by itself, Fire Ward with Shift, Frost Ward with Ctrl.",
+      "how": "Frost Ward needs level 22.",
+      "sources": [
+        "fdbMage"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "mage-intellect",
+      "class": "mage",
+      "name": "Arcane Intellect on anyone",
+      "level": 1,
+      "code": "#showtooltip Arcane Intellect\n/cast [@mouseover,help,nodead][help,nodead][@player] Arcane Intellect",
+      "what": "Buffs your mouseover, your friendly target, or you.",
+      "how": "Point at the party frames before you start.",
+      "sources": [
+        "fdbMage",
+        "codexMage"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "mage-curse",
+      "class": "mage",
+      "name": "Remove Lesser Curse",
+      "level": 18,
+      "code": "#showtooltip Remove Lesser Curse\n/cast [@mouseover,help,nodead][help,nodead][@player] Remove Lesser Curse",
+      "what": "Removes a curse from your mouseover, your friendly target, or you.",
+      "how": "Point at the party frame that shows the curse.",
+      "sources": [
+        "fdbMage",
+        "codexMage"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "mage-conjure",
+      "class": "mage",
+      "name": "Conjure water, or food with Shift",
+      "level": 6,
+      "code": "#showtooltip\n/cast [mod:shift] Conjure Food; Conjure Water",
+      "what": "Makes water. Hold Shift for food.",
+      "how": "Make a stack for your partner before you leave town.",
+      "sources": [
+        "fdbMage",
+        "tsMage"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "mage-teleport",
+      "class": "mage",
+      "name": "Teleport home",
+      "level": 20,
+      "code": "#showtooltip\n/cast [mod:shift] Teleport: Ironforge; Teleport: Stormwind",
+      "what": "Teleports to Stormwind, or Ironforge with Shift.",
+      "how": "Check the tooltip first. Teleports used a rune each time in Classic.",
+      "sources": [
+        "fdbMage"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "hunter-mark-attack",
+      "class": "hunter",
+      "name": "Mark the target and send your pet",
+      "level": 6,
+      "code": "#showtooltip Hunter's Mark\n/petattack\n/cast Hunter's Mark",
+      "what": "Sends your pet at your target and puts Hunter’s Mark on it.",
+      "how": "Your opener. It works from level 6 without a pet too. Do not press it again while the mark is up.",
+      "sources": [
+        "fdbHunter",
+        "tc"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "hunter-arcane",
+      "class": "hunter",
+      "name": "Arcane Shot with Auto Shot",
+      "level": 6,
+      "code": "#showtooltip Arcane Shot\n/cast !Auto Shot\n/cast Arcane Shot",
+      "what": "Makes sure Auto Shot is on, then uses Arcane Shot.",
+      "how": "The ! stops a second press from turning Auto Shot off. Stand still for a moment so Auto Shot can fire.",
+      "sources": [
+        "tc",
+        "tsHunter"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "hunter-serpent",
+      "class": "hunter",
+      "name": "Serpent Sting with Auto Shot",
+      "level": 4,
+      "code": "#showtooltip Serpent Sting\n/cast !Auto Shot\n/cast Serpent Sting",
+      "what": "Makes sure Auto Shot is on, then uses Serpent Sting.",
+      "how": "Use it once per enemy, near the start.",
+      "sources": [
+        "tsHunter"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "hunter-concussive",
+      "class": "hunter",
+      "name": "Concussive Shot on your mouseover",
+      "level": 8,
+      "code": "#showtooltip Concussive Shot\n/cast [@mouseover,harm,nodead][] Concussive Shot",
+      "what": "Slows the enemy under your mouse, or your target.",
+      "how": "Use it when something runs at you or your partner.",
+      "sources": [
+        "fdbHunter"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "hunter-melee",
+      "class": "hunter",
+      "name": "Raptor Strike and Mongoose Bite",
+      "level": 1,
+      "code": "#showtooltip Raptor Strike\n/startattack\n/cast Mongoose Bite\n/cast Raptor Strike",
+      "what": "Starts melee attacks and uses whichever strike is ready.",
+      "how": "For enemies that reach you. Mongoose Bite is learned at 16. Before that, remove its line.",
+      "sources": [
+        "fdbHunter",
+        "codexHunter"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "hunter-pet-care",
+      "class": "hunter",
+      "name": "Call, heal or revive your pet",
+      "level": 10,
+      "code": "#showtooltip\n/cast [mod:alt] Revive Pet; [nopet] Call Pet; [@pet,dead] Revive Pet; Mend Pet",
+      "what": "Calls your pet if it is away, revives it if it is dead, and heals it otherwise.",
+      "how": "If your pet died and its body is gone, hold Alt to force Revive Pet. Mend Pet needs level 12.",
+      "sources": [
+        "tc",
+        "tsHunter"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "hunter-pet-command",
+      "class": "hunter",
+      "name": "Pet attack, follow or stay",
+      "level": 10,
+      "code": "/petfollow [mod:shift]\n/petstay [mod:ctrl]\n/petattack [nomod,@mouseover,harm,nodead][nomod]",
+      "what": "Sends your pet at your mouseover or target. Shift calls it back. Ctrl makes it stay.",
+      "how": "Shift and press when it chases something toward another group.",
+      "sources": [
+        "fdbHunter",
+        "codexHunter"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "hunter-growl",
+      "class": "hunter",
+      "name": "Turn pet Growl on or off",
+      "level": 10,
+      "code": "#showtooltip Growl\n/petautocasttoggle Growl",
+      "what": "Switches your pet’s automatic taunt.",
+      "how": "On when you play alone. Off when someone else is tanking.",
+      "sources": [
+        "fdbHunter"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "hunter-aspects",
+      "class": "hunter",
+      "name": "Hawk, or Monkey with Shift",
+      "level": 10,
+      "code": "#showtooltip\n/cast [mod:shift] !Aspect of the Monkey; !Aspect of the Hawk",
+      "what": "Puts on Aspect of the Hawk, or Aspect of the Monkey with Shift. It never turns one off by accident.",
+      "how": "Hawk for shooting. Monkey when something is hitting you.",
+      "sources": [
+        "fdbHunter",
+        "tsHunter"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "hunter-scare",
+      "class": "hunter",
+      "name": "Scare Beast",
+      "level": 14,
+      "code": "#showtooltip Scare Beast\n/cast [@focus,harm,nodead][@mouseover,harm,nodead][] Scare Beast",
+      "what": "Frightens your focus, your mouseover, or your target, if it is a beast.",
+      "how": "It runs, so watch for other groups nearby.",
+      "sources": [
+        "fdbHunter"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "hunter-skyborne",
+      "class": "hunter",
+      "name": "Skysight, or Read Leyline with Shift",
+      "level": 1,
+      "code": "#showtooltip\n/cast [mod:shift] Read Leyline; Skysight",
+      "what": "Skysight makes you run 15% faster for 15 seconds. Read Leyline makes health and mana come back faster for 15 seconds.",
+      "how": "Skyborne only. Skysight as you set off, Read Leyline when you sit down to drink.",
+      "sources": [
+        "fdb"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "hunter-aimed-multi",
+      "class": "hunter",
+      "name": "Aimed Shot, or Multi-Shot with Shift",
+      "level": 20,
+      "code": "#showtooltip\n/cast [mod:shift] Multi-Shot; Aimed Shot",
+      "what": "Aimed Shot for one enemy, Multi-Shot for several.",
+      "how": "They share a cooldown in Forever, so one button is enough.",
+      "sources": [
+        "fdbHunter"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "all-focus",
+      "class": "all",
+      "name": "Set or clear your focus",
+      "level": 1,
+      "code": "/clearfocus [mod:shift]\n/focus [nomod,@mouseover,exists,nodead][nomod,@target,exists]",
+      "what": "Makes your mouseover or target the focus. Shift clears it.",
+      "how": "A focus is a second target the game remembers. Set it on the enemy you plan to control.",
+      "sources": [
+        "fdb"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "all-assist",
+      "class": "all",
+      "name": "Attack what your partner is attacking",
+      "level": 1,
+      "code": "/assist [@focus,help,nodead]",
+      "what": "Switches your target to whatever your focus is fighting.",
+      "how": "Make the tank your focus first, then press this at the start of each pull.",
+      "sources": [
+        "fdb"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "all-marks-click",
+      "class": "all",
+      "name": "Skull mark, or moon with Shift",
+      "level": 1,
+      "code": "/tm [mod:shift] !5; !8",
+      "what": "Click to put a skull on your target. Shift and click for a moon.",
+      "how": "Made for clicking. It marks your target, not the enemy under your mouse. In our group, skull means kill first and moon means Polymorph or control.",
+      "sources": [
+        "fdb",
+        "wikiCond"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "all-cook-bandage",
+      "class": "all",
+      "name": "Cooking, or First Aid with Shift",
+      "level": 1,
+      "code": "#showtooltip\n/cast [mod:shift] First Aid; Cooking",
+      "what": "Click to open Cooking. Shift and click for First Aid.",
+      "how": "Change the two names to any professions you have, such as Alchemy.",
+      "sources": [
+        "wikiCond"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "all-eat-drink",
+      "class": "all",
+      "name": "Eat, or drink with Shift",
+      "level": 1,
+      "code": "#showtooltip\n/use [mod:shift] Refreshing Spring Water; Tough Jerky",
+      "what": "Click to eat. Shift and click to drink.",
+      "how": "Change both names to the food and drink in your bags. The names must match exactly.",
+      "sources": [
+        "wikiCond"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "all-moon",
+      "class": "all",
+      "name": "Put a moon on the control target",
+      "level": 1,
+      "code": "/tm [@mouseover,exists,nodead][] !5",
+      "what": "Puts the moon marker on your mouseover or target.",
+      "how": "In our group, moon means Polymorph or control, so nobody hits it. This is the skull macro with the number changed.",
+      "sources": [
+        "fdb"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "all-skull",
+      "class": "all",
+      "name": "Put a skull on the kill target",
+      "level": 1,
+      "code": "/tm [@mouseover,exists,nodead][] !8",
+      "what": "Puts the skull marker on your mouseover or target.",
+      "how": "Works in a group. Change 8 to 7 for the cross or 5 for the moon.",
+      "sources": [
+        "fdb"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "all-pull",
+      "class": "all",
+      "name": "Pull timer",
+      "level": 1,
+      "code": "/p Pulling in 5\n/countdown 5",
+      "what": "Warns the party and starts a 5 second countdown.",
+      "how": "Press it when both of you have mana.",
+      "sources": [
+        "fdb"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "all-potion",
+      "class": "all",
+      "name": "Best healing potion",
+      "level": 1,
+      "code": "#showtooltip\n/use Healing Potion\n/use Lesser Healing Potion\n/use Minor Healing Potion",
+      "what": "Drinks the strongest of these potions in your bags.",
+      "how": "The strongest goes first. All healing and mana potions share one 2 minute cooldown.",
+      "sources": [
+        "fdb"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "all-trinkets",
+      "class": "all",
+      "name": "Use both trinkets",
+      "level": 1,
+      "code": "/use 13\n/use 14",
+      "what": "Uses your top trinket, then the bottom one.",
+      "how": "Add these two lines under a damage cooldown to use them together. If both trinkets share a cooldown, only the first one fires.",
+      "sources": [
+        "fdb",
+        "comp"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "all-campfire",
+      "class": "all",
+      "name": "Place a campfire, then sit",
+      "level": 1,
+      "code": "#showtooltip Basic Campfire Kit\n/stopmacro [combat]\n/use [nomod:shift] Basic Campfire Kit\n/stopmacro [nomod:shift]\n/sit",
+      "what": "Lets you place a campfire. Shift makes you sit beside it.",
+      "how": "Cook and eat while you wait. You need the kit in your bags.",
+      "sources": [
+        "comp"
+      ],
+      "status": "source"
+    },
+    {
+      "id": "all-fishing",
+      "class": "all",
+      "name": "Equip your pole and fish",
+      "level": 1,
+      "code": "#showtooltip Fishing\n/equip [noequipped:Fishing Pole] Fishing Pole\n/cast [equipped:Fishing Pole] Fishing",
+      "what": "The first press equips the pole. The next one casts.",
+      "how": "Change the last Fishing Pole on the second line to your pole’s own name. Put your weapon back before you fight.",
+      "sources": [
+        "fdb"
+      ],
+      "status": "source"
+    }
+  ],
+  "basics": [
+    {
+      "title": "Making one",
+      "text": "Type /macro. Pick the tab with your character’s name, press New, name it, and choose the red question mark icon. Paste the text, save, and drag the macro onto your bar."
+    },
+    {
+      "title": "How much fits",
+      "text": "255 characters per macro, counting line breaks. Curly apostrophes count as more and break spell names, so always type a straight one."
+    },
+    {
+      "title": "How many you get",
+      "text": "120 shared by your whole account and 30 for each character, according to ForeverDB’s reading of the game client. An older general wiki page says 18 for each character. The macro window shows the real number."
+    },
+    {
+      "title": "One spell per press",
+      "text": "Each press can cast one normal spell. Trinkets, potions, pet orders, /startattack and /stopcasting can go in the same press."
+    },
+    {
+      "title": "Reading a line",
+      "text": "The game reads left to right and takes the first set of brackets that is true. Commas mean all of these. Brackets side by side mean try the next one. A semicolon starts a different spell. Empty brackets [] mean your normal target."
+    },
+    {
+      "title": "It does not try again",
+      "text": "If the chosen spell is out of range, on cooldown or costs too much, the macro stops there. It does not move on to the next choice."
+    },
+    {
+      "title": "#showtooltip",
+      "text": "Put it on the first line with the question mark icon. The button then shows the icon and cooldown of the spell it would cast. Add a spell name to always show that one."
+    },
+    {
+      "title": "Spell ranks",
+      "text": "A plain spell name casts your highest rank. To pick one, write Frostbolt(Rank 1) with no space before the bracket."
+    },
+    {
+      "title": "The ! mark",
+      "text": "!Prowl, !Shoot and !Auto Shot turn a thing on and never turn it off."
+    },
+    {
+      "title": "Cast sequences",
+      "text": "/castsequence reset=target/combat Spell A, Spell B casts the next spell on each press. It moves on only when the spell worked, so one that cannot be cast blocks the rest. reset= can be seconds, target, combat, shift, ctrl or alt."
+    },
+    {
+      "title": "Focus and mouseover",
+      "text": "@focus is a second target you set with /focus. @mouseover is whoever your mouse is over, in the world or on a party frame. Neither changes your real target."
+    },
+    {
+      "title": "What a macro cannot do",
+      "text": "It cannot check health, mana, cooldowns, buffs or procs. It cannot wait, choose the lowest player, or play for you."
+    }
+  ],
+  "form": {
+    "text": "Form numbers follow the buttons on your form bar, left to right. Bear is 1. Cat is 3 if you learned Aquatic Form and 2 if you did not. Paste this into chat while in a form and it prints the number.",
+    "code": "/run print((SecureCmdOptionParse(\"[form:1] 1; [form:2] 2; [form:3] 3; [form:4] 4; [noform] 0; No match\")))",
+    "status": "unverified"
+  },
+  "commands": [
+    {
+      "title": "Casting and items",
+      "entries": [
+        {
+          "syntax": "/cast Spell",
+          "text": "Casts a spell. /cast and /use do the same job, so either works for spells and items.",
+          "status": "source"
+        },
+        {
+          "syntax": "/use Item",
+          "text": "Uses an item by name. /use 13 and /use 14 use your two trinkets.",
+          "status": "source"
+        },
+        {
+          "syntax": "/castsequence reset=… A, B",
+          "text": "Casts the next spell in a list on each press.",
+          "status": "source"
+        },
+        {
+          "syntax": "/castrandom A, B",
+          "text": "Casts one of the listed spells at random.",
+          "status": "unverified"
+        },
+        {
+          "syntax": "/userandom A, B",
+          "text": "Uses one of the listed items at random. Fun for pets and toys.",
+          "status": "unverified"
+        },
+        {
+          "syntax": "/stopcasting",
+          "text": "Stops your current cast so the next line goes off now.",
+          "status": "source"
+        },
+        {
+          "syntax": "/cancelaura Buff",
+          "text": "Removes one of your own buffs.",
+          "status": "source"
+        },
+        {
+          "syntax": "/cancelform",
+          "text": "Leaves your druid form.",
+          "status": "source"
+        },
+        {
+          "syntax": "/cancelqueuedspell",
+          "text": "Clears a spell the game has queued up.",
+          "status": "unverified"
+        },
+        {
+          "syntax": "/stopspelltarget",
+          "text": "Clears the targeting circle or glowing hand.",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "title": "Attacking",
+      "entries": [
+        {
+          "syntax": "/startattack",
+          "text": "Starts auto-attack. It never turns it off.",
+          "status": "source"
+        },
+        {
+          "syntax": "/stopattack",
+          "text": "Stops auto-attack.",
+          "status": "source"
+        }
+      ]
+    },
+    {
+      "title": "Targets and focus",
+      "entries": [
+        {
+          "syntax": "/target Name",
+          "text": "Targets something by name.",
+          "status": "unverified"
+        },
+        {
+          "syntax": "/targetexact Name",
+          "text": "Targets only an exact name match.",
+          "status": "unverified"
+        },
+        {
+          "syntax": "/targetenemy",
+          "text": "Targets the next enemy. Add [noharm][dead] so it only runs when you need one.",
+          "status": "source"
+        },
+        {
+          "syntax": "/targetfriend",
+          "text": "Targets the next friend.",
+          "status": "unverified"
+        },
+        {
+          "syntax": "/targetlasttarget",
+          "text": "Goes back to your last target.",
+          "status": "unverified"
+        },
+        {
+          "syntax": "/cleartarget",
+          "text": "Drops your target.",
+          "status": "source"
+        },
+        {
+          "syntax": "/assist",
+          "text": "Targets what another player is targeting.",
+          "status": "source"
+        },
+        {
+          "syntax": "/focus",
+          "text": "Sets your focus.",
+          "status": "source"
+        },
+        {
+          "syntax": "/clearfocus",
+          "text": "Clears your focus.",
+          "status": "source"
+        }
+      ]
+    },
+    {
+      "title": "Gear",
+      "entries": [
+        {
+          "syntax": "/equip Item",
+          "text": "Equips an item in its usual slot.",
+          "status": "source"
+        },
+        {
+          "syntax": "/equipslot 16 Item",
+          "text": "Equips an item in a numbered slot.",
+          "status": "source"
+        },
+        {
+          "syntax": "/equipset Name",
+          "text": "Equips a saved gear set.",
+          "status": "source"
+        }
+      ]
+    },
+    {
+      "title": "Pets",
+      "entries": [
+        {
+          "syntax": "/petattack",
+          "text": "Sends your pet at your target, or at a unit in brackets.",
+          "status": "source"
+        },
+        {
+          "syntax": "/petfollow",
+          "text": "Calls your pet back.",
+          "status": "source"
+        },
+        {
+          "syntax": "/petstay",
+          "text": "Makes your pet stay.",
+          "status": "source"
+        },
+        {
+          "syntax": "/petmoveto",
+          "text": "Lets you send your pet to a spot.",
+          "status": "source"
+        },
+        {
+          "syntax": "/petpassive",
+          "text": "Your pet does nothing unless told.",
+          "status": "source"
+        },
+        {
+          "syntax": "/petdefensive",
+          "text": "Your pet defends you and itself.",
+          "status": "source"
+        },
+        {
+          "syntax": "/petaggressive",
+          "text": "Your pet attacks anything near. Rarely a good idea.",
+          "status": "source"
+        },
+        {
+          "syntax": "/petautocasttoggle Spell",
+          "text": "Turns a pet ability’s automatic use on or off.",
+          "status": "source"
+        },
+        {
+          "syntax": "/dismount",
+          "text": "Gets you off your mount.",
+          "status": "source"
+        }
+      ]
+    },
+    {
+      "title": "Group and control",
+      "entries": [
+        {
+          "syntax": "/tm 8",
+          "text": "Sets a raid marker. 1 Star, 2 Circle, 3 Diamond, 4 Triangle, 5 Moon, 6 Square, 7 Cross, 8 Skull, 0 none.",
+          "status": "source"
+        },
+        {
+          "syntax": "/countdown 5",
+          "text": "Starts a countdown for the group.",
+          "status": "source"
+        },
+        {
+          "syntax": "/readycheck",
+          "text": "Asks the group if they are ready.",
+          "status": "source"
+        },
+        {
+          "syntax": "/follow",
+          "text": "Follows a friend.",
+          "status": "source"
+        },
+        {
+          "syntax": "/p, /s, /w Name, /ra",
+          "text": "Talks to party, nearby players, one player, or raid. %t becomes your target’s name.",
+          "status": "source"
+        },
+        {
+          "syntax": "/stopmacro [condition]",
+          "text": "Stops the macro at that line if the condition is true.",
+          "status": "source"
+        },
+        {
+          "syntax": "/click ButtonName",
+          "text": "Presses another button. Chaining long macros this way was removed from the modern game, so do not count on it.",
+          "status": "unverified"
+        },
+        {
+          "syntax": "/run code",
+          "text": "Runs a small script. It cannot cast or target. Avoid ones that open your bags, because they can break item clicks.",
+          "status": "source"
+        },
+        {
+          "syntax": "/reload",
+          "text": "Reloads the screen and saves your macros.",
+          "status": "source"
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "title": "Who it goes on",
+      "entries": [
+        {
+          "syntax": "@mouseover",
+          "text": "Whoever your mouse is over.",
+          "status": "source"
+        },
+        {
+          "syntax": "@target",
+          "text": "Your target. This is the default.",
+          "status": "source"
+        },
+        {
+          "syntax": "@focus",
+          "text": "Your focus.",
+          "status": "source"
+        },
+        {
+          "syntax": "@player",
+          "text": "You.",
+          "status": "source"
+        },
+        {
+          "syntax": "@pet",
+          "text": "Your pet.",
+          "status": "source"
+        },
+        {
+          "syntax": "@cursor",
+          "text": "The ground at your mouse, for spells like Blizzard.",
+          "status": "source"
+        },
+        {
+          "syntax": "@targettarget, @focustarget",
+          "text": "Your target’s target, or your focus’s target.",
+          "status": "unverified"
+        },
+        {
+          "syntax": "@party1 to @party4",
+          "text": "A party member by number.",
+          "status": "unverified"
+        },
+        {
+          "syntax": "@none",
+          "text": "Asks you to click a target.",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "title": "About that unit",
+      "entries": [
+        {
+          "syntax": "help / harm",
+          "text": "A friend you can help, or an enemy you can attack.",
+          "status": "source"
+        },
+        {
+          "syntax": "exists",
+          "text": "There is a unit there.",
+          "status": "source"
+        },
+        {
+          "syntax": "dead / nodead",
+          "text": "Dead or alive.",
+          "status": "source"
+        },
+        {
+          "syntax": "party / raid",
+          "text": "The unit is in your party or raid.",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "title": "Keys and buttons",
+      "entries": [
+        {
+          "syntax": "mod:shift, mod:ctrl, mod:alt",
+          "text": "You are holding that key. nomod means none.",
+          "status": "source"
+        },
+        {
+          "syntax": "btn:1, btn:2",
+          "text": "You clicked the button with the left or right mouse button.",
+          "status": "source"
+        },
+        {
+          "syntax": "bar:2",
+          "text": "Your main bar is on that page.",
+          "status": "unverified"
+        },
+        {
+          "syntax": "cursor",
+          "text": "You are dragging a spell or item.",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "title": "Your form or state",
+      "entries": [
+        {
+          "syntax": "form:1, noform",
+          "text": "Your druid form by number, or no form. stance means the same.",
+          "status": "source"
+        },
+        {
+          "syntax": "stealth",
+          "text": "You are in Prowl or another stealth.",
+          "status": "source"
+        },
+        {
+          "syntax": "combat / nocombat",
+          "text": "In a fight or not.",
+          "status": "source"
+        },
+        {
+          "syntax": "channeling, channeling:Spell",
+          "text": "You are channeling something, or that spell.",
+          "status": "source"
+        },
+        {
+          "syntax": "mounted, swimming",
+          "text": "On a mount, or in water.",
+          "status": "source"
+        },
+        {
+          "syntax": "outdoors",
+          "text": "Not under a roof. Travel forms need it.",
+          "status": "source"
+        },
+        {
+          "syntax": "indoors",
+          "text": "Under a roof.",
+          "status": "unverified"
+        },
+        {
+          "syntax": "resting",
+          "text": "In an inn or city.",
+          "status": "source"
+        },
+        {
+          "syntax": "known:Spell",
+          "text": "You have learned that spell.",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "title": "Gear, pet and group",
+      "entries": [
+        {
+          "syntax": "equipped:Type (also worn:Type)",
+          "text": "You are wearing that type of item, such as Shields or Fishing Pole.",
+          "status": "source"
+        },
+        {
+          "syntax": "pet, nopet, pet:Cat",
+          "text": "You have a pet, do not, or have that kind.",
+          "status": "source"
+        },
+        {
+          "syntax": "group, group:party, group:raid",
+          "text": "You are in a group of that kind.",
+          "status": "source"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Gear slot numbers: 1 head, 2 neck, 3 shoulders, 5 chest, 6 waist, 7 legs, 8 feet, 9 wrists, 10 hands, 11 and 12 rings, 13 and 14 trinkets, 15 back, 16 main hand, 17 off-hand, 18 ranged. ForeverDB and the compendium confirm 13, 14, 16 and 17. The rest are the usual numbers and are unverified.",
+    "Left out on purpose: conditions for flying, vehicles, pet battles, houses and specializations. They come from the newest version of the game and have no use here. Put no in front of any condition to flip it."
+  ],
+  "fixes": [
+    {
+      "title": "Nothing happens",
+      "text": "Shift-click the spell in your spellbook while the macro box is open. The game writes the exact name, and Forever renamed some spells."
+    },
+    {
+      "title": "It says you have not learned it",
+      "text": "Check for a curly apostrophe, a missing talent, or a rank you do not have."
+    },
+    {
+      "title": "Only the first spell casts",
+      "text": "That is the one spell per press rule. Split the spells with [mod:shift]."
+    },
+    {
+      "title": "Shift or Alt does nothing on keys 1 to 6",
+      "text": "Shift and 1 to 6 change bar pages. Unbind those in Keybindings, and set Self Cast and Focus Cast keys to None if they use the same key."
+    },
+    {
+      "title": "Shift or Alt does nothing on F1 to F12",
+      "text": "Players report this as a bug in this version. Use letter or number keys."
+    },
+    {
+      "title": "The macro vanished",
+      "text": "Create it, save, type /reload, then log out normally. Closing the game with Alt+F4 can lose it."
+    },
+    {
+      "title": "A question mark stays on the button",
+      "text": "Pick the question mark icon and put #showtooltip on the first line. The icon appears once you know the spell."
+    },
+    {
+      "title": "It picks the wrong target",
+      "text": "Read the brackets left to right and check the first one that is true. A dead mouseover can block the rest if nodead is missing."
+    }
+  ],
+  "tryFirst": [
+    "druid-cat-prowl",
+    "druid-leave-form-heal",
+    "druid-enter-bear",
+    "druid-heal-not-bear",
+    "mage-missiles",
+    "mage-polymorph-focus",
+    "mage-shoot",
+    "hunter-arcane",
+    "hunter-pet-care"
+  ]
+}

@@ -5,7 +5,7 @@ export function handoffText(c: { id: string; name: string; race: string; class: 
   const facts = Object.fromEntries(SECTIONS.map(section => [section,
     Object.fromEntries(Object.entries(s[section] ?? {}).sort(([a], [b]) => a.localeCompare(b)).map(([k, f]) =>
       [k, { value: f.value, observedAt: f.observedAt, ...(f.confidence === 'uncertain' && { confidence: f.confidence }) }]))]));
-  const example = { schema: 1, id, characterId: c.id, source: 'screenshot', observedAt: now, preparedBy: 'Codex', note: 'What this is based on',
+  const example = { schema: 1, id, characterId: c.id, source: 'screenshot', observedAt: now, preparedBy: 'Your name', note: 'What this is based on',
     changes: [{ section: 'sheet', key: 'level', value: 17 }] };
   return `${c.name}, ${c.race} ${c.class}, as saved on ${now}.
 
@@ -17,6 +17,7 @@ ${JSON.stringify(facts, null, 1)}
 
 To suggest an update, reply with one JSON block shaped like the example below, listing only facts that changed.
 - Keep the id. Use a new one for each later patch.
+- preparedBy is your own name, such as Codex or Clyde.
 - observedAt is when it was true in game. Use null if you do not know.
 - source is "player" for something the player said, or "screenshot".
 - Add "confidence": "uncertain" to a change if it is not clear.

@@ -26,7 +26,7 @@ export function updatesView(id: string) {
   if (!c) return [h('p', { class: 'empty' }, 'Choose a character.')];
   return [
     h('header', { class: 'hero' }, h('div', null, h('h1', null, 'Updates'), h('p', null, c.name)),
-      h('button', { onclick: () => copy(id) }, 'Copy for Codex')),
+      h('button', { onclick: () => copy(id) }, 'Copy for chat')),
     h('div', { class: 'columns' },
       h('section', { class: 'card wide' }, h('h2', null, 'Review an update'), message && h('p', { role: 'status', class: 'message' }, message), patch ? preview(patch) : pasteBox()),
       h('section', { class: 'card wide' }, h('h2', null, 'History'), history(id))),
@@ -36,7 +36,7 @@ export function updatesView(id: string) {
 function pasteBox() {
   if (!state.user?.role) return h('p', { class: 'empty' }, 'Sign in as a player to add updates.');
   return [
-    h('label', { for: 'patch-text' }, 'Paste the reply from Codex or Clyde, or an import file'),
+    h('label', { for: 'patch-text' }, 'Paste the reply from your chat, or an import file'),
     h('textarea', { id: 'patch-text', rows: 8, value: text, oninput: (e: Event) => { text = (e.target as HTMLTextAreaElement).value; } }),
     errors.length > 0 && h('ul', { class: 'errors', role: 'alert' }, errors.map(e => h('li', null, e))),
     h('button', { class: 'primary', onclick: () => {
@@ -111,9 +111,9 @@ function undo(id: string, u: Update) {
 }
 
 function copy(id: string) {
-  const area = h('textarea', { rows: 14, readonly: true, id: 'handoff', 'aria-label': 'Text for Codex', value: handoffText(state.characters.get(id)!, sections(id), new Date().toISOString(), newId()) });
+  const area = h('textarea', { rows: 14, readonly: true, id: 'handoff', 'aria-label': 'Text for chat', value: handoffText(state.characters.get(id)!, sections(id), new Date().toISOString(), newId()) });
   const status = h('p', { role: 'status' });
-  dialog('Copy for Codex', [h('p', null, 'Paste this into your chat, along with what changed or a screenshot.'), area, status], close => [
+  dialog('Copy for chat', [h('p', null, 'Paste this into your chat, along with what changed or a screenshot.'), area, status], close => [
     h('button', { onclick: close }, 'Close'),
     h('button', { class: 'primary', onclick: () => {
       navigator.clipboard.writeText(area.value).then(() => { status.textContent = 'Copied.'; }, () => { area.select(); status.textContent = 'Could not copy. The text is selected, so press Ctrl+C.'; });

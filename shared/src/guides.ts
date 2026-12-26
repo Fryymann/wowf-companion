@@ -1,0 +1,67 @@
+import type { Sections } from './types.ts';
+
+export interface Link { name: string; url: string }
+export interface Food {
+  id: number; name: string;
+  /** Learned at `skill`, easy points until `yellow`, none from `grey`. */
+  skill: number; yellow: number; grey: number;
+  /** The character level needed to eat it. */
+  level: number; buff: string | null; keep: boolean; ingredients: [number, string][]; learn: string; where: string;
+}
+export interface Stage { from: number; to: number; meat: number[]; fish: number[]; tip: string }
+export interface Cooking {
+  checkedAt: string; sources: Record<string, Link>; ranks: { name: string; cap: number; need: string }[]; stages: Stage[];
+  trainers: { zone: string; name: string; where: string }[]; tips: string[]; foods: Food[];
+}
+
+/** `source` means a WoW Forever site publishes it. `tested` means a player pressed it in game. */
+export type MacroStatus = 'source' | 'tested' | 'unverified';
+export interface Macro { id: string; class: string; name: string; level: number; code: string; what: string; how: string; sources: string[]; status: MacroStatus }
+export interface Term { syntax: string; text: string; status: MacroStatus }
+export interface Macros {
+  checkedAt: string; sources: Record<string, Link>; macros: Macro[]; basics: { title: string; text: string }[];
+  form: { text: string; code: string; status: MacroStatus }; commands: { title: string; entries: Term[] }[]; conditions: { title: string; entries: Term[] }[];
+  notes: string[]; fixes: { title: string; text: string }[]; tryFirst: string[];
+}
+
+/** One item to get. A null level means nobody has confirmed it. */
+export interface GearPick { itemId: number; name: string; level: number | null; why: string; source: string; stopgap?: string; links: string[] }
+export interface Plan {
+  character: string; macroClass: string; checkedAt: string;
+  /** Best first. */
+  gear: (GearPick & { slot: string; second?: GearPick })[];
+  keep: { slots: string[]; text: string }[]; gearNotes: string[];
+  /** `next` was written for one Cooking skill, so it only fits while the character still has it. */
+  cooking: { writtenFor: [number, number] | null; next: string[]; foods: number[] };
+  rotation: string[]; milestones: { level: string; goal: string }[];
+}
+
+export const cookingSkill = (s: Sections) => (s.sheet?.['skill.Cooking']?.value ?? null) as [number, number] | null;
+
+const either = (names: string[]) => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} or ${names.at(-1)}`);
+/** The next thing to do for one Cooking skill. An unknown skill stays unknown and is never treated as zero. */
+export function cookingStep(c: Cooking, skill: [number, number] | null): string {
+  if (!skill) return 'This Cooking skill is not recorded. Any Cooking trainer teaches it, and then you can cook the meat you loot.';
+  const [rank, cap] = skill, last = c.stages.at(-1)!;
+  if (rank >= 50 && cap <= 75) return `Learn Journeyman Cooking from any trainer. You are at ${rank} of ${cap}, and it opens at 50.`;
+  if (rank >= 125 && cap <= 150) return 'Buy the Expert Cookbook from Shandrina at Mystral Lake in Ashenvale. You need it to pass 150.';
+  const stage = c.stages.find(s => rank >= s.from && rank < s.to);
+  if (!stage) return `You are past ${last.to}, where this guide ends.`;
+  const names = (ids: number[], most: number) => ids.flatMap(id => c.foods.find(f => f.id === id && f.skill <= most)?.name ?? []);
+  const meat = names(stage.meat, rank), fish = names(stage.fish, rank);
+  // Nothing in this stage can be cooked yet, which happens at 0. The first recipes come with the skill itself, at 1.
+  if (!meat.length && !fish.length) return `Learn Cooking from any trainer first. Then cook ${either(names(stage.meat, rank + 1))} until ${stage.to}.`;
+  return `At ${rank}, cook ${[either(meat), fish.length ? `the fish ${either(fish)}` : ''].filter(Boolean).join(', or ')} until ${stage.to}.`;
+}
+/** The plan's own steps while they still fit, and otherwise a step worked out from the skill. */
+export function cookingSteps(c: Cooking, plan: Plan | undefined, skill: [number, number] | null): string[] {
+  const fits = plan && String(plan.cooking.writtenFor) === String(skill);
+  return fits && plan.cooking.next.length ? plan.cooking.next : [cookingStep(c, skill)];
+}
+
+const plain = (s: string) => s.toLowerCase().replace(/[’‘]/g, "'");
+/** True when every word typed appears somewhere. Curly and straight apostrophes count as the same. */
+export function matches(query: string, ...texts: (string | null)[]): boolean {
+  const all = plain(texts.join(' '));
+  return plain(query).split(/\s+/).every(word => all.includes(word));
+}

@@ -1,7 +1,7 @@
 import { SECTIONS, SOURCES, type Change, type Json, type Patch, type SectionName } from './types.ts';
 
 export const GEAR_SLOTS = ['Head', 'Neck', 'Shoulders', 'Back', 'Chest', 'Shirt', 'Tabard', 'Wrists', 'Hands', 'Waist', 'Legs', 'Feet',
-  'Ring 1', 'Ring 2', 'Trinket 1', 'Trinket 2', 'Main hand', 'Off-hand', 'Wand', 'Relic'] as const;
+  'Ring 1', 'Ring 2', 'Trinket 1', 'Trinket 2', 'Main hand', 'Off-hand', 'Ranged', 'Wand', 'Relic'] as const;
 
 const MAX_CHANGES = 1000, CLOCK_SLACK_MS = 5 * 60_000;
 type Check = (v: Json) => boolean;
