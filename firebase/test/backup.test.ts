@@ -55,6 +55,13 @@ it('stops, and does not add the character, when something in it cannot be restor
   await expect(restoreInto(db, { schema: 1, exportedAt: '', docs })).rejects.toThrow(/1 document could not be restored.*state\/sheet/s);
   expect((await db.doc('characters/steezi').get()).exists).toBe(false);
 });
+it('reports a document that cannot even be sent along with the others', async () => {
+  const { db } = emulatorAdmin(), state = { revision: 1, facts: {}, changed: [] };
+  await env.clearFirestore();
+  await db.doc('characters/steezi/state/sheet').set(state);
+  const docs = { 'characters/steezi/state/sheet': state, 'characters/steezi/state': { odd: 'path' }, 'members/ian': { name: 'Ian' } };
+  await expect(restoreInto(db, { schema: 1, exportedAt: '', docs })).rejects.toThrow(/2 documents could not be restored/);
+});
 it('refuses to run its admin tools outside the emulator', () => {
   const { FIRESTORE_EMULATOR_HOST: _, ...rest } = process.env;
   expect(() => execFileSync('node', ['fixtures/seed.ts'], { env: rest, stdio: 'pipe' })).toThrow(/only runs inside the local emulator/);
