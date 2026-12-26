@@ -10,5 +10,5 @@ export const theme = (): Theme => THEMES.find(([id]) => id === root.dataset.them
 
 export function setTheme(id: Theme) {
   root.dataset.theme = id;
-  localStorage.setItem(KEY, id);
+  try { localStorage.setItem(KEY, id); } catch { /* Storage is full or blocked: the choice lasts until the page is reloaded. */ }
 }

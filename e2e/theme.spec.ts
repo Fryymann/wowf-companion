@@ -11,6 +11,7 @@ test('the color scheme can be changed without signing in, and is remembered in t
   const charcoal = page.getByRole('button', { name: 'Charcoal' });
   await expect(teal).toHaveAttribute('aria-pressed', 'true');
   const before = await look(page);
+  expect(before).toEqual({ background: 'rgb(13, 63, 69)', font: 'Figtree, system-ui, sans-serif' });
 
   await charcoal.click();
   await expect(charcoal).toHaveAttribute('aria-pressed', 'true');
@@ -33,4 +34,12 @@ test('the color scheme can be changed without signing in, and is remembered in t
   await page.reload();
   await teal.click();
   expect(await look(page)).toEqual(before);
+});
+
+test('the color scheme still changes when the browser cannot save it', async ({ page }) => {
+  await page.addInitScript(() => { Storage.prototype.setItem = () => { throw new DOMException('full', 'QuotaExceededError'); }; });
+  await page.goto('/#/settings/');
+  await page.getByRole('button', { name: 'Charcoal' }).click();
+  await expect(page.getByRole('button', { name: 'Charcoal' })).toHaveAttribute('aria-pressed', 'true');
+  expect((await look(page)).font).toContain('IBM Plex Mono');
 });
