@@ -38,7 +38,7 @@ it('restores a backup made before history used slips', async () => {
   const next = { schema: 1 as const, id: 'newer-0001', characterId: 'steezi', source: 'player' as const, observedAt: '2026-12-23T10:00:00.000Z', changes: [{ section: 'sheet' as const, key: 'level', value: 17 }] };
   expect((await savePatch(db, { uid: 'ian', name: 'Ian' }, next)).status).toBe('saved');
 });
-it('restores a character only after everything in it, so an open page never sees half of one', async () => {
+it('restores characters after everything in them', async () => {
   const backup = JSON.parse(JSON.stringify(await readBackup(env.authenticatedContext('ian').firestore() as unknown as Firestore))) as Backup, { db } = emulatorAdmin();
   const facts = Object.fromEntries(Array.from({ length: 60 }, (_, i) => [`characters/steezi/state/test-${i}`, { revision: 1, facts: {}, changed: [] }]));
   await env.clearFirestore();
@@ -46,6 +46,14 @@ it('restores a character only after everything in it, so an open page never sees
   const made = async (path: string) => { const t = (await db.doc(path).get()).createTime!; return t.seconds * 1e6 + t.nanoseconds / 1e3; };
   const last = Math.max(...await Promise.all(Object.keys(facts).map(made)));
   expect(await made('characters/steezi')).toBeGreaterThan(last);
+});
+it('stops, and does not add the character, when something in it cannot be restored', async () => {
+  const { db } = emulatorAdmin(), state = { revision: 1, facts: {}, changed: [] };
+  await env.clearFirestore();
+  await db.doc('characters/steezi/state/sheet').set(state);
+  const docs = { 'characters/steezi': { name: 'Steezi' }, 'characters/steezi/state/sheet': state, 'characters/steezi/state/goals': state };
+  await expect(restoreInto(db, { schema: 1, exportedAt: '', docs })).rejects.toThrow(/1 document could not be restored.*state\/sheet/s);
+  expect((await db.doc('characters/steezi').get()).exists).toBe(false);
 });
 it('refuses to run its admin tools outside the emulator', () => {
   const { FIRESTORE_EMULATOR_HOST: _, ...rest } = process.env;

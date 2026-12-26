@@ -10,13 +10,18 @@ export async function restoreInto(db: Firestore, backup: Backup): Promise<number
   if (backup.schema !== 1) throw new Error('This backup format is not supported.');
   const writer = db.bulkWriter();
   const entries = Object.entries(upgradeDocs(backup.docs));
-  const write = ([path, data]: [string, unknown]) => void writer.create(db.doc(path), decode(data, (s, n) => new Timestamp(s, n)) as object);
-  // Characters go last. An open page starts to follow a character's facts when it appears, and the emulator can lose
-  // facts written at that same moment until the next change.
+  const write = async (some: [string, unknown][]) => {
+    // Every result is collected, because flush() does not report a write that failed.
+    const results = Promise.allSettled(some.map(([path, data]) => writer.create(db.doc(path), decode(data, (s, n) => new Timestamp(s, n)) as object)));
+    await writer.flush();
+    const failed = (await results).flatMap((r, i) => (r.status === 'rejected' ? [`${some[i]![0]}: ${(r.reason as Error).message}`] : []));
+    if (failed.length) throw new Error(`${failed.length} document${failed.length === 1 ? '' : 's'} could not be restored, so the restore stopped. Clear the emulator and try again.\n${failed.slice(0, 5).join('\n')}`);
+  };
+  // Characters go last, so everything in them is saved first. An open page starts to follow a character's facts when
+  // it appears, and in our tests the emulator sometimes lost a fact written at that same moment.
   const isCharacter = ([path]: [string, unknown]) => /^characters\/[^/]+$/.test(path);
-  entries.filter(e => !isCharacter(e)).forEach(write);
-  await writer.flush();
-  entries.filter(isCharacter).forEach(write);
+  await write(entries.filter(e => !isCharacter(e)));
+  await write(entries.filter(isCharacter));
   await writer.close();
   return entries.length;
 }
