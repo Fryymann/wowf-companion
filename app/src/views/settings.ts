@@ -3,6 +3,7 @@ import { h } from '../dom.ts';
 import { db, onEmulator } from '../firebase.ts';
 import { when } from '../format.ts';
 import { changed, googleSignIn, signOut, state, testSignIn } from '../store.ts';
+import { setTheme, theme, THEMES } from '../theme.ts';
 
 const LAST = 'wowf-last-backup';
 let status = '';
@@ -19,6 +20,10 @@ export function settingsView() {
         onEmulator && h('p', { class: 'note' }, 'Test accounts, for the local emulator only:'),
         onEmulator && h('div', { class: 'actions' }, [['ian', 'Ian'], ['kaleb', 'Kaleb'], ['stranger', 'Stranger']].map(([id, name]) =>
           h('button', { onclick: () => signIn(() => testSignIn(id!)) }, `Sign in as ${name}`)))]),
+    h('section', { class: 'card' }, h('h2', { id: 'colors' }, 'Color scheme'),
+      h('p', null, 'Saved in this browser only.'),
+      h('div', { class: 'actions', role: 'group', 'aria-labelledby': 'colors' }, THEMES.map(([id, name]) =>
+        h('button', { id: `theme-${id}`, 'aria-pressed': String(theme() === id), onclick: () => { setTheme(id); changed(); } }, name)))),
     u?.role === 'admin' && h('section', { class: 'card' }, h('h2', null, 'Backup'),
       h('p', null, localStorage.getItem(LAST) ? `Last backup from this browser: ${when(localStorage.getItem(LAST))}.` : 'No backup from this browser yet.'),
       h('button', { class: 'primary', onclick: () => void backup() }, 'Download backup')),

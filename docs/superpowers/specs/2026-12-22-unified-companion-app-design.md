@@ -185,7 +185,7 @@ Agents hold no credentials. A command-line version can follow later using the sa
 - **Character:** gear with targets, build and spells, skills and professions, quest log, macros and session guide. A section appears only when that character has data for it.
 - **Atlas:** map, level timeline and zone cards for one character or a pair.
 - **Updates:** review a patch, settle conflicts, see history, undo.
-- **Settings:** sign out and, for Ian, export a backup.
+- **Settings:** sign out, choose a color scheme for this browser and, for Ian, export a backup.
 
 The duo atlas sets the visual style. Screens must work on a phone and with a keyboard. A level-up or quest tick takes one tap.
 
