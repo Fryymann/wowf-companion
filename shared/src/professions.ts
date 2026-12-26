@@ -15,18 +15,29 @@ export interface Recipe {
   /** True when only the player who makes it can use it. */
   binds: boolean;
   ingredients: [number, string][];
+  /** What you need with you or next to you, such as a hammer or an anvil. */
+  tools?: string[];
   learn: { how: 'start' | 'trainer' | 'vendor' | 'favor' | 'drop'; text: string };
 }
 export interface Ingredient {
   get: string;
   /** The Herbalism needed to pick it. */
   herb?: number;
+  /** The Mining needed to dig it up and, for a bar, to smelt it. */
+  mine?: number;
+  /** Usually found as it is, even though this profession can also make it. Shopping lists stop here. */
+  raw?: boolean;
   /** True when part of this is only confirmed for Classic. */
   classic?: boolean; vendor?: boolean;
 }
 export interface Rank { name: string; cap: number; skill: number; level: number; need: string }
 export interface Profession {
-  id: string; name: string; checkedAt: string; sources: Record<string, Link>; ranks: Rank[];
+  id: string; name: string;
+  /** Examples to search for. */
+  hint: string;
+  /** The gathering skill that supplies it. */
+  partner?: string;
+  checkedAt: string; sources: Record<string, Link>; ranks: Rank[];
   trainers: { rank: string; zone: string; name: string; where: string }[];
   /** `make` is best first. */
   stages: { from: number; to: number; make: number[]; tip: string }[];
@@ -86,11 +97,11 @@ export function nextSteps(p: Profession, skill: Skill, learned: Set<number>, lev
   return steps;
 }
 
-/** What to gather for `times` crafts. Things this profession makes itself, such as bolts of cloth, become what they are made from. */
+/** What to gather for `times` crafts. Things this profession makes itself, such as bolts of cloth, become what they are made from, unless they are usually found as they are. */
 export function shopping(p: Profession, r: Recipe, times: number): [number, string][] {
   const need = new Map<string, number>();
   const add = (n: number, name: string) => {
-    const own = p.recipes.find(x => x.name === name);
+    const own = p.ingredients[name]?.raw ? undefined : p.recipes.find(x => x.name === name);
     if (!own) { need.set(name, (need.get(name) ?? 0) + n); return; }
     for (const [each, part] of own.ingredients) add(Math.ceil(n / own.makes) * each, part);
   };

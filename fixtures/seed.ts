@@ -1,4 +1,4 @@
-/** Fills the local emulator with test copies of Steezi and Kaleb Mart, and fake sign-ins. */
+/** Fills the local emulator with test copies of Steezi and Kaleb Mart, two characters with nothing saved, and fake sign-ins. */
 import { readFileSync } from 'node:fs';
 import { Timestamp } from 'firebase-admin/firestore';
 import quests from '../data/game/quests.json' with { type: 'json' };
@@ -35,6 +35,9 @@ for (const [id, ownerUid] of [['steezi', 'ian'], ['kaleb-mart', 'kaleb']] as con
   for (const { section, key, before, after } of m.applied) {
     await db.doc(`characters/${id}/updates/${patch.id}/changes/${slipName(section, key)}`).set({ section, key, before: before && toStore(before), after: after && toStore(after) });
   }
+}
+for (const [id, ownerUid, name, cls] of [['toki-ironlung', 'ian', 'Toki Ironlung', 'Shaman'], ['philip-fore', 'kaleb', 'Philip Fore', 'Hunter']] as const) {
+  await db.doc(`characters/${id}`).set({ ownerUid, name, race: 'Dwarf', class: cls, edition: 'forever', realm: null, gameId: null });
 }
 await db.doc('pairs/steezi-kaleb').set({ name: 'Steezi and Kaleb', characterIds: ['steezi', 'kaleb-mart'] });
 console.log('Seeded test characters.');

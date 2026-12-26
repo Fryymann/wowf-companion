@@ -1,0 +1,262 @@
+{
+  "character": "toki-ironlung",
+  "macroClass": "shaman",
+  "checkedAt": "2026-12-26",
+  "gear": [],
+  "keep": [],
+  "gearNotes": [],
+  "cooking": {
+    "writtenFor": null,
+    "next": [],
+    "foods": [
+      724,
+      2684,
+      250080,
+      21072
+    ]
+  },
+  "professions": [
+    {
+      "id": "leatherworking",
+      "note": "Your screenshots show Leatherworking 41 and Skinning at its limit of 75. Every recipe you know gives fewer points now, so see a trainer before you craft more. In Ironforge, Gretta and Fimble Finespindle in the Great Forge teach Leatherworking, and Balthus Stoneflayer teaches Skinning.",
+      "chase": [
+        {
+          "recipe": 3756,
+          "why": "Your next leveling recipe, and better than your Driving Gloves. A trainer teaches it now."
+        },
+        {
+          "recipe": 1255144,
+          "why": "+4 Strength and +4 Stamina, the biggest single upgrade you can make at level 10. The murlocs that drop the scales are mostly level 15 and up, so check the Auction House for four of them."
+        },
+        {
+          "recipe": 1255139,
+          "why": "The first Totemic piece. Strength helps your mace and spell power helps your spells and healing. Start saving Merchant’s Favor now, because you can wear it at level 12."
+        },
+        {
+          "recipe": 6703,
+          "why": "+5 Strength for level 14. The pattern is sold in Westfall, so pick it up when you go there."
+        },
+        {
+          "recipe": 1255133,
+          "why": "+7 Strength and +6 spell power at level 15. It is a random drop, so look for the pattern at the Auction House."
+        },
+        {
+          "recipe": 1255127,
+          "why": "The Deadmines bosses can drop this pattern, so you may not need to spend Favor on it."
+        },
+        {
+          "recipe": 1255118,
+          "why": "Strength, Stamina and spell power for level 17. They replace whichever boots you made at 35."
+        },
+        {
+          "recipe": 3770,
+          "why": "On Steezi’s gear list, and they can be traded. Steezi’s Alchemy can supply the Elixir of Lesser Defense later on."
+        },
+        {
+          "recipe": 1255106,
+          "why": "+10 Stamina and +9 spell power for an empty head slot at level 20."
+        },
+        {
+          "recipe": 1255099,
+          "why": "The strongest chest here for a shaman at level 22. It takes 10 Medium Leather and 6 Pristine Leather, so save those early."
+        }
+      ],
+      "use": [
+        {
+          "recipe": 2152,
+          "who": "You",
+          "why": "You know it already, and one Light Leather is all it takes. Put one on your chest, legs, gloves and boots."
+        },
+        {
+          "recipe": 3753,
+          "who": "You",
+          "why": "Your Frayed Belt has 3 armor. This one has 31 and +1 Strength, for 6 Light Leather."
+        },
+        {
+          "recipe": 2160,
+          "who": "You",
+          "why": "+2 Stamina and more armor than your Handstitched Leather Vest, for 8 Light Leather."
+        },
+        {
+          "recipe": 9065,
+          "who": "You",
+          "why": "+1 Strength and +1 Agility in place of your Pioneer Bracers."
+        },
+        {
+          "recipe": 1229432,
+          "who": "Everyone at your campfire",
+          "why": "More rested experience for the whole group. It costs 5 Light Leather."
+        },
+        {
+          "recipe": 9062,
+          "who": "Philip",
+          "why": "+10% ranged attack speed for a hunter with a gun. It costs 3 Light Leather and some thread."
+        },
+        {
+          "recipe": 3768,
+          "who": "Steezi",
+          "why": "On Steezi’s gear list for level 21. It can be traded."
+        }
+      ]
+    }
+  ],
+  "snapshot": {
+    "schema": 1,
+    "id": "toki-screens-2026-12-26",
+    "characterId": "toki-ironlung",
+    "source": "screenshot",
+    "observedAt": "2026-12-26T21:46:00.000Z",
+    "preparedBy": "Claude",
+    "note": "Level, gear, skills and Leatherworking recipes from your screenshots. The ring has no name in them, so it is not here.",
+    "changes": [
+      {
+        "section": "sheet",
+        "key": "level",
+        "value": 10
+      },
+      {
+        "section": "sheet",
+        "key": "skill.Leatherworking",
+        "value": [
+          41,
+          75
+        ]
+      },
+      {
+        "section": "sheet",
+        "key": "skill.Skinning",
+        "value": [
+          75,
+          75
+        ]
+      },
+      {
+        "section": "sheet",
+        "key": "skill.Cooking",
+        "value": [
+          24,
+          75
+        ]
+      },
+      {
+        "section": "sheet",
+        "key": "skill.First Aid",
+        "value": [
+          5,
+          75
+        ]
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Back",
+        "value": {
+          "name": "Worn Hide Cloak",
+          "itemId": 1421
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Chest",
+        "value": {
+          "name": "Handstitched Leather Vest",
+          "itemId": 5957
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Shirt",
+        "value": {
+          "name": "Primitive Mantle"
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Wrists",
+        "value": {
+          "name": "Pioneer Bracers",
+          "itemId": 6519
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Hands",
+        "value": {
+          "name": "Driving Gloves",
+          "itemId": 3152
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Waist",
+        "value": {
+          "name": "Frayed Belt",
+          "itemId": 3363
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Legs",
+        "value": {
+          "name": "Dwarven Leather Pants",
+          "itemId": 61
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Feet",
+        "value": {
+          "name": "Handstitched Leather Boots",
+          "itemId": 2302
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Main hand",
+        "value": {
+          "name": "Carpenter’s Mallet",
+          "itemId": 1415
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Off-hand",
+        "value": {
+          "name": "Worn Large Shield",
+          "itemId": 2213
+        }
+      },
+      {
+        "section": "goals",
+        "key": "recipe.2881",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.9058",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.7126",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.9059",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.2149",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.2152",
+        "value": "learned"
+      }
+    ]
+  },
+  "rotation": [],
+  "milestones": []
+}

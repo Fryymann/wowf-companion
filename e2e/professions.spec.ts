@@ -21,7 +21,7 @@ test('facts from a screenshot are checked, saved once, and then drive the next s
   const next = page.getByTestId('profession-next');
   await expect(next).toContainText('Make Elixir of Wisdom until 120');
   await expect(next).toContainText('16 Briarthorn');
-  await expect(next).toContainText('Herbalism 70, so you can pick it');
+  await expect(next).toContainText('Herbalism 70, so you can gather it');
   await page.reload();
   await expect(next).toContainText('Make Elixir of Wisdom until 120');
   // Undoing one part offers just those facts again, and they can be saved again.
@@ -83,6 +83,34 @@ test('an unknown Tailoring skill stays unknown until it is entered', async ({ pa
   await expect(page.getByTestId('profession-next')).toContainText('Make Bolt of Woolen Cloth until 70');
   await page.getByRole('button', { name: 'Alchemy', exact: true }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Alchemy');
+});
+
+test('a new character starts from screenshots, and the guide sends them to a trainer', async ({ page }) => {
+  await signIn(page); await page.goto('/#/professions/toki-ironlung');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Leatherworking');
+  await expect(page.getByTestId('profession')).toContainText('Unknown');
+  await page.getByRole('button', { name: 'Check and save' }).click();
+  await page.getByRole('button', { name: 'Apply', exact: true }).click();
+  await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
+  await page.goto('/#/professions/toki-ironlung');
+  await expect(page.getByTestId('snapshot')).toHaveCount(0);
+  const next = page.getByTestId('profession-next');
+  await expect(next).toContainText('Make Embossed Leather Gloves until 70');
+  await expect(next).toContainText('87 Light Leather');
+  await expect(next).toContainText('Skinning is at its limit of 75');
+});
+
+test('Engineering says which tools and how much Mining each step takes', async ({ page }) => {
+  await signIn(page); await page.goto('/#/professions/philip-fore');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Engineering');
+  await page.getByRole('button', { name: 'Update', exact: true }).click();
+  await page.getByLabel('Skill now').fill('32');
+  await page.getByRole('button', { name: 'Save' }).click();
+  const next = page.getByTestId('profession-next');
+  await expect(next).toContainText('Make Handful of Copper Bolts until 45');
+  await expect(next).toContainText('You need: Blacksmith Hammer, Anvil');
+  await expect(next).toContainText('13 Copper Bar');
+  await expect(next).toContainText('Mining 1.');
 });
 
 test('a visitor can read the guide but not change it', async ({ page }) => {

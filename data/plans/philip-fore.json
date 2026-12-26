@@ -1,0 +1,91 @@
+{
+  "character": "philip-fore",
+  "macroClass": "hunter",
+  "checkedAt": "2026-12-26",
+  "gear": [],
+  "keep": [],
+  "gearNotes": [],
+  "cooking": {
+    "writtenFor": null,
+    "next": [],
+    "foods": [
+      2684,
+      4592,
+      1017
+    ]
+  },
+  "professions": [
+    {
+      "id": "engineering",
+      "note": "Philip’s Engineering and Mining skills have not been checked in game yet. Update the skill when Philip next plays, and this page follows it.",
+      "chase": [
+        {
+          "recipe": 3977,
+          "why": "+1 damage on every shot, from level 5. A trainer teaches it, and it is a leveling recipe too."
+        },
+        {
+          "recipe": 3978,
+          "why": "+2 damage instead of +1, and level 10 is enough to use it. Save the Moss Agates you find while mining tin."
+        },
+        {
+          "recipe": 3936,
+          "why": "A better gun than vendors sell at level 16, and a trainer teaches it."
+        },
+        {
+          "recipe": 3930,
+          "why": "A step up from the vendor’s Heavy Shot once Philip is level 15. It takes only a Coarse Stone and a Copper Bar for 200."
+        },
+        {
+          "recipe": 3939,
+          "why": "The next gun, for level 19. The schematic is sold in the Wetlands."
+        },
+        {
+          "recipe": 3949,
+          "why": "The gun after that, for level 21, with +3 Stamina. A trainer teaches it, so it needs no trip."
+        },
+        {
+          "recipe": 1263034,
+          "why": "Repairs for the whole group at a campfire. It drops in the Deadmines, so look out for it there."
+        },
+        {
+          "recipe": 3979,
+          "why": "+3 damage from level 20. It is sold in Booty Bay, so get it when you are there anyway."
+        }
+      ],
+      "use": [
+        {
+          "recipe": 3919,
+          "who": "Philip",
+          "why": "Extra damage on a group of enemies, for a Rough Stone and a Linen Cloth. You make two at a time."
+        },
+        {
+          "recipe": 3923,
+          "who": "Philip",
+          "why": "A one second stun when something reaches you, or when a caster needs stopping."
+        },
+        {
+          "recipe": 3934,
+          "who": "Philip",
+          "why": "+4 Stamina and +4 Spirit for an empty head slot, with no level needed. The game data shows none, so check the item first."
+        },
+        {
+          "recipe": 3932,
+          "who": "Philip, for the group",
+          "why": "Gives everyone a few seconds when a pull goes wrong."
+        },
+        {
+          "recipe": 3950,
+          "who": "Philip",
+          "why": "A two second stun on a whole group. Save them for dungeons."
+        },
+        {
+          "recipe": 1230656,
+          "who": "Everyone at your campfire",
+          "why": "A vendor for reagents, wherever you camp."
+        }
+      ]
+    }
+  ],
+  "rotation": [],
+  "milestones": []
+}
