@@ -16,7 +16,8 @@
     "local": "npm run emulate -- \"npm run seed && npm run dev\"",
     "seed": "node fixtures/seed.ts",
     "import:save": "node tools/import-browser-save.ts",
-    "restore": "node tools/restore.ts"
+    "restore": "node tools/restore.ts",
+    "deploy": "node tools/deploy.ts"
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "6.0.0",
