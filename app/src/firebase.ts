@@ -2,8 +2,9 @@ import { initializeApp, type FirebaseOptions } from 'firebase/app';
 import { connectAuthEmulator, getAuth } from 'firebase/auth';
 import { connectFirestoreEmulator, getFirestore } from 'firebase/firestore';
 
-/** `npm run local` and the tests use the emulator. Only a built copy uses the real project. */
-export const onEmulator = import.meta.env.DEV;
+declare const __EMULATOR__: boolean;
+/** `npm run local` and the tests use the emulator. Only a built copy uses the real project. See vite.config.ts. */
+export const onEmulator = __EMULATOR__;
 
 /** Firebase Hosting serves the settings of the project it runs in, so none are kept in this repo. */
 async function hostedConfig(): Promise<FirebaseOptions> {
