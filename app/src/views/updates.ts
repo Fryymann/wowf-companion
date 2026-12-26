@@ -7,7 +7,7 @@ import type { Patch } from '../../../shared/src/types.ts';
 import { dialog, h } from '../dom.ts';
 import { factName, factText, when } from '../format.ts';
 import { handoffText } from '../handoff.ts';
-import { canEdit, changed, discard, newId, queued, retry, sections, state, submit, watchHistory, type Update } from '../store.ts';
+import { canEdit, changed, discard, newId, queued, retry, sections, state, submit, watchHistory, type SubmitStatus, type Update } from '../store.ts';
 
 const SAYS: Record<Outcome, string> = { apply: 'Will change', refresh: 'Seen again, later', same: 'Already saved', stale: 'Older than what is saved, so ignored', conflict: 'Unclear which is newer' };
 const DONE = { saved: 'Saved.', duplicate: 'This update was already saved. Nothing changed.', nothing: 'Nothing to change.', pending: 'Waiting to save. It will be sent when you are back online.',
@@ -57,9 +57,12 @@ function preview(p: Patch) {
   const m = merge(s, chosen), open = blockers(m).length;
   const finish = (note: string) => { patch = null; text = ''; settled.clear(); message = note; busy = false; changed(); };
   const parts = Math.ceil(p.changes.length / MAX_FACTS_PER_SAVE);
+  const waiting = queued().some(i => i.patch.id === p.id && i.status === 'review');
   const apply = async () => {
     busy = true; changed();
-    const status = await submit(chosen, { original: p, seen: s });
+    let status: SubmitStatus = 'nothing';
+    if (m.changed.length) status = await submit(chosen, { original: p, seen: s });
+    else discard(p.id); // The owner kept everything, so nothing is left to send.
     // Saved parts are done. The others are asked about one at a time, each with only its own rows.
     const left = queued().find(i => i.status === 'review' && updateOf(i.patch.id) === updateOf(p.id) && i.patch.characterId === p.characterId);
     finish(left ? (left.patch.id === p.id ? DONE.review : DONE.someReview) : DONE[status]);
@@ -79,9 +82,9 @@ function preview(p: Patch) {
       })))),
     parts > 1 && h('p', { class: 'note' }, `This saves in ${parts} parts. History shows each part.`),
     h('div', { class: 'actions' },
-      h('button', { onclick: () => { if (queued().some(i => i.patch.id === p.id && i.status === 'review')) discard(p.id); finish('Update discarded.'); } }, 'Discard'),
-      h('button', { class: 'primary', disabled: busy || open > 0 || !m.changed.length, onclick: () => void apply() },
-        open ? `Settle ${open} first` : m.changed.length ? 'Apply' : 'Nothing to apply')),
+      h('button', { onclick: () => { if (waiting) discard(p.id); finish('Update discarded.'); } }, 'Discard'),
+      h('button', { class: 'primary', disabled: busy || open > 0 || (!m.changed.length && !waiting), onclick: () => void apply() },
+        open ? `Settle ${open} first` : m.changed.length ? 'Apply' : waiting ? 'Finish' : 'Nothing to apply')),
   ];
 }
 

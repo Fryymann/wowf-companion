@@ -243,6 +243,11 @@ describe('what a fact may hold', () => {
     await assertFails(across({ quests: done(7), goals: zones(1) }));
     await assertFails(across({ quests: done(4), goals: zones(4) }));
   });
+  it('refuses a save that changes more than its history record says', async () => {
+    const facts = { quests: done(7), goals: zones(1) }, quests = Object.keys(done(7));
+    await assertFails(across(facts, FIRST, { changed: { quests } }));
+    await assertFails(across({ quests: done(2), goals: zones(1) }, FIRST, { changed: { quests: ['done.1', 'done.2'] } }));
+  });
   it('keeps the ID format of a part for parts, with the right number', async () => {
     const one = { sheet: { level: 20 } };
     await assertFails(across(one, 'update-0001~1'));
