@@ -2,9 +2,11 @@
 
 One app for Ian and Kaleb's World of Warcraft: Forever characters and zones. It is replacing the pages in `companion/` and `atlas/`.
 
-**Status:** release 1, which runs only on your own computer with test data. See the [design](docs/superpowers/specs/2026-12-22-unified-companion-app-design.md).
+**Status:** being set up at https://wowf-companion.web.app with Steezi and Kaleb Mart. Anyone can look, and Ian and Kaleb sign in to make changes. See the [design](docs/superpowers/specs/2026-12-22-unified-companion-app-design.md).
 
-## Try it
+## Try it on your own computer
+
+This uses test data and never touches the live app.
 
 ```bash
 npm ci

@@ -5,7 +5,8 @@ Shared rules for every agent and person working here. Read [CONTRIBUTING.md](CON
 ## Rules
 
 - **This repo is public.** Never commit email addresses, credentials, tokens, private links, raw browser exports or backups.
-- **Emulator only for now.** Nothing in release 1 contacts a real Firebase project. Do not add a deploy command, a real project ID or real sign-in without Ian's approval.
+- **The real project is `doodcloud`, and it holds real progress.** Develop and test on the emulator. `npm run local` and every test use only that.
+- **Ian approves each release.** `npm run deploy` is the only way to put rules or the app online. Do not point any other tool at the real project, and do not turn on billing.
 - `companion/` and `atlas/` are the original apps. Read them, but do not change them.
 - Work on a branch and open a pull request. Do not push to `main` without Ian's approval.
 - Run every check below before asking for review.
@@ -39,5 +40,7 @@ Every change is a patch, whether it comes from a tap, a pasted reply or an impor
 - `npm run test:rules`: access rule, saving and backup tests
 - `npm run test:e2e`: browser tests with two players. Needs Google Chrome.
 
-The last two and `npm run local` share the same ports, so run one at a time.
+- `npm run deploy -- rules` or `npm run deploy -- app`: put the access rules or the app online, with Ian's approval. Needs a clean checkout and Ian's Firebase sign-in. Deploy new rules before an app that depends on them.
+
+`test:rules`, `test:e2e` and `npm run local` share the same ports, so run one at a time.
 `firebase-tools` stays on version 15 because version 16 needs Java 25.

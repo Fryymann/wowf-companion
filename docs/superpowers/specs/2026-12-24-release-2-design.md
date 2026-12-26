@@ -2,7 +2,7 @@
 
 - **Author:** Clyde, for Ian
 - **Date:** 2026-12-24
-- **Status:** Approved by Ian on 2026-12-24. Building on the local emulator only. The server checks, undo rules, splitting, data files, and the cooking and macro screens are built. The next steps and gear screens and the wider import are next.
+- **Status:** Approved by Ian on 2026-12-24. On 2026-12-25 Ian approved putting the first version online with Steezi and Kaleb Mart. Wil Jones and Ciri follow. The server checks, undo rules, splitting, data files, and the cooking and macro screens are built. The next steps and gear screens and the wider import are next.
 - **Extends:** [the approved design](2026-12-22-unified-companion-app-design.md)
 
 ## Goal

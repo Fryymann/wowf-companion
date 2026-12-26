@@ -1,4 +1,4 @@
-import { onAuthStateChanged, signInWithEmailAndPassword, signOut as firebaseSignOut } from 'firebase/auth';
+import { GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut as firebaseSignOut } from 'firebase/auth';
 import { collection, doc, getDocs, limit, onSnapshot, orderBy, query, type QueryDocumentSnapshot, type Timestamp } from 'firebase/firestore';
 import { eachFact, loadFact, type ChangedKeys, type StoredFact } from '../../shared/src/history.ts';
 import { blockers, merge } from '../../shared/src/merge.ts';
@@ -77,7 +77,21 @@ export const retry = (id: string) => queue?.retry(id);
 export const discard = (id: string) => queue?.discard(id);
 
 export const signOut = () => firebaseSignOut(auth);
-/** Emulator accounts only. Google sign-in arrives with release 2. */
+/** False when the player closed the Google window without choosing an account. */
+export async function googleSignIn(): Promise<boolean> {
+  const google = new GoogleAuthProvider();
+  google.setCustomParameters({ prompt: 'select_account' });
+  try {
+    await signInWithPopup(auth, google);
+    return true;
+  } catch (e) {
+    const { code } = e as { code?: string };
+    if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') return false;
+    if (code === 'auth/popup-blocked') throw new Error('Your browser blocked the Google window. Allow pop-ups for this page and try again.');
+    throw e;
+  }
+}
+/** Emulator accounts only. */
 export const testSignIn = (uid: string) => signInWithEmailAndPassword(auth, `${uid}@example.com`, 'emulator-only');
 
 const readSlips = slipReader(async path => {

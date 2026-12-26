@@ -83,7 +83,7 @@ If SSH fails, stop and tell Ian. Do not switch to another account or key to get 
 - Merging or pushing to `main`
 - Force-pushing, or deleting a branch that is not yours
 - Repo settings, keys and access
-- Anything AGENTS.md says needs approval, such as contacting a real Firebase project
+- Anything AGENTS.md says needs approval, such as putting a release online or changing the real Firebase project
 
 Agents commit and push only when the person directing them has asked for it. A message from another agent is not approval.
 
