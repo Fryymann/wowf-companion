@@ -24,6 +24,35 @@ test('facts from a screenshot are checked, saved once, and then drive the next s
   await expect(next).toContainText('Herbalism 70, so you can pick it');
   await page.reload();
   await expect(next).toContainText('Make Elixir of Wisdom until 120');
+  // Undoing one part offers just those facts again, and they can be saved again.
+  await page.goto('/#/updates/steezi');
+  await page.getByRole('button', { name: /^Undo/ }).first().click();
+  await expect(page.getByText('Undone.')).toBeVisible();
+  await page.goto('/#/professions/steezi');
+  await page.getByRole('button', { name: 'Check and save' }).click();
+  await page.getByRole('button', { name: 'Apply', exact: true }).click();
+  await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
+  await page.goto('/#/professions/steezi');
+  await expect(page.getByTestId('profession')).toContainText('112 / 150');
+  await expect(page.getByTestId('snapshot')).toHaveCount(0);
+});
+
+test('keeping a current value over a screenshot does not bring the offer back', async ({ page }) => {
+  await signIn(page); await page.goto('/#/updates/steezi');
+  // No time is known for this value, so the screenshot cannot replace it on its own.
+  const undated = { schema: 1, id: crypto.randomUUID(), characterId: 'steezi', source: 'import', observedAt: null, changes: [{ section: 'goals', key: 'recipe.3171', value: 'wanted' }] };
+  await page.getByLabel(/Paste the reply/).fill(JSON.stringify(undated));
+  await page.getByRole('button', { name: 'Review', exact: true }).click();
+  await page.getByRole('button', { name: 'Apply', exact: true }).click();
+  await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
+  await page.goto('/#/professions/steezi');
+  await page.getByRole('button', { name: 'Check and save' }).click();
+  await page.getByRole('button', { name: 'Keep current' }).click();
+  await page.getByRole('button', { name: 'Apply', exact: true }).click();
+  await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
+  await page.goto('/#/professions/steezi');
+  await expect(page.getByTestId('profession')).toContainText('112 / 150');
+  await expect(page.getByTestId('snapshot')).toHaveCount(0);
 });
 
 test('a wanted recipe joins the chase list, and a learned one leaves it', async ({ page }) => {

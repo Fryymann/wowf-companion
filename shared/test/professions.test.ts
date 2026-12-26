@@ -40,7 +40,7 @@ describe.each([alchemy, tailoring].map(p => [p.name, p] as const))('%s data', (_
       const make = nextSteps(p, [rank, 300], none, 60).find(s => s.make)?.make;
       expect(make, String(rank)).toBeDefined();
       expect(['orange', 'yellow', 'green'], `${make!.recipe.name} at ${rank}`).toContain(difficulty(make!.recipe, Math.max(rank, 1)));
-      expect(make!.until, String(rank)).toBeGreaterThan(rank);
+      expect(make!.until > rank && make!.until <= make!.recipe.grey, `${make!.recipe.name} at ${rank}`).toBe(true);
       // With nothing learned yet, everything up to here can come from a trainer.
       if (rank < 215) expect(['start', 'trainer'], `${make!.recipe.name} at ${rank}`).toContain(make!.recipe.learn.how);
     }

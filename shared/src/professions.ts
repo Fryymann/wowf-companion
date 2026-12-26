@@ -81,7 +81,7 @@ export function nextSteps(p: Profession, skill: Skill, learned: Set<number>, lev
   const sure = orange(best);
   // Stop early when a better recipe in this stage opens up.
   const better = inStage.slice(0, inStage.includes(best) ? inStage.indexOf(best) : undefined).filter(r => r.skill > now && easyToGet(r)).map(r => r.skill);
-  const until = Math.min(stage.to, cap, ...better, ...(sure ? [best.yellow] : []));
+  const until = Math.min(stage.to, cap, best.grey, ...better, ...(sure ? [best.yellow] : []));
   steps.push({ make: { recipe: best, until, crafts: until - rank, sure, known: learned.has(best.id), others: options.slice(1) } });
   return steps;
 }
