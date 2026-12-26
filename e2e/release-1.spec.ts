@@ -288,6 +288,20 @@ test('a downloaded backup restores the same data', async ({ page }) => {
   await expect(level(page)).toContainText('15'); await expect(page.getByText('Gritroot Staff', { exact: true })).toBeVisible();
 });
 
+test('skills are listed by name, and quests by level', async ({ page }) => {
+  await go(page, 'character/steezi');
+  const card = (name: string) => page.locator('section', { has: page.getByRole('heading', { name, exact: true }) });
+  await expect(card('Skills').locator('li').first()).toContainText('Alchemy');
+  const skills = await card('Skills').locator('li span').allInnerTexts();
+  expect(skills).toEqual([...skills].sort((a, b) => a.localeCompare(b, 'en')));
+  // The level is not on the screen, so it comes from the profile the test data was made from.
+  const profile = readFileSync('companion/characters/steezi/profile.js', 'utf8');
+  const quests = await card('Quest log').locator('li b').allInnerTexts();
+  const levels = quests.map(q => Number(new RegExp(`"name": ${JSON.stringify(q).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')},\\s*"level": (\\d+)`).exec(profile)?.[1]));
+  expect(quests.length).toBeGreaterThan(3); expect(levels).not.toContain(NaN);
+  expect(levels).toEqual([...levels].sort((a, b) => a - b));
+});
+
 test('works by keyboard, keeps focus, and fits the screen', async ({ page }, info) => {
   const problems: string[] = [];
   page.on('pageerror', e => problems.push(e.message));
