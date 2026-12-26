@@ -10,7 +10,13 @@ export async function restoreInto(db: Firestore, backup: Backup): Promise<number
   if (backup.schema !== 1) throw new Error('This backup format is not supported.');
   const writer = db.bulkWriter();
   const entries = Object.entries(upgradeDocs(backup.docs));
-  for (const [path, data] of entries) void writer.create(db.doc(path), decode(data, (s, n) => new Timestamp(s, n)) as object);
+  const write = ([path, data]: [string, unknown]) => void writer.create(db.doc(path), decode(data, (s, n) => new Timestamp(s, n)) as object);
+  // Characters go last. An open page starts to follow a character's facts when it appears, and the emulator can lose
+  // facts written at that same moment until the next change.
+  const isCharacter = ([path]: [string, unknown]) => /^characters\/[^/]+$/.test(path);
+  entries.filter(e => !isCharacter(e)).forEach(write);
+  await writer.flush();
+  entries.filter(isCharacter).forEach(write);
   await writer.close();
   return entries.length;
 }
