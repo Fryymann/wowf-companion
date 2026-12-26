@@ -1,5 +1,6 @@
 import { MAX_FACTS_PER_SAVE } from '../../../shared/src/history.ts';
 import { blockers, madeAbout, merge, settle, type Choices, type Outcome } from '../../../shared/src/merge.ts';
+import { updateOf } from '../../../shared/src/split.ts';
 import { undoPatch } from '../../../shared/src/undo.ts';
 import { patchFromText } from '../../../shared/src/validate.ts';
 import type { Patch } from '../../../shared/src/types.ts';
@@ -11,12 +12,13 @@ import { canEdit, changed, discard, newId, queued, retry, sections, state, submi
 const SAYS: Record<Outcome, string> = { apply: 'Will change', refresh: 'Seen again, later', same: 'Already saved', stale: 'Older than what is saved, so ignored', conflict: 'Unclear which is newer' };
 const DONE = { saved: 'Saved.', duplicate: 'This update was already saved. Nothing changed.', nothing: 'Nothing to change.', pending: 'Waiting to save. It will be sent when you are back online.',
   failed: 'The server refused this update. See the message at the top.', review: 'The character changed since this preview. Please check it again.',
-  someReview: 'The character changed since this preview. Some of it is saved. Please check the rest again.' };
+  someReview: 'The character changed since this preview. These changes still need your decision.' };
 
 let text = '', errors: string[] = [], patch: Patch | null = null, message = '', busy = false;
 const settled: Choices = new Map();
 
-export function review(p: Patch) { discard(p.id); patch = p; settled.clear(); errors = []; message = ''; location.hash = `#/updates/${p.characterId}`; changed(); }
+/** The waiting copy stays in this browser until the new decision replaces it, so closing the tab loses nothing. */
+export function review(p: Patch) { patch = p; settled.clear(); errors = []; message = ''; location.hash = `#/updates/${p.characterId}`; changed(); }
 
 export function updatesView(id: string) {
   const c = state.characters.get(id);
@@ -57,13 +59,11 @@ function preview(p: Patch) {
   const parts = Math.ceil(p.changes.length / MAX_FACTS_PER_SAVE);
   const apply = async () => {
     busy = true; changed();
-    const { status, review: again } = await submit(chosen, { original: p, seen: s });
-    if (again.length) {
-      again.forEach(discard);
-      // Parts that were saved keep their IDs, so what is left to decide needs a new one.
-      if (parts > 1) patch = { ...p, id: newId() };
-      busy = false; message = parts > 1 ? DONE.someReview : DONE.review; settled.clear(); changed();
-    } else finish(DONE[status]);
+    const status = await submit(chosen, { original: p, seen: s });
+    // Saved parts are done. The others are asked about one at a time, each with only its own rows.
+    const left = queued().find(i => i.status === 'review' && updateOf(i.patch.id) === updateOf(p.id) && i.patch.characterId === p.characterId);
+    finish(left ? (left.patch.id === p.id ? DONE.review : DONE.someReview) : DONE[status]);
+    if (left) { patch = left.approval?.original ?? left.patch; changed(); }
   };
   return [
     h('p', null, `For ${state.characters.get(p.characterId)?.name ?? p.characterId}`, p.preparedBy && `, prepared by ${p.preparedBy}`, ` · ${p.source}, ${when(p.observedAt)}`),
@@ -79,7 +79,7 @@ function preview(p: Patch) {
       })))),
     parts > 1 && h('p', { class: 'note' }, `This saves in ${parts} parts. History shows each part.`),
     h('div', { class: 'actions' },
-      h('button', { onclick: () => finish('Update discarded.') }, 'Discard'),
+      h('button', { onclick: () => { if (queued().some(i => i.patch.id === p.id && i.status === 'review')) discard(p.id); finish('Update discarded.'); } }, 'Discard'),
       h('button', { class: 'primary', disabled: busy || open > 0 || !m.changed.length, onclick: () => void apply() },
         open ? `Settle ${open} first` : m.changed.length ? 'Apply' : 'Nothing to apply')),
   ];
@@ -87,19 +87,24 @@ function preview(p: Patch) {
 
 function history(id: string) {
   if (!state.history.length) return h('p', { class: 'empty' }, 'No updates yet.');
-  return h('ul', { class: 'history' }, state.history.map(u => h('li', null,
-    h('div', null, h('b', null, u.undoes ? 'Undo' : u.changes.length === 1 ? factName(u.changes[0]!.key) : `${u.changes.length} facts`),
-      h('small', null, `${u.writerName}${u.preparedBy ? `, prepared by ${u.preparedBy}` : ''}${u.part ? ` · part ${u.part} of ${u.parts}` : ''} · ${u.source} · ${u.recordedAt ? when(u.recordedAt.toDate().toISOString()) : 'saving'}`),
-      u.note && h('small', null, u.note),
-      u.changes.length <= 5 && u.changes.map(x => h('small', null, `${factName(x.key)}: ${factText(x.before)} → ${factText(x.after)}`))),
-    canEdit(id) && h('button', { onclick: () => undo(id, u), 'aria-label': `Undo ${u.changes.length === 1 ? factName(u.changes[0]!.key) : `${u.changes.length} facts`}` }, 'Undo'))));
+  return h('ul', { class: 'history' }, state.history.map(u => {
+    const total = Object.values(u.changed).flat().length, name = u.complete && total === 1 ? factName(u.changes[0]!.key) : `${total} facts`;
+    return h('li', null,
+      h('div', null, h('b', null, u.undoes ? 'Undo' : name),
+        h('small', null, `${u.writerName}${u.preparedBy ? `, prepared by ${u.preparedBy}` : ''}${u.part ? ` · part ${u.part} of ${u.parts}` : ''} · ${u.source} · ${u.recordedAt ? when(u.recordedAt.toDate().toISOString()) : 'saving'}`),
+        u.note && h('small', null, u.note),
+        u.complete ? total <= 5 && u.changes.map(x => h('small', null, `${factName(x.key)}: ${factText(x.before)} → ${factText(x.after)}`))
+          : h('small', null, 'Not everything in this update has loaded yet. It will be tried again.')),
+      // Undoing half an update would look like undoing all of it.
+      canEdit(id) && u.complete && h('button', { onclick: () => undo(id, u), 'aria-label': `Undo ${name}` }, 'Undo'));
+  }));
 }
 
 function undo(id: string, u: Update) {
   const { patch: p, skipped } = undoPatch({ ...u, characterId: id }, sections(id), newId());
   const note = skipped.length ? ` ${skipped.length} changed again since, so ${skipped.length === 1 ? 'it was' : 'they were'} left alone.` : '';
   if (!p.changes.length) { message = 'Nothing to undo. Everything in that update has changed since.'; changed(); return; }
-  void submit(p).then(({ status: s }) => { message = (s === 'saved' ? 'Undone.' : DONE[s]) + note; changed(); });
+  void submit(p).then(s => { message = (s === 'saved' ? 'Undone.' : DONE[s]) + note; changed(); });
 }
 
 function copy(id: string) {

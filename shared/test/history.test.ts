@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { loadFact, slipName, storeFact } from '../src/history.ts';
 import { merge, planOf } from '../src/merge.ts';
-import { splitPatch } from '../src/split.ts';
+import { splitPatch, updateOf } from '../src/split.ts';
 import type { Fact, Patch, Sections } from '../src/types.ts';
 import { upgradeDocs } from '../src/upgrade.ts';
 import { checkPatch, parsePatch } from '../src/validate.ts';
@@ -26,7 +26,7 @@ describe('splitPatch', () => {
   });
   it('gives the same numbered parts every time, and every fact once', () => {
     const p = patch(quests(16)), parts = splitPatch(p);
-    expect(parts.map(x => [x.patch.id, x.patch.part, x.patch.parts, x.patch.changes.length])).toEqual([['patch-0001-1', 1, 3, 7], ['patch-0001-2', 2, 3, 7], ['patch-0001-3', 3, 3, 2]]);
+    expect(parts.map(x => [x.patch.id, x.patch.part, x.patch.parts, x.patch.changes.length])).toEqual([['patch-0001~1', 1, 3, 7], ['patch-0001~2', 2, 3, 7], ['patch-0001~3', 3, 3, 2]]);
     expect(parts.flatMap(x => x.patch.changes)).toEqual(p.changes);
     expect(splitPatch(p)).toEqual(parts);
     for (const x of parts) expect(checkPatch(x.patch).errors).toEqual([]);
@@ -48,7 +48,19 @@ describe('splitPatch', () => {
     expect(parsePatch({ ...patch(quests(1)), id: 'x'.repeat(61) }).errors).toHaveLength(1);
     expect(parsePatch({ ...patch(quests(1)), id: 'x'.repeat(60) }).errors).toEqual([]);
   });
-  it('does not let an outside update claim to be a part', () => expect(parsePatch({ ...patch(quests(1)), part: 1, parts: 2 }).patch).toBeNull());
+  it('does not let an outside update claim to be a part', () => {
+    expect(parsePatch({ ...patch(quests(1)), part: 1, parts: 2 }).patch).toBeNull();
+    expect(parsePatch({ ...patch(quests(1)), id: 'patch-0001~1' }).patch).toBeNull();
+  });
+  it('never gives a part an ID that another update could have', () => {
+    for (const { patch: p } of splitPatch(patch(quests(16)))) {
+      const { part: _, parts: __, ...alone } = p;
+      expect(parsePatch(alone).patch).toBeNull(); expect(checkPatch(alone).patch).toBeNull();
+      expect(checkPatch({ ...p, part: 3 }).errors).toHaveLength(p.part === 3 ? 0 : 1);
+      expect(updateOf(p.id)).toBe('patch-0001');
+    }
+    expect(checkPatch({ ...patch(quests(1)), part: 1, parts: 2 }).patch).toBeNull();
+  });
 });
 
 describe('upgradeDocs', () => {

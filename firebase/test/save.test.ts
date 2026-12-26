@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { initializeTestEnvironment, type RulesTestEnvironment } from '@firebase/rules-unit-testing';
-import { collection, doc, getDoc, getDocs, setDoc, type Firestore, type Timestamp } from 'firebase/firestore';
+import { collection, deleteDoc, doc, getDoc, getDocs, setDoc, type Firestore, type Timestamp } from 'firebase/firestore';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { savePatch } from '../../app/src/save.ts';
 import { eachFact, loadFact, type StoredFact } from '../../shared/src/history.ts';
@@ -133,6 +133,23 @@ describe('savePatch', () => {
     expect(await history()).toBe(3);
     // The same import again, as a new update.
     for (const { patch: p } of splitPatch(patch(quests(20)))) expect((await savePatch(db, ian, p)).status).toBe('nothing');
+  });
+  it('keeps a part apart from a separate update whose ID looks like one, in either order', async () => {
+    for (const partsFirst of [true, false]) {
+      const large = patch(quests(8)), other = patch([{ section: 'goals', key: 'note', value: large.id }], { id: `${large.id}-1` });
+      const parts = splitPatch(large).map(x => x.patch);
+      await env.withSecurityRulesDisabled(async c => { for (const s of ['quests', 'goals']) await deleteDoc(doc(c.firestore() as unknown as Firestore, `characters/steezi/state/${s}`)); });
+      for (const p of partsFirst ? [...parts, other] : [other, ...parts]) expect((await savePatch(db, ian, p)).status).toBe('saved');
+    }
+  });
+  it('can undo one part', async () => {
+    const [first] = splitPatch(patch(quests(8))).map(x => x.patch);
+    await savePatch(db, ian, first!);
+    const facts = eachFact((await getDoc(doc(db, 'characters/steezi/state/quests'))).data()!.facts as Record<string, StoredFact<Timestamp>>, loadFact);
+    const changes = Object.entries(facts).map(([key, after]) => ({ section: 'quests' as const, key, before: null, after }));
+    const undo = undoPatch({ id: first!.id, characterId: 'steezi', changes }, { quests: facts }, 'undo-part-1').patch;
+    expect((await savePatch(db, ian, undo)).status).toBe('saved');
+    expect((await getDoc(doc(db, 'characters/steezi/state/quests'))).data()!.facts).toEqual({});
   });
   it('refuses a large update that was not cut into parts', async () => {
     await expect(savePatch(db, ian, patch(quests(8)))).rejects.toMatchObject({ code: 'invalid-argument' });

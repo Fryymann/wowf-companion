@@ -49,7 +49,10 @@ const FACTS: Record<SectionName, [RegExp, Check][]> = {
 const factFor = (section: unknown, key: unknown) => (SECTIONS.includes(section as SectionName) && typeof key === 'string'
   ? FACTS[section as SectionName].find(([re]) => re.test(key)) : undefined);
 const CONFIDENCE = ['confirmed', 'uncertain'];
-const updateId = (v: unknown) => typeof v === 'string' && /^[A-Za-z0-9_-]{8,64}$/.test(v);
+const wholeId = (v: unknown) => typeof v === 'string' && /^[A-Za-z0-9_-]{8,64}$/.test(v);
+/** A part of a large update has its number after "~". Nothing else may use that format. */
+const partNumber = (v: unknown) => (typeof v === 'string' ? /^[A-Za-z0-9_-]{8,60}~([1-9]\d{0,3})$/.exec(v)?.[1] : undefined);
+const updateId = (v: unknown) => wholeId(v) || partNumber(v) !== undefined;
 
 function timeError(v: unknown, now: number): string | null {
   if (v === null) return null;
@@ -81,7 +84,8 @@ function check(input: unknown, now: number, fromApp: boolean): Checked {
   need(input.schema === 1, 'schema must be 1.');
   // Shorter for updates from outside, because a large one is saved in parts and each adds its number to the ID.
   const longest = fromApp ? 64 : 60;
-  need(updateId(input.id) && (input.id as string).length <= longest, `id must be 8 to ${longest} letters, digits, - or _.`);
+  if (fromApp && input.part !== undefined) need(partNumber(input.id) === String(input.part), 'id does not match the part number.');
+  else need(wholeId(input.id) && (input.id as string).length <= longest, `id must be 8 to ${longest} letters, digits, - or _.`);
   need(typeof input.characterId === 'string' && /^[a-z0-9-]{1,60}$/.test(input.characterId), 'characterId is missing or malformed.');
   need(SOURCES.includes(input.source as never), `source must be one of ${SOURCES.join(', ')}.`);
   need(optional(input.preparedBy, text(60)), 'preparedBy is too long.');

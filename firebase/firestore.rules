@@ -97,13 +97,18 @@ service cloud.firestore {
         function optionalText(d, field, max) {
           return !(field in d) || (d[field] is string && d[field].size() <= max);
         }
+        // Only a part of a large update has "~" and its number in the ID, so it cannot take another update's ID.
         function validPart(d) {
-          return (!('part' in d) && !('parts' in d))
-            || (d.part is int && d.parts is int && d.part >= 1 && d.part <= d.parts && d.parts >= 2 && d.parts <= 1000);
+          return (!('part' in d) && !('parts' in d) && updateId.matches('^[A-Za-z0-9_-]{8,64}$'))
+            || (updateId.matches('^[A-Za-z0-9_-]{8,60}~[0-9]{1,4}$') && updateId.split('~')[1] == string(d.part)
+              && d.part is int && d.parts is int && d.part >= 1 && d.part <= d.parts && d.parts >= 2 && d.parts <= 1000);
+        }
+        // The limit is for the whole save. Each section also checks its own list.
+        function changedCount(d) {
+          return d.changed.get('sheet', []).size() + d.changed.get('quests', []).size() + d.changed.get('goals', []).size();
         }
         function validUpdate(d) {
-          return updateId.matches('^[A-Za-z0-9_-]{8,64}$')
-            && d.keys().hasOnly(['writerUid', 'writerName', 'source', 'observedAt', 'recordedAt', 'changed', 'preparedBy', 'note', 'undoes', 'part', 'parts'])
+          return d.keys().hasOnly(['writerUid', 'writerName', 'source', 'observedAt', 'recordedAt', 'changed', 'preparedBy', 'note', 'undoes', 'part', 'parts'])
             && d.keys().hasAll(['writerUid', 'writerName', 'source', 'observedAt', 'recordedAt', 'changed'])
             && d.writerUid == request.auth.uid
             && d.writerName is string && d.writerName.size() <= 60
@@ -111,8 +116,9 @@ service cloud.firestore {
             && d.recordedAt == request.time
             && (d.observedAt == null || pastTime(d.observedAt))
             && d.changed is map && d.changed.size() > 0 && d.changed.keys().hasOnly(['sheet', 'quests', 'goals'])
+            && changedCount(d) <= 7
             && savedWith(d, 'sheet') && savedWith(d, 'quests') && savedWith(d, 'goals')
-            && optionalText(d, 'preparedBy', 60) && optionalText(d, 'note', 1000) && optionalText(d, 'undoes', 64)
+            && optionalText(d, 'preparedBy', 60) && optionalText(d, 'note', 1000) && optionalText(d, 'undoes', 65)
             && validPart(d);
         }
 

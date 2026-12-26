@@ -1,18 +1,21 @@
 import { onAuthStateChanged, signInWithEmailAndPassword, signOut as firebaseSignOut } from 'firebase/auth';
-import { collection, doc, getDocs, limit, onSnapshot, orderBy, query, type Timestamp } from 'firebase/firestore';
-import { eachFact, inOrder, loadFact, type StoredFact } from '../../shared/src/history.ts';
+import { collection, doc, getDocs, limit, onSnapshot, orderBy, query, type QueryDocumentSnapshot, type Timestamp } from 'firebase/firestore';
+import { eachFact, loadFact, type ChangedKeys, type StoredFact } from '../../shared/src/history.ts';
 import { blockers, merge } from '../../shared/src/merge.ts';
 import { splitPatch, type Reviewed } from '../../shared/src/split.ts';
 import { SECTIONS, type AppliedChange, type Change, type Patch, type Removed, type Sections } from '../../shared/src/types.ts';
 import { auth, db } from './firebase.ts';
 import { SaveQueue, type ItemStatus, type QueueItem, type SaveResult } from './queue.ts';
 import { savePatch } from './save.ts';
+import { slipReader } from './slips.ts';
 
 export interface Character { id: string; ownerUid: string; name: string; race: string; class: string }
 export interface Pair { id: string; name: string; characterIds: string[] }
 export interface Update {
   id: string; writerName: string; source: string; preparedBy?: string; note?: string; undoes?: string; part?: number; parts?: number;
-  recordedAt: Timestamp | null; observedAt: Timestamp | null; changes: AppliedChange[];
+  recordedAt: Timestamp | null; observedAt: Timestamp | null; changed: ChangedKeys; changes: AppliedChange[];
+  /** False while some of `changes` could not be read. */
+  complete: boolean;
 }
 interface User { uid: string; name: string; role: 'admin' | 'player' | null }
 
@@ -60,12 +63,12 @@ export type SubmitStatus = SaveResult['status'] | ItemStatus;
 /** The one that matters most to the player comes first. */
 const WORST: SubmitStatus[] = ['failed', 'review', 'pending', 'saved', 'duplicate', 'nothing'];
 /** Every part is kept in this browser before the first is sent. A part that fails leaves the others saved. */
-export async function submit(patch: Patch, reviewed?: Reviewed): Promise<{ status: SubmitStatus; review: string[] }> {
+export async function submit(patch: Patch, reviewed?: Reviewed): Promise<SubmitStatus> {
   const q = queue;
   if (!q || !canEdit(patch.characterId)) throw new Error('You can only change your own characters.');
   const parts = splitPatch(patch, reviewed);
   const results = await Promise.all(parts.map(p => q.add(p.patch, p.approval)));
-  return { status: WORST.find(s => results.includes(s))!, review: parts.filter((_, i) => results[i] === 'review').map(p => p.patch.id) };
+  return WORST.find(s => results.includes(s))!;
 }
 /** A tap on the screen: the player says this is true right now. */
 export const tap = (characterId: string, ...changes: Change[]) =>
@@ -77,31 +80,33 @@ export const signOut = () => firebaseSignOut(auth);
 /** Emulator accounts only. Google sign-in arrives with release 2. */
 export const testSignIn = (uid: string) => signInWithEmailAndPassword(auth, `${uid}@example.com`, 'emulator-only');
 
-/** Slips never change, so each update's are read once. */
-const slips = new Map<string, AppliedChange[]>();
-async function readSlips(path: string): Promise<AppliedChange[]> {
-  const known = slips.get(path);
-  if (known) return known;
+const readSlips = slipReader(async path => {
   const load = (f: StoredFact<Timestamp> | null) => f && loadFact(f);
-  const found = inOrder((await getDocs(collection(db, `${path}/changes`))).docs.map(d => {
+  return (await getDocs(collection(db, `${path}/changes`))).docs.map(d => {
     const { section, key, before, after } = d.data() as Omit<AppliedChange, 'before' | 'after'> & Record<'before' | 'after', StoredFact<Timestamp> | null>;
     return { section, key, before: load(before), after: load(after) };
+  });
+});
+let stopHistory = () => {}, historyFor = '', historyTurn = 0, historyDocs: QueryDocumentSnapshot[] = [];
+async function showHistory() {
+  const turn = ++historyTurn;
+  const found = await Promise.all(historyDocs.map(async d => {
+    const data = d.data() as Omit<Update, 'id' | 'changes' | 'complete'>;
+    return { ...data, id: d.id, ...await readSlips(d.ref.path, data.changed) };
   }));
-  slips.set(path, found);
-  return found;
+  if (turn !== historyTurn) return;
+  state.history = found;
+  changed();
 }
-let stopHistory = () => {}, historyFor = '', historyTurn = 0;
+/** Reads again what a bad connection left out. */
+const completeHistory = () => { if (navigator.onLine && state.history.some(u => !u.complete)) showHistory().catch(fail); };
 export function watchHistory(id: string) {
   if (id === historyFor) return;
-  stopHistory(); historyFor = id; historyTurn++; state.history = [];
+  stopHistory(); historyFor = id; historyTurn++; historyDocs = []; state.history = [];
   if (!id) return;
   stopHistory = onSnapshot(query(collection(db, `characters/${id}/updates`), orderBy('recordedAt', 'desc'), limit(20)), snap => {
-    const turn = ++historyTurn;
-    Promise.all(snap.docs.map(async d => ({ id: d.id, ...d.data(), changes: await readSlips(d.ref.path) }) as Update)).then(found => {
-      if (turn !== historyTurn) return;
-      state.history = found;
-      changed();
-    }, fail);
+    historyDocs = snap.docs;
+    showHistory().catch(fail);
   }, fail);
 }
 
@@ -148,9 +153,9 @@ export function start() {
     }
     changed();
   });
-  addEventListener('online', () => { changed(); void queue?.flush(); });
+  addEventListener('online', () => { changed(); void queue?.flush(); completeHistory(); });
   addEventListener('offline', changed);
   addEventListener('storage', changed);
   // Covers a server that was unreachable while the browser still believed it was online.
-  setInterval(() => { if (queued().some(i => i.status === 'pending')) void queue?.flush(); }, 30_000);
+  setInterval(() => { completeHistory(); if (queued().some(i => i.status === 'pending')) void queue?.flush(); }, 30_000);
 }

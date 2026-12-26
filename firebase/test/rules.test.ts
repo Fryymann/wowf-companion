@@ -150,8 +150,8 @@ describe('how a save must look', () => {
     await assertFails(save('ian', 'steezi', { section: 'plan' }));
   });
   it('numbers the parts of a large update', async () => {
-    for (const bad of [{ part: 1 }, { parts: 2 }, { part: 3, parts: 2 }, { part: 0, parts: 2 }, { part: 'one', parts: 2 }]) await assertFails(save('ian', 'steezi', { update: bad }));
-    await assertSucceeds(save('ian', 'steezi', { update: { part: 2, parts: 2 } }));
+    for (const bad of [{ part: 1 }, { parts: 2 }, { part: 3, parts: 2 }, { part: 0, parts: 2 }, { part: 'one', parts: 2 }]) await assertFails(save('ian', 'steezi', { id: `${FIRST}~${'part' in bad ? bad.part : 1}`, update: bad }));
+    await assertSucceeds(save('ian', 'steezi', { id: `${FIRST}~2`, update: { part: 2, parts: 2 } }));
   });
   it('keeps history and state permanent', async () => {
     await assertSucceeds(save('ian', 'steezi'));
@@ -223,16 +223,32 @@ describe('what a fact may hold', () => {
     await assertSucceeds(save('ian', 'steezi', { section: 'quests', now: was }));
     await assertSucceeds(save('ian', 'steezi', { section: 'quests', id: SECOND, revision: 2, was, now: make(7, SECOND) }));
   });
-  it('accepts a save that covers all three sections', async () => {
-    const db = as('kaleb'), b = writeBatch(db), base = 'characters/kaleb-mart', facts = { sheet: ['level', 20], quests: ['done.1', true], goals: ['note', 'n'] } as const;
-    for (const [section, [key, value]] of Object.entries(facts)) {
-      const f = fact(FIRST, value, { source: 'import' });
-      b.set(doc(db, `${base}/state/${section}`), { revision: 1, lastUpdateId: FIRST, facts: { [key]: f }, changed: [key] });
-      b.set(doc(db, `${base}/updates/${FIRST}/changes/${section}|${key}`), { section, key, before: null, after: f });
+  /** One save across sections, the way the app does it. */
+  const across = (facts: Record<string, Record<string, unknown>>, id = FIRST, update: Data = {}) => {
+    const db = as('kaleb'), b = writeBatch(db), base = 'characters/kaleb-mart';
+    for (const [section, values] of Object.entries(facts)) {
+      const now = Object.fromEntries(Object.entries(values).map(([key, value]) => [key, fact(id, value, { source: 'import' })]));
+      b.set(doc(db, `${base}/state/${section}`), { revision: 1, lastUpdateId: id, facts: now, changed: Object.keys(now) });
+      for (const [key, after] of Object.entries(now)) b.set(doc(db, `${base}/updates/${id}/changes/${slipId(section, key)}`), { section, key, before: null, after });
     }
-    b.set(doc(db, `${base}/updates/${FIRST}`), { writerUid: 'kaleb', writerName: 'Kaleb', source: 'import', recordedAt: serverTimestamp(), observedAt: null,
-      changed: { sheet: ['level'], quests: ['done.1'], goals: ['note'] }, preparedBy: 'Codex', note: 'n' });
-    await assertSucceeds(b.commit());
+    b.set(doc(db, `${base}/updates/${id}`), { writerUid: 'kaleb', writerName: 'Kaleb', source: 'import', recordedAt: serverTimestamp(), observedAt: null,
+      changed: Object.fromEntries(Object.entries(facts).map(([s, v]) => [s, Object.keys(v)])), preparedBy: 'Codex', note: 'n', ...update });
+    return b.commit();
+  };
+  const done = (n: number) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`done.${i + 1}`, true]));
+  const zones = (n: number) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`zone.z${i + 1}`, true]));
+  it('accepts seven facts across all three sections', () => assertSucceeds(across({ sheet: { level: 20, location: 'Westfall' }, quests: done(3), goals: zones(2) })));
+  it('counts facts across sections, so eight are refused however they are spread', async () => {
+    await assertFails(across({ sheet: { level: 20, location: 'Westfall' }, quests: done(3), goals: zones(3) }));
+    await assertFails(across({ quests: done(7), goals: zones(1) }));
+    await assertFails(across({ quests: done(4), goals: zones(4) }));
+  });
+  it('keeps the ID format of a part for parts, with the right number', async () => {
+    const one = { sheet: { level: 20 } };
+    await assertFails(across(one, 'update-0001~1'));
+    await assertFails(across(one, 'update-0001~2', { part: 1, parts: 2 }));
+    await assertFails(across(one, 'update-0001-1', { part: 1, parts: 2 }));
+    await assertSucceeds(across(one, 'update-0001~1', { part: 1, parts: 2 }));
   });
 });
 
