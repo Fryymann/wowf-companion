@@ -135,6 +135,8 @@ service cloud.firestore {
             return d.keys().hasOnly(['section', 'key', 'before', 'after']) && d.keys().hasAll(['section', 'key', 'before', 'after'])
               && slip == slipName(d.section, d.key)
               && state.lastUpdateId == updateId && d.key in state.changed
+              // Without this, a save could change a section its history record leaves out of the count.
+              && d.key in update.changed.get(d.section, [])
               && d.before == old && d.after == state.facts.get(d.key, null)
               && ('undoes' in update
                 ? undoes(d, old, was, state, get(slipPath(update.undoes, slip)).data)
