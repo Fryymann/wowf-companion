@@ -4,11 +4,12 @@ import { atlasView } from './views/atlas.ts';
 import { characterView } from './views/character.ts';
 import { cookingView } from './views/cooking.ts';
 import { macrosView } from './views/macros.ts';
+import { professionsView } from './views/professions.ts';
 import { settingsView } from './views/settings.ts';
 import { queueBar, updatesView } from './views/updates.ts';
 
 const root = document.getElementById('app')!;
-const TABS = [['character', 'Character'], ['atlas', 'Atlas'], ['cooking', 'Cooking'], ['macros', 'Macros'], ['updates', 'Updates'], ['settings', 'Settings']] as const;
+const TABS = [['character', 'Character'], ['atlas', 'Atlas'], ['professions', 'Professions'], ['cooking', 'Cooking'], ['macros', 'Macros'], ['updates', 'Updates'], ['settings', 'Settings']] as const;
 
 function draw() {
   const [, tab = 'character', wanted = ''] = location.hash.split('/');
@@ -20,7 +21,7 @@ function draw() {
   const link = (t: string) => `#/${t}/${t === 'settings' ? '' : state.characters.has(id) ? id : ''}`;
 
   const view = !state.ready ? [h('p', { class: 'loading' }, state.error || 'Loading…')]
-    : tab === 'atlas' ? atlasView(id) : tab === 'cooking' ? cookingView(id) : tab === 'macros' ? macrosView(id) : tab === 'updates' ? updatesView(id) : tab === 'settings' ? settingsView() : characterView(id);
+    : tab === 'atlas' ? atlasView(id) : tab === 'professions' ? professionsView(id) : tab === 'cooking' ? cookingView(id) : tab === 'macros' ? macrosView(id) : tab === 'updates' ? updatesView(id) : tab === 'settings' ? settingsView() : characterView(id);
   redraw(root, [
     h('nav', { 'aria-label': 'Main' }, TABS.map(([t, name]) => h('a', { href: link(t), 'aria-current': t === tab && 'page' }, name)),
       tab !== 'settings' && h('select', { id: 'who', 'aria-label': 'Character', onchange: (e: Event) => { location.hash = `#/${tab}/${(e.target as HTMLSelectElement).value}`; } },

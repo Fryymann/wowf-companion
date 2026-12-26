@@ -2,9 +2,11 @@ import quests from '../../data/game/quests.json';
 import zones from '../../data/game/zones.json';
 import type { Quest, Zone } from '../../shared/src/atlas.ts';
 import type { Fact, Json } from '../../shared/src/types.ts';
+import { PROFESSIONS } from './guides.ts';
 
 export const QUESTS = quests as Quest[];
 export const ZONES = zones as Zone[];
+const recipeName = new Map(PROFESSIONS.flatMap(p => p.recipes.map(r => [String(r.id), `${p.name}: ${r.name}`])));
 const questName = new Map(QUESTS.map(q => [q.id, q.name]));
 
 export function factName(key: string): string {
@@ -17,7 +19,7 @@ export function factName(key: string): string {
     case 'note': return 'Notes';
     case 'done': return `Completed: ${quest()}`;
     case 'log': return `Quest log: ${quest()}`;
-    case 'recipe': return `Recipe ${name}`;
+    case 'recipe': return recipeName.get(name) ?? `Recipe ${name}`;
     case 'zone': return `Zone finished: ${ZONES.find(z => z.id === name)?.name ?? name}`;
     case 'route': case 'session': return name.replaceAll('-', ' ');
     default: return name;

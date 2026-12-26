@@ -231,6 +231,203 @@
     ],
     "foods": [1017, 3666, 2687, 733]
   },
+  "professions": [
+    {
+      "id": "alchemy",
+      "chase": [
+        {
+          "recipe": 3173,
+          "why": "Twice the mana of the Minor potion, for you and Kaleb. It is also your next leveling recipe."
+        },
+        {
+          "recipe": 1250791,
+          "why": "The best upgrade you can make for Kaleb. +15 spell damage is three times your Minor Arcane Elixir. Kaleb needs level 25 to drink it, so save Merchant’s Favor now."
+        },
+        {
+          "recipe": 6617,
+          "why": "A quick start for Bear Form when you pull. It takes Sharp Claws, which you can loot from beasts as you quest."
+        },
+        {
+          "recipe": 3176,
+          "why": "Health back all through a dungeon while you tank. Other players buy it too, so it does two jobs."
+        },
+        {
+          "recipe": 3188,
+          "why": "+8 Strength helps Bear and Cat Form. The ogres in Duskwood drop it while you quest."
+        },
+        {
+          "recipe": 1250780,
+          "why": "+20 healing for dungeons where you heal. You need level 25 to drink it."
+        },
+        {
+          "recipe": 2335,
+          "why": "Gets either of you out of trouble or across a camp. Buy it if you see it cheap."
+        },
+        {
+          "recipe": 2333,
+          "why": "+8 Agility for Cat Form. It is a rare drop, so check the Auction House now and then."
+        }
+      ],
+      "use": [
+        {
+          "recipe": 1245246,
+          "who": "Kaleb",
+          "why": "Two cheap ingredients for an hour of stronger spells. Keep one running."
+        },
+        {
+          "recipe": 2331,
+          "who": "Both of you",
+          "why": "An emergency drink. Carry five each until you can make Lesser Mana Potion."
+        },
+        {
+          "recipe": 1230564,
+          "who": "Both of you",
+          "why": "Set it down at a campfire between pulls. It does not add to Blessing of Wisdom."
+        },
+        {
+          "recipe": 7183,
+          "who": "You, when you tank",
+          "why": "Very cheap herbs, so use one for every dungeon."
+        },
+        {
+          "recipe": 2334,
+          "who": "Whoever gets hit",
+          "why": "Use up the ones you made while leveling."
+        },
+        {
+          "recipe": 3171,
+          "who": "Kaleb",
+          "why": "+3 Intellect is small, but you make these for skill points anyway. A tailor needs one for Gloves of Meditation, which are on Kaleb’s gear list."
+        }
+      ]
+    }
+  ],
+  "snapshot": {
+    "schema": 1,
+    "id": "steezi-screens-2026-12-25",
+    "characterId": "steezi",
+    "source": "screenshot",
+    "observedAt": "2026-12-26T06:51:00.000Z",
+    "preparedBy": "Claude",
+    "note": "Skills and Alchemy recipes from your screenshots.",
+    "changes": [
+      {
+        "section": "sheet",
+        "key": "skill.Alchemy",
+        "value": [
+          112,
+          150
+        ]
+      },
+      {
+        "section": "sheet",
+        "key": "skill.Herbalism",
+        "value": [
+          109,
+          150
+        ]
+      },
+      {
+        "section": "sheet",
+        "key": "skill.Cooking",
+        "value": [
+          133,
+          150
+        ]
+      },
+      {
+        "section": "sheet",
+        "key": "skill.First Aid",
+        "value": [
+          76,
+          150
+        ]
+      },
+      {
+        "section": "sheet",
+        "key": "skill.Fishing",
+        "value": [
+          20,
+          75
+        ]
+      },
+      {
+        "section": "goals",
+        "key": "recipe.1245250",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.1245246",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.7183",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.2329",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.3170",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.1230564",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.2331",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.1249630",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.1249633",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.2332",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.2334",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.7836",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.7179",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.3171",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.7841",
+        "value": "learned"
+      }
+    ]
+  },
   "rotation": [
     "Keep Mark of the Wild on both of you. When you’re tanking, start in Bear Form and establish threat before Kaleb opens up.",
     "Use Rejuvenation for incoming damage, Healing Touch when you have time to cast, and Regrowth if health is dropping quickly.",

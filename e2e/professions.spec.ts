@@ -1,0 +1,63 @@
+import { execFileSync } from 'node:child_process';
+import { expect, test, type Page } from '@playwright/test';
+
+const DOCS = 'http://127.0.0.1:8180/emulator/v1/projects/demo-wowf/databases/(default)/documents';
+test.beforeEach(async () => { await fetch(DOCS, { method: 'DELETE' }); execFileSync('node', ['fixtures/seed.ts']); });
+const signIn = async (page: Page) => {
+  await page.goto('/#/settings/'); await page.getByRole('button', { name: 'Sign in as Ian' }).click();
+  await expect(page.getByText('Signed in as Ian')).toBeVisible();
+};
+
+test('facts from a screenshot are checked, saved once, and then drive the next step', async ({ page }) => {
+  await signIn(page); await page.goto('/#/professions/steezi');
+  await expect(page.getByTestId('profession')).toContainText('87 / 150');
+  await page.getByRole('button', { name: 'Check and save' }).click();
+  await expect(page.getByText('Alchemy: Elixir of Wisdom')).toBeVisible();
+  await page.getByRole('button', { name: 'Apply', exact: true }).click();
+  await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
+  await page.goto('/#/professions/steezi');
+  await expect(page.getByTestId('profession')).toContainText('112 / 150');
+  await expect(page.getByTestId('snapshot')).toHaveCount(0);
+  const next = page.getByTestId('profession-next');
+  await expect(next).toContainText('Make Elixir of Wisdom until 120');
+  await expect(next).toContainText('16 Briarthorn');
+  await expect(next).toContainText('Herbalism 70, so you can pick it');
+  await page.reload();
+  await expect(next).toContainText('Make Elixir of Wisdom until 120');
+});
+
+test('a wanted recipe joins the chase list, and a learned one leaves it', async ({ page }) => {
+  await signIn(page); await page.goto('/#/professions/steezi');
+  const chase = page.getByTestId('chase'), all = page.getByTestId('recipes');
+  await expect(chase.getByText('Elixir of Lesser Fortitude', { exact: true })).toHaveCount(0);
+  await page.getByLabel(/Find a recipe/).pressSequentially('lesser fortitude');
+  await expect(page.getByLabel(/Find a recipe/)).toBeFocused();
+  await all.getByRole('button', { name: 'Want it: Elixir of Lesser Fortitude' }).click();
+  await expect(chase.getByText('Elixir of Lesser Fortitude', { exact: true })).toBeVisible();
+  await all.getByRole('button', { name: 'I know it: Elixir of Lesser Fortitude' }).click();
+  await expect(chase.getByText('Elixir of Lesser Fortitude', { exact: true })).toHaveCount(0);
+  await expect(all).toContainText('You know it');
+  await page.reload();
+  await expect(chase).toContainText('Lesser Arcane Elixir');
+  await expect(chase.getByText('Elixir of Lesser Fortitude', { exact: true })).toHaveCount(0);
+});
+
+test('an unknown Tailoring skill stays unknown until it is entered', async ({ page }) => {
+  await signIn(page); await page.goto('/#/professions/kaleb-mart');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Tailoring');
+  await expect(page.getByTestId('profession')).toContainText('Unknown');
+  await expect(page.getByTestId('profession-next')).toContainText('not recorded');
+  await page.getByRole('button', { name: 'Update', exact: true }).click();
+  await page.getByLabel('Skill now').fill('60');
+  await page.getByRole('button', { name: 'Save' }).click();
+  await expect(page.getByTestId('profession-next')).toContainText('Learn Journeyman Tailoring');
+  await expect(page.getByTestId('profession-next')).toContainText('Make Bolt of Woolen Cloth until 70');
+  await page.getByRole('button', { name: 'Alchemy', exact: true }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Alchemy');
+});
+
+test('a visitor can read the guide but not change it', async ({ page }) => {
+  await page.goto('/#/professions/steezi');
+  await expect(page.getByTestId('chase')).toContainText('Lesser Mana Potion');
+  for (const name of ['Check and save', 'Update', /^Want it/, /^I know it/]) await expect(page.getByRole('button', { name })).toHaveCount(0);
+});
