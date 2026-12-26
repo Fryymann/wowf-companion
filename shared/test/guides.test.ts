@@ -82,6 +82,9 @@ describe('what to cook next', () => {
     expect(cookingStep(cooking, [76, 150])).toBe('At 76, cook Crab Cake, or the fish Longjaw Mud Snapper or Rainbow Fin Albacore until 100.');
     expect(cookingStep(cooking, [200, 225])).toContain('past 175');
   });
+  it('starts a player with no points at the trainer', () => {
+    for (const cap of [0, 75]) expect(cookingStep(cooking, [0, cap])).toBe('Learn Cooking from any trainer first. Then cook Charred Wolf Meat, Roasted Boar Meat or Herb Baked Egg until 50.');
+  });
   it('does not treat an unknown skill as zero', () => {
     expect(cookingSkill({})).toBeNull();
     expect(cookingStep(cooking, null)).toContain('not recorded');

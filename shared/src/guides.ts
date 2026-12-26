@@ -47,8 +47,10 @@ export function cookingStep(c: Cooking, skill: [number, number] | null): string 
   if (rank >= 125 && cap <= 150) return 'Buy the Expert Cookbook from Shandrina at Mystral Lake in Ashenvale. You need it to pass 150.';
   const stage = c.stages.find(s => rank >= s.from && rank < s.to);
   if (!stage) return `You are past ${last.to}, where this guide ends.`;
-  const names = (ids: number[]) => ids.flatMap(id => c.foods.find(f => f.id === id && f.skill <= rank)?.name ?? []);
-  const meat = names(stage.meat), fish = names(stage.fish);
+  const names = (ids: number[], most: number) => ids.flatMap(id => c.foods.find(f => f.id === id && f.skill <= most)?.name ?? []);
+  const meat = names(stage.meat, rank), fish = names(stage.fish, rank);
+  // Nothing in this stage can be cooked yet, which happens at 0. The first recipes come with the skill itself, at 1.
+  if (!meat.length && !fish.length) return `Learn Cooking from any trainer first. Then cook ${either(names(stage.meat, rank + 1))} until ${stage.to}.`;
   return `At ${rank}, cook ${[either(meat), fish.length ? `the fish ${either(fish)}` : ''].filter(Boolean).join(', or ')} until ${stage.to}.`;
 }
 /** The plan's own steps while they still fit, and otherwise a step worked out from the skill. */
