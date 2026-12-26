@@ -47,7 +47,8 @@ describe('what points do', () => {
     expect(effects(cls('druid'), 20, 'stamina', -4)).toEqual(['−60 health']);
     expect(effects(cls('druid'), 20, 'agility', -4)).toContain('less dodge');
     expect(effects(cls('druid'), 20, 'stamina', 0)).toEqual([]);
-    expect(effects(cls('hunter'), 60, 'agility', 1)).toContain('less than 0.1% critical strike with weapons');
+    expect(effects(cls('hunter'), 60, 'agility', 1)).toContain('gain of less than 0.1% critical strike with weapons');
+    expect(effects(cls('hunter'), 60, 'agility', -1)).toContain('loss of less than 0.1% critical strike with weapons');
   });
 });
 

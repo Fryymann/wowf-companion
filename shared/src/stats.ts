@@ -27,7 +27,7 @@ const MANA_PER_SPIRIT = 0.25;
 
 const signed = (n: number, digits = 0) => {
   const size = Math.abs(n).toFixed(digits), shown = digits ? size.replace(/\.?0+$/, '') : size;
-  return Number(shown) === 0 ? 'less than 0.1' : `${n < 0 ? '−' : '+'}${shown}`;
+  return Number(shown) === 0 ? `${n < 0 ? 'loss' : 'gain'} of less than 0.1` : `${n < 0 ? '−' : '+'}${shown}`;
 };
 const damage = (attack: number) => `${signed(attack / ATTACK_PER_DPS, 1)} damage per second`;
 
