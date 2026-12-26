@@ -1,7 +1,7 @@
 {
   "character": "kaleb-mart",
   "macroClass": "mage",
-  "checkedAt": "2026-12-24",
+  "checkedAt": "2026-12-25",
   "gear": [
     {
       "slot": "Wand",
@@ -191,7 +191,7 @@
   ],
   "keep": [],
   "gearNotes": [
-    "Kaleb is not a tailor. Pearly and Pristine pieces bind to whoever crafts them, so they are off this list. Spidersilk Boots, Gloves of Meditation and the woolen pieces can be traded, so Wil can make those for him.",
+    "Kaleb is taking up Tailoring. Pearly pieces bind to whoever makes them, so they are on the Professions page and not in this list. Spidersilk Boots, Gloves of Meditation and the woolen pieces can be traded, so Wil can make those until Kaleb’s skill is high enough.",
     "One Deadmines run covers the wand, a ring, the legs and the staff quest.",
     "No necklace or trinket worth chasing turned up for levels 20 to 25."
   ],
@@ -204,6 +204,76 @@
     ],
     "foods": [21072, 2683, 1082]
   },
+  "professions": [
+    {
+      "id": "tailoring",
+      "note": "Kaleb’s Tailoring skill and recipes have not been checked in game yet. Update the skill when Kaleb next plays, and this page follows it. Tailoring uses one of Kaleb’s two profession slots.",
+      "chase": [
+        {
+          "recipe": 3757,
+          "why": "Four of these for each of you is the most useful thing a new tailor can make."
+        },
+        {
+          "recipe": 6686,
+          "why": "The same 8 slots from linen, which Westfall is full of. The pattern is sold there too."
+        },
+        {
+          "recipe": 1257374,
+          "why": "The first Pearly piece. Arcane damage raises Arcane spells such as Arcane Missiles, but not Frostbolt. Steezi can make the Cerulean Dye."
+        },
+        {
+          "recipe": 1257380,
+          "why": "+9 Arcane damage and Intellect from level 15. The pattern drops in the Deadmines, where you are both going anyway."
+        },
+        {
+          "recipe": 3855,
+          "why": "On Kaleb’s gear list. +7 spell power works with every spell, and a trainer teaches it."
+        },
+        {
+          "recipe": 1257404,
+          "why": "+11 Arcane damage and +10 Stamina at level 20. It takes silk and enchanting materials, so start saving early."
+        },
+        {
+          "recipe": 3852,
+          "why": "On Kaleb’s gear list. Steezi can make the Elixir of Wisdom it needs."
+        },
+        {
+          "recipe": 1257410,
+          "why": "The strongest chest here for Arcane spells at level 22. It costs a lot of silk, so compare it with Lesser Wizard’s Robe first."
+        },
+        {
+          "recipe": 3813,
+          "why": "10 slots, from a trainer. Make a set for both of you, then sell the rest."
+        },
+        {
+          "recipe": 8762,
+          "why": "+9 spell power and +8 Stamina for level 27, from cheap parts and a trainer."
+        }
+      ],
+      "use": [
+        {
+          "recipe": 3757,
+          "who": "Both of you",
+          "why": "More room means fewer trips to a vendor."
+        },
+        {
+          "recipe": 3848,
+          "who": "Kaleb, and Steezi when healing",
+          "why": "A trainer teaches it, and it gives good skill points."
+        },
+        {
+          "recipe": 1263425,
+          "who": "Both of you",
+          "why": "More Spirit for everyone at your campfire. Camp objects share a one-hour wait, so one of you can place this and the other the Mana Well."
+        },
+        {
+          "recipe": 6690,
+          "who": "Kaleb",
+          "why": "A trainer teaches it, and it takes only 2 Bolts of Silk Cloth."
+        }
+      ]
+    }
+  ],
   "rotation": [
     "Open with Frostbolt when a slow helps. In a duo, give your partner time to get the target’s attention.",
     "Use Arcane Missiles when Missile Barrage lights up or when you can channel safely.",

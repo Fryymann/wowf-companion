@@ -1,4 +1,5 @@
-import type { Sections } from './types.ts';
+import type { ProfessionPlan } from './professions.ts';
+import type { Patch, Sections } from './types.ts';
 
 export interface Link { name: string; url: string }
 export interface Food {
@@ -33,6 +34,9 @@ export interface Plan {
   keep: { slots: string[]; text: string }[]; gearNotes: string[];
   /** `next` was written for one Cooking skill, so it only fits while the character still has it. */
   cooking: { writtenFor: [number, number] | null; next: string[]; foods: number[] };
+  professions?: ProfessionPlan[];
+  /** Facts read from a screenshot, for the player to check and save. The page offers them only while they would change something. */
+  snapshot?: Patch;
   rotation: string[]; milestones: { level: string; goal: string }[];
 }
 
