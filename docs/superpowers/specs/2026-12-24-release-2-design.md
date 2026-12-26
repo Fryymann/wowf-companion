@@ -54,7 +54,13 @@ The trial refused all 16 bad facts and all 9 attempts to cheat with the slips th
 - The emulator let one write look up 21 documents from its own batch. Firebase documents a limit of 10, which is where the limit of 7 facts comes from.
 - Firebase says repeated lookups of the same document *may* not count, and does not say whether the 1,000 expressions cover one write or the whole batch. Method C depends on both.
 
-So the first test after the database exists is a real save of 7 facts, before any real progress is imported. If it is refused, lower the limit. If even one fact is refused, stop and choose again with Ian, because the remaining option is Cloud Functions on the paid plan.
+So the first tests after the database exists, before any real progress is imported, are three real writes:
+
+1. An ordinary save of 7 facts in one section.
+2. A save of 7 facts spread over all three sections.
+3. An undo of that second save, which changes 7 facts across all three sections.
+
+The undo is the most likely to be refused. Each undone fact also looks up the slip it undoes. Counting each document once, and a changed section as two because it is read before and after, a save of 7 facts across three sections looks up about 17 documents. Its undo looks up about 24, over the documented 20 for one batch. If any of the three is refused, lower the limit, for undo alone if only the undo fails. If even one fact is refused, stop and choose again with Ian, because the remaining option is Cloud Functions on the paid plan.
 
 Run the trial with `npm run emulate -- "node firebase/spikes/fact-checks/measure.ts"`. It takes about 20 seconds.
 
@@ -88,7 +94,7 @@ A `null` level means nobody has confirmed it. The page then says so and does not
 The three screens follow the pages Ian has now. Each works on a phone and with a keyboard.
 
 - **Next steps,** at the top of a character. The first three gear picks the character does not have, ready ones first, and the next thing to cook. Both follow the saved level, gear and Cooking skill.
-- **Gear.** Every slot with its pick, the reason, where to get it, a cheap option until then, and the second pick. **Got it** saves the item as equipped through the normal save path.
+- **Gear.** Every slot with its pick, the reason, where to get it, a cheap option until then, and the second pick. **Mark equipped** saves the item as worn, through the normal save path. A player who has only picked an item up does not press it, so the sheet never claims an upgrade is worn before it is.
 - **Cooking.** What to cook at each skill, foods worth keeping, recipe search and trainers. An unknown skill shows as unknown, never as zero.
 - **Macros.** Search, a class filter, and a copy button that gives exactly the text shown. Each macro shows its status.
 
@@ -108,7 +114,7 @@ The owners in `AGENTS.md` stay the same.
 ## Release 2 is done when
 
 - The rules refuse every bad save in the trial and every false undo, and the release 1 tests still pass.
-- A save of 7 facts works in the real project.
+- A save of 7 facts, a save of 7 facts across all three sections, and the undo of that save all work in the real project.
 - All four characters show their gear picks, next cooking step and macros.
 - Both real accounts are tried: each edits only their own characters (Ian, as admin, can edit all), and a signed-out visitor can only view.
 - A backup is downloaded, and restores into the emulator with the same data.
