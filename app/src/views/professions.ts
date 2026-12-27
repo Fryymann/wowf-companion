@@ -1,11 +1,9 @@
 import { matches } from '../../../shared/src/guides.ts';
-import { merge } from '../../../shared/src/merge.ts';
 import { chaseList, difficulty, marked, nextSteps, professionSkill, shopping, type Difficulty, type Ingredient, type Profession, type Recipe, type Skill, type Step } from '../../../shared/src/professions.ts';
 import { dialog, h } from '../dom.ts';
 import { card, section } from '../fold.ts';
 import { links, PLANS, PROFESSIONS, search } from '../guides.ts';
-import { canEdit, changed, isPending, newId, sections, state, tap } from '../store.ts';
-import { review } from './updates.ts';
+import { canEdit, changed, isPending, sections, state, tap } from '../store.ts';
 
 let find = '';
 /** The guide last opened for each character. */
@@ -44,18 +42,11 @@ export function professionsView(id: string) {
   const use = (r: Recipe) => [r.effect, r.level > 1 && `use from level ${r.level}`].filter(Boolean).join(', ');
   const materials = (need: [number, string][]) => h('ul', { class: 'materials' }, need.map(([n, name]) => h('li', null, h('b', null, `${n} ${name}`), h('small', null, source(p.ingredients[name], gather)))));
 
-  const snapshot = PLANS.get(id)?.snapshot;
-  // A fact the player chose to keep stays a conflict, so conflicts alone do not bring the offer back.
-  const news = snapshot && canEdit(id) ? merge(s, snapshot).applied.length : 0;
-
   return [
     h('header', { class: 'hero' }, h('div', null, h('h1', null, p.name), h('p', null, c.name)),
       h('div', { class: 'level' }, h('span', { 'data-testid': 'profession', class: isPending(id, 'sheet', `skill.${p.name}`) && 'pending' }, h('small', null, p.name), skill ? `${skill[0]} / ${skill[1]}` : 'Unknown'),
         canEdit(id) && h('button', { id: 'profession-edit', class: 'plain', onclick: () => edit(id, p, skill) }, 'Update'))),
     h('div', { class: 'choice filters', role: 'group', 'aria-label': 'Profession' }, PROFESSIONS.map(x => h('button', { id: `profession-${x.id}`, 'aria-pressed': String(x === p), onclick: () => { open.set(id, x.id); find = ''; changed(); } }, x.name))),
-    // A new ID each time, so facts that were undone can be saved again.
-    snapshot && news > 0 && h('div', { class: 'message filters', 'data-testid': 'snapshot' }, h('p', null, `Your screenshots have ${news} ${news === 1 ? 'fact' : 'facts'} that ${news === 1 ? 'is' : 'are'} not saved yet. Check them, then save them all at once.`),
-      h('button', { id: 'snapshot', class: 'primary', onclick: () => review({ ...snapshot, id: newId() }) }, 'Check and save')),
     h('div', { class: 'columns' },
       section('professions.next', 'What to make next', () => [plan?.note && !skill && h('p', { class: 'note' }, plan.note),
         steps ? steps.length ? steps.map(x => stepView(p, x, materials)) : h('p', null, skill[0] >= 300 ? 'You have reached the top.' : `This guide has nothing for ${skill[0]}.`)

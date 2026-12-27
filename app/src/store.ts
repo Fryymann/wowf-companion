@@ -21,6 +21,8 @@ interface User { uid: string; name: string; role: 'admin' | 'player' | null }
 
 export const state = {
   user: null as User | null,
+  /** False until Firebase has said whether this browser is signed in. */
+  signInKnown: false,
   characters: new Map<string, Character>(),
   pairs: new Map<string, Pair>(),
   saved: new Map<string, Sections>(),
@@ -150,7 +152,7 @@ export function start() {
 
   let stopMember = () => {};
   onAuthStateChanged(auth, user => {
-    stopMember(); queue = null; state.user = null;
+    stopMember(); queue = null; state.user = null; state.signInKnown = true;
     if (user) {
       const me: User = state.user = { uid: user.uid, name: user.displayName ?? 'Player', role: null };
       stopMember = onSnapshot(doc(db, 'members', user.uid), d => {
