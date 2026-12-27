@@ -1,5 +1,6 @@
 import { findTalent, opensAt, talentPoints, type ClassBuilds, type Duo, type Named, type Talent } from '../../../shared/src/builds.ts';
 import { h } from '../dom.ts';
+import { card, section } from '../fold.ts';
 import { BUILDS, DUO, links } from '../guides.ts';
 import { changed, sections, state } from '../store.ts';
 
@@ -29,27 +30,27 @@ export function buildsView(id: string) {
 
 function classGuide(c: ClassBuilds, level: number | null, wanted: string | undefined, open: (tree: string) => void) {
   const tree = c.trees.find(t => t.id === wanted) ?? c.trees[0]!, points = level === null ? 0 : talentPoints(level);
-  const row = (t: Talent) => h('li', null, h('b', null, t.name), h('small', null, `${t.ranks} ${t.ranks === 1 ? 'point' : 'points'}${t.needs ? `. Needs ${t.needs} first` : ''}`), h('p', null, t.text));
+  const row = (t: Talent) => card(`talent.${c.id}.${t.name}`, t.name, () => [h('small', null, `${t.ranks} ${t.ranks === 1 ? 'point' : 'points'}${t.needs ? `. Needs ${t.needs} first` : ''}`), h('p', null, t.text)]);
   const rows = [...new Set(tree.talents.map(t => t.row))].sort((a, b) => a - b);
   return [h('div', { class: 'columns' },
-    h('section', { class: 'card' }, h('h2', null, `What a ${c.name} can be`), h('p', null, c.intro),
-      h('dl', { 'data-testid': 'questions' }, c.questions.map(q => [h('dt', { class: 'words' }, q.like), h('dd', null, `Look at ${q.look}.`)]))),
-    h('section', { class: 'card' }, h('h2', null, 'Do this first, whatever you choose'), named(c.start)),
-    h('section', { class: 'card' }, h('h2', null, 'How talents work'), level !== null && h('p', { 'data-testid': 'points' }, `At level ${level} you have ${points} talent ${points === 1 ? 'point' : 'points'} in all.`), list(BUILDS.talents), h('p', null, BUILDS.reset)),
-    h('section', { class: 'card wide', 'data-testid': 'directions' }, h('h2', null, 'Directions you can take'), h('p', null, 'None of these is the right answer. Each one gives something up.'),
-      h('ul', { class: 'tiles two' }, c.directions.map(d => h('li', { 'data-direction': d.id }, h('b', null, d.name), h('p', null, d.feel), tradeOff(d),
+    section('builds.intro', `What a ${c.name} can be`, () => [h('p', null, c.intro),
+      h('dl', { 'data-testid': 'questions' }, c.questions.map(q => [h('dt', { class: 'words' }, q.like), h('dd', null, `Look at ${q.look}.`)]))], { open: true }),
+    section('builds.start', 'Do this first, whatever you choose', () => named(c.start), { open: true }),
+    section('builds.points', 'How talents work', () => [level !== null && h('p', { 'data-testid': 'points' }, `At level ${level} you have ${points} talent ${points === 1 ? 'point' : 'points'} in all.`), list(BUILDS.talents), h('p', null, BUILDS.reset)]),
+    section('builds.directions', 'Directions you can take', () => [h('p', null, 'None of these is the right answer. Each one gives something up.'),
+      h('ul', { class: 'tiles two folds' }, c.directions.map(d => card(`direction.${c.id}.${d.id}`, d.name, () => [h('p', null, d.feel), tradeOff(d),
         h('h3', null, 'Talents that shape it'), h('ul', { class: 'talents' }, d.key.map(k => h('li', null, k, ' ', from(opensAt(findTalent(c, k)!.talent), level)))),
-        h('h3', null, 'Gear to look for'), h('p', null, d.gear))))),
-    h('section', { class: 'card', 'data-testid': 'keep-open' }, h('h2', null, 'Not sure yet? Start here'), h('p', null, 'These stay useful in most directions, so they are safe first points.'),
-      h('ul', null, c.keepOpen.map(k => { const { talent, tree: t } = findTalent(c, k.talent)!; return h('li', null, h('b', null, k.talent), ' ', from(opensAt(talent), level), h('small', null, `${t.name}, ${talent.ranks} points`), h('p', null, k.why)); })), h('p', { class: 'note' }, c.keepOpenNote)),
-    h('section', { class: 'card' }, h('h2', null, 'Mixing trees'), list(c.mixes)),
-    c.extra.map(x => h('section', { class: 'card' }, h('h2', null, x.title), named(x.items))),
-    h('section', { class: 'card wide' }, h('h2', null, 'What you learn without talents'), h('div', { class: 'scroll' }, h('table', { class: 'plain' }, h('tbody', null, c.learn.map(x => h('tr', null, h('th', { scope: 'row' }, `Level ${x.level}`), h('td', null, x.text))))))),
-    h('section', { class: 'card wide', 'data-testid': 'talents' }, h('h2', null, 'Every talent, in plain words'),
+        h('h3', null, 'Gear to look for'), h('p', null, d.gear)], { 'data-direction': d.id })))], { open: true, class: 'wide', testid: 'directions' }),
+    section('builds.keep-open', 'Not sure yet? Start here', () => [h('p', null, 'These stay useful in most directions, so they are safe first points.'),
+      h('ul', null, c.keepOpen.map(k => { const { talent, tree: t } = findTalent(c, k.talent)!; return h('li', null, h('b', null, k.talent), ' ', from(opensAt(talent), level), h('small', null, `${t.name}, ${talent.ranks} points`), h('p', null, k.why)); })), h('p', { class: 'note' }, c.keepOpenNote)], { testid: 'keep-open' }),
+    section('builds.mixes', 'Mixing trees', () => list(c.mixes)),
+    c.extra.map(x => section(`builds.${c.id}.${x.title}`, x.title, () => named(x.items))),
+    section('builds.learn', 'What you learn without talents', () => h('div', { class: 'scroll' }, h('table', { class: 'plain' }, h('tbody', null, c.learn.map(x => h('tr', null, h('th', { scope: 'row' }, `Level ${x.level}`), h('td', null, x.text)))))), { class: 'wide' }),
+    section('builds.talents', 'Every talent, in plain words', () => [
       h('div', { class: 'choice', role: 'group', 'aria-label': 'Talent tree' }, c.trees.map(t => h('button', { id: `tree-${t.id}`, 'aria-pressed': String(t === tree), onclick: () => open(t.id) }, t.name))),
       h('p', { class: 'note' }, 'Each text describes the talent with every point in it. The level is the earliest you can reach it, if all your points go into this tree.'),
-      rows.map(r => [h('h3', null, from(opensAt({ row: r }), level)), h('ul', { class: 'tiles' }, tree.talents.filter(t => t.row === r).map(row))])),
-    h('section', { class: 'card wide' }, h('h2', null, 'Good to know about these numbers'), list(c.unknown))),
+      rows.map(r => [h('h3', null, from(opensAt({ row: r }), level)), h('ul', { class: 'tiles folds' }, tree.talents.filter(t => t.row === r).map(row))])], { class: 'wide', testid: 'talents' }),
+    section('builds.unknown', 'Good to know about these numbers', () => list(c.unknown), { class: 'wide' })),
   h('p', { class: 'note' }, `Checked ${BUILDS.checkedAt}. If a tooltip in the game says something else, trust the tooltip. Sources: `, links(c.sources), '.')];
 }
 
@@ -61,18 +62,18 @@ function duoGuide(d: Duo) {
   // A level counts as reached only when both of them have.
   const both = toki == null || philip == null ? null : Math.min(toki, philip);
   return [h('div', { class: 'columns' },
-    h('section', { class: 'card wide' }, h('h2', null, 'Two dwarves, one team'), h('p', null, d.intro)),
-    h('section', { class: 'card wide', 'data-testid': 'pairs' }, h('h2', null, 'Ways to play together'), h('p', null, 'Five ideas, not five rules. You can change your mind between fights, because the talents only make one of them stronger.'),
-      h('ul', { class: 'tiles' }, d.pairs.map(p => h('li', null, h('b', null, p.name), h('small', null, `Toki: ${direction(one, p.toki)}`), h('small', null, `Philip: ${direction(two, p.philip)}`), h('p', null, p.how), tradeOff(p))))),
-    d.gives.map(g => h('section', { class: 'card' }, h('h2', null, g.who), named(g.items))),
-    h('section', { class: 'card' }, h('h2', null, 'A fight, step by step'), h('ol', null, d.pull.map(x => h('li', null, x))), h('p', { class: 'note' }, d.pullNote)),
-    h('section', { class: 'card' }, h('h2', null, 'Agree on these'), named(d.agree)),
-    h('section', { class: 'card', 'data-testid': 'duo-talents' }, h('h2', null, 'Talents your friend will notice'), h('ul', null, d.talents.map(t => {
+    section('duo.intro', 'Two dwarves, one team', () => h('p', null, d.intro), { open: true, class: 'wide' }),
+    section('duo.pairs', 'Ways to play together', () => [h('p', null, 'Five ideas, not five rules. You can change your mind between fights, because the talents only make one of them stronger.'),
+      h('ul', { class: 'tiles folds' }, d.pairs.map(p => card(`pair.${p.name}`, p.name, () => [h('small', null, `Toki: ${direction(one, p.toki)}`), h('small', null, `Philip: ${direction(two, p.philip)}`), h('p', null, p.how), tradeOff(p)])))], { open: true, class: 'wide', testid: 'pairs' }),
+    d.gives.map(g => section(`duo.${g.who}`, g.who, () => named(g.items))),
+    section('duo.fight', 'A fight, step by step', () => [h('ol', null, d.pull.map(x => h('li', null, x))), h('p', { class: 'note' }, d.pullNote)]),
+    section('duo.agree', 'Agree on these', () => named(d.agree)),
+    section('duo.talents', 'Talents your friend will notice', () => h('ul', null, d.talents.map(t => {
       const c = t.who === 'Toki' ? one : two, found = findTalent(c, t.name)!;
       return h('li', null, h('b', null, t.name), ' ', from(opensAt(found.talent), t.who === 'Toki' ? toki ?? null : philip ?? null), h('small', null, `${t.who}, ${found.tree.name}`), h('p', null, t.why));
-    }))),
-    h('section', { class: 'card wide', 'data-testid': 'duo-levels' }, h('h2', null, 'What changes as you level'), h('ul', { class: 'tiles' }, d.levels.map(l => h('li', null, from(l.level, both), h('p', null, l.both),
-      h('small', null, `Toki: ${l.toki}`), l.philip && h('small', null, `Philip: ${l.philip}`))))),
-    h('section', { class: 'card wide' }, h('h2', null, 'What nobody has confirmed yet'), list(d.unknown))),
+    })), { testid: 'duo-talents' }),
+    section('duo.levels', 'What changes as you level', () => h('ul', { class: 'tiles folds' }, d.levels.map(l => card(`duo-level.${l.level}`, from(l.level, both), () => [h('p', null, l.both),
+      h('small', null, `Toki: ${l.toki}`), l.philip && h('small', null, `Philip: ${l.philip}`)]))), { class: 'wide', testid: 'duo-levels' }),
+    section('duo.unknown', 'What nobody has confirmed yet', () => list(d.unknown), { class: 'wide' })),
   h('p', { class: 'note' }, `Checked ${d.checkedAt}. “From Classic” means nobody has confirmed that part for Forever yet. Sources: `, links(d.sources), '.')];
 }

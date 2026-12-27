@@ -1,6 +1,7 @@
 import { GEAR_SLOTS } from '../../../shared/src/validate.ts';
 import type { Fact, GearItem, QuestLogEntry, Sections } from '../../../shared/src/types.ts';
 import { dialog, h } from '../dom.ts';
+import { section } from '../fold.ts';
 import { when } from '../format.ts';
 import { byName, byQuestLevel } from '../order.ts';
 import { canEdit, isPending, sections, state, tap } from '../store.ts';
@@ -24,13 +25,13 @@ export function characterView(id: string) {
         h('span', { 'data-testid': 'level', class: isPending(id, 'sheet', 'level') && 'pending' }, h('small', null, 'Level'), n ?? '?'),
         edit && h('button', { id: 'level-up', 'aria-label': 'Level up', disabled: n !== null && n >= 60, onclick: () => setLevel((n ?? 0) + 1) }, '+'))),
     h('div', { class: 'columns' },
-      h('section', { class: 'card' }, h('h2', null, 'Quest log'), questLog(id, s, edit)),
-      h('section', { class: 'card' }, h('h2', null, 'Gear'), h('ul', { class: 'rows' }, GEAR_SLOTS.filter(x => s.sheet?.[`gear.${x}`]).map(slot => gearRow(id, slot, s, edit))),
-        edit && h('button', { onclick: () => editGear(id, '', undefined) }, 'Add another slot')),
-      h('section', { class: 'card' }, h('h2', null, 'Skills'), h('ul', { class: 'rows' }, pick(s, 'sheet', 'skill.').sort(byName).map(([name, f]) => {
+      section('character.quests', 'Quest log', () => questLog(id, s, edit), { open: true }),
+      section('character.gear', 'Gear', () => [h('ul', { class: 'rows' }, GEAR_SLOTS.filter(x => s.sheet?.[`gear.${x}`]).map(slot => gearRow(id, slot, s, edit))),
+        edit && h('button', { onclick: () => editGear(id, '', undefined) }, 'Add another slot')], { open: true }),
+      section('character.skills', 'Skills', () => h('ul', { class: 'rows' }, pick(s, 'sheet', 'skill.').sort(byName).map(([name, f]) => {
         const [rank, cap] = f.value as [number, number];
         return h('li', { title: title(f) }, h('span', null, name), h('b', null, `${rank} / ${cap}`));
-      })))),
+      })), { open: true })),
   ];
 }
 

@@ -1,6 +1,7 @@
 import type { GearPick } from '../../../shared/src/guides.ts';
 import { effects, points, statsIn, type StatId } from '../../../shared/src/stats.ts';
 import { h } from '../dom.ts';
+import { card, section } from '../fold.ts';
 import { links, PLANS, STATS } from '../guides.ts';
 import { changed, sections, state } from '../store.ts';
 
@@ -34,30 +35,30 @@ export function statsView(id: string) {
       h('p', { class: 'empty', role: 'status' }, picked.level !== undefined && !valid ? `Enter a level from 1 to 60. Showing level ${level}.`
         : `Showing a level ${level} ${cls.name}.${picked.level === undefined && typeof saved !== 'number' ? ' This character’s level is not recorded.' : ''} Changing this does not change your character.`)),
     h('div', { class: 'columns' },
-      h('section', { class: 'card wide', 'data-testid': 'wants' }, h('h2', null, `What a ${cls.name} looks for`),
-        h('ul', { class: 'tiles' }, cls.builds.map(b => h('li', null, h('b', null, b.name),
-          h('ol', null, b.want.map(w => h('li', null, h('b', null, nameOf(w.stat)), h('small', null, w.why)))), h('p', { class: 'note' }, b.skip)))),
-        cls.notes.map(n => h('p', null, n)), h('p', { class: 'note' }, 'These are suggestions in rough order, not rules.')),
-      h('section', { class: 'card wide', 'data-testid': 'stats' }, h('h2', null, `What ${EXAMPLE} points do at level ${level}`),
-        h('ul', { class: 'tiles' }, STATS.stats.map(s => h('li', { 'data-stat': s.id }, h('b', null, s.name), ' ', cls.lowValue.includes(s.id) && h('span', { class: 'tag' }, `Low value for a ${cls.name}`),
-          h('p', null, s.what), does(s.id, EXAMPLE))))),
-      h('section', { class: 'card wide', 'data-testid': 'item' }, h('h2', null, 'Read an item'),
+      section('stats.wants', `What a ${cls.name} looks for`, () => [
+        h('ul', { class: 'tiles folds' }, cls.builds.map(b => card(`wants.${cls.id}.${b.name}`, b.name, () => [
+          h('ol', null, b.want.map(w => h('li', null, h('b', null, nameOf(w.stat)), h('small', null, w.why)))), h('p', { class: 'note' }, b.skip)]))),
+        cls.notes.map(n => h('p', null, n)), h('p', { class: 'note' }, 'These are suggestions in rough order, not rules.')], { open: true, class: 'wide', testid: 'wants' }),
+      section('stats.each', `What ${EXAMPLE} points do at level ${level}`, () =>
+        h('ul', { class: 'tiles folds' }, STATS.stats.map(s => card(`stat.${s.id}`, s.name, () => [cls.lowValue.includes(s.id) && h('span', { class: 'tag' }, `Low value for a ${cls.name}`),
+          h('p', null, s.what), does(s.id, EXAMPLE)], { 'data-stat': s.id }))), { open: true, class: 'wide', testid: 'stats' }),
+      section('stats.item', 'Read an item', () => [
         h('p', null, 'Type the numbers from a tooltip. To compare two items, type the difference, with a minus for what you would lose.'),
         h('div', { class: 'fields' }, STATS.stats.map(s => h('label', { class: 'field', for: `item-${s.id}` }, s.name,
           h('input', { id: `item-${s.id}`, autocomplete: 'off', maxlength: 5, value: item[s.id] ?? '', 'aria-invalid': unread.includes(s) && 'true', oninput: (e: Event) => { item = { ...item, [s.id]: (e.target as HTMLInputElement).value }; changed(); } })))),
         h('div', { role: 'status', 'data-testid': 'item-result' }, unread.length > 0 && h('p', null, `Enter a whole number for ${unread.map(s => s.name).join(', ')}.`),
           typedStats.length ? h('dl', null, typedStats.map(([s, n]) => [h('dt', { class: 'words' }, `${n > 0 ? '+' : '−'}${Math.abs(n)} ${nameOf(s)}`), h('dd', null, does(s, n))])) : !unread.length && h('p', { class: 'empty' }, 'Nothing entered yet.')),
-        Object.values(item).some(Boolean) && h('div', { class: 'actions' }, h('button', { id: 'item-clear', onclick: () => { item = {}; changed(); } }, 'Clear'))),
-      gear.length > 0 && h('section', { class: 'card wide', 'data-testid': 'stats-gear' }, h('h2', null, 'Your suggested gear, in plain numbers'),
+        Object.values(item).some(Boolean) && h('div', { class: 'actions' }, h('button', { id: 'item-clear', onclick: () => { item = {}; changed(); } }, 'Clear'))], { class: 'wide', testid: 'item' }),
+      gear.length > 0 && section('stats.gear', 'Your suggested gear, in plain numbers', () => [
         h('p', null, `What each suggestion would give ${c!.name} at level ${level}. This counts everything on the item, so take away what your current item gives.`),
-        h('ul', { class: 'tiles' }, gear.map(g => h('li', null, h('b', null, g.pick.name), h('small', null, `${g.slot}${g.pick.level ? ` · level ${g.pick.level}` : ''}`), h('p', null, g.pick.why),
-          h('dl', null, g.stats.map(([s, n]) => [h('dt', { class: 'words' }, `${n} ${nameOf(s)}`), h('dd', null, does(s, n))])))))),
-      h('section', { class: 'card' }, h('h2', null, 'Your character sheet'), h('dl', null, STATS.sheet.map(x => [h('dt', { class: 'words' }, x.title), h('dd', null, x.text)]))),
-      h('section', { class: 'card' }, h('h2', null, 'When your numbers look too good'),
+        h('ul', { class: 'tiles folds' }, gear.map(g => card(`gear.${g.slot}.${g.pick.name}`, g.pick.name, () => [ h('small', null, `${g.slot}${g.pick.level ? ` · level ${g.pick.level}` : ''}`), h('p', null, g.pick.why),
+          h('dl', null, g.stats.map(([s, n]) => [h('dt', { class: 'words' }, `${n} ${nameOf(s)}`), h('dd', null, does(s, n))]))])))], { class: 'wide', testid: 'stats-gear' }),
+      section('stats.sheet', 'Your character sheet', () => h('dl', null, STATS.sheet.map(x => [h('dt', { class: 'words' }, x.title), h('dd', null, x.text)]))),
+      section('stats.buffs', 'When your numbers look too good', () => [
         h('p', null, 'City-wide buffs add the same amount at any level, so they are huge on a new character. Judge your gear after they run out.'),
-        h('ul', null, STATS.buffs.map(b => h('li', null, h('b', null, b.name), h('small', null, `${b.adds}. Lasts ${b.lasts}.`))))),
-      h('section', { class: 'card' }, h('h2', null, 'Choosing gear'), h('ul', null, STATS.tips.map(t => h('li', null, t)))),
-      h('section', { class: 'card' }, h('h2', null, 'What nobody has confirmed yet'), h('ul', null, STATS.unknown.map(t => h('li', null, t))))),
+        h('ul', null, STATS.buffs.map(b => h('li', null, h('b', null, b.name), h('small', null, `${b.adds}. Lasts ${b.lasts}.`))))]),
+      section('stats.tips', 'Choosing gear', () => h('ul', null, STATS.tips.map(t => h('li', null, t)))),
+      section('stats.unknown', 'What nobody has confirmed yet', () => h('ul', null, STATS.unknown.map(t => h('li', null, t))))),
     h('p', { class: 'note' }, `Checked ${STATS.checkedAt}. Blizzard has changed these numbers since launch, so check a tooltip if something looks off. Sources: `, links(Object.values(STATS.sources)), '.'),
   ];
 }

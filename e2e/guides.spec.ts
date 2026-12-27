@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { expect, test, type Page } from '@playwright/test';
 import macros from '../data/game/macros.json' with { type: 'json' };
+import { openAll, openSection } from './open.ts';
 
 const DOCS = 'http://127.0.0.1:8180/emulator/v1/projects/demo-wowf/databases/(default)/documents';
 test.beforeEach(async () => { await fetch(DOCS, { method: 'DELETE' }); execFileSync('node', ['fixtures/seed.ts']); });
@@ -25,13 +26,8 @@ test('the next cooking step follows the saved skill', async ({ page }) => {
   await expect(next).toContainText('At 104');
 });
 
-const openAll = async (page: Page) => {
-  const closed = page.getByTestId('macros').locator('[aria-expanded=false]');
-  while (await closed.count()) await closed.first().evaluate(b => (b as HTMLButtonElement).click());
-};
-
 test('recipes and macros can be searched, and typing keeps its place', async ({ page }) => {
-  await page.goto('/#/cooking/steezi');
+  await page.goto('/#/cooking/steezi'); await openSection(page, 'Recipes');
   await page.getByLabel(/Find a recipe/).pressSequentially('boar ribs');
   await expect(page.getByLabel(/Find a recipe/)).toBeFocused();
   await expect(page.getByTestId('recipes').getByRole('listitem')).toHaveCount(2);
@@ -47,7 +43,7 @@ test('recipes and macros can be searched, and typing keeps its place', async ({ 
 test('every macro copies exactly the text it shows', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/#/macros/steezi'); await page.getByRole('button', { name: 'Everything' }).click();
-  await expect(page.locator('[data-macro]')).toHaveCount(macros.macros.length); await openAll(page);
+  await expect(page.locator('[data-macro]')).toHaveCount(macros.macros.length); await openAll(page.getByTestId('macros'));
   const wrong = await page.evaluate(async list => {
     const bad: string[] = [];
     for (const { id, code } of list) {
@@ -68,7 +64,7 @@ test('gear macros take your own item names, and copy with them filled in', async
   await page.getByRole('button', { name: 'Gear swaps' }).click();
   await expect(page.locator('[data-macro]:not([data-macro^="gear-"])')).toHaveCount(0);
   const swap = page.locator('[data-macro="gear-two-hander-shield"]'), toggle = page.locator('[data-macro="gear-shield-toggle"]');
-  await openAll(page);
+  await openAll(page.getByTestId('macros'));
   await swap.getByLabel('Your Shield').pressSequentially('Worn Large Shield');
   await expect(swap.getByLabel('Your Shield')).toBeFocused();
   await expect(toggle.locator('code')).toContainText('17 Worn Large Shield');

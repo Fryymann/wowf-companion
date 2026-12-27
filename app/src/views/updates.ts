@@ -5,6 +5,7 @@ import { undoPatch } from '../../../shared/src/undo.ts';
 import { patchFromText } from '../../../shared/src/validate.ts';
 import type { Patch } from '../../../shared/src/types.ts';
 import { dialog, h } from '../dom.ts';
+import { section } from '../fold.ts';
 import { factName, factText, when } from '../format.ts';
 import { handoffText } from '../handoff.ts';
 import { canEdit, changed, discard, newId, queued, retry, sections, state, submit, watchHistory, type SubmitStatus, type Update } from '../store.ts';
@@ -28,8 +29,9 @@ export function updatesView(id: string) {
     h('header', { class: 'hero' }, h('div', null, h('h1', null, 'Updates'), h('p', null, c.name)),
       h('button', { onclick: () => copy(id) }, 'Copy for chat')),
     h('div', { class: 'columns' },
-      h('section', { class: 'card wide' }, h('h2', null, 'Review an update'), message && h('p', { role: 'status', class: 'message' }, message), patch ? preview(patch) : pasteBox()),
-      h('section', { class: 'card wide' }, h('h2', null, 'History'), history(id))),
+      section('updates.review', 'Review an update', () => (patch ? preview(patch) : pasteBox()),
+        { open: true, during: patch?.id, class: 'wide', always: message && h('p', { role: 'status', class: 'message' }, message) }),
+      section('updates.history', 'History', () => history(id), { open: true, class: 'wide' })),
   ];
 }
 

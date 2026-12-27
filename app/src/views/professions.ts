@@ -2,6 +2,7 @@ import { matches } from '../../../shared/src/guides.ts';
 import { merge } from '../../../shared/src/merge.ts';
 import { chaseList, difficulty, marked, nextSteps, professionSkill, shopping, type Difficulty, type Ingredient, type Profession, type Recipe, type Skill, type Step } from '../../../shared/src/professions.ts';
 import { dialog, h } from '../dom.ts';
+import { card, section } from '../fold.ts';
 import { links, PLANS, PROFESSIONS, search } from '../guides.ts';
 import { canEdit, changed, isPending, newId, sections, state, tap } from '../store.ts';
 import { review } from './updates.ts';
@@ -54,31 +55,31 @@ export function professionsView(id: string) {
     snapshot && news > 0 && h('div', { class: 'message filters', 'data-testid': 'snapshot' }, h('p', null, `Your screenshots have ${news} ${news === 1 ? 'fact' : 'facts'} that ${news === 1 ? 'is' : 'are'} not saved yet. Check them, then save them all at once.`),
       h('button', { id: 'snapshot', class: 'primary', onclick: () => review({ ...snapshot, id: newId() }) }, 'Check and save')),
     h('div', { class: 'columns' },
-      h('section', { class: 'card', 'data-testid': 'profession-next' }, h('h2', null, 'What to make next'), plan?.note && !skill && h('p', { class: 'note' }, plan.note),
+      section('professions.next', 'What to make next', () => [plan?.note && !skill && h('p', { class: 'note' }, plan.note),
         steps ? steps.length ? steps.map(x => stepView(p, x, materials)) : h('p', null, skill[0] >= 300 ? 'You have reached the top.' : `This guide has nothing for ${skill[0]}.`)
-          : h('p', null, `This ${p.name} skill is not recorded, so there is no next step yet. ${canEdit(id) ? 'Press Update to enter it. ' : ''}The table below covers every skill.`),
-        gathering && gathering[0] >= gathering[1] && gathering[1] > 0 && gathering[1] < 300 && h('p', { class: 'note' }, `${p.partner} is at its limit of ${gathering[1]}. Learn the next rank from a ${p.partner} trainer to keep gaining points.`)),
-      usable.length > 0 && h('section', { class: 'card', 'data-testid': 'use' }, h('h2', null, 'Make these to use'), h('ul', null, usable.map(u => h('li', null, h('b', null, u.recipe.name), ' ', ready(u.recipe),
-        h('small', null, `For: ${u.who}. ${use(u.recipe)}.`), h('small', null, u.why))))),
-      chase.length > 0 && h('section', { class: 'card wide', 'data-testid': 'chase' }, h('h2', null, 'Recipes to chase'), h('p', null, 'Suggestions, best first. Mark any recipe below with Want it and it joins this list.'),
-        h('ul', { class: 'tiles' }, chase.map(({ recipe: r, why }) => h('li', null, h('b', null, r.name), ' ', ready(r), h('small', null, `${use(r)}.${r.binds ? ' Only the player who makes it can use it.' : ''}`), why && h('p', null, why),
-          h('h3', null, 'Where to get the recipe'), h('p', null, r.learn.text), h('h3', null, 'What it takes'), materials(r.ingredients), mark(r, 'chase'))))),
-      h('section', { class: 'card wide', 'data-testid': 'sell' }, h('h2', null, 'What to make for money'), h('ul', { class: 'tiles' }, sell.map(x => h('li', null, h('b', null, x.recipe.name), ' ', ready(x.recipe),
-        h('small', null, x.recipe.ingredients.map(([n, name]) => `${n} ${name}`).join(', ')), h('p', null, x.why), h('small', null, `Check first: ${x.check}`)))),
-        h('h3', null, 'Before you make a batch'), h('ul', null, p.sellTips.map(t => h('li', null, t)))),
-      h('section', { class: 'card wide' }, h('h2', null, 'What to make at each skill'), h('div', { class: 'scroll' }, h('table', { class: 'plain' },
+          : h('p', null, `This ${p.name} skill is not recorded, so there is no next step yet. ${canEdit(id) ? 'Press Update to enter it. ' : ''}“What to make at each skill” covers the whole way.`),
+        gathering && gathering[0] >= gathering[1] && gathering[1] > 0 && gathering[1] < 300 && h('p', { class: 'note' }, `${p.partner} is at its limit of ${gathering[1]}. Learn the next rank from a ${p.partner} trainer to keep gaining points.`)], { open: true, testid: 'profession-next' }),
+      usable.length > 0 && section('professions.use', 'Make these to use', () => h('ul', null, usable.map(u => h('li', null, h('b', null, u.recipe.name), ' ', ready(u.recipe),
+        h('small', null, `For: ${u.who}. ${use(u.recipe)}.`), h('small', null, u.why)))), { open: true, testid: 'use' }),
+      chase.length > 0 && section('professions.chase', 'Recipes to chase', () => [h('p', null, 'Suggestions, best first. Press one to open it. Mark any recipe with Want it and it joins this list.'),
+        h('ul', { class: 'tiles folds' }, chase.map(({ recipe: r, why }) => card(`chase.${r.id}`, r.name, () => [ready(r), h('small', null, `${use(r)}.${r.binds ? ' Only the player who makes it can use it.' : ''}`), why && h('p', null, why),
+          h('h3', null, 'Where to get the recipe'), h('p', null, r.learn.text), h('h3', null, 'What it takes'), materials(r.ingredients), mark(r, 'chase')])))], { open: true, class: 'wide', testid: 'chase' }),
+      section('professions.sell', 'What to make for money', () => [h('ul', { class: 'tiles folds' }, sell.map(x => card(`sell.${x.recipe.id}`, x.recipe.name, () => [ready(x.recipe),
+        h('small', null, x.recipe.ingredients.map(([n, name]) => `${n} ${name}`).join(', ')), h('p', null, x.why), h('small', null, `Check first: ${x.check}`)]))),
+        h('h3', null, 'Before you make a batch'), h('ul', null, p.sellTips.map(t => h('li', null, t)))], { class: 'wide', testid: 'sell' }),
+      section('professions.stages', 'What to make at each skill', () => [h('div', { class: 'scroll' }, h('table', { class: 'plain' },
         h('thead', null, h('tr', null, ['Skill', 'Make', 'Tip'].map(x => h('th', { scope: 'col' }, x)))),
         h('tbody', null, p.stages.map(x => h('tr', { class: rank !== null && rank >= x.from && rank < x.to && 'now' }, h('th', { scope: 'row' }, `${x.from}–${x.to}`), h('td', null, x.make.map(i => `${recipe(i).name} (${recipe(i).skill})`).join(', ')), h('td', null, x.tip)))))),
-        h('h3', null, 'When your skill stops going up'), h('ul', null, p.ranks.map(r => h('li', null, h('b', null, `${r.name}, up to ${r.cap}`), h('small', null, r.need))))),
-      h('section', { class: 'card wide' }, h('h2', null, 'All recipes in this guide'), search('profession-search', 'Find a recipe, an ingredient or a zone', p.hint, find, t => { find = t; changed(); }),
+        h('h3', null, 'When your skill stops going up'), h('ul', null, p.ranks.map(r => h('li', null, h('b', null, `${r.name}, up to ${r.cap}`), h('small', null, r.need))))], { class: 'wide' }),
+      section('professions.recipes', 'All recipes in this guide', () => [search('profession-search', 'Find a recipe, an ingredient or a zone', p.hint, find, t => { find = t; changed(); }),
         h('p', { class: 'empty', role: 'status' }, `${found.length} of ${p.recipes.length} recipes, ${parts.length} ingredients`),
-        h('ul', { class: 'tiles', 'data-testid': 'recipes' }, found.map(r => h('li', null, h('b', null, r.name), ' ', ready(r),
+        h('ul', { class: 'tiles folds', 'data-testid': 'recipes' }, found.map(r => card(`recipe.${r.id}`, r.name, () => [ready(r),
           h('small', null, `${use(r)}.${r.binds ? ' Only the player who makes it can use it.' : ''}`),
           h('small', null, `${p.name} ${r.skill}${r.skillFrom ? ' (from a guide)' : ''}. ${r.grey > r.skill ? `${r.yellow > r.skill ? `Easy points until ${r.yellow}, none` : 'Not always a point, and none'} from ${r.grey}.` : 'It never gives points.'}${rank !== null && rank >= r.skill && r.grey > r.skill ? ` At ${rank}: ${POINTS[difficulty(r, rank)].toLowerCase()}.` : ''}`),
-          h('small', null, `${r.ingredients.map(([n, x]) => `${n} ${x}`).join(', ')}${r.makes > 1 ? `. Makes ${r.makes}` : ''}${r.tools ? `. Needs ${r.tools.join(', ')}` : ''}`), h('small', null, r.learn.text), mark(r, 'all')))),
-        h('h3', null, 'Where to get ingredients'), h('ul', { class: 'tiles', 'data-testid': 'ingredients' }, parts.map(([name, i]) => h('li', null, h('b', null, name), h('small', null, source(i, gather)))))),
-      h('section', { class: 'card' }, h('h2', null, 'Trainers'), h('ul', null, p.trainers.map(t => h('li', null, h('b', null, t.name), h('small', null, `Teaches ${t.rank} · ${t.zone} · ${t.where}`))))),
-      h('section', { class: 'card' }, h('h2', null, 'Good to know'), h('ul', null, p.tips.map(t => h('li', null, t))))),
+          h('small', null, `${r.ingredients.map(([n, x]) => `${n} ${x}`).join(', ')}${r.makes > 1 ? `. Makes ${r.makes}` : ''}${r.tools ? `. Needs ${r.tools.join(', ')}` : ''}`), h('small', null, r.learn.text), mark(r, 'all')]))),
+        h('h3', null, 'Where to get ingredients'), h('ul', { class: 'tiles folds', 'data-testid': 'ingredients' }, parts.map(([name, i]) => card(`ingredient.${name}`, name, () => h('small', null, source(i, gather)))))], { class: 'wide', testid: 'all-recipes', during: find }),
+      section('professions.trainers', 'Trainers', () => h('ul', null, p.trainers.map(t => h('li', null, h('b', null, t.name), h('small', null, `Teaches ${t.rank} · ${t.zone} · ${t.where}`))))),
+      section('professions.tips', 'Good to know', () => h('ul', null, p.tips.map(t => h('li', null, t))))),
     h('p', { class: 'note' }, `Checked ${p.checkedAt}. Sources: `, links(Object.values(p.sources)), '. “From Classic” means nobody has confirmed that part for Forever yet.'),
   ];
 }
