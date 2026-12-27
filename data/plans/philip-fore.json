@@ -17,7 +17,7 @@
   "professions": [
     {
       "id": "engineering",
-      "note": "Philip’s Engineering and Mining skills have not been checked in game yet. Update the skill when Philip next plays, and this page follows it.",
+      "note": "Your screenshots show Engineering 50 and Mining 53. Learn Journeyman now, from Trixie Quikswitch in Ironforge or Lilliam Sparkspindle in Stormwind. It raises your limit to 150.",
       "chase": [
         {
           "recipe": 3977,
@@ -93,14 +93,78 @@
     "id": "philip-screens-2026-12-27",
     "characterId": "philip-fore",
     "source": "screenshot",
-    "observedAt": "2026-12-27T03:34:00.000Z",
+    "observedAt": "2026-12-27T03:39:00.000Z",
     "preparedBy": "Claude",
-    "note": "Level 13 and gear from your screenshot. The gun and the ring have no names in it, and it shows no professions, so those are not here. The app has no page for stats yet.",
+    "note": "Level 13, skills and gear from your screenshots. The gun and the ring have no names in them, and the Engineering recipe list is not shown, so those are not here. The app has no page for stats or reputation yet.",
     "changes": [
       {
         "section": "sheet",
         "key": "level",
         "value": 13
+      },
+      {
+        "section": "sheet",
+        "key": "skill.Engineering",
+        "value": [
+          50,
+          75
+        ]
+      },
+      {
+        "section": "sheet",
+        "key": "skill.Mining",
+        "value": [
+          53,
+          75
+        ]
+      },
+      {
+        "section": "sheet",
+        "key": "skill.Cooking",
+        "value": [
+          5,
+          75
+        ]
+      },
+      {
+        "section": "sheet",
+        "key": "skill.Axes",
+        "value": [
+          57,
+          65
+        ]
+      },
+      {
+        "section": "sheet",
+        "key": "skill.Daggers",
+        "value": [
+          1,
+          65
+        ]
+      },
+      {
+        "section": "sheet",
+        "key": "skill.Defense",
+        "value": [
+          56,
+          65
+        ]
+      },
+      {
+        "section": "sheet",
+        "key": "skill.Guns",
+        "value": [
+          60,
+          65
+        ]
+      },
+      {
+        "section": "sheet",
+        "key": "skill.Unarmed",
+        "value": [
+          1,
+          65
+        ]
       },
       {
         "section": "sheet",

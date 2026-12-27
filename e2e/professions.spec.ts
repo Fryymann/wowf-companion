@@ -111,11 +111,12 @@ test('an admin can save another player’s screenshots, and empty slots show as 
   await expect(page.getByText('Saved.', { exact: true }).first()).toBeVisible();
   await page.goto('/#/professions/philip-fore');
   await expect(page.getByTestId('snapshot')).toHaveCount(0);
-  await expect(page.getByTestId('profession')).toContainText('Unknown'); // The screenshot shows no professions.
+  await expect(page.getByTestId('profession')).toContainText('50 / 75');
+  await expect(page.getByTestId('profession-next')).toContainText('Learn Journeyman Engineering');
   await page.goto('/#/character/philip-fore');
   await expect(page.getByTestId('level')).toContainText('13');
   await expect(page.locator('#gear-Waist')).toContainText('Empty');
-  await expect(page.locator('#gear-Ranged')).toHaveCount(0); // The gun has no name in the screenshot.
+  await expect(page.locator('#gear-Ranged')).toHaveCount(0); // The gun has no name in the screenshots.
 });
 
 test('Engineering says which tools and how much Mining each step takes', async ({ page }) => {
