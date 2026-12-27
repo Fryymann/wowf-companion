@@ -1,7 +1,7 @@
 {
   "character": "toki-ironlung",
   "macroClass": "shaman",
-  "checkedAt": "2026-12-26",
+  "checkedAt": "2026-12-27",
   "gear": [],
   "keep": [],
   "gearNotes": [],
@@ -18,23 +18,23 @@
   "professions": [
     {
       "id": "leatherworking",
-      "note": "Your screenshots show Leatherworking 41 and Skinning at its limit of 75. Every recipe you know gives fewer points now, so see a trainer before you craft more. In Ironforge, Gretta and Fimble Finespindle in the Great Forge teach Leatherworking, and Balthus Stoneflayer teaches Skinning.",
+      "note": "Your screenshots show Leatherworking 48 and Skinning at its limit of 75. Visit a trainer at 50, because the next Leatherworking rank opens there and so do two Embossed pieces. In Ironforge, Gretta and Fimble Finespindle in the Great Forge teach Leatherworking, and Balthus Stoneflayer teaches Skinning.",
       "chase": [
         {
-          "recipe": 3756,
-          "why": "Your next leveling recipe, and better than your Driving Gloves. A trainer teaches it now."
+          "recipe": 1255144,
+          "why": "+4 Strength and +4 Stamina, the biggest single upgrade you can make now. A trainer teaches it. The murlocs that drop the scales are mostly level 15 and up, so check the Auction House for four of them."
         },
         {
-          "recipe": 1255144,
-          "why": "+4 Strength and +4 Stamina, the biggest single upgrade you can make at level 10. The murlocs that drop the scales are mostly level 15 and up, so check the Auction House for four of them."
+          "recipe": 3759,
+          "why": "+2 Stamina and +3 spell power, and more armor than your Handstitched Leather Pants. A trainer teaches it in 2 more points."
         },
         {
           "recipe": 1255139,
-          "why": "The first Totemic piece. Strength helps your mace and spell power helps your spells and healing. Start saving Merchant’s Favor now, because you can wear it at level 12."
+          "why": "The first Totemic piece. Strength helps your weapon and spell power helps your spells and healing. You are already high enough to wear it, so only the skill and the Merchant’s Favor are left."
         },
         {
           "recipe": 6703,
-          "why": "+5 Strength for level 14. The pattern is sold in Westfall, so pick it up when you go there."
+          "why": "+5 Strength, and you are already high enough to wear it. The pattern is sold in Westfall, so pick it up when you go there."
         },
         {
           "recipe": 1255133,
@@ -69,18 +69,18 @@
         },
         {
           "recipe": 3753,
-          "who": "You",
-          "why": "Your Frayed Belt has 3 armor. This one has 31 and +1 Strength, for 6 Light Leather."
+          "who": "You and Philip",
+          "why": "You know it already. It has 31 armor and +1 Strength, and your Pioneer Belt has 29 armor. It takes 6 Light Leather. Philip has no belt yet, so make two."
         },
         {
-          "recipe": 2160,
-          "who": "You",
-          "why": "+2 Stamina and more armor than your Handstitched Leather Vest, for 8 Light Leather."
+          "recipe": 9059,
+          "who": "Philip",
+          "why": "You know it already, and Philip has nothing on the wrists yet. It takes 2 Light Leather."
         },
         {
           "recipe": 9065,
           "who": "You",
-          "why": "+1 Strength and +1 Agility in place of your Pioneer Bracers."
+          "why": "+1 Strength, +1 Agility and more armor than your Pioneer Bracers. A trainer teaches it now."
         },
         {
           "recipe": 1229432,
@@ -102,23 +102,23 @@
   ],
   "snapshot": {
     "schema": 1,
-    "id": "toki-screens-2026-12-26",
+    "id": "toki-screens-2026-12-27",
     "characterId": "toki-ironlung",
     "source": "screenshot",
-    "observedAt": "2026-12-26T21:46:00.000Z",
+    "observedAt": "2026-12-27T03:34:00.000Z",
     "preparedBy": "Claude",
-    "note": "Level, gear, skills and Leatherworking recipes from your screenshots. The ring has no name in them, so it is not here.",
+    "note": "Level 14, gear, skills and Leatherworking recipes from your screenshots. The ring has no name in them, so it is not here. The app has no page for talents or stats yet.",
     "changes": [
       {
         "section": "sheet",
         "key": "level",
-        "value": 10
+        "value": 14
       },
       {
         "section": "sheet",
         "key": "skill.Leatherworking",
         "value": [
-          41,
+          48,
           75
         ]
       },
@@ -134,7 +134,7 @@
         "section": "sheet",
         "key": "skill.Cooking",
         "value": [
-          24,
+          31,
           75
         ]
       },
@@ -142,24 +142,95 @@
         "section": "sheet",
         "key": "skill.First Aid",
         "value": [
-          5,
+          53,
           75
         ]
       },
       {
         "section": "sheet",
+        "key": "skill.Axes",
+        "value": [
+          13,
+          70
+        ]
+      },
+      {
+        "section": "sheet",
+        "key": "skill.Daggers",
+        "value": [
+          1,
+          70
+        ]
+      },
+      {
+        "section": "sheet",
+        "key": "skill.Defense",
+        "value": [
+          63,
+          70
+        ]
+      },
+      {
+        "section": "sheet",
+        "key": "skill.Maces",
+        "value": [
+          60,
+          70
+        ]
+      },
+      {
+        "section": "sheet",
+        "key": "skill.Staves",
+        "value": [
+          1,
+          70
+        ]
+      },
+      {
+        "section": "sheet",
+        "key": "skill.Two-Handed Axes",
+        "value": [
+          57,
+          70
+        ]
+      },
+      {
+        "section": "sheet",
+        "key": "skill.Unarmed",
+        "value": [
+          1,
+          70
+        ]
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Head",
+        "value": null
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Neck",
+        "value": null
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Shoulders",
+        "value": null
+      },
+      {
+        "section": "sheet",
         "key": "gear.Back",
         "value": {
-          "name": "Worn Hide Cloak",
-          "itemId": 1421
+          "name": "Embossed Leather Cloak",
+          "itemId": 2310
         }
       },
       {
         "section": "sheet",
         "key": "gear.Chest",
         "value": {
-          "name": "Handstitched Leather Vest",
-          "itemId": 5957
+          "name": "Embossed Leather Vest",
+          "itemId": 2300
         }
       },
       {
@@ -181,24 +252,24 @@
         "section": "sheet",
         "key": "gear.Hands",
         "value": {
-          "name": "Driving Gloves",
-          "itemId": 3152
+          "name": "Embossed Leather Gloves",
+          "itemId": 4239
         }
       },
       {
         "section": "sheet",
         "key": "gear.Waist",
         "value": {
-          "name": "Frayed Belt",
-          "itemId": 3363
+          "name": "Pioneer Belt",
+          "itemId": 6517
         }
       },
       {
         "section": "sheet",
         "key": "gear.Legs",
         "value": {
-          "name": "Dwarven Leather Pants",
-          "itemId": 61
+          "name": "Handstitched Leather Pants",
+          "itemId": 2303
         }
       },
       {
@@ -213,21 +284,24 @@
         "section": "sheet",
         "key": "gear.Main hand",
         "value": {
-          "name": "Carpenter’s Mallet",
-          "itemId": 1415
+          "name": "Severing Axe",
+          "itemId": 4562,
+          "note": "Two-hander. Swaps with Rodentia Flint Axe and Infantry Shield."
         }
       },
       {
         "section": "sheet",
         "key": "gear.Off-hand",
-        "value": {
-          "name": "Worn Large Shield",
-          "itemId": 2213
-        }
+        "value": null
       },
       {
         "section": "goals",
         "key": "recipe.2881",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.3816",
         "value": "learned"
       },
       {
@@ -252,7 +326,42 @@
       },
       {
         "section": "goals",
+        "key": "recipe.2153",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.3753",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
         "key": "recipe.2152",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.9062",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.1229432",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.2160",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.2162",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.3756",
         "value": "learned"
       }
     ]

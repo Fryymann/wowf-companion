@@ -1,7 +1,7 @@
 {
   "character": "philip-fore",
   "macroClass": "hunter",
-  "checkedAt": "2026-12-26",
+  "checkedAt": "2026-12-27",
   "gear": [],
   "keep": [],
   "gearNotes": [],
@@ -87,5 +87,107 @@
     }
   ],
   "rotation": [],
-  "milestones": []
+  "milestones": [],
+  "snapshot": {
+    "schema": 1,
+    "id": "philip-screens-2026-12-27",
+    "characterId": "philip-fore",
+    "source": "screenshot",
+    "observedAt": "2026-12-27T03:34:00.000Z",
+    "preparedBy": "Claude",
+    "note": "Level 13 and gear from your screenshot. The gun and the ring have no names in it, and it shows no professions, so those are not here. The app has no page for stats yet.",
+    "changes": [
+      {
+        "section": "sheet",
+        "key": "level",
+        "value": 13
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Head",
+        "value": null
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Neck",
+        "value": null
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Shoulders",
+        "value": null
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Back",
+        "value": {
+          "name": "Goat Fur Cloak",
+          "itemId": 2905
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Chest",
+        "value": {
+          "name": "Handstitched Leather Vest",
+          "itemId": 5957
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Shirt",
+        "value": {
+          "name": "Rugged Trapper’s Shirt",
+          "itemId": 148
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Wrists",
+        "value": null
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Hands",
+        "value": {
+          "name": "Driving Gloves",
+          "itemId": 3152
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Waist",
+        "value": null
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Legs",
+        "value": {
+          "name": "Dwarven Leather Pants",
+          "itemId": 61
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Feet",
+        "value": {
+          "name": "Frosthowl’s Footwarmers",
+          "itemId": 281322
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Main hand",
+        "value": {
+          "name": "Sharp Axe",
+          "itemId": 1011
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Off-hand",
+        "value": null
+      }
+    ]
+  }
 }
