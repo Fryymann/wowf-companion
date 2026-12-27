@@ -56,6 +56,22 @@
     "wikiCmd": {
       "name": "Warcraft Wiki commands",
       "url": "https://warcraft.wiki.gg/wiki/Macro_commands"
+    },
+    "fdbWarrior": {
+      "name": "ForeverDB warrior",
+      "url": "https://foreverdb.net/macros/warrior"
+    },
+    "topbuilds": {
+      "name": "TopBuilds macros",
+      "url": "https://topbuilds.gg/wow-forever/macros/"
+    },
+    "guildjen": {
+      "name": "GuildJen macros",
+      "url": "https://guildjen.com/best-wow-forever-macros/"
+    },
+    "wikiSets": {
+      "name": "Warcraft Wiki equipment manager",
+      "url": "https://warcraft.wiki.gg/wiki/Equipment_Manager"
     }
   },
   "macros": [
@@ -693,6 +709,183 @@
       "status": "source"
     },
     {
+      "id": "gear-two-hander-shield",
+      "class": "gear",
+      "name": "Two-hander, or weapon and shield with Shift",
+      "level": 1,
+      "code": "#showtooltip\n/equip [nomod:shift] Your Two-Hander\n/equipslot [mod:shift] 16 Your One-Hander\n/equipslot [mod:shift] 17 Your Shield",
+      "what": "Click to equip your two-hander. Shift and click for your one-hander and shield.",
+      "how": "Works for any class that can use both. You always know what you will get, because each click means one thing.",
+      "sources": [
+        "fdbWarrior"
+      ],
+      "status": "tested",
+      "blanks": [
+        "Your Two-Hander",
+        "Your One-Hander",
+        "Your Shield"
+      ]
+    },
+    {
+      "id": "gear-shield-toggle",
+      "class": "gear",
+      "name": "Two-hander or shield, back and forth",
+      "level": 1,
+      "code": "#showtooltip\n/equip [noequipped:Shields] Your One-Hander; Your Two-Hander\n/equipslot [noequipped:Shields] 17 Your Shield",
+      "what": "With no shield on, equips your one-hander and shield. With a shield on, equips your two-hander.",
+      "how": "The same swap without holding Shift. It looks at what you are wearing, so each press gives you the other setup.",
+      "sources": [
+        "topbuilds"
+      ],
+      "status": "source",
+      "blanks": [
+        "Your One-Hander",
+        "Your Two-Hander",
+        "Your Shield"
+      ]
+    },
+    {
+      "id": "gear-off-hand",
+      "class": "gear",
+      "name": "Shield, or second weapon with Shift",
+      "level": 1,
+      "code": "#showtooltip\n/equipslot [mod:shift] 17 Your Second Weapon; 17 Your Shield",
+      "what": "Changes only your off-hand. Click for the shield. Shift and click for a second weapon.",
+      "how": "For classes that can use a weapon in each hand. An off-hand item such as a book or orb works in place of either one.",
+      "sources": [
+        "wikiCond"
+      ],
+      "status": "unverified",
+      "blanks": [
+        "Your Shield",
+        "Your Second Weapon"
+      ]
+    },
+    {
+      "id": "gear-one-item",
+      "class": "gear",
+      "name": "One item, or another with Shift",
+      "level": 1,
+      "code": "#showtooltip\n/equip [mod:shift] Your Other Item; Your Item",
+      "what": "Click to equip one item. Shift and click for the other.",
+      "how": "For any two items that share a slot, such as cloaks or boots. For rings and trinkets, use /equipslot so the item goes in the slot you want.",
+      "sources": [
+        "wikiCond"
+      ],
+      "status": "unverified",
+      "blanks": [
+        "Your Item",
+        "Your Other Item"
+      ]
+    },
+    {
+      "id": "gear-trinkets",
+      "class": "gear",
+      "name": "Use a trinket, or change it",
+      "level": 1,
+      "code": "#showtooltip 13\n/equipslot [mod:shift] 13 Your First Trinket; [mod:ctrl] 13 Your Second Trinket\n/use [nomod] 13",
+      "what": "Click to use your top trinket. Shift puts in the first one and Ctrl puts in the second.",
+      "how": "Change all three 13s and the 13 on the first line to 14 for the bottom trinket. Swap before the fight, because trinkets cannot change in combat.",
+      "sources": [
+        "guildjen"
+      ],
+      "status": "source",
+      "blanks": [
+        "Your First Trinket",
+        "Your Second Trinket"
+      ]
+    },
+    {
+      "id": "gear-set",
+      "class": "gear",
+      "name": "Load a saved gear set",
+      "level": 1,
+      "code": "/equipset Your First Set",
+      "what": "Puts on a whole set you saved in the equipment manager.",
+      "how": "Save the set first, then type its name exactly, capitals included. Pick the macro’s icon yourself. You can also drag a set from the equipment manager to your bar with no macro.",
+      "sources": [
+        "guildjen",
+        "wikiSets"
+      ],
+      "status": "source",
+      "blanks": [
+        "Your First Set"
+      ]
+    },
+    {
+      "id": "gear-set-swap",
+      "class": "gear",
+      "name": "Swap two gear sets with Shift",
+      "level": 1,
+      "code": "/equipset [mod:shift] Your Second Set; Your First Set",
+      "what": "Click for your first set. Shift and click for your second.",
+      "how": "Good for damage and tank gear, or solo and group gear. For a swap that works in a fight, save two sets with the same armor and different weapons.",
+      "sources": [
+        "guildjen"
+      ],
+      "status": "source",
+      "blanks": [
+        "Your First Set",
+        "Your Second Set"
+      ]
+    },
+    {
+      "id": "gear-set-three",
+      "class": "gear",
+      "name": "Three gear sets on one button",
+      "level": 1,
+      "code": "/equipset [mod:shift] Your Second Set; [mod:ctrl] Your Third Set; Your First Set",
+      "what": "Click for your first set, Shift for your second and Ctrl for your third.",
+      "how": "The two-set macro with one more choice. The third could be city clothes or fishing gear.",
+      "sources": [
+        "guildjen",
+        "wikiCond"
+      ],
+      "status": "unverified",
+      "blanks": [
+        "Your First Set",
+        "Your Second Set",
+        "Your Third Set"
+      ]
+    },
+    {
+      "id": "gear-set-shield",
+      "class": "gear",
+      "name": "Swap two gear sets with one button",
+      "level": 1,
+      "code": "/equipset [equipped:Shields] Your First Set; Your Second Set",
+      "what": "With a shield on, loads your first set. With no shield, loads your second.",
+      "how": "Save the second set with a shield and the first one without. Each press then gives you the other.",
+      "sources": [
+        "guildjen",
+        "wikiCond"
+      ],
+      "status": "unverified",
+      "blanks": [
+        "Your First Set",
+        "Your Second Set"
+      ]
+    },
+    {
+      "id": "gear-pieces",
+      "class": "gear",
+      "name": "Put on several pieces without a saved set",
+      "level": 1,
+      "code": "/stopmacro [combat]\n/equip Your Helm\n/equip Your Chest\n/equip Your Legs\n/equip Your Boots",
+      "what": "Equips each item you name. It does nothing in a fight.",
+      "how": "For a few pieces, or if the equipment manager gives you trouble. Add or remove /equip lines while it still fits. A piece that is not in your bags is skipped.",
+      "sources": [
+        "wikiCmd"
+      ],
+      "status": "unverified",
+      "blanks": [
+        "Your Helm",
+        "Your Chest",
+        "Your Legs",
+        "Your Boots"
+      ]
+    },
+    {
       "id": "all-focus",
       "class": "all",
       "name": "Set or clear your focus",
@@ -1042,7 +1235,7 @@
         },
         {
           "syntax": "/equipset Name",
-          "text": "Equips a saved gear set.",
+          "text": "Equips a set saved in the equipment manager. Type the name exactly, capitals included.",
           "status": "source"
         }
       ]
@@ -1367,6 +1560,37 @@
     "mage-polymorph-focus",
     "mage-shoot",
     "hunter-arcane",
-    "hunter-pet-care"
-  ]
+    "hunter-pet-care",
+    "gear-set-swap",
+    "gear-shield-toggle"
+  ],
+  "gear": {
+    "checkedAt": "2026-12-26",
+    "tips": [
+      {
+        "title": "Save a gear set",
+        "text": "Open your character page and press the equipment icon above your stats. Put on the gear, make a new set and name it. Short names leave more room in the macro."
+      },
+      {
+        "title": "In a fight",
+        "text": "You can change weapons, shields and off-hands. Armor, rings and trinkets have to wait until the fight ends."
+      },
+      {
+        "title": "It costs a moment",
+        "text": "Swapping weapons in combat uses a global cooldown, so your next ability waits. Guides say that since the October 8 patch both hands change in one."
+      },
+      {
+        "title": "Leave bag space",
+        "text": "Going from a weapon and shield to a two-hander needs one free bag slot for the shield."
+      },
+      {
+        "title": "Two of the same item",
+        "text": "With two copies in your bags, the game may pick either one. That matters if only one is enchanted."
+      },
+      {
+        "title": "When you get new gear",
+        "text": "Item macros need the new name. For a set, save it again under the same name and the macro keeps working."
+      }
+    ]
+  }
 }
