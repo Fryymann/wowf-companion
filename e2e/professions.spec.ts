@@ -85,7 +85,7 @@ test('an unknown Tailoring skill stays unknown until it is entered', async ({ pa
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Alchemy');
 });
 
-test('a new character starts from screenshots, and the guide sends them to a trainer', async ({ page }) => {
+test('a new character starts from screenshots, and the guide follows them', async ({ page }) => {
   await signIn(page); await page.goto('/#/professions/toki-ironlung');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Leatherworking');
   await expect(page.getByTestId('profession')).toContainText('Unknown');
@@ -96,8 +96,27 @@ test('a new character starts from screenshots, and the guide sends them to a tra
   await expect(page.getByTestId('snapshot')).toHaveCount(0);
   const next = page.getByTestId('profession-next');
   await expect(next).toContainText('Make Embossed Leather Gloves until 70');
-  await expect(next).toContainText('87 Light Leather');
+  await expect(next).toContainText('66 Light Leather');
   await expect(next).toContainText('Skinning is at its limit of 75');
+  await page.goto('/#/character/toki-ironlung');
+  await expect(page.getByTestId('level')).toContainText('14');
+  await expect(page.getByText('Severing Axe')).toBeVisible();
+  await expect(page.getByText('Swaps with Rodentia Flint Axe and Infantry Shield')).toBeVisible();
+});
+
+test('an admin can save another player’s screenshots, and empty slots show as empty', async ({ page }) => {
+  await signIn(page); await page.goto('/#/professions/philip-fore');
+  await page.getByRole('button', { name: 'Check and save' }).click();
+  await page.getByRole('button', { name: 'Apply', exact: true }).click();
+  await expect(page.getByText('Saved.', { exact: true }).first()).toBeVisible();
+  await page.goto('/#/professions/philip-fore');
+  await expect(page.getByTestId('snapshot')).toHaveCount(0);
+  await expect(page.getByTestId('profession')).toContainText('50 / 75');
+  await expect(page.getByTestId('profession-next')).toContainText('Learn Journeyman Engineering');
+  await page.goto('/#/character/philip-fore');
+  await expect(page.getByTestId('level')).toContainText('13');
+  await expect(page.locator('#gear-Waist')).toContainText('Empty');
+  await expect(page.locator('#gear-Ranged')).toHaveCount(0); // The gun has no name in the screenshots.
 });
 
 test('Engineering says which tools and how much Mining each step takes', async ({ page }) => {
@@ -105,7 +124,7 @@ test('Engineering says which tools and how much Mining each step takes', async (
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Engineering');
   await page.getByRole('button', { name: 'Update', exact: true }).click();
   await page.getByLabel('Skill now').fill('32');
-  await page.getByRole('button', { name: 'Save' }).click();
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
   const next = page.getByTestId('profession-next');
   await expect(next).toContainText('Make Handful of Copper Bolts until 45');
   await expect(next).toContainText('You need: Blacksmith Hammer, Anvil');

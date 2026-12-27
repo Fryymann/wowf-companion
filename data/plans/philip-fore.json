@@ -1,7 +1,7 @@
 {
   "character": "philip-fore",
   "macroClass": "hunter",
-  "checkedAt": "2026-12-26",
+  "checkedAt": "2026-12-27",
   "gear": [],
   "keep": [],
   "gearNotes": [],
@@ -17,7 +17,7 @@
   "professions": [
     {
       "id": "engineering",
-      "note": "Philip’s Engineering and Mining skills have not been checked in game yet. Update the skill when Philip next plays, and this page follows it.",
+      "note": "Your screenshots show Engineering 50 and Mining 53. Learn Journeyman now, from Trixie Quikswitch in Ironforge or Lilliam Sparkspindle in Stormwind. It raises your limit to 150.",
       "chase": [
         {
           "recipe": 3977,
@@ -87,5 +87,171 @@
     }
   ],
   "rotation": [],
-  "milestones": []
+  "milestones": [],
+  "snapshot": {
+    "schema": 1,
+    "id": "philip-screens-2026-12-27",
+    "characterId": "philip-fore",
+    "source": "screenshot",
+    "observedAt": "2026-12-27T03:39:00.000Z",
+    "preparedBy": "Claude",
+    "note": "Level 13, skills and gear from your screenshots. The gun and the ring have no names in them, and the Engineering recipe list is not shown, so those are not here. The app has no page for stats or reputation yet.",
+    "changes": [
+      {
+        "section": "sheet",
+        "key": "level",
+        "value": 13
+      },
+      {
+        "section": "sheet",
+        "key": "skill.Engineering",
+        "value": [
+          50,
+          75
+        ]
+      },
+      {
+        "section": "sheet",
+        "key": "skill.Mining",
+        "value": [
+          53,
+          75
+        ]
+      },
+      {
+        "section": "sheet",
+        "key": "skill.Cooking",
+        "value": [
+          5,
+          75
+        ]
+      },
+      {
+        "section": "sheet",
+        "key": "skill.Axes",
+        "value": [
+          57,
+          65
+        ]
+      },
+      {
+        "section": "sheet",
+        "key": "skill.Daggers",
+        "value": [
+          1,
+          65
+        ]
+      },
+      {
+        "section": "sheet",
+        "key": "skill.Defense",
+        "value": [
+          56,
+          65
+        ]
+      },
+      {
+        "section": "sheet",
+        "key": "skill.Guns",
+        "value": [
+          60,
+          65
+        ]
+      },
+      {
+        "section": "sheet",
+        "key": "skill.Unarmed",
+        "value": [
+          1,
+          65
+        ]
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Head",
+        "value": null
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Neck",
+        "value": null
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Shoulders",
+        "value": null
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Back",
+        "value": {
+          "name": "Goat Fur Cloak",
+          "itemId": 2905
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Chest",
+        "value": {
+          "name": "Handstitched Leather Vest",
+          "itemId": 5957
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Shirt",
+        "value": {
+          "name": "Rugged Trapper’s Shirt",
+          "itemId": 148
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Wrists",
+        "value": null
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Hands",
+        "value": {
+          "name": "Driving Gloves",
+          "itemId": 3152
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Waist",
+        "value": null
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Legs",
+        "value": {
+          "name": "Dwarven Leather Pants",
+          "itemId": 61
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Feet",
+        "value": {
+          "name": "Frosthowl’s Footwarmers",
+          "itemId": 281322
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Main hand",
+        "value": {
+          "name": "Sharp Axe",
+          "itemId": 1011
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Off-hand",
+        "value": null
+      }
+    ]
+  }
 }

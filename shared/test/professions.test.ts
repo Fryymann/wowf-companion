@@ -97,11 +97,21 @@ describe('next steps', () => {
     expect(at(300, 300, 60)).toEqual([]);
   });
   it('take a leatherworker at 41 to the trainer’s recipes', () => {
-    const known = marked(merge({}, toki.snapshot as never).next.goals, 'learned');
+    const known = new Set([2881, 9058, 7126, 9059, 2149, 2152]);
     const [step] = nextSteps(leatherworking, [41, 75], known, 10);
     expect(step!.make).toMatchObject({ recipe: { name: 'Embossed Leather Gloves' }, until: 70, crafts: 29, sure: true, known: false });
     expect(shopping(leatherworking, step!.make!.recipe, 29)).toEqual([[87, 'Light Leather'], [58, 'Coarse Thread']]);
     expect(nextSteps(leatherworking, [50, 75], known, 10)[0]!.rank).toMatchObject({ name: 'Journeyman' });
+  });
+  it('agree with the colors the game shows Toki at 48', () => {
+    const known = marked(merge({}, toki.snapshot as never).next.goals, 'learned'), colors: Record<string, string[]> = {};
+    for (const r of leatherworking.recipes) if (known.has(r.id)) (colors[difficulty(r, 48)] ??= []).push(r.name);
+    expect(Object.fromEntries(Object.entries(colors).map(([k, v]) => [k, v.sort()]))).toEqual({
+      orange: ['Cured Light Hide', 'Embossed Leather Cloak', 'Embossed Leather Gloves', 'Embossed Leather Vest', 'Handstitched Leather Belt', 'Small Leather Ammo Pouch'],
+      yellow: ['Handstitched Leather Boots', 'Handstitched Leather Bracers', 'Handstitched Leather Cloak', 'Handstitched Leather Pants', 'Handstitched Leather Vest'],
+      green: ['Light Armor Kit'], grey: ['Camp Tent', 'Light Leather'],
+    });
+    expect(nextSteps(leatherworking, [48, 75], known, 14)[0]!.make).toMatchObject({ recipe: { name: 'Embossed Leather Gloves' }, until: 70, crafts: 22, sure: true, known: true });
   });
   it('prefer a bought recipe only once the player knows it', () => {
     const at = (learned: number[]) => nextSteps(tailoring, [260, 300], new Set(learned), 60)[0]!.make!.recipe.id;
