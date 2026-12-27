@@ -21,6 +21,9 @@ const settled: Choices = new Map();
 /** The waiting copy stays in this browser until the new decision replaces it, so closing the tab loses nothing. */
 export function review(p: Patch) { patch = p; settled.clear(); errors = []; message = ''; location.hash = `#/updates/${p.characterId}`; changed(); }
 
+/** True while the Updates page shows a preview. */
+export const reviewing = () => !!patch;
+
 export function updatesView(id: string) {
   const c = state.characters.get(id);
   watchHistory(id);

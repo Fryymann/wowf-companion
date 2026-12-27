@@ -7,6 +7,7 @@ import { changed, googleSignIn, signOut, state, testSignIn } from '../store.ts';
 import { setTheme, theme, THEMES } from '../theme.ts';
 
 const LAST = 'wowf-last-backup';
+const FAILED = 'Sign-in failed: ';
 let status = '';
 
 export function settingsView() {
@@ -17,7 +18,7 @@ export function settingsView() {
         !u.role && h('p', { class: 'message' }, `You are waiting for access. You can still look around. Give Ian this ID: ${u.uid}`),
         h('button', { onclick: () => void signOut() }, 'Sign out')]
       : [h('p', null, 'Anyone can look around. Sign in to make changes.'),
-        h('div', { class: 'actions' }, h('button', { class: 'primary', onclick: () => signIn(googleSignIn) }, 'Sign in with Google')),
+        h('div', { class: 'actions' }, h('button', { class: 'primary', onclick: () => signIn() }, 'Sign in with Google')),
         onEmulator && h('p', { class: 'note' }, 'Test accounts, for the local emulator only:'),
         onEmulator && h('div', { class: 'actions' }, [['ian', 'Ian'], ['kaleb', 'Kaleb'], ['stranger', 'Stranger']].map(([id, name]) =>
           h('button', { onclick: () => signIn(() => testSignIn(id!)) }, `Sign in as ${name}`)))], { open: true }),
@@ -31,9 +32,10 @@ export function settingsView() {
     status && h('p', { role: 'status', class: 'message' }, status))];
 }
 
-function signIn(method: () => Promise<unknown>) {
+export const signInProblem = () => (status.startsWith(FAILED) ? status : '');
+export function signIn(method: () => Promise<unknown> = googleSignIn) {
   if (status) { status = ''; changed(); }
-  method().catch((e: Error) => { status = `Sign-in failed: ${e.message}`; changed(); });
+  method().catch((e: Error) => { status = FAILED + e.message; changed(); });
 }
 
 async function backup() {

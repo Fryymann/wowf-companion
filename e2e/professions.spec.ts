@@ -106,6 +106,38 @@ test('a new character starts from screenshots, and the guide follows them', asyn
   await expect(page.getByText('Swaps with Rodentia Flint Axe and Infantry Shield')).toBeVisible();
 });
 
+test('an update waiting to be saved is offered wherever a player looks for it', async ({ page }) => {
+  const offer = page.getByTestId('snapshot'), save = offer.getByRole('button', { name: 'Check and save' }), signInHere = offer.getByRole('button', { name: 'Sign in with Google' });
+  for (const tab of ['character', 'updates', 'professions']) {
+    await page.goto(`/#/${tab}/toki-ironlung`);
+    await expect(offer).toContainText('39 facts from screenshots are ready for Toki Ironlung'); await expect(offer).toContainText('You are not signed in');
+    await expect(signInHere).toBeVisible(); await expect(save).toHaveCount(0);
+  }
+  const popup = page.waitForEvent('popup'); await signInHere.click(); await (await popup).close();
+  await signIn(page); await expect(offer).toHaveCount(0);
+  for (const tab of ['character', 'updates', 'professions']) {
+    await page.goto(`/#/${tab}/toki-ironlung`);
+    await expect(save).toBeVisible(); await expect(signInHere).toHaveCount(0);
+  }
+  // It opens at the top of the page, even after scrolling down on another one.
+  await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(0);
+  await page.getByRole('link', { name: 'Updates' }).click(); await expect(save).toBeInViewport({ ratio: 1 });
+  // Leaving the preview without saving keeps the offer.
+  await save.click(); await expect(page.getByRole('button', { name: 'Apply', exact: true })).toBeVisible(); await expect(offer).toHaveCount(0);
+  await page.getByRole('link', { name: 'Character', exact: true }).click(); await save.click();
+  await page.getByRole('button', { name: 'Apply', exact: true }).click();
+  await expect(page.getByText('Saved.', { exact: true })).toBeVisible(); await expect(offer).toHaveCount(0);
+});
+
+test('a player is not offered another player’s update', async ({ page }) => {
+  await page.goto('/#/settings/'); await page.getByRole('button', { name: 'Sign in as Kaleb' }).click();
+  await expect(page.getByText('Signed in as Kaleb')).toBeVisible();
+  await page.goto('/#/updates/philip-fore'); await expect(page.getByRole('button', { name: 'Check and save' })).toBeVisible();
+  await page.goto('/#/updates/toki-ironlung'); await expect(page.getByRole('heading', { level: 1 })).toHaveText('Updates');
+  await expect(page.locator('main .hero')).toContainText('Toki Ironlung'); await expect(page.getByTestId('snapshot')).toHaveCount(0);
+});
+
 test('an admin can save another player’s screenshots, and empty slots show as empty', async ({ page }) => {
   await signIn(page); await page.goto('/#/professions/philip-fore');
   await page.getByRole('button', { name: 'Check and save' }).click();

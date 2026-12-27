@@ -4,11 +4,13 @@ import { changed, onChange, start, state, watchHistory } from './store.ts';
 import { atlasView } from './views/atlas.ts';
 import { characterView } from './views/character.ts';
 import { settingsView } from './views/settings.ts';
-import { queueBar, updatesView } from './views/updates.ts';
+import { queueBar, reviewing, updatesView } from './views/updates.ts';
 
 const root = document.getElementById('app')!;
 const TABS = [['character', 'Character'], ['stats', 'Stats'], ['builds', 'Builds'], ['atlas', 'Atlas'], ['professions', 'Professions'], ['cooking', 'Cooking'], ['macros', 'Macros'], ['updates', 'Updates'], ['settings', 'Settings']] as const;
 
+/** Pages that show an update which is ready to save. */
+const OFFERS = ['character', 'professions', 'updates'];
 const GUIDES = ['stats', 'builds', 'professions', 'cooking', 'macros'] as const;
 let guides: typeof import('./views/guides.ts') | null = null, loading = false, problem = '';
 /** Once loaded, the guides work offline like the rest of the app. After a failure, a tap or a new connection tries again. */
@@ -40,13 +42,14 @@ function draw() {
         choices.map(c => h('option', { value: c.id, selected: c.id === id }, c.name)))),
     queueBar(),
     state.ready && state.error && h('p', { class: 'message', role: 'alert' }, state.error),
-    h('main', null, ...view),
+    h('main', null, state.ready && OFFERS.includes(tab) && !(tab === 'updates' && reviewing()) && guides?.waitingUpdate(id), ...view),
   ]);
 }
 
 onChange(draw);
 const tryAgain = () => { problem = ''; draw(); };
-addEventListener('hashchange', tryAgain);
+// Another page or character starts at its top. The browser would keep the old position, below anything new.
+addEventListener('hashchange', () => { tryAgain(); scrollTo(0, 0); });
 addEventListener('online', tryAgain);
 start();
 draw();
