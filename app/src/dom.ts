@@ -1,4 +1,4 @@
-type Child = Node | string | number | false | null | undefined | Child[];
+export type Child = Node | string | number | false | null | undefined | Child[];
 type Props = Record<string, unknown>;
 
 /** Builds an element. Text always goes in as text, never as HTML, so saved notes cannot run code. */

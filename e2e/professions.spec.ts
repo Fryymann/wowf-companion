@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { expect, test, type Page } from '@playwright/test';
+import { openAll, openSection } from './open.ts';
 
 const DOCS = 'http://127.0.0.1:8180/emulator/v1/projects/demo-wowf/databases/(default)/documents';
 test.beforeEach(async () => { await fetch(DOCS, { method: 'DELETE' }); execFileSync('node', ['fixtures/seed.ts']); });
@@ -59,13 +60,14 @@ test('a wanted recipe joins the chase list, and a learned one leaves it', async 
   await signIn(page); await page.goto('/#/professions/steezi');
   const chase = page.getByTestId('chase'), all = page.getByTestId('recipes');
   await expect(chase.getByText('Elixir of Lesser Fortitude', { exact: true })).toHaveCount(0);
+  await openSection(page, 'All recipes in this guide');
   await page.getByLabel(/Find a recipe/).pressSequentially('lesser fortitude');
-  await expect(page.getByLabel(/Find a recipe/)).toBeFocused();
+  await expect(page.getByLabel(/Find a recipe/)).toBeFocused(); await openAll(all);
   await all.getByRole('button', { name: 'Want it: Elixir of Lesser Fortitude' }).click();
   await expect(chase.getByText('Elixir of Lesser Fortitude', { exact: true })).toBeVisible();
   await all.getByRole('button', { name: 'I know it: Elixir of Lesser Fortitude' }).click();
   await expect(chase.getByText('Elixir of Lesser Fortitude', { exact: true })).toHaveCount(0);
-  await expect(all).toContainText('You know it');
+  await expect(all.getByRole('button', { name: 'Elixir of Lesser Fortitude You know it', exact: true })).toBeVisible();
   await page.reload();
   await expect(chase).toContainText('Lesser Arcane Elixir');
   await expect(chase.getByText('Elixir of Lesser Fortitude', { exact: true })).toHaveCount(0);
@@ -134,6 +136,6 @@ test('Engineering says which tools and how much Mining each step takes', async (
 
 test('a visitor can read the guide but not change it', async ({ page }) => {
   await page.goto('/#/professions/steezi');
-  await expect(page.getByTestId('chase')).toContainText('Lesser Mana Potion');
+  await expect(page.getByTestId('chase')).toContainText('Lesser Mana Potion'); await openAll(page);
   for (const name of ['Check and save', 'Update', /^Want it/, /^I know it/]) await expect(page.getByRole('button', { name })).toHaveCount(0);
 });

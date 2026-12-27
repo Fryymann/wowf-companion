@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { expect, test } from '@playwright/test';
+import { openAll, openSection } from './open.ts';
 
 const DOCS = 'http://127.0.0.1:8180/emulator/v1/projects/demo-wowf/databases/(default)/documents';
 test.beforeEach(async () => { await fetch(DOCS, { method: 'DELETE' }); execFileSync('node', ['fixtures/seed.ts']); });
@@ -8,6 +9,7 @@ test('stats start at the character’s class and level, and another class can be
   await page.goto('/#/stats/steezi');
   await expect(page.getByRole('button', { name: 'Druid', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByLabel('Level')).toHaveValue('15');
+  await openAll(page);
   await expect(page.getByTestId('wants')).toContainText('Bear Form');
   await expect(page.getByTestId('stats-gear')).toContainText('Blackened Defias Armor');
   await page.getByRole('button', { name: 'Shaman', exact: true }).click();
@@ -23,7 +25,7 @@ test('stats start at the character’s class and level, and another class can be
 });
 
 test('an item can be read, with losses, while typing keeps its place', async ({ page }) => {
-  await page.goto('/#/stats/steezi');
+  await page.goto('/#/stats/steezi'); await openSection(page, 'Read an item');
   const result = page.getByTestId('item-result'), box = page.getByTestId('item').getByLabel('Stamina');
   await box.pressSequentially('-');
   await expect(result).toContainText('Enter a whole number for Stamina.');

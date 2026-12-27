@@ -1,5 +1,6 @@
 import { isDone, levelOf, readiness, zoneFit, type Quest, type Readiness } from '../../../shared/src/atlas.ts';
 import { h } from '../dom.ts';
+import { section } from '../fold.ts';
 import { QUESTS, ZONES } from '../format.ts';
 import { canEdit, isPending, sections, state, tap } from '../store.ts';
 
@@ -20,9 +21,8 @@ export function atlasView(id: string) {
       h('p', null, people.map((p, i) => `${p.name}, level ${levelOf(all[i]!) ?? '?'}`).join(' · ')))),
     h('div', { class: 'columns' }, zones.map(({ z, fit }) => {
       const quests = QUESTS.filter(q => q.zone === z.id && (!q.class || people.some(p => p.class === q.class)));
-      return h('section', { class: `card zone ${fit}`, 'data-testid': `zone-${z.id}` },
-        h('h2', null, z.name, h('small', null, ` ${z.minLevel}–${z.maxLevel}`)), h('p', { class: `tag ${fit}` }, FIT[fit]),
-        h('ul', { class: 'quests' }, quests.map(q => questRow(q, people.map((p, i) => ({ ...p, s: all[i]! })).filter(p => !q.class || p.class === q.class)))));
+      return section(`atlas.${id}.${z.id}`, [z.name, h('small', null, ` ${z.minLevel}–${z.maxLevel} `), h('span', { class: `tag ${fit}` }, FIT[fit])], () => h('ul', { class: 'quests' }, quests.map(q => questRow(q, people.map((p, i) => ({ ...p, s: all[i]! })).filter(p => !q.class || p.class === q.class)))),
+        { open: fit === 'fits', class: `zone ${fit}`, testid: `zone-${z.id}` });
     })),
   ];
 }

@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import type { Patch } from '../shared/src/types.ts';
+import { openAll } from './open.ts';
 
 const DOCS = 'http://127.0.0.1:8180/emulator/v1/projects/demo-wowf/databases/(default)/documents';
 const clear = async () => { expect((await fetch(DOCS, { method: 'DELETE' })).ok).toBe(true); };
@@ -306,10 +307,13 @@ test('works by keyboard, keeps focus, and fits the screen', async ({ page }, inf
   const problems: string[] = [];
   page.on('pageerror', e => problems.push(e.message));
   await signIn(page, 'Ian');
-  for (const hash of ['character/steezi', 'atlas/steezi-kaleb', 'cooking/steezi', 'macros/steezi', 'updates/steezi', 'settings/']) {
+  for (const hash of ['character/steezi', 'stats/steezi', 'builds/toki-ironlung', 'atlas/steezi-kaleb', 'professions/steezi', 'cooking/steezi', 'macros/steezi', 'updates/steezi', 'settings/']) {
     await go(page, hash); await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), hash).toBeLessThanOrEqual(0);
+    const fits = async () => expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), hash).toBeLessThanOrEqual(0);
+    await expect(page.locator('nav a[aria-current=page]')).toHaveAttribute('href', new RegExp(`#/${hash.split('/')[0]}/`));
+    await fits();
     await page.screenshot({ path: `test-results/shots/${info.project.name}-${hash.split('/')[0]}.png`, fullPage: true });
+    await openAll(page); await fits();
   }
   await go(page, 'character/steezi');
   await page.getByRole('button', { name: 'Level up' }).focus();
