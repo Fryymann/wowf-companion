@@ -56,3 +56,27 @@ test('every macro copies exactly the text it shows', async ({ page, context }) =
   }, macros.macros);
   expect(wrong).toEqual([]);
 });
+
+test('the guides load in the background, and then work offline', async ({ page }) => {
+  const asked = page.waitForRequest('**/src/views/guides.ts*');
+  await page.goto('/#/character/steezi');
+  await expect(page.getByTestId('level')).toBeVisible();
+  await asked;
+  // The page asked for them itself. This only waits until the same modules have finished.
+  await page.evaluate("import('/src/views/guides.ts')");
+  await page.context().setOffline(true);
+  await page.getByRole('link', { name: 'Professions' }).click();
+  await expect(page.getByRole('heading', { name: 'Alchemy', level: 1 })).toBeVisible();
+});
+
+test('the page says so when the guides cannot load, and the rest still works', async ({ page }) => {
+  await page.route('**/src/views/guides.ts*', route => route.abort());
+  await page.goto('/#/cooking/steezi');
+  await expect(page.getByRole('alert')).toContainText('The guides could not load');
+  await page.getByRole('link', { name: 'Character' }).click();
+  await expect(page.getByTestId('level')).toBeVisible();
+  await page.unroute('**/src/views/guides.ts*');
+  await page.reload();
+  await page.getByRole('link', { name: 'Cooking' }).click();
+  await expect(page.getByTestId('cooking-next')).toBeVisible();
+});

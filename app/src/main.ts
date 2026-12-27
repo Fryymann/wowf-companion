@@ -1,16 +1,25 @@
 import { h, redraw } from './dom.ts';
-import { onChange, start, state, watchHistory } from './store.ts';
+import { nameRecipes } from './format.ts';
+import { changed, onChange, start, state, watchHistory } from './store.ts';
 import { atlasView } from './views/atlas.ts';
 import { characterView } from './views/character.ts';
-import { cookingView } from './views/cooking.ts';
-import { macrosView } from './views/macros.ts';
-import { professionsView } from './views/professions.ts';
 import { settingsView } from './views/settings.ts';
-import { statsView } from './views/stats.ts';
 import { queueBar, updatesView } from './views/updates.ts';
 
 const root = document.getElementById('app')!;
 const TABS = [['character', 'Character'], ['stats', 'Stats'], ['atlas', 'Atlas'], ['professions', 'Professions'], ['cooking', 'Cooking'], ['macros', 'Macros'], ['updates', 'Updates'], ['settings', 'Settings']] as const;
+
+const GUIDES = ['stats', 'professions', 'cooking', 'macros'] as const;
+let guides: typeof import('./views/guides.ts') | null = null, loading = false, problem = '';
+/** Once loaded, the guides work offline like the rest of the app. After a failure, a tap or a new connection tries again. */
+function loadGuides() {
+  if (guides || loading || problem) return;
+  loading = true;
+  import('./views/guides.ts').then(m => { nameRecipes(m.PROFESSIONS); guides = m; },
+    (e: Error) => { problem = `The guides could not load: ${e.message}. Check your connection and reload the page.`; })
+    .finally(() => { loading = false; changed(); });
+}
+const waiting = () => [problem ? h('p', { class: 'message', role: 'alert' }, problem) : h('p', { class: 'loading' }, 'Loading…')];
 
 function draw() {
   const [, tab = 'character', wanted = ''] = location.hash.split('/');
@@ -21,8 +30,10 @@ function draw() {
   if (tab !== 'updates') watchHistory('');
   const link = (t: string) => `#/${t}/${t === 'settings' ? '' : state.characters.has(id) ? id : ''}`;
 
+  const guide = GUIDES.find(g => g === tab);
+  if (guide || state.ready) loadGuides();
   const view = !state.ready ? [h('p', { class: 'loading' }, state.error || 'Loading…')]
-    : tab === 'atlas' ? atlasView(id) : tab === 'stats' ? statsView(id) : tab === 'professions' ? professionsView(id) : tab === 'cooking' ? cookingView(id) : tab === 'macros' ? macrosView(id) : tab === 'updates' ? updatesView(id) : tab === 'settings' ? settingsView() : characterView(id);
+    : tab === 'atlas' ? atlasView(id) : guide ? guides?.[guide](id) ?? waiting() : tab === 'updates' ? updatesView(id) : tab === 'settings' ? settingsView() : characterView(id);
   redraw(root, [
     h('nav', { 'aria-label': 'Main' }, TABS.map(([t, name]) => h('a', { href: link(t), 'aria-current': t === tab && 'page' }, name)),
       tab !== 'settings' && h('select', { id: 'who', 'aria-label': 'Character', onchange: (e: Event) => { location.hash = `#/${tab}/${(e.target as HTMLSelectElement).value}`; } },
@@ -34,6 +45,8 @@ function draw() {
 }
 
 onChange(draw);
-addEventListener('hashchange', draw);
+const tryAgain = () => { problem = ''; draw(); };
+addEventListener('hashchange', tryAgain);
+addEventListener('online', tryAgain);
 start();
 draw();

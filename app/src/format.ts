@@ -1,12 +1,14 @@
 import quests from '../../data/game/quests.json';
 import zones from '../../data/game/zones.json';
 import type { Quest, Zone } from '../../shared/src/atlas.ts';
+import type { Profession } from '../../shared/src/professions.ts';
 import type { Fact, Json } from '../../shared/src/types.ts';
-import { PROFESSIONS } from './guides.ts';
 
 export const QUESTS = quests as Quest[];
 export const ZONES = zones as Zone[];
-const recipeName = new Map(PROFESSIONS.flatMap(p => p.recipes.map(r => [String(r.id), `${p.name}: ${r.name}`])));
+/** Empty until the guides have loaded. Until then a recipe shows its number. */
+const recipeName = new Map<string, string>();
+export const nameRecipes = (all: Profession[]) => { for (const p of all) for (const r of p.recipes) recipeName.set(String(r.id), `${p.name}: ${r.name}`); };
 const questName = new Map(QUESTS.map(q => [q.id, q.name]));
 
 export function factName(key: string): string {
