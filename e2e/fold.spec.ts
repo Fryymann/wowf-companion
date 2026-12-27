@@ -30,7 +30,7 @@ test('a section stays the way it was left, and a card starts closed again', asyn
   await expect(skills).toHaveAttribute('aria-expanded', 'true');
   await skills.click(); await expect(skills).toBeFocused();
   await page.goto('/#/professions/steezi');
-  const chase = page.getByTestId('chase'), potion = chase.getByRole('button', { name: 'Lesser Mana Potion', exact: true });
+  const chase = page.getByTestId('chase'), potion = chase.getByRole('button', { name: 'Lesser Mana Potion At Alchemy 120', exact: true });
   await expect(chase.getByText('Where to get the recipe')).toHaveCount(0);
   await potion.click(); await expect(chase.getByText('Where to get the recipe')).toHaveCount(1);
   await page.getByRole('button', { name: 'Trainers', exact: true }).click();

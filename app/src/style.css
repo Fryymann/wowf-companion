@@ -47,7 +47,7 @@ table.plain th{white-space:nowrap}
 .field{display:block;color:var(--soft)}.field input{display:block;width:100%;background:var(--sea);color:var(--text);margin-top:.2rem}.filters .field{margin-top:.8rem;max-width:7rem}.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.8rem;margin:.8rem 0;align-items:end}
 .tiles.two{grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr))}ul.talents li{border:0;padding:.15rem 0}
 .folds{align-items:start;gap:.5rem .8rem}.folds>li{padding:0 .8rem}.folds>li:has([aria-expanded=true]){padding-bottom:.8rem}
-.fold{display:flex;justify-content:space-between;align-items:center;gap:.6rem;width:100%;text-align:left;background:none;border:0;padding:.3rem 0;font-weight:600}h2 .fold{font-weight:inherit;color:inherit}h2 .tag{font:500 .85rem var(--body)}h2:has([aria-expanded=false]){margin:0}
+.fold{display:flex;justify-content:space-between;align-items:center;gap:.6rem;width:100%;text-align:left;background:none;border:0;padding:.3rem 0;font-weight:600}h2 .fold{font-weight:inherit;color:inherit}li .fold .tag{font-weight:500}h2 .tag{font:500 .85rem var(--body)}h2:has([aria-expanded=false]){margin:0}
 .fold::after{content:'+' / '';color:var(--soft);font:1.2rem var(--mono)}.fold[aria-expanded=true]::after{content:'−' / ''}
 [aria-invalid=true]{border-color:var(--red)}.effects{margin:.3rem 0 0}.effects li{border:0;padding:.1rem 0}
 /* Charcoal has little color of its own, so edges and accents separate the parts. Teal does not use these rules. */

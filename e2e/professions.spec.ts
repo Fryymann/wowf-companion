@@ -67,7 +67,7 @@ test('a wanted recipe joins the chase list, and a learned one leaves it', async 
   await expect(chase.getByText('Elixir of Lesser Fortitude', { exact: true })).toBeVisible();
   await all.getByRole('button', { name: 'I know it: Elixir of Lesser Fortitude' }).click();
   await expect(chase.getByText('Elixir of Lesser Fortitude', { exact: true })).toHaveCount(0);
-  await expect(all).toContainText('You know it');
+  await expect(all.getByRole('button', { name: 'Elixir of Lesser Fortitude You know it', exact: true })).toBeVisible();
   await page.reload();
   await expect(chase).toContainText('Lesser Arcane Elixir');
   await expect(chase.getByText('Elixir of Lesser Fortitude', { exact: true })).toHaveCount(0);

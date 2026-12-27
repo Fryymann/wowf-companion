@@ -33,6 +33,8 @@ export function professionsView(id: string) {
 
   const ready = (r: Recipe) => h('span', { class: `tag${learned.has(r.id) || (rank !== null && rank >= r.skill) ? ' fits' : ''}` },
     learned.has(r.id) ? 'You know it' : rank !== null && rank >= r.skill ? 'Ready to learn' : `At ${p.name} ${r.skill}`);
+  /** The tag stays in view while the card is closed, so nobody has to open each one to find what they can learn. */
+  const titled = (r: Recipe) => [h('span', null, r.name), ' ', ready(r)];
   const mark = (r: Recipe, where: string) => {
     if (!canEdit(id)) return null;
     const button = (as: 'wanted' | 'learned', on: boolean, label: string) => h('button', { id: `${where}-${as}-${r.id}`, 'aria-pressed': String(on), 'aria-label': `${label}: ${r.name}`,
@@ -62,9 +64,9 @@ export function professionsView(id: string) {
       usable.length > 0 && section('professions.use', 'Make these to use', () => h('ul', null, usable.map(u => h('li', null, h('b', null, u.recipe.name), ' ', ready(u.recipe),
         h('small', null, `For: ${u.who}. ${use(u.recipe)}.`), h('small', null, u.why)))), { open: true, testid: 'use' }),
       chase.length > 0 && section('professions.chase', 'Recipes to chase', () => [h('p', null, 'Suggestions, best first. Press one to open it. Mark any recipe with Want it and it joins this list.'),
-        h('ul', { class: 'tiles folds' }, chase.map(({ recipe: r, why }) => card(`chase.${r.id}`, r.name, () => [ready(r), h('small', null, `${use(r)}.${r.binds ? ' Only the player who makes it can use it.' : ''}`), why && h('p', null, why),
+        h('ul', { class: 'tiles folds' }, chase.map(({ recipe: r, why }) => card(`chase.${r.id}`, titled(r), () => [h('small', null, `${use(r)}.${r.binds ? ' Only the player who makes it can use it.' : ''}`), why && h('p', null, why),
           h('h3', null, 'Where to get the recipe'), h('p', null, r.learn.text), h('h3', null, 'What it takes'), materials(r.ingredients), mark(r, 'chase')])))], { open: true, class: 'wide', testid: 'chase' }),
-      section('professions.sell', 'What to make for money', () => [h('ul', { class: 'tiles folds' }, sell.map(x => card(`sell.${x.recipe.id}`, x.recipe.name, () => [ready(x.recipe),
+      section('professions.sell', 'What to make for money', () => [h('ul', { class: 'tiles folds' }, sell.map(x => card(`sell.${x.recipe.id}`, titled(x.recipe), () => [
         h('small', null, x.recipe.ingredients.map(([n, name]) => `${n} ${name}`).join(', ')), h('p', null, x.why), h('small', null, `Check first: ${x.check}`)]))),
         h('h3', null, 'Before you make a batch'), h('ul', null, p.sellTips.map(t => h('li', null, t)))], { class: 'wide', testid: 'sell' }),
       section('professions.stages', 'What to make at each skill', () => [h('div', { class: 'scroll' }, h('table', { class: 'plain' },
@@ -73,7 +75,7 @@ export function professionsView(id: string) {
         h('h3', null, 'When your skill stops going up'), h('ul', null, p.ranks.map(r => h('li', null, h('b', null, `${r.name}, up to ${r.cap}`), h('small', null, r.need))))], { class: 'wide' }),
       section('professions.recipes', 'All recipes in this guide', () => [search('profession-search', 'Find a recipe, an ingredient or a zone', p.hint, find, t => { find = t; changed(); }),
         h('p', { class: 'empty', role: 'status' }, `${found.length} of ${p.recipes.length} recipes, ${parts.length} ingredients`),
-        h('ul', { class: 'tiles folds', 'data-testid': 'recipes' }, found.map(r => card(`recipe.${r.id}`, r.name, () => [ready(r),
+        h('ul', { class: 'tiles folds', 'data-testid': 'recipes' }, found.map(r => card(`recipe.${r.id}`, titled(r), () => [
           h('small', null, `${use(r)}.${r.binds ? ' Only the player who makes it can use it.' : ''}`),
           h('small', null, `${p.name} ${r.skill}${r.skillFrom ? ' (from a guide)' : ''}. ${r.grey > r.skill ? `${r.yellow > r.skill ? `Easy points until ${r.yellow}, none` : 'Not always a point, and none'} from ${r.grey}.` : 'It never gives points.'}${rank !== null && rank >= r.skill && r.grey > r.skill ? ` At ${rank}: ${POINTS[difficulty(r, rank)].toLowerCase()}.` : ''}`),
           h('small', null, `${r.ingredients.map(([n, x]) => `${n} ${x}`).join(', ')}${r.makes > 1 ? `. Makes ${r.makes}` : ''}${r.tools ? `. Needs ${r.tools.join(', ')}` : ''}`), h('small', null, r.learn.text), mark(r, 'all')]))),
