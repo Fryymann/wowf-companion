@@ -17,11 +17,15 @@ export interface Cooking {
 
 /** `source` means a WoW Forever site publishes it. `tested` means a player pressed it in game. */
 export type MacroStatus = 'source' | 'tested' | 'unverified';
-export interface Macro { id: string; class: string; name: string; level: number; code: string; what: string; how: string; sources: string[]; status: MacroStatus }
+export interface Macro { id: string; class: string; name: string; level: number; code: string; what: string; how: string; sources: string[]; status: MacroStatus;
+  /** Stand-in item and set names in the code, for the player to replace with their own. */
+  blanks?: string[] }
 export interface Term { syntax: string; text: string; status: MacroStatus }
 export interface Macros {
   checkedAt: string; sources: Record<string, Link>; macros: Macro[]; basics: { title: string; text: string }[];
   form: { text: string; code: string; status: MacroStatus }; commands: { title: string; entries: Term[] }[]; conditions: { title: string; entries: Term[] }[];
+  /** Checked later than the rest of the file, so it has its own date. */
+  gear: { checkedAt: string; tips: { title: string; text: string }[] };
   notes: string[]; fixes: { title: string; text: string }[]; tryFirst: string[];
 }
 
@@ -61,6 +65,17 @@ export function cookingStep(c: Cooking, skill: [number, number] | null): string 
 export function cookingSteps(c: Cooking, plan: Plan | undefined, skill: [number, number] | null): string[] {
   const fits = plan && String(plan.cooking.writtenFor) === String(skill);
   return fits && plan.cooking.next.length ? plan.cooking.next : [cookingStep(c, skill)];
+}
+
+/** The game counts bytes, so an accented letter takes more than one. */
+export const MACRO_LIMIT = 255;
+export const macroSize = (code: string) => new TextEncoder().encode(code).length;
+/** A name as the game needs it: straight apostrophes, and none of the brackets that come with a pasted item link. */
+const itemName = (typed: string) => typed.replace(/[’‘]/g, "'").replace(/[[\];\n]/g, '').trim();
+/** Puts the player's own names into a macro. A name not typed yet keeps its stand-in. */
+export function fillMacro(m: Macro, names: Record<string, string>): string {
+  if (!m.blanks?.length) return m.code;
+  return m.code.replace(new RegExp(m.blanks.join('|'), 'g'), blank => itemName(names[blank] ?? '') || blank);
 }
 
 const plain = (s: string) => s.toLowerCase().replace(/[’‘]/g, "'");

@@ -7,7 +7,7 @@ import philip from '../../data/plans/philip-fore.json';
 import steezi from '../../data/plans/steezi.json';
 import toki from '../../data/plans/toki-ironlung.json';
 import wil from '../../data/plans/wil-jones.json';
-import { cookingSkill, cookingStep, cookingSteps, matches, type Cooking, type Macros, type Plan } from '../src/guides.ts';
+import { cookingSkill, cookingStep, cookingSteps, fillMacro, macroSize, MACRO_LIMIT, matches, type Cooking, type Macros, type Plan } from '../src/guides.ts';
 import { GEAR_SLOTS } from '../src/validate.ts';
 
 const cooking = cookingData as unknown as Cooking, macros = macroData as unknown as Macros;
@@ -42,7 +42,7 @@ describe('macro data', () => {
   it('fits the game: 255 bytes, plain characters, every line a command', () => {
     unique(macros.macros.map(m => m.id));
     for (const m of [...macros.macros, { ...macros.form, name: 'form' }]) {
-      expect(new TextEncoder().encode(m.code).length, m.name).toBeLessThanOrEqual(255);
+      expect(macroSize(m.code), m.name).toBeLessThanOrEqual(MACRO_LIMIT);
       expect(m.code, m.name).toMatch(/^[\x20-\x7e\n]+$/);
       for (const line of m.code.split('\n')) expect(line, m.name).toMatch(/^[#/][a-z]/);
     }
@@ -54,6 +54,19 @@ describe('macro data', () => {
     }
     for (const g of [...macros.commands, ...macros.conditions]) for (const t of g.entries) expect(['source', 'tested', 'unverified'], t.syntax).toContain(t.status);
     for (const id of macros.tryFirst) expect(macros.macros.some(m => m.id === id), id).toBe(true);
+  });
+  it('has a box for every stand-in name, and no box that does nothing', () => {
+    for (const m of macros.macros) {
+      for (const b of m.blanks ?? []) expect(m.code, `${m.name}: ${b}`).toContain(b);
+      expect(fillMacro(m, Object.fromEntries((m.blanks ?? []).map(b => [b, 'x']))), m.name).not.toContain('Your ');
+    }
+  });
+  it('puts in the names typed so far, the way the game spells them', () => {
+    const swap = macros.macros.find(m => m.id === 'gear-two-hander-shield')!;
+    expect(fillMacro(swap, {})).toBe(swap.code);
+    expect(fillMacro(swap, { 'Your One-Hander': ' Carpenter’s Mallet ', 'Your Shield': '[Worn Large Shield]', 'Your Two-Hander': '  ' }))
+      .toBe("#showtooltip\n/equip [nomod:shift] Your Two-Hander\n/equipslot [mod:shift] 16 Carpenter's Mallet\n/equipslot [mod:shift] 17 Worn Large Shield");
+    expect(fillMacro(swap, { 'Your Shield': 'Cost $& $1' })).toContain('17 Cost $& $1');
   });
 });
 
