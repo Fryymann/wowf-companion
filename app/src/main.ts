@@ -7,9 +7,9 @@ import { settingsView } from './views/settings.ts';
 import { queueBar, updatesView } from './views/updates.ts';
 
 const root = document.getElementById('app')!;
-const TABS = [['character', 'Character'], ['stats', 'Stats'], ['atlas', 'Atlas'], ['professions', 'Professions'], ['cooking', 'Cooking'], ['macros', 'Macros'], ['updates', 'Updates'], ['settings', 'Settings']] as const;
+const TABS = [['character', 'Character'], ['stats', 'Stats'], ['builds', 'Builds'], ['atlas', 'Atlas'], ['professions', 'Professions'], ['cooking', 'Cooking'], ['macros', 'Macros'], ['updates', 'Updates'], ['settings', 'Settings']] as const;
 
-const GUIDES = ['stats', 'professions', 'cooking', 'macros'] as const;
+const GUIDES = ['stats', 'builds', 'professions', 'cooking', 'macros'] as const;
 let guides: typeof import('./views/guides.ts') | null = null, loading = false, problem = '';
 /** Once loaded, the guides work offline like the rest of the app. After a failure, a tap or a new connection tries again. */
 function loadGuides() {

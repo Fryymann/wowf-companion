@@ -1,4 +1,5 @@
 import alchemy from '../../data/game/alchemy.json';
+import builds from '../../data/game/builds.json';
 import cooking from '../../data/game/cooking.json';
 import engineering from '../../data/game/engineering.json';
 import leatherworking from '../../data/game/leatherworking.json';
@@ -6,16 +7,20 @@ import macros from '../../data/game/macros.json';
 import stats from '../../data/game/stats.json';
 import tailoring from '../../data/game/tailoring.json';
 import ciri from '../../data/plans/ciri-beezi.json';
+import duo from '../../data/plans/duo-toki-philip.json';
 import kaleb from '../../data/plans/kaleb-mart.json';
 import philip from '../../data/plans/philip-fore.json';
 import steezi from '../../data/plans/steezi.json';
 import toki from '../../data/plans/toki-ironlung.json';
 import wil from '../../data/plans/wil-jones.json';
+import type { Builds, Duo } from '../../shared/src/builds.ts';
 import type { Cooking, Link, Macros, Plan } from '../../shared/src/guides.ts';
 import type { Profession } from '../../shared/src/professions.ts';
 import type { Stats } from '../../shared/src/stats.ts';
 import { h } from './dom.ts';
 
+export const BUILDS = builds as unknown as Builds;
+export const DUO = duo as unknown as Duo;
 export const COOKING = cooking as unknown as Cooking;
 export const MACROS = macros as unknown as Macros;
 export const STATS = stats as unknown as Stats;

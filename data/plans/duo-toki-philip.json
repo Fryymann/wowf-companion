@@ -1,0 +1,298 @@
+{
+  "id": "toki-philip",
+  "name": "Toki and Philip",
+  "characters": [
+    "toki-ironlung",
+    "philip-fore"
+  ],
+  "checkedAt": "2026-12-26",
+  "intro": "The Shaman brings heals, totems and an interrupt. The Hunter brings a pet that takes the hits, traps and steady damage. Between you there is an answer to almost anything, so the real choice is who the enemies should be hitting.",
+  "pairs": [
+    {
+      "name": "The pet holds, Toki swings",
+      "toki": "melee",
+      "philip": "pet",
+      "how": "Philip’s pet goes in first. Toki joins it with a two-handed weapon and Flametongue, and Philip shoots.",
+      "good": [
+        "The easiest one to start with, and both of you level well alone too",
+        "Toki’s heals can keep the pet up through long fights"
+      ],
+      "cost": [
+        "Toki has to let the pet hit first, and keep Rockbiter off"
+      ]
+    },
+    {
+      "name": "The pet holds, both stay back",
+      "toki": "caster",
+      "philip": "pet",
+      "how": "The pet fights alone at the front while lightning and bullets come from behind.",
+      "good": [
+        "Enemies rarely reach either of you",
+        "Being left alone is just what Elemental needs"
+      ],
+      "cost": [
+        "If the pet falls, nobody is tough",
+        "Toki’s melee totems go to waste, and Toki stops to drink more often"
+      ]
+    },
+    {
+      "name": "Toki holds, Philip shoots",
+      "toki": "tank",
+      "philip": "lone",
+      "how": "Toki stands in front with a shield and Rockbiter. Philip either plays Lone Wolf from level 20, or keeps the pet with Growl off.",
+      "good": [
+        "Philip’s own damage is at its highest",
+        "Good practice if Toki wants to hold enemies in dungeons"
+      ],
+      "cost": [
+        "Toki has no taunt, so Philip must wait before shooting hard",
+        "Toki has to heal while being hit",
+        "It works much better from level 30"
+      ]
+    },
+    {
+      "name": "Everyone up close",
+      "toki": "melee",
+      "philip": "melee",
+      "how": "Both dwarves and the pet pile on one enemy. Toki’s Strength of Earth and Windfury Totems now help Philip too.",
+      "good": [
+        "The pairing where Toki’s totems help Philip the most",
+        "A wolf’s howl helps both of you"
+      ],
+      "cost": [
+        "Everyone gets hit by attacks that hit a whole area",
+        "It comes together late, around level 30",
+        "You may want the same melee weapons"
+      ]
+    },
+    {
+      "name": "Toki heals, the pet never dies",
+      "toki": "healer",
+      "philip": "pet",
+      "how": "Toki keeps the pet and Philip healthy, with a shock or a bolt when nothing needs healing.",
+      "good": [
+        "The safest one for elite quests and tough bosses",
+        "Toki is ready to heal dungeon groups"
+      ],
+      "cost": [
+        "Kills are slower, because Philip and the pet do most of the damage",
+        "Toki is slow alone on days when Philip is not playing"
+      ]
+    }
+  ],
+  "gives": [
+    {
+      "who": "What Toki gives Philip",
+      "items": [
+        {
+          "name": "Healing",
+          "text": "Healing Wave works on the pet as well as on Philip (from Classic). Mend Pet and Toki’s heals together let the pet take on more."
+        },
+        {
+          "name": "A second chance",
+          "text": "From level 12, Ancestral Spirit brings Philip back after a fight."
+        },
+        {
+          "name": "Mana and small heals",
+          "text": "Healing Stream Totem at 20 and Mana Spring Totem at 26 help both of you."
+        },
+        {
+          "name": "Interrupts",
+          "text": "Earth Shock stops a spell. Save it when you fight casters."
+        },
+        {
+          "name": "The right totems",
+          "text": "Strength of Earth, Flametongue and Windfury Totems help melee hits, not Philip’s shots. Grace of Air at level 42 is the first big one for a gun, with 49 Agility."
+        }
+      ]
+    },
+    {
+      "who": "What Philip gives Toki",
+      "items": [
+        {
+          "name": "A front line",
+          "text": "The pet takes the hits, so Toki can use a two-handed weapon or cast in peace."
+        },
+        {
+          "name": "Control",
+          "text": "Concussive Shot and Wing Clip slow runners. From level 20, Freezing Trap takes one enemy out of the fight, even after it has started."
+        },
+        {
+          "name": "A wolf, if Toki fights up close",
+          "text": "Furious Howl raises Toki’s melee attack power. A boar or bear holds enemies better, so it is a trade."
+        },
+        {
+          "name": "What does not carry over",
+          "text": "Hunter’s Mark and Trueshot Aura raise ranged attack power, so they help Philip and not Toki."
+        }
+      ]
+    },
+    {
+      "who": "What two dwarves share",
+      "items": [
+        {
+          "name": "Beasts",
+          "text": "Both of you deal 5% more damage to beasts, so wolf, bear and boar quests go quickly."
+        },
+        {
+          "name": "Stoneform",
+          "text": "Removes poison, disease and bleeding, and cuts physical damage by 10% for 8 seconds. Whoever is being hit should press it early."
+        },
+        {
+          "name": "Find Treasure",
+          "text": "Shows chests on the map, and it works alongside other tracking in Forever. Leave it on, and turn it on again if you die."
+        }
+      ]
+    }
+  ],
+  "pull": [
+    "Philip marks one enemy and sends the pet in. Toki drops totems next to where the pet will fight.",
+    "Count to two. Then Philip shoots and Toki joins in, both on the same enemy.",
+    "If a second enemy comes, let the pet hit it once too, or trap it from level 20.",
+    "Toki watches health, and Philip watches the pet. If someone other than the pet is being hit, stop attacking for a moment.",
+    "Afterwards, Philip feeds or mends the pet while Toki drinks."
+  ],
+  "pullNote": "This is for the pairings where the pet holds. When Toki holds, Toki goes first with Rockbiter and Philip turns Growl off.",
+  "agree": [
+    {
+      "name": "One of you holds the enemies",
+      "text": "Rockbiter on Toki’s weapon and Growl on the pet pull against each other. Use only one."
+    },
+    {
+      "name": "Stoneclaw Totem is for emergencies",
+      "text": "It pulls nearby enemies onto itself, and off the pet."
+    },
+    {
+      "name": "Leave the trapped one alone",
+      "text": "Damage ends Freezing Trap (from Classic). Keep Searing Totem, Fire Nova, Multi-Shot and the pet away from it."
+    },
+    {
+      "name": "Loot",
+      "text": "Strength, spell damage, shields and two-handed maces suit Toki. Agility, guns and bows suit Philip. You both wear leather until 40 and mail after, so talk about pieces with only Stamina or Intellect."
+    }
+  ],
+  "talents": [
+    {
+      "name": "Spirit Weapons",
+      "who": "Toki",
+      "why": "Works for either plan: 30% less attention without Rockbiter, or 30% more with it."
+    },
+    {
+      "name": "Earthbound",
+      "who": "Toki",
+      "why": "Holds a group in place for 5 seconds, so you can both back off, or Philip can keep shooting."
+    },
+    {
+      "name": "Restorative Totems",
+      "who": "Toki",
+      "why": "Stronger healing and mana totems, and you both feel them."
+    },
+    {
+      "name": "Endurance Training",
+      "who": "Philip",
+      "why": "A tougher pet is less work for Toki."
+    },
+    {
+      "name": "Intimidation",
+      "who": "Philip",
+      "why": "A stun, and the surest way to put an enemy back on the pet."
+    },
+    {
+      "name": "Entrapment",
+      "who": "Philip",
+      "why": "Every trap also holds enemies still, right where Toki’s totems are."
+    }
+  ],
+  "levels": [
+    {
+      "level": 10,
+      "toki": "Call of Fire for Searing Totem. Strength of Earth Totem.",
+      "philip": "The pet quest and Aspect of the Hawk.",
+      "both": "The two quests both start around Dun Morogh, and Toki’s goes on into Loch Modan. Do Philip’s first, so the pet can help."
+    },
+    {
+      "level": 12,
+      "toki": "Ancestral Spirit and Purge.",
+      "philip": "Mend Pet and Wing Clip.",
+      "both": "You can now heal the pet two ways, and Toki can bring Philip back."
+    },
+    {
+      "level": 16,
+      "toki": "Cure Poison.",
+      "philip": "Immolation Trap.",
+      "both": "Drop a trap where the pet is fighting."
+    },
+    {
+      "level": 20,
+      "toki": "Ghost Wolf and Healing Stream Totem.",
+      "philip": "Aimed Shot, Freezing Trap, Aspect of the Cheetah.",
+      "both": "You both travel faster from the same level. This is also the first chance for Lone Wolf."
+    },
+    {
+      "level": 25,
+      "toki": "Stormstrike or Earthbound, if you went that way.",
+      "philip": "Summon Hawk, Trueshot Aura or Counterattack, if you went that way.",
+      "both": "The first level where your builds feel really different. A good time to talk about whether you like them."
+    },
+    {
+      "level": 30,
+      "toki": "Windfury Weapon, Reincarnation. Spirit Weapons is open.",
+      "philip": "Feign Death and Aspect of the Beast.",
+      "both": "If a fight goes wrong, Philip plays dead and Toki comes back. Carry an Ankh."
+    },
+    {
+      "level": 32,
+      "toki": "Windfury Totem.",
+      "philip": "",
+      "both": "Big for two melee fighters. A gun gets nothing from it."
+    },
+    {
+      "level": 40,
+      "toki": "Chain Heal and mail armor.",
+      "philip": "Aspect of the Pack and mail armor.",
+      "both": "You can each have a second set of talents. One for playing together and one for playing alone is a good use of it."
+    }
+  ],
+  "unknown": [
+    "Whether Strength of Earth Totem or Healing Stream Totem reaches the pet. Pets no longer get buffs that raise their stats, and one site says Windfury and Flametongue Totems do nothing for them. Watch the pet’s health with Healing Stream down to find out.",
+    "Which pairing is strongest. The two guides that rate Shaman and Hunter call it relaxed and good, but nobody has measured it. The pairings here are suggestions worked out from what the abilities do."
+  ],
+  "sources": [
+    {
+      "name": "Blizzard on shamans",
+      "url": "https://worldofwarcraft.blizzard.com/en-us/news/24302097"
+    },
+    {
+      "name": "Blizzard on hunters",
+      "url": "https://worldofwarcraft.blizzard.com/news/24301515"
+    },
+    {
+      "name": "Blizzard hotfixes",
+      "url": "https://worldofwarcraft.blizzard.com/en-us/news/24315281/"
+    },
+    {
+      "name": "Shaman duo partners",
+      "url": "https://topbuilds.gg/blog/wow-forever-best-duo-partner-for-shaman/"
+    },
+    {
+      "name": "Which totems stack",
+      "url": "https://halfbakedwarcraft.com/news/wow-forever-shaman-totems-what-stacks/"
+    },
+    {
+      "name": "Dwarf racials",
+      "url": "https://www.warcrafttavern.com/forever/guides/dwarf-racials/"
+    },
+    {
+      "name": "ForeverDB shaman leveling",
+      "url": "https://foreverdb.net/guide/leveling-shaman"
+    },
+    {
+      "name": "Shaman tanking",
+      "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-tank/"
+    },
+    {
+      "name": "Pet locations",
+      "url": "https://mobalytics.gg/wow-forever/guides/hunter-pets"
+    }
+  ]
+}
