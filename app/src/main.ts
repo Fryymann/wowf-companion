@@ -1,4 +1,4 @@
-import { h, redraw } from './dom.ts';
+import { h, holdWhilePressed, redraw } from './dom.ts';
 import { nameRecipes } from './format.ts';
 import { changed, onChange, start, state, watchHistory } from './store.ts';
 import { atlasView } from './views/atlas.ts';
@@ -42,13 +42,13 @@ function draw() {
     h('nav', { 'aria-label': 'Main' }, TABS.map(([t, name]) => h('a', { href: link(t), 'aria-current': t === tab && 'page' }, name)),
       tab !== 'settings' && h('select', { id: 'who', 'aria-label': 'Character', onchange: (e: Event) => { location.hash = `#/${tab}/${(e.target as HTMLSelectElement).value}`; } },
         choices.map(c => h('option', { value: c.id, selected: c.id === id }, c.name)))),
-    queueBar(),
     state.ready && state.error && h('p', { class: 'message', role: 'alert' }, state.error),
     h('main', null, state.ready && OFFERS.includes(tab) && !(tab === 'updates' && reviewing()) && guides?.waitingUpdate(id), ...view),
+    queueBar(), // Last, and kept at the bottom of the screen, so that it never moves what a player is about to tap.
   ]);
 }
 
-onChange(draw);
+onChange(holdWhilePressed(draw));
 const tryAgain = () => { problem = ''; draw(); };
 // Another page or character starts at its top. The browser would keep the old position, below anything new.
 addEventListener('hashchange', () => { tryAgain(); scrollTo(0, 0); });
