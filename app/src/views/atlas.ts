@@ -137,12 +137,13 @@ function place(id: string, { z, quests, fit, left }: { z: Zone; quests: Quest[];
   { class: `zone ${fit}`, testid: `zone-${z.id}`, always: [h('p', null, z.why), summary && h('p', { class: 'summary' }, summary)] });
 }
 
-export function questRow(q: Quest, people: Person[]) {
+/** `where` tells two rows for the same quest apart when they share a page. */
+export function questRow(q: Quest, people: Person[], where = 'atlas') {
   return h('li', null, h('div', null, h('b', null, q.name), q.level !== null && h('span', { class: 'slot' }, ` ${q.level}`), q.elite && h('em', null, ' elite'), q.note && h('small', null, q.note)),
     h('div', { class: 'ticks' }, people.map(p => {
       const ready = readiness(q, p.s), log = ready !== 'done' && !!p.s.quests?.[`log.${q.id}`]?.value;
       return h('label', { class: `tick ${ready}` },
-        h('input', { type: 'checkbox', id: `atlas-${p.id}-${q.id}`, checked: isDone(p.s, q.id), disabled: !canEdit(p.id), 'aria-label': `${p.name} finished ${q.name}`,
+        h('input', { type: 'checkbox', id: `${where}-${p.id}-${q.id}`, checked: isDone(p.s, q.id), disabled: !canEdit(p.id), 'aria-label': `${p.name} finished ${q.name}`,
           onchange: (e: Event) => void tap(p.id, { section: 'quests', key: `done.${q.id}`, value: (e.target as HTMLInputElement).checked }) }),
         h('span', null, first(p), h('small', null, isPending(p.id, 'quests', `done.${q.id}`) ? 'Waiting to save' : log ? `${READY[ready]}, in the log` : READY[ready])));
     })));

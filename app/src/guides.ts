@@ -1,6 +1,7 @@
 import alchemy from '../../data/game/alchemy.json';
 import bases from '../../data/game/bases.json';
 import builds from '../../data/game/builds.json';
+import cities from '../../data/game/cities.json';
 import cooking from '../../data/game/cooking.json';
 import engineering from '../../data/game/engineering.json';
 import leatherworking from '../../data/game/leatherworking.json';
@@ -18,6 +19,7 @@ import toki from '../../data/plans/toki-ironlung.json';
 import wil from '../../data/plans/wil-jones.json';
 import type { Bases } from '../../shared/src/base.ts';
 import type { Builds, Duo } from '../../shared/src/builds.ts';
+import type { Cities } from '../../shared/src/cities.ts';
 import type { Cooking, Macros, Plan } from '../../shared/src/guides.ts';
 import { directionId } from '../../shared/src/plan.ts';
 import type { Profession } from '../../shared/src/professions.ts';
@@ -30,6 +32,7 @@ export const BASES = bases as unknown as Bases;
 export const BUILDS = builds as unknown as Builds;
 /** Every guide for two characters. Adding one here is all it takes to show it. */
 export const DUOS = [steeziKaleb, tokiPhilip] as unknown as Duo[];
+export const CITIES = cities as unknown as Cities;
 export const COOKING = cooking as unknown as Cooking;
 export const MACROS = macros as unknown as Macros;
 export const STATS = stats as unknown as Stats;
@@ -45,6 +48,9 @@ export const suggestions = () => ({
   talents: BUILDS.classes.flatMap(c => c.trees.flatMap(t => t.talents.map(x => x.name))),
   directions: BUILDS.classes.flatMap(c => c.directions.map(d => [directionId(c.id, d.id), d.name] as const)),
 });
+
+/** Quests that only a guide has, so that saved ones show their name. */
+export const guideQuests = () => [...CITIES.cities.flatMap(c => c.quests), ...BASES.classQuests].flatMap(q => (q.name ? [[q.id, q.name] as const] : []));
 
 export { links } from './links.ts';
 /** Kept outside the page, because every keystroke redraws it. */

@@ -18,6 +18,8 @@ export const nameRecipes = (all: Profession[]) => { for (const p of all) for (co
 export const planNames = new Map([...ZONES.flatMap(z => z.gear), ...ANYWHERE].map(g => [slug(g.name), g.name]));
 const PLAN_TITLE = { gear: 'Gear plan', talent: 'Talent plan', build: 'Build plan' };
 const questName = new Map(QUESTS.map(q => [q.id, q.name]));
+/** Adds quests that only the guides know, once they have loaded. */
+export const nameQuests = (all: (readonly [string, string])[]) => { for (const [id, name] of all) if (!questName.has(id)) questName.set(id, name); };
 
 /** The guide knows more zones than the atlas, but loads later, so a zone it alone knows is named after its ID. */
 export const zoneName = (id: string) => ZONES.find(z => z.id === id)?.name ?? id.split('-').map((w, i) => (i && ['of', 'the'].includes(w) ? w : w.charAt(0).toUpperCase() + w.slice(1))).join(' ');
