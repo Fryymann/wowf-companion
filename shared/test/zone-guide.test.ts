@@ -18,6 +18,10 @@ describe('zone guide', () => {
   it('has something for every level from 1 to 60', () => {
     for (let level = 1; level <= 60; level++) expect(zones.filter(z => z.side !== 'Horde' && suits(z, level)).length, `level ${level}`).toBeGreaterThan(0);
   });
+  it('starts every zone where characters begin at level 1', () => {
+    const homes = zones.filter(z => z.getThere.includes('start here'));
+    expect(homes.map(z => z.minLevel)).toEqual(Array(7).fill(1));
+  });
   it('names each zone once, with sane levels, links and map positions', () => {
     expect(new Set(zones.map(z => z.id)).size).toBe(zones.length);
     for (const z of zones) {
