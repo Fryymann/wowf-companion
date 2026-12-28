@@ -121,6 +121,20 @@ test('gear a character wears is not suggested, in the sidebar or on the Base pag
   await expect(await onBase('kaleb-mart')).not.toContainText('Fen Keeper Robe');
 });
 
+test('the pages and the sidebar use the same text size in both color schemes', async ({ page }) => {
+  const size = (where: string) => page.locator(where).first().evaluate(e => getComputedStyle(e).fontSize);
+  for (const theme of ['teal', 'charcoal']) {
+    await page.goto('/#/character/steezi');
+    await page.evaluate(t => localStorage.setItem('wowf-theme', t), theme);
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+    await expect(side(page)).toBeVisible();
+    await expect(page.locator('main .quests b').first()).toBeVisible();
+    expect(await size('main .quests b')).toBe(await size('.side'));
+    expect(await size('main .quests small')).toBe(await size('.side .who small'));
+  }
+});
+
 test('a level gained is saved from the sidebar', async ({ page }) => {
   await signIn(page, 'Ian');
   await open(page);
