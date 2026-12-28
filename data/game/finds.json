@@ -1,0 +1,18 @@
+{
+  "checkedAt": "2026-12-28",
+  "zones": {
+    "wetlands": {
+      "Kingsblood": "",
+      "Stranglekelp": "Underwater along the coast",
+      "Bruiseweed": "Often near buildings",
+      "Wild Steelbloom": "On cliffs",
+      "Liferoot": "On riverbanks",
+      "Sharp Claw": "Lashtails and Razormaws",
+      "Wool Cloth": "Mosshide gnolls",
+      "Slimy Murloc Scale": "Bluegill murlocs",
+      "Tender Crocolisk Meat": "Crocs, 21–24",
+      "Raptor Egg": "Raptors, 22–29",
+      "Crisp Spider Meat": "Spiders"
+    }
+  }
+}

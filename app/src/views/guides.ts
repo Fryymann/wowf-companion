@@ -9,3 +9,4 @@ export { professionsView as professions } from './professions.ts';
 export { statsView as stats } from './stats.ts';
 export { zonesView as zones } from './zones.ts';
 export { waitingUpdate } from './waiting.ts';
+export { sidebar } from './sidebar.ts';
