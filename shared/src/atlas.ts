@@ -27,12 +27,12 @@ export function readiness(q: Quest, s: Sections): Readiness {
   return gap >= 5 ? 'too-hard' : gap >= 3 ? 'hard' : gap >= -2 ? 'good' : gap >= -4 ? 'easy' : 'low-xp';
 }
 
-/** A pair is held back by its lower level. Unknown if either level is. */
+/** A pair is held back by its lower level. Unknown if either level is. Nothing that lasts to 60, the highest level, is ever outgrown. */
 export function zoneFit(z: Pick<Zone, 'minLevel' | 'maxLevel'>, group: Sections[]): 'fits' | 'later' | 'outgrown' | 'unknown' {
   const levels = group.map(levelOf);
   if (!levels.length || levels.includes(null)) return 'unknown';
   const low = Math.min(...(levels as number[]));
-  return low < z.minLevel ? 'later' : low >= z.maxLevel ? 'outgrown' : 'fits';
+  return low < z.minLevel ? 'later' : low >= z.maxLevel && z.maxLevel < 60 ? 'outgrown' : 'fits';
 }
 
 /** The same progress seen from a higher level, to look ahead. Never lowers a level or fills in an unknown one. */

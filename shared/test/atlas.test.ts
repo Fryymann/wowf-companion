@@ -34,6 +34,10 @@ describe('atlas', () => {
     expect(zoneFit(zone, [at(15), at(20)])).toBe('later');
     expect(zoneFit(zone, [at(25), at(30)])).toBe('outgrown');
   });
+  it('keeps places that end at 60 open at the highest level', () => {
+    expect(zoneFit({ minLevel: 58, maxLevel: 60 }, [at(60)])).toBe('fits');
+    expect(zoneFit({ minLevel: 50, maxLevel: 59 }, [at(60)])).toBe('outgrown');
+  });
   it('looks ahead without lowering or guessing a level', () => {
     const s = at(22, { quests: { 'done.153': f(true) } });
     expect(levelOf(atLeast(25, s))).toBe(25);
