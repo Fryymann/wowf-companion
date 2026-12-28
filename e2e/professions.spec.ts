@@ -17,14 +17,14 @@ test('facts from a screenshot are checked, saved once, and then drive the next s
   await page.getByRole('button', { name: 'Apply', exact: true }).click();
   await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
   await page.goto('/#/professions/steezi');
-  await expect(page.getByTestId('profession')).toContainText('112 / 150');
+  await expect(page.getByTestId('profession')).toContainText('157 / 225');
   await expect(page.getByTestId('snapshot')).toHaveCount(0);
   const next = page.getByTestId('profession-next');
-  await expect(next).toContainText('Make Elixir of Wisdom until 120');
-  await expect(next).toContainText('16 Briarthorn');
-  await expect(next).toContainText('Herbalism 70, so you can gather it');
+  await expect(next).toContainText('Make Elixir of Fire Power until 160');
+  await expect(next).toContainText('3 Kingsblood');
+  await expect(next).toContainText('Herbalism 125, so you can gather it');
   await page.reload();
-  await expect(next).toContainText('Make Elixir of Wisdom until 120');
+  await expect(next).toContainText('Make Elixir of Fire Power until 160');
   // Undoing one part offers just those facts again, and they can be saved again.
   await page.goto('/#/updates/steezi');
   await page.getByRole('button', { name: /^Undo/ }).first().click();
@@ -34,7 +34,7 @@ test('facts from a screenshot are checked, saved once, and then drive the next s
   await page.getByRole('button', { name: 'Apply', exact: true }).click();
   await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
   await page.goto('/#/professions/steezi');
-  await expect(page.getByTestId('profession')).toContainText('112 / 150');
+  await expect(page.getByTestId('profession')).toContainText('157 / 225');
   await expect(page.getByTestId('snapshot')).toHaveCount(0);
 });
 
@@ -65,7 +65,7 @@ test('keeping a current value over a screenshot does not bring the offer back', 
   await page.getByRole('button', { name: 'Apply', exact: true }).click();
   await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
   await page.goto('/#/professions/steezi');
-  await expect(page.getByTestId('profession')).toContainText('112 / 150');
+  await expect(page.getByTestId('profession')).toContainText('157 / 225');
   await expect(page.getByTestId('snapshot')).toHaveCount(0);
 });
 
@@ -181,6 +181,6 @@ test('Engineering says which tools and how much Mining each step takes', async (
 
 test('a visitor can read the guide but not change it', async ({ page }) => {
   await page.goto('/#/professions/steezi');
-  await expect(page.getByTestId('chase')).toContainText('Lesser Mana Potion'); await openAll(page);
+  await expect(page.getByTestId('chase')).toContainText('Mana Potion'); await openAll(page);
   for (const name of ['Check and save', 'Update', /^Want it/, /^I know it/]) await expect(page.getByRole('button', { name })).toHaveCount(0);
 });
