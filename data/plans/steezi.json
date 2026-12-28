@@ -231,49 +231,49 @@
     "Your head slot is empty. The good leather helms bind to the leatherworker who makes them, so try Azure Silk Hood at level 24. It is cloth, but it gives +8 Stamina. A tailor makes it."
   ],
   "cooking": {
-    "writtenFor": [130, 150],
+    "writtenFor": [145, 150],
     "next": [
-      "Buy the Expert Cookbook from Shandrina at Mystral Lake in Ashenvale. You need it to pass 150.",
-      "Cook Goblin Deviled Clams from Redridge until then. They give +5 Stamina, which helps every role.",
-      "Curiously Tasty Omelet opens at 130 too. It is also +5 Stamina."
+      "Buy the Expert Cookbook from Shandrina in Ashenvale now. Cooking stops at 150 without it. Check the Auction House first.",
+      "Cook Crocolisk Gumbo from Wetlands crocolisks. It gives a point every time until 160, and +5 Agility for Cat Form.",
+      "Goblin Deviled Clams give a point every time until 165. Keep those for tanking, because they give +5 Stamina."
     ],
-    "foods": [1017, 3666, 2687, 733]
+    "foods": [3664, 5527, 2685, 1017]
   },
   "professions": [
     {
       "id": "alchemy",
       "chase": [
         {
-          "recipe": 3173,
-          "why": "Twice the mana of the Minor potion, for you and Kaleb. It is also your next leveling recipe."
+          "recipe": 3452,
+          "why": "Your next leveling recipe, from 160, and 200 more mana than Lesser Mana Potion for you and Kaleb. Learn it from Ainethil in Darnassus."
         },
         {
           "recipe": 1250791,
           "why": "The best upgrade you can make for Kaleb. +15 spell damage is three times your Minor Arcane Elixir. Kaleb needs level 25 to drink it, so save Merchant’s Favor now."
         },
         {
-          "recipe": 6617,
-          "why": "A quick start for Bear Form when you pull. It takes Sharp Claws, which you can loot from beasts as you quest."
-        },
-        {
-          "recipe": 3176,
-          "why": "Health back all through a dungeon while you tank. Other players buy it too, so it does two jobs."
-        },
-        {
           "recipe": 3188,
-          "why": "+8 Strength helps Bear and Cat Form. The ogres in Duskwood drop it while you quest."
+          "why": "You can learn it now. +8 Strength helps Bear and Cat Form. The ogres in Duskwood drop it."
+        },
+        {
+          "recipe": 2333,
+          "why": "You can learn it now. +8 Agility for Cat Form. It is a rare drop, so check the Auction House now and then."
+        },
+        {
+          "recipe": 11449,
+          "why": "+15 Agility for Cat Form, almost twice Elixir of Lesser Agility. A trainer teaches it at 185, and you can drink it at level 27."
         },
         {
           "recipe": 1250780,
           "why": "+20 healing for dungeons where you heal. You need level 25 to drink it."
         },
         {
-          "recipe": 2335,
-          "why": "Gets either of you out of trouble or across a camp. Buy it if you see it cheap."
+          "recipe": 6617,
+          "why": "A quick start for Bear Form when you pull. It takes Sharp Claws, which you can loot from beasts as you quest."
         },
         {
-          "recipe": 2333,
-          "why": "+8 Agility for Cat Form. It is a rare drop, so check the Auction House now and then."
+          "recipe": 2335,
+          "why": "Gets either of you out of trouble or across a camp. Buy it if you see it cheap."
         }
       ],
       "use": [
@@ -283,24 +283,24 @@
           "why": "Two cheap ingredients for an hour of stronger spells. Keep one running."
         },
         {
-          "recipe": 2331,
+          "recipe": 3173,
           "who": "Both of you",
-          "why": "An emergency drink. Carry five each until you can make Lesser Mana Potion."
+          "why": "An emergency drink, with twice the mana of the Minor potion. Carry five each until you can make Mana Potion."
+        },
+        {
+          "recipe": 3177,
+          "who": "You, when you tank",
+          "why": "+150 armor, three times Elixir of Minor Defense. Bear Form fights for a long time, so use one for every dungeon."
+        },
+        {
+          "recipe": 3176,
+          "who": "You, when you tank",
+          "why": "Health back all through a dungeon. Other players buy it too, so it does two jobs."
         },
         {
           "recipe": 1230564,
           "who": "Both of you",
           "why": "Set it down at a campfire between pulls. It does not add to Blessing of Wisdom."
-        },
-        {
-          "recipe": 7183,
-          "who": "You, when you tank",
-          "why": "Very cheap herbs, so use one for every dungeon."
-        },
-        {
-          "recipe": 2334,
-          "who": "Whoever gets hit",
-          "why": "Use up the ones you made while leveling."
         },
         {
           "recipe": 3171,
@@ -312,12 +312,12 @@
   ],
   "snapshot": {
     "schema": 1,
-    "id": "steezi-screens-2026-12-28",
+    "id": "steezi-screens-2026-12-28b",
     "characterId": "steezi",
     "source": "screenshot",
-    "observedAt": "2026-12-28T03:27:00.000Z",
+    "observedAt": "2026-12-28T18:52:00.000Z",
     "preparedBy": "Claude",
-    "note": "Level 23 and gear from your newest screenshot, with the skills and Alchemy recipes from the earlier ones. The rings have no names in it. The belt is left out because its icon does not match the name in the list.",
+    "note": "Level 23, skills and Alchemy recipes from your newest screenshots, with the gear from the one the night before. The rings have no names in it, and the belt’s icon does not match its name, so the belt is left out. Holy Protection Potion and Minor Mageblood Elixir are left out because the Alchemy guide does not have them yet.",
     "changes": [
       {
         "section": "sheet",
@@ -326,153 +326,35 @@
       },
       {
         "section": "sheet",
-        "key": "gear.Head",
-        "value": null
-      },
-      {
-        "section": "sheet",
-        "key": "gear.Neck",
-        "value": null
-      },
-      {
-        "section": "sheet",
-        "key": "gear.Shoulders",
-        "value": {
-          "name": "Double-Stitched Woolen Shoulders",
-          "itemId": 4314
-        }
-      },
-      {
-        "section": "sheet",
-        "key": "gear.Back",
-        "value": {
-          "name": "Catacomb Cloak"
-        }
-      },
-      {
-        "section": "sheet",
-        "key": "gear.Chest",
-        "value": {
-          "name": "Bone-Studded Leather",
-          "itemId": 3431
-        }
-      },
-      {
-        "section": "sheet",
-        "key": "gear.Shirt",
-        "value": null
-      },
-      {
-        "section": "sheet",
-        "key": "gear.Tabard",
-        "value": null
-      },
-      {
-        "section": "sheet",
-        "key": "gear.Wrists",
-        "value": {
-          "name": "Bandit Bracers",
-          "note": "The bonus after the name is not visible in the screenshot."
-        }
-      },
-      {
-        "section": "sheet",
-        "key": "gear.Hands",
-        "value": {
-          "name": "Black Whelp Gloves",
-          "itemId": 1302
-        }
-      },
-      {
-        "section": "sheet",
-        "key": "gear.Legs",
-        "value": {
-          "name": "Bandit Pants",
-          "note": "The bonus after the name is not visible in the screenshot."
-        }
-      },
-      {
-        "section": "sheet",
-        "key": "gear.Feet",
-        "value": {
-          "name": "Disjointed Shoes",
-          "itemId": 277226
-        }
-      },
-      {
-        "section": "sheet",
-        "key": "gear.Ring 1",
-        "value": {
-          "name": "Equipped ring (name unconfirmed)",
-          "note": "A ring is equipped. Its name needs a tooltip."
-        }
-      },
-      {
-        "section": "sheet",
-        "key": "gear.Ring 2",
-        "value": {
-          "name": "Equipped ring (name unconfirmed)",
-          "note": "A ring is equipped. Its name needs a tooltip."
-        }
-      },
-      {
-        "section": "sheet",
-        "key": "gear.Trinket 1",
-        "value": null
-      },
-      {
-        "section": "sheet",
-        "key": "gear.Trinket 2",
-        "value": null
-      },
-      {
-        "section": "sheet",
-        "key": "gear.Main hand",
-        "value": {
-          "name": "Shadowhide Maul",
-          "itemId": 1458
-        }
-      },
-      {
-        "section": "sheet",
-        "key": "gear.Off-hand",
-        "value": null
-      },
-      {
-        "section": "sheet",
         "key": "skill.Alchemy",
         "value": [
-          112,
-          150
-        ],
-        "observedAt": "2026-12-26T06:51:00.000Z"
+          157,
+          225
+        ]
       },
       {
         "section": "sheet",
         "key": "skill.Herbalism",
         "value": [
-          109,
+          135,
           150
-        ],
-        "observedAt": "2026-12-26T06:51:00.000Z"
+        ]
       },
       {
         "section": "sheet",
         "key": "skill.Cooking",
         "value": [
-          133,
+          145,
           150
-        ],
-        "observedAt": "2026-12-26T06:51:00.000Z"
+        ]
       },
       {
         "section": "sheet",
         "key": "skill.First Aid",
         "value": [
-          76,
+          94,
           150
-        ],
-        "observedAt": "2026-12-26T06:51:00.000Z"
+        ]
       },
       {
         "section": "sheet",
@@ -480,98 +362,304 @@
         "value": [
           20,
           75
-        ],
-        "observedAt": "2026-12-26T06:51:00.000Z"
+        ]
       },
       {
-        "section": "goals",
-        "key": "recipe.1245250",
-        "value": "learned",
-        "observedAt": "2026-12-26T06:51:00.000Z"
+        "section": "sheet",
+        "key": "skill.Daggers",
+        "value": [
+          18,
+          115
+        ]
       },
       {
-        "section": "goals",
-        "key": "recipe.1245246",
-        "value": "learned",
-        "observedAt": "2026-12-26T06:51:00.000Z"
+        "section": "sheet",
+        "key": "skill.Defense",
+        "value": [
+          114,
+          115
+        ]
       },
       {
-        "section": "goals",
-        "key": "recipe.7183",
-        "value": "learned",
-        "observedAt": "2026-12-26T06:51:00.000Z"
+        "section": "sheet",
+        "key": "skill.Feral Combat",
+        "value": [
+          114,
+          115
+        ]
       },
       {
-        "section": "goals",
-        "key": "recipe.2329",
-        "value": "learned",
-        "observedAt": "2026-12-26T06:51:00.000Z"
+        "section": "sheet",
+        "key": "skill.Maces",
+        "value": [
+          1,
+          115
+        ]
       },
       {
-        "section": "goals",
-        "key": "recipe.3170",
-        "value": "learned",
-        "observedAt": "2026-12-26T06:51:00.000Z"
+        "section": "sheet",
+        "key": "skill.Staves",
+        "value": [
+          75,
+          115
+        ]
+      },
+      {
+        "section": "sheet",
+        "key": "skill.Two-Handed Maces",
+        "value": [
+          93,
+          115
+        ]
+      },
+      {
+        "section": "sheet",
+        "key": "skill.Unarmed",
+        "value": [
+          1,
+          115
+        ]
       },
       {
         "section": "goals",
         "key": "recipe.1230564",
-        "value": "learned",
-        "observedAt": "2026-12-26T06:51:00.000Z"
+        "value": "learned"
       },
       {
         "section": "goals",
-        "key": "recipe.2331",
-        "value": "learned",
-        "observedAt": "2026-12-26T06:51:00.000Z"
+        "key": "recipe.7837",
+        "value": "learned"
       },
       {
         "section": "goals",
-        "key": "recipe.1249630",
-        "value": "learned",
-        "observedAt": "2026-12-26T06:51:00.000Z"
-      },
-      {
-        "section": "goals",
-        "key": "recipe.1249633",
-        "value": "learned",
-        "observedAt": "2026-12-26T06:51:00.000Z"
-      },
-      {
-        "section": "goals",
-        "key": "recipe.2332",
-        "value": "learned",
-        "observedAt": "2026-12-26T06:51:00.000Z"
-      },
-      {
-        "section": "goals",
-        "key": "recipe.2334",
-        "value": "learned",
-        "observedAt": "2026-12-26T06:51:00.000Z"
+        "key": "recipe.1249631",
+        "value": "learned"
       },
       {
         "section": "goals",
         "key": "recipe.7836",
-        "value": "learned",
-        "observedAt": "2026-12-26T06:51:00.000Z"
+        "value": "learned"
       },
       {
         "section": "goals",
-        "key": "recipe.7179",
-        "value": "learned",
-        "observedAt": "2026-12-26T06:51:00.000Z"
+        "key": "recipe.1249630",
+        "value": "learned"
       },
       {
         "section": "goals",
-        "key": "recipe.3171",
-        "value": "learned",
-        "observedAt": "2026-12-26T06:51:00.000Z"
+        "key": "recipe.1249633",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.3173",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.2332",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.2331",
+        "value": "learned"
       },
       {
         "section": "goals",
         "key": "recipe.7841",
-        "value": "learned",
-        "observedAt": "2026-12-26T06:51:00.000Z"
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.7845",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.3177",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.3176",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.3171",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.3230",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.2334",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.3170",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.7183",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.2329",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.1245250",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.1245246",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.7179",
+        "value": "learned"
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Head",
+        "value": null,
+        "observedAt": "2026-12-28T03:27:00.000Z"
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Neck",
+        "value": null,
+        "observedAt": "2026-12-28T03:27:00.000Z"
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Shoulders",
+        "value": {
+          "name": "Double-Stitched Woolen Shoulders",
+          "itemId": 4314
+        },
+        "observedAt": "2026-12-28T03:27:00.000Z"
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Back",
+        "value": {
+          "name": "Catacomb Cloak"
+        },
+        "observedAt": "2026-12-28T03:27:00.000Z"
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Chest",
+        "value": {
+          "name": "Bone-Studded Leather",
+          "itemId": 3431
+        },
+        "observedAt": "2026-12-28T03:27:00.000Z"
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Shirt",
+        "value": null,
+        "observedAt": "2026-12-28T03:27:00.000Z"
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Tabard",
+        "value": null,
+        "observedAt": "2026-12-28T03:27:00.000Z"
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Wrists",
+        "value": {
+          "name": "Bandit Bracers",
+          "note": "The bonus after the name is not visible in the screenshot."
+        },
+        "observedAt": "2026-12-28T03:27:00.000Z"
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Hands",
+        "value": {
+          "name": "Black Whelp Gloves",
+          "itemId": 1302
+        },
+        "observedAt": "2026-12-28T03:27:00.000Z"
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Legs",
+        "value": {
+          "name": "Bandit Pants",
+          "note": "The bonus after the name is not visible in the screenshot."
+        },
+        "observedAt": "2026-12-28T03:27:00.000Z"
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Feet",
+        "value": {
+          "name": "Disjointed Shoes",
+          "itemId": 277226
+        },
+        "observedAt": "2026-12-28T03:27:00.000Z"
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Ring 1",
+        "value": {
+          "name": "Equipped ring (name unconfirmed)",
+          "note": "A ring is equipped. Its name needs a tooltip."
+        },
+        "observedAt": "2026-12-28T03:27:00.000Z"
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Ring 2",
+        "value": {
+          "name": "Equipped ring (name unconfirmed)",
+          "note": "A ring is equipped. Its name needs a tooltip."
+        },
+        "observedAt": "2026-12-28T03:27:00.000Z"
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Trinket 1",
+        "value": null,
+        "observedAt": "2026-12-28T03:27:00.000Z"
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Trinket 2",
+        "value": null,
+        "observedAt": "2026-12-28T03:27:00.000Z"
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Main hand",
+        "value": {
+          "name": "Shadowhide Maul",
+          "itemId": 1458
+        },
+        "observedAt": "2026-12-28T03:27:00.000Z"
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Off-hand",
+        "value": null,
+        "observedAt": "2026-12-28T03:27:00.000Z"
       }
     ]
   },
