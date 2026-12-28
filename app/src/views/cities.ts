@@ -33,7 +33,7 @@ function city(c: City, people: Person[], where: string) {
           : h('p', { class: 'empty' }, 'Nothing to learn here that is listed.')];
       }),
       h('ul', { class: 'folds' },
-        now.length > 0 && card(`${where}.city.${c.id}.now`, `${people.every(p => levelOf(p.s) !== null) ? 'Quests to pick up now' : 'Quests that start here'}: ${now.length}`, () => h('ul', { class: 'quests spread' }, now.map(q => questRow(q, people, `${where}-city`)))),
+        now.length > 0 && card(`${where}.city.${c.id}.now`, `${people.every(p => levelOf(p.s) !== null) ? 'Quests good now' : 'Quests that start here'}: ${now.length}`, () => h('ul', { class: 'quests spread' }, now.map(q => questRow(q, people, `${where}-city`)))),
         later.length > 0 && card(`${where}.city.${c.id}.later`, `Quests for later: ${later.length}`, () => h('p', null, `${later.map(q => `${q.name} (level ${q.level ?? q.opensAt ?? 'not known'})`).join(', ')}.`))),
       h('h3', null, 'Before you leave'),
       h('ul', { class: 'effects spread' }, c.services.filter(s => !s.class || people.some(p => p.class === s.class)).map(s => h('li', null, h('b', null, `${s.what}: `), [s.who, s.at].filter(Boolean).join(', ')))),

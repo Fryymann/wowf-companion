@@ -16,7 +16,9 @@ test('a city shows what each of a pair can do there, and a quest can be ticked o
   await expect(city.getByRole('heading', { name: 'For Kaleb' })).toBeVisible();
   await expect(city).toContainText('Mage quest: Mirror Lake');
   await expect(city).toContainText('Innkeeper Allison, 60.4, 75.3');
-  await city.getByRole('button', { name: /^Quests to pick up now/ }).click();
+  await city.getByRole('button', { name: /^Quests good now/ }).click();
+  // The import saved this one under its title, and the city list knows it by its game ID.
+  await expect(city.locator('li', { hasText: 'Humble Beginnings' }).last()).toContainText('in the log');
   await city.getByRole('checkbox', { name: 'Steezi Beezi finished Humble Beginnings' }).check();
   await expect(page.locator('.queue')).toHaveCount(0);
   await page.goto('/#/updates/steezi');

@@ -3,7 +3,7 @@ import alchemy from '../../data/game/alchemy.json';
 import baseData from '../../data/game/bases.json';
 import data from '../../data/game/cities.json';
 import quests from '../../data/game/quests.json';
-import type { Quest } from '../src/atlas.ts';
+import { readiness, savedId, type Quest } from '../src/atlas.ts';
 import type { Bases } from '../src/base.ts';
 import { cityClassQuests, cityQuests, cityTodo, type Cities } from '../src/cities.ts';
 import type { Profession } from '../src/professions.ts';
@@ -44,8 +44,21 @@ describe('capital cities', () => {
   });
   it('lists weapons for the class, without the ones already known', () => {
     expect(todo('ironforge', druid(at(23, { 'Two-Handed Maces': [93, 115] })))).toContain('Learn a weapon: Fist Weapons, One-Handed Maces');
+    const toki = { class: 'Shaman', race: 'Dwarf', s: at(10, { Axes: [1, 50], Maces: [1, 50], 'Two-Handed Axes': [1, 50] }) };
+    expect(todo('ironforge', toki)).toContain('Learn a weapon: Fist Weapons, Two-Handed Maces');
+    expect(todo('ironforge', druid(at(23, { Maces: [1, 115], 'Two-Handed Maces': [93, 115] })))).toContain('Learn a weapon: Fist Weapons');
+    expect(todo('stormwind', mage(at(20, { Swords: [1, 100], Staves: [1, 100] })))).toContain('Learn a weapon: Daggers');
     expect(todo('stormwind', druid(at(19))).join()).not.toContain('Polearms');
     expect(todo('stormwind', druid(at(20))).join()).toContain('Polearms');
+  });
+  it('finds a quest an import saved under its title', () => {
+    const q = cityQuests(city('stormwind'), atlas).find(x => x.name === 'Humble Beginnings')!, old = 'legacy:humble-beginnings';
+    const s = (quests: Record<string, Json>): Sections => ({ ...at(19), quests: Object.fromEntries(Object.entries(quests).map(([k, v]) => [k, f(v)])) });
+    expect(savedId(q, at(19))).toBe('399');
+    expect(savedId(q, s({ [`log.${old}`]: { title: q.name } }))).toBe(old);
+    expect(readiness(q, s({ [`done.${old}`]: true }))).toBe('done');
+    expect(readiness(q, s({ 'done.399': true, [`log.${old}`]: { title: q.name } }))).toBe('done');
+    expect(readiness(q, s({ 'done.399': false, [`done.${old}`]: true }))).toBe('done');
   });
   it('adds teleports for mages and riding at 40 for the race', () => {
     expect(todo('stormwind', mage(at(21)))).toContain('Learn Teleport: Stormwind');

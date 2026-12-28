@@ -19,14 +19,14 @@ import toki from '../../data/plans/toki-ironlung.json';
 import wil from '../../data/plans/wil-jones.json';
 import type { Bases } from '../../shared/src/base.ts';
 import type { Builds, Duo } from '../../shared/src/builds.ts';
-import type { Cities } from '../../shared/src/cities.ts';
+import { cityQuests, type Cities } from '../../shared/src/cities.ts';
 import type { Cooking, Macros, Plan } from '../../shared/src/guides.ts';
 import { directionId } from '../../shared/src/plan.ts';
 import type { Profession } from '../../shared/src/professions.ts';
 import type { Stats } from '../../shared/src/stats.ts';
 import { fillZones, type ZoneGuide } from '../../shared/src/zone-guide.ts';
 import { h } from './dom.ts';
-import { ZONES } from './format.ts';
+import { QUESTS, ZONES } from './format.ts';
 
 export const BASES = bases as unknown as Bases;
 export const BUILDS = builds as unknown as Builds;
@@ -50,7 +50,7 @@ export const suggestions = () => ({
 });
 
 /** Quests that only a guide has, so that saved ones show their name. */
-export const guideQuests = () => [...CITIES.cities.flatMap(c => c.quests), ...BASES.classQuests].flatMap(q => (q.name ? [[q.id, q.name] as const] : []));
+export const guideQuests = () => [...CITIES.cities.flatMap(c => cityQuests(c, QUESTS)).flatMap(q => [q.id, q.alias ?? []].flat().map(id => [id, q.name] as const)), ...BASES.classQuests.map(q => [q.id, q.name] as const)];
 
 export { links } from './links.ts';
 /** Kept outside the page, because every keystroke redraws it. */

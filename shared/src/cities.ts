@@ -1,6 +1,7 @@
 import { isDone, levelOf, type Quest } from './atlas.ts';
 import { classQuests, type Bases, type ClassQuest, type Trainer } from './base.ts';
 import type { Link } from './guides.ts';
+import { slug } from './plan.ts';
 import { professionSkill, type Profession } from './professions.ts';
 import type { Sections } from './types.ts';
 
@@ -23,13 +24,18 @@ export interface Cities { checkedAt: string; sources: Link[]; weapons: Record<st
 const NEXT: Record<number, { rank: string; skill: number }> = { 75: { rank: 'Journeyman', skill: 50 }, 150: { rank: 'Expert', skill: 125 }, 225: { rank: 'Artisan', skill: 200 } };
 const APPRENTICE = 40;
 
+/** The game calls its one-handed skills just Axes, Maces and Swords. */
+const weaponSkill = (weapon: string) => weapon.replace(/^One-Handed /, '');
+
 export interface Todo { what: string; who: string; where: string; note?: string }
 interface Who { class: string; race: string; s: Sections }
 
 export const cityQuests = (c: City, atlas: Quest[]): Quest[] => c.quests.map(q => {
   const known = atlas.find(a => a.id === q.id);
   if (!known && !q.name) throw new Error(`${q.id} has no name, here or in the atlas.`);
-  return { id: q.id, name: known?.name ?? q.name!, zone: c.zone, level: known ? known.level : q.level ?? null, opensAt: known ? known.opensAt : q.opensAt ?? null, tag: known?.tag ?? 'xp',
+  // Imports name a quest after its title when the atlas does not have it.
+  const alias = known ? undefined : `legacy:${slug(q.name!)}`;
+  return { id: q.id, ...(alias && { alias }), name: known?.name ?? q.name!, zone: c.zone, level: known ? known.level : q.level ?? null, opensAt: known ? known.opensAt : q.opensAt ?? null, tag: known?.tag ?? 'xp',
     ...((known?.elite ?? q.elite) && { elite: true }), note: `${q.who}${q.at ? `, ${q.at}` : ''}.${q.note ? ` ${q.note}` : ''}`, source: c.links[0]!.url, checkedAt: null };
 });
 
@@ -62,7 +68,7 @@ export function cityTodo(c: City, who: Who, data: Cities, b: Bases, professions:
   }
 
   for (const w of c.weapons) {
-    const learn = w.teaches.filter(t => data.weapons[who.class]?.includes(t) && !professionSkill(who.s, t) && (t !== 'Polearms' || reached(20)));
+    const learn = w.teaches.filter(t => data.weapons[who.class]?.includes(t) && !professionSkill(who.s, weaponSkill(t)) && (t !== 'Polearms' || reached(20)));
     if (learn.length) out.push({ what: `Learn a weapon: ${learn.join(', ')}`, who: w.name, where: w.at, note: `10 silver each${learn.includes('Polearms') ? ', and 1 gold for Polearms' : ''}. Skip any you know or will not use.` });
   }
   const ride = level !== null && level >= APPRENTICE && c.riding.find(r => r.race === who.race);
