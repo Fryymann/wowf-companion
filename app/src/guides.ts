@@ -19,6 +19,7 @@ import wil from '../../data/plans/wil-jones.json';
 import type { Bases } from '../../shared/src/base.ts';
 import type { Builds, Duo } from '../../shared/src/builds.ts';
 import type { Cooking, Macros, Plan } from '../../shared/src/guides.ts';
+import { directionId } from '../../shared/src/plan.ts';
 import type { Profession } from '../../shared/src/professions.ts';
 import type { Stats } from '../../shared/src/stats.ts';
 import { fillZones, type ZoneGuide } from '../../shared/src/zone-guide.ts';
@@ -37,6 +38,13 @@ export const ZONE_LIST = fillZones(ZONE_GUIDE, ZONES);
 /** Every profession guide. Adding one here is all it takes to show it. */
 export const PROFESSIONS = [alchemy, engineering, leatherworking, tailoring] as unknown as Profession[];
 export const PLANS = new Map(([ciri, kaleb, philip, steezi, toki, wil] as unknown as Plan[]).map(p => [p.character, p]));
+
+/** What a plan can hold from these files: each character's suggested gear, and the names of every talent and direction. */
+export const suggestions = () => ({
+  gear: new Map([...PLANS].map(([id, p]) => [id, p.gear.flatMap(g => [g, ...(g.second ? [{ ...g.second, slot: g.slot }] : [])])])),
+  talents: BUILDS.classes.flatMap(c => c.trees.flatMap(t => t.talents.map(x => x.name))),
+  directions: BUILDS.classes.flatMap(c => c.directions.map(d => [directionId(c.id, d.id), d.name] as const)),
+});
 
 export { links } from './links.ts';
 /** Kept outside the page, because every keystroke redraws it. */

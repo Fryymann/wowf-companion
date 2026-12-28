@@ -1,8 +1,10 @@
 import { findTalent, opensAt, talentPoints, type ClassBuilds, type Duo, type Named, type Talent } from '../../../shared/src/builds.ts';
+import { directionId, planned, slug, type PlanKind } from '../../../shared/src/plan.ts';
 import { h } from '../dom.ts';
 import { card, section } from '../fold.ts';
 import { BUILDS, DUOS, links } from '../guides.ts';
-import { changed, sections, state } from '../store.ts';
+import { planTick } from '../plan.ts';
+import { changed, sections, state, type Character } from '../store.ts';
 
 /** What the player opened, for the character it was opened on. Another character starts at their own class. */
 let picked: { id: string; guide?: string; tree?: string } = { id: '' };
@@ -24,23 +26,25 @@ export function buildsView(id: string) {
     h('header', { class: 'hero' }, h('div', null, h('h1', null, 'Builds'), h('p', null, 'What each class can become, so you can choose for yourself.'))),
     h('section', { class: 'card filters' }, h('div', { class: 'choice', role: 'group', 'aria-label': 'Show the guide for' }, BUILDS.classes.map(x => choice(x.id, x.name)), DUOS.map(d => choice(d.id, d.name))),
       c && !own && !duo && h('p', { class: 'empty' }, `There is no guide for a ${c.class} yet.`)),
-    ...(cls ? classGuide(cls, cls === own ? levelOf(id) : null, picked.tree, tree => pick({ tree })) : duo ? duoGuide(duo) : []),
+    ...(cls ? classGuide(cls, cls === own ? c : undefined, cls === own ? levelOf(id) : null, picked.tree, tree => pick({ tree })) : duo ? duoGuide(duo) : []),
   ];
 }
 
-function classGuide(c: ClassBuilds, level: number | null, wanted: string | undefined, open: (tree: string) => void) {
+/** `who` is set when this is the character's own class, so parts of it can go into their plan. */
+function classGuide(c: ClassBuilds, who: Character | undefined, level: number | null, wanted: string | undefined, open: (tree: string) => void) {
   const tree = c.trees.find(t => t.id === wanted) ?? c.trees[0]!, points = level === null ? 0 : talentPoints(level);
-  const row = (t: Talent) => card(`talent.${c.id}.${t.name}`, t.name, () => [h('small', null, `${t.ranks} ${t.ranks === 1 ? 'point' : 'points'}${t.needs ? `. Needs ${t.needs} first` : ''}`), h('p', null, t.text)]);
+  const inPlan = (kind: PlanKind, id: string) => who && planned(sections(who.id), kind).has(id) && h('span', { class: 'tag home' }, 'In the plan');
+  const row = (t: Talent) => card(`talent.${c.id}.${t.name}`, [t.name, ' ', inPlan('talent', slug(t.name))], () => [h('small', null, `${t.ranks} ${t.ranks === 1 ? 'point' : 'points'}${t.needs ? `. Needs ${t.needs} first` : ''}`), h('p', null, t.text), who && planTick(who, 'talent', t.name, 'builds')]);
   const rows = [...new Set(tree.talents.map(t => t.row))].sort((a, b) => a - b);
   return [h('div', { class: 'columns' },
     section('builds.intro', `What a ${c.name} can be`, () => [h('p', null, c.intro),
       h('dl', { 'data-testid': 'questions' }, c.questions.map(q => [h('dt', { class: 'words' }, q.like), h('dd', null, `Look at ${q.look}.`)]))], { open: true }),
     section('builds.start', 'Do this first, whatever you choose', () => named(c.start), { open: true }),
     section('builds.points', 'How talents work', () => [level !== null && h('p', { 'data-testid': 'points' }, `At level ${level} you have ${points} talent ${points === 1 ? 'point' : 'points'} in all.`), list(BUILDS.talents), h('p', null, BUILDS.reset)]),
-    section('builds.directions', 'Directions you can take', () => [h('p', null, 'None of these is the right answer. Each one gives something up.'),
-      h('ul', { class: 'tiles two folds' }, c.directions.map(d => card(`direction.${c.id}.${d.id}`, d.name, () => [h('p', null, d.feel), tradeOff(d),
+    section('builds.directions', 'Directions you can take', () => [h('p', null, `None of these is the right answer. Each one gives something up.${who ? ' Open one to add it to the plan. You can pick more than one.' : ''}`),
+      h('ul', { class: 'tiles two folds' }, c.directions.map(d => card(`direction.${c.id}.${d.id}`, [d.name, ' ', inPlan('build', directionId(c.id, d.id))], () => [h('p', null, d.feel), tradeOff(d),
         h('h3', null, 'Talents that shape it'), h('ul', { class: 'talents' }, d.key.map(k => h('li', null, k, ' ', from(opensAt(findTalent(c, k)!.talent), level)))),
-        h('h3', null, 'Gear to look for'), h('p', null, d.gear)], { 'data-direction': d.id })))], { open: true, class: 'wide', testid: 'directions' }),
+        h('h3', null, 'Gear to look for'), h('p', null, d.gear), who && planTick(who, 'build', d.name, 'builds', { id: directionId(c.id, d.id) })], { 'data-direction': d.id })))], { open: true, class: 'wide', testid: 'directions' }),
     section('builds.keep-open', 'Not sure yet? Start here', () => [h('p', null, 'These stay useful in most directions, so they are safe first points.'),
       h('ul', null, c.keepOpen.map(k => { const { talent, tree: t } = findTalent(c, k.talent)!; return h('li', null, h('b', null, k.talent), ' ', from(opensAt(talent), level), h('small', null, `${t.name}, ${talent.ranks} points`), h('p', null, k.why)); })), h('p', { class: 'note' }, c.keepOpenNote)], { testid: 'keep-open' }),
     section('builds.mixes', 'Mixing trees', () => list(c.mixes)),

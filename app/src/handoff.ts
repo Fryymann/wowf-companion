@@ -22,6 +22,7 @@ To suggest an update, reply with one JSON block shaped like the example below, l
 - source is "player" for something the player said, or "screenshot".
 - Add "confidence": "uncertain" to a change if it is not clear.
 - Mark a quest finished with section "quests", key "done.<quest id>", value true. Clear it from the log with "log.<quest id>": null.
+- Keys that start with "session.plan-" are the player's own plan. Change them only if the player asks.
 The player reviews the patch before anything is saved.
 
 Example:

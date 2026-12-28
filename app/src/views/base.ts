@@ -1,4 +1,4 @@
-import { gearReadiness, isDone, levelOf, zoneFit } from '../../../shared/src/atlas.ts';
+import { gearReadiness, isDone, levelOf, zoneFit, type Gear } from '../../../shared/src/atlas.ts';
 import { around, classQuests, questTime, storyFit, trainersNear, upcoming, type Base, type ClassQuest } from '../../../shared/src/base.ts';
 import { professionSkill } from '../../../shared/src/professions.ts';
 import { suits, type FullZone, type Start } from '../../../shared/src/zone-guide.ts';
@@ -8,6 +8,8 @@ import { card, section } from '../fold.ts';
 import { QUESTS, ZONES } from '../format.ts';
 import { BASES, BUILDS, COOKING, links, PROFESSIONS, ZONE_LIST } from '../guides.ts';
 import { canEdit, isPending, sections, tap } from '../store.ts';
+import { slug, targets } from '../../../shared/src/plan.ts';
+import { piecesFor, planTick } from '../plan.ts';
 import { FIT, GEAR_RANK, gearRow, questRow, type Person as Seen } from './atlas.ts';
 
 type Person = Seen & { race: string };
@@ -117,10 +119,13 @@ function classRow(p: Person, q: ClassQuest, zone: string) {
 const starts = (q: ClassQuest) => `Start with ${q.who}. ${q.where}${q.at ? `, ${q.at}` : ''}.`;
 
 function gearFor(p: Person, places: ReturnType<typeof around>) {
-  const rows = places.flatMap(z => z.gear.flatMap(g => { const ready = gearReadiness(g, QUESTS, p, z); return ready && ready !== 'later' ? [{ g, ready, where: z.name }] : []; }))
-    .sort((a, b) => a.g.slot.localeCompare(b.g.slot, 'en') || GEAR_RANK[a.ready] - GEAR_RANK[b.ready] || a.g.name.localeCompare(b.g.name, 'en'));
-  return rows.length > 0 && section(`base.gear.${p.id}`, [`Gear for ${firstName(p)}`, h('small', null, ` ${rows.length} ${rows.length === 1 ? 'piece' : 'pieces'} close by`)], () => [
-    h('p', { class: 'note' }, 'From this zone, the zones next to it and their dungeons. Compare each one with what you wear.'), h('ul', null, rows.map(r => gearRow(r.g, r.ready, r.where)))], { testid: `base-gear-${p.id}` });
+  const want = targets(p.s), ids = new Set(places.map(z => z.id)), planned = (g: Gear) => want.has(slug(g.name));
+  // Everything planned shows here, even when it has to wait. A suggestion shows only while it is within reach.
+  const mine = piecesFor(p).flatMap(x => (want.has(x.id) && x.place && ids.has(x.place.id) ? [{ g: x.g, ready: gearReadiness(x.g, QUESTS, p, x.place), where: x.place.name }] : []));
+  const rows = [...mine, ...places.flatMap(z => z.gear.flatMap(g => { const ready = gearReadiness(g, QUESTS, p, z); return ready && ready !== 'later' && !planned(g) ? [{ g, ready, where: z.name }] : []; }))
+    .sort((a, b) => a.g.slot.localeCompare(b.g.slot, 'en') || GEAR_RANK[a.ready] - GEAR_RANK[b.ready] || a.g.name.localeCompare(b.g.name, 'en'))];
+  return rows.length > 0 && section(`base.gear.${p.id}`, [`Gear for ${firstName(p)}`, h('small', null, ` ${rows.length} ${rows.length === 1 ? 'piece' : 'pieces'} close by`), mine.length > 0 && h('span', { class: 'tag home' }, `${mine.length} planned`)], () => [
+    h('p', { class: 'note' }, 'From this zone, the zones next to it and their dungeons. Planned ones come first. Compare each one with what you wear.'), h('ul', null, rows.map(r => gearRow(r.g, r.ready, { where: r.where, extra: planTick(p, 'gear', r.g.name, 'base') })))], { open: mine.length > 0, testid: `base-gear-${p.id}` });
 }
 
 function trainersFor(p: Person, z: FullZone, b: Base, several: boolean) {

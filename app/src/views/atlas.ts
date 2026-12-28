@@ -1,10 +1,12 @@
 import { atLeast, gearReadiness, isDone, levelOf, questsLeft, readiness, zoneFit, type Left, type Quest, type Readiness, type Zone } from '../../../shared/src/atlas.ts';
+import { slug, targets } from '../../../shared/src/plan.ts';
 import type { Sections } from '../../../shared/src/types.ts';
 import { base, baseButtons, basedHere } from '../base.ts';
-import { h } from '../dom.ts';
+import { h, type Child } from '../dom.ts';
 import { section } from '../fold.ts';
 import { ANYWHERE, QUESTS, ZONES, zoneName } from '../format.ts';
 import { links } from '../links.ts';
+import { piecesFor, plannedHere, planTick, targetsByPlace, type Ready } from '../plan.ts';
 import { canEdit, changed, isPending, sections, state, tap } from '../store.ts';
 
 const READY: Record<Readiness, string> = { done: 'Done', unknown: 'Level unknown', unrated: 'Quest level not known', locked: 'Not open yet', 'too-hard': 'Too high yet', hard: 'Hard', good: 'Good now', easy: 'Easy', 'low-xp': 'Low XP', open: 'Open now' };
@@ -43,7 +45,7 @@ export function atlasView(id: string) {
       h('p', { class: 'note' }, 'Every place open to you on the way to 30. Go in any order you like.'), homes(id, own)),
       low !== null && look !== null && low < TOP && lookAhead(id, low, look)),
     h('div', { class: 'columns' }, section('atlas.chart', 'Levels at a glance', () => chart(places, own, id, look), { open: true, class: 'wide', testid: 'chart' }),
-      people.map(p => gearFor(p, look))),
+      people.map(goals), people.map(p => gearFor(p, look))),
     group(look === low ? 'Zones for you now' : `Zones at level ${look}`, 'The zones with the most quests left at your level come first.', open.filter(p => !p.z.dungeon).sort((a, b) => b.left.suits - a.left.suits || byLevel(a, b))),
     group(look === low ? 'Dungeons for you now' : `Dungeons at level ${look}`, 'Each one needs a group of five. Pick up its quests before you go.', open.filter(p => p.z.dungeon).sort(byLevel)),
     group('Opening later', 'Places to look forward to.', places.filter(p => p.fit === 'later').sort(byLevel)),
@@ -64,6 +66,9 @@ function lookAhead(id: string, low: number, look: number) {
     look > low && h('button', { id: 'atlas-now', class: 'plain', onclick: step(low) }, 'Back to now')));
 }
 
+/** Goes to a place further down the page. */
+const show = (id: string) => () => { const el = document.querySelector<HTMLElement>(`[data-testid="zone-${id}"]`); el?.scrollIntoView({ block: 'center' }); el?.querySelector<HTMLElement>('.fold')?.focus({ preventScroll: true }); };
+
 /** One bar for each place, packed into as few rows as fit, with a line at each character's own level. */
 function chart(places: { z: Zone; fit: keyof typeof FIT }[], own: Person[], id: string, look: number | null) {
   const at = (level: number) => `${(Math.min(Math.max(level, FROM), TO) - FROM) / (TO - FROM) * 100}%`;
@@ -74,7 +79,6 @@ function chart(places: { z: Zone; fit: keyof typeof FIT }[], own: Person[], id: 
     ends[row] = p.z.maxLevel;
     return { ...p, row };
   });
-  const show = (id: string) => () => { const el = document.querySelector<HTMLElement>(`[data-testid="zone-${id}"]`); el?.scrollIntoView({ block: 'center' }); el?.querySelector<HTMLElement>('.fold')?.focus({ preventScroll: true }); };
   const ticks = [10, 15, 20, 25, 30, 35], marks = Map.groupBy(own.filter(p => levelOf(p.s) !== null), p => levelOf(p.s)!);
   // Every redraw makes a new chart, so it is put back where it was. A new level starts it near that level.
   const view = `${id} ${look}`;
@@ -90,28 +94,44 @@ function chart(places: { z: Zone; fit: keyof typeof FIT }[], own: Person[], id: 
     box];
 }
 
+/** What a character's player picked, by place, so the plan can choose where to go next. */
+function goals(p: Person) {
+  const places = targetsByPlace(p);
+  return places.length > 0 && section(`atlas.plan.${p.id}`, [`${first(p)} is after`, h('small', null, ` ${places.reduce((n, x) => n + x.list.length, 0)} planned`)], () => [
+    h('ul', null, places.map(({ place, list }) => h('li', null, place ? h('button', { id: `goal-${p.id}-${place.id}`, class: 'link', onclick: show(place.id) }, place.name) : h('b', null, 'Anywhere'),
+      list.map(x => h('p', null, x.g.name, ' ', readyTag(x.ready)))))),
+    h('p', null, h('a', { href: `#/plan/${p.id}` }, `Open ${first(p)}’s plan`))], { open: true, testid: `goals-${p.id}` });
+}
+
 /** Everything one character can go after, from every place, so gear can choose where to go next. */
 function gearFor(p: Person, look: number | null) {
+  const want = targets(p.s);
   const rows = [...ZONES.map(z => ({ name: z.name, gear: z.gear, z })), { name: 'Anywhere', gear: ANYWHERE, z: undefined }].flatMap(z => z.gear.map(g => ({ where: z.name, g, ready: gearReadiness(g, QUESTS, p, z.z) }))).filter((r): r is typeof r & { ready: keyof typeof GEAR } => r.ready !== null && r.ready !== 'later')
-    .sort((a, b) => a.g.slot.localeCompare(b.g.slot, 'en') || GEAR_RANK[a.ready] - GEAR_RANK[b.ready] || a.g.name.localeCompare(b.g.name, 'en'));
+    .sort((a, b) => Number(want.has(slug(b.g.name))) - Number(want.has(slug(a.g.name))) || a.g.slot.localeCompare(b.g.slot, 'en') || GEAR_RANK[a.ready] - GEAR_RANK[b.ready] || a.g.name.localeCompare(b.g.name, 'en'));
   if (!rows.length) return false;
-  return section(`atlas.gear.${p.id}`, [`Gear for ${first(p)}`, h('small', null, ` ${rows.length} pieces at level ${look === null ? '?' : levelOf(p.s)}`)], () => [
-    h('p', { class: 'note' }, 'Sorted by slot. This does not know what is already worn, so compare before you travel.'),
-    h('ul', null, rows.map(r => gearRow(r.g, r.ready, r.where)))], { testid: `gear-${p.id}` });
+  return section(`atlas.gear.${p.id}`, [`Gear for ${first(p)}`, h('small', null, ` ${rows.length} ${rows.length === 1 ? 'piece' : 'pieces'} at level ${look === null ? '?' : levelOf(p.s)}`)], () => [
+    h('p', { class: 'note' }, 'Suggestions, sorted by slot, with your planned ones first. Tick the ones you want. This does not know what is already worn, so compare before you travel.'),
+    h('ul', null, rows.map(r => gearRow(r.g, r.ready, { where: r.where, extra: planTick(p, 'gear', r.g.name, 'atlas-list') })))], { testid: `gear-${p.id}` });
 }
-export const gearRow = (g: Zone['gear'][number], ready: keyof typeof GEAR | null, where?: string, who?: string) => h('li', { class: 'piece' }, h('div', null, h('b', null, g.name), ' ', ready && h('span', { class: `tag${ready === 'now' ? ' fits' : ''}` }, who && `${who}: `, GEAR[ready])),
-  h('p', null, `${g.slot}: ${g.stats}`), h('small', null, where && `${where} · `, g.from, g.opensAt !== null && ` · from level ${g.opensAt}`));
+export const readyTag = (ready: Ready, who?: string) => h('span', { class: `tag${ready === 'now' ? ' fits' : ''}` }, who && `${who}: `, ready ? GEAR[ready] : 'Quest done');
+/** `who` names the characters it suits, and `extra` goes below, such as the boxes that put it in a plan. */
+export const gearRow = (g: Zone['gear'][number], ready: Ready, o: { where?: string; who?: string; extra?: Child } = {}) => h('li', { class: 'piece' }, h('div', null, h('b', null, g.name), ' ', ready && readyTag(ready, o.who)),
+  h('p', null, `${g.slot}: ${g.stats}`), h('small', null, o.where && `${o.where} · `, g.from, g.opensAt !== null && ` · from level ${g.opensAt}`), o.extra);
 
 function place(id: string, { z, quests, fit, left }: { z: Zone; quests: Quest[]; fit: keyof typeof FIT; left: Left }, people: Person[]) {
-  const gear = z.gear.map(g => ({ g, who: people.flatMap(p => { const ready = gearReadiness(g, QUESTS, p, z); return ready ? [{ p, ready }] : []; }) })).filter(x => x.who.length);
+  // A planned piece can come from a character's own suggestions, which the place itself does not list.
+  const own = people.flatMap(p => { const want = targets(p.s); return want.size ? piecesFor(p).filter(x => x.place?.id === z.id && want.has(x.id) && !z.gear.includes(x.g)).map(x => x.g) : []; });
+  const isTarget = (g: Zone['gear'][number]) => people.some(p => targets(p.s).has(slug(g.name)));
+  const gear = [...own, ...z.gear].map(g => ({ g, who: people.flatMap(p => { const ready = gearReadiness(g, QUESTS, p, z); return ready ? [{ p, ready }] : []; }) })).filter(x => x.who.length).sort((a, b) => Number(isTarget(b.g)) - Number(isTarget(a.g)));
+  const ticks = (g: Zone['gear'][number], who: { p: Person }[]) => h('div', { class: 'ticks' }, who.map(w => planTick(w.p, 'gear', g.name, `zone-${z.id}`, people.length > 1 ? { who: first(w.p) } : {})));
   const plural = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`;
   const counted = fit === 'fits' || fit === 'outgrown';
   const summary = [counted && left.suits > 0 && `${plural(left.suits, 'quest')} at your level`, counted && left.some > 0 && `${left.some} that one of you has done`, counted && left.tough > 0 && `${left.tough} hard or elite`,
     gear.length > 0 && `gear for ${people.filter(p => gear.some(x => x.who.some(w => w.p.id === p.id))).map(first).join(' and ')}`].filter(Boolean).join(' · ');
-  return section(`atlas.${id}.${z.id}`, [z.name, h('small', null, ` ${z.minLevel}–${z.maxLevel} `), h('span', { class: `tag ${fit}` }, FIT[fit]), basedHere(z.id, people)], () => [!z.dungeon && baseButtons(z.id, people, 'atlas'),
+  return section(`atlas.${id}.${z.id}`, [z.name, h('small', null, ` ${z.minLevel}–${z.maxLevel} `), h('span', { class: `tag ${fit}` }, FIT[fit]), basedHere(z.id, people), plannedHere(z.id, people)], () => [!z.dungeon && baseButtons(z.id, people, 'atlas'),
     h('p', null, h('b', null, 'Getting there: '), z.getThere), z.watch && h('p', { class: 'watch' }, h('b', null, 'Watch out: '), z.watch),
     gear.length > 0 && [h('h3', null, 'Gear worth getting'), h('ul', null, gear.map(({ g, who }) => who.length > 1 && who.some(w => w.ready !== who[0]!.ready)
-      ? who.map(w => gearRow(g, w.ready, undefined, first(w.p))) : gearRow(g, who[0]!.ready, undefined, people.length > 1 ? who.map(w => first(w.p)).join(' and ') : undefined)))],
+      ? who.map(w => gearRow(g, w.ready, { who: first(w.p), extra: ticks(g, [w]) })) : gearRow(g, who[0]!.ready, { ...(people.length > 1 && { who: who.map(w => first(w.p)).join(' and ') }), extra: ticks(g, who) })))],
     quests.length > 0 && [h('h3', null, 'Quests'), h('ul', { class: 'quests' }, quests.map(q => questRow(q, people.filter(p => !q.class || p.class === q.class))))],
     h('p', { class: 'note' }, z.checkedAt && `Checked ${z.checkedAt}. `, 'If the game says something else, trust the game. Sources: ', links(z.sources), '.')],
   { class: `zone ${fit}`, testid: `zone-${z.id}`, always: [h('p', null, z.why), summary && h('p', { class: 'summary' }, summary)] });

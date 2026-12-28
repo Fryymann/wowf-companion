@@ -3,6 +3,7 @@ import { effects, points, statsIn, type StatId } from '../../../shared/src/stats
 import { h } from '../dom.ts';
 import { card, section } from '../fold.ts';
 import { links, PLANS, STATS } from '../guides.ts';
+import { planTick } from '../plan.ts';
 import { changed, sections, state } from '../store.ts';
 
 const EXAMPLE = 10, UNKNOWN_LEVEL = 10;
@@ -52,7 +53,7 @@ export function statsView(id: string) {
       gear.length > 0 && section('stats.gear', 'Your suggested gear, in plain numbers', () => [
         h('p', null, `What each suggestion would give ${c!.name} at level ${level}. This counts everything on the item, so take away what your current item gives.`),
         h('ul', { class: 'tiles folds' }, gear.map(g => card(`gear.${g.slot}.${g.pick.name}`, g.pick.name, () => [ h('small', null, `${g.slot}${g.pick.level ? ` · level ${g.pick.level}` : ''}`), h('p', null, g.pick.why),
-          h('dl', null, g.stats.map(([s, n]) => [h('dt', { class: 'words' }, `${n} ${nameOf(s)}`), h('dd', null, does(s, n))]))])))], { class: 'wide', testid: 'stats-gear' }),
+          h('dl', null, g.stats.map(([s, n]) => [h('dt', { class: 'words' }, `${n} ${nameOf(s)}`), h('dd', null, does(s, n))])), planTick(c!, 'gear', g.pick.name, 'stats')])))], { class: 'wide', testid: 'stats-gear' }),
       section('stats.sheet', 'Your character sheet', () => h('dl', null, STATS.sheet.map(x => [h('dt', { class: 'words' }, x.title), h('dd', null, x.text)]))),
       section('stats.buffs', 'When your numbers look too good', () => [
         h('p', null, 'City-wide buffs add the same amount at any level, so they are huge on a new character. Judge your gear after they run out.'),
