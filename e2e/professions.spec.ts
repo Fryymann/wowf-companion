@@ -38,6 +38,19 @@ test('facts from a screenshot are checked, saved once, and then drive the next s
   await expect(page.getByTestId('snapshot')).toHaveCount(0);
 });
 
+test('Steezi’s newest screenshot updates the level and gear, and leaves out what it does not name', async ({ page }) => {
+  await signIn(page); await page.goto('/#/professions/steezi');
+  await page.getByRole('button', { name: 'Check and save' }).click();
+  await page.getByRole('button', { name: 'Apply', exact: true }).click();
+  await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
+  await page.goto('/#/character/steezi');
+  await expect(page.getByTestId('level')).toContainText('23');
+  await expect(page.locator('#gear-Main-hand')).toContainText('Shadowhide Maul');
+  await expect(page.locator('#gear-Head')).toContainText('Empty');
+  await expect(page.locator('#gear-Ring-1')).toContainText('name unconfirmed');
+  await expect(page.locator('#gear-Waist')).toContainText('Equipped belt'); // Its icon does not match the name in the screenshot.
+});
+
 test('keeping a current value over a screenshot does not bring the offer back', async ({ page }) => {
   await signIn(page); await page.goto('/#/updates/steezi');
   // No time is known for this value, so the screenshot cannot replace it on its own.

@@ -1,27 +1,27 @@
 {
   "character": "steezi",
   "macroClass": "druid",
-  "checkedAt": "2026-12-25",
+  "checkedAt": "2026-12-27",
   "gear": [
     {
       "slot": "Main hand",
-      "itemId": 2042,
-      "name": "Staff of Westfall",
-      "level": null,
-      "why": "+48 healing, +16 spell damage, +5 Intellect and +6 Spirit. It also has more than twice the weapon damage of your quarterstaff, and weapon damage counts in Bear and Cat Form. Good for all three roles.",
-      "source": "The Defias Brotherhood, already in your log. Kill VanCleef in the Deadmines and turn in his head to Gryan Stoutmantle.",
-      "stopgap": "Your quarterstaff is a level 8 weapon. If the Deadmines will wait, a weapon vendor in Stormwind (Marda or Gunther Weller) sells Long Staff for about 99 silver at level 20.",
+      "itemId": 7230,
+      "name": "Smite’s Mighty Hammer",
+      "level": 18,
+      "why": "+11 Strength and +4 Agility, with 19.7 damage per second against 15.2 for Shadowhide Maul. Weapon damage counts in Bear and Cat Form.",
+      "source": "Mr. Smite in the Deadmines, about 1 time in 4.",
+      "stopgap": "Keep Shadowhide Maul. If the hammer never drops, Headbasher from The Fury Runs Deep in the Stockade is better than both. Its quest chain needs level 25.",
       "links": [
-        "https://www.wowhead.com/forever/item=2042"
+        "https://www.wowhead.com/forever/item=7230"
       ],
       "second": {
-        "itemId": 7230,
-        "name": "Smite’s Mighty Hammer",
-        "level": 18,
-        "why": "+11 Strength and +4 Agility for Bear and Cat. If it drops, use it for your forms and keep Staff of Westfall in your bags for healing.",
-        "source": "Mr. Smite in the Deadmines. You need two-handed maces trained.",
+        "itemId": 2042,
+        "name": "Staff of Westfall",
+        "level": null,
+        "why": "+48 healing, +16 spell damage, +5 Intellect and +6 Spirit. Keep it in your bags for healing. For Bear and Cat it has the same weapon damage as Shadowhide Maul and no Strength.",
+        "source": "The Defias Brotherhood, already in your log. Kill VanCleef in the Deadmines and turn in his head to Gryan Stoutmantle.",
         "links": [
-          "https://www.wowhead.com/forever/item=7230"
+          "https://www.wowhead.com/forever/item=2042"
         ]
       }
     },
@@ -29,10 +29,10 @@
       "slot": "Chest",
       "itemId": 10399,
       "name": "Blackened Defias Armor",
-      "level": 19,
-      "why": "+11 Stamina, +4 Strength and +3 Agility with 92 armor. Good for Bear Form.",
+      "level": 17,
+      "why": "+10 Stamina, +4 Strength and +3 Agility with 89 armor. Good for Bear Form.",
       "source": "Edwin VanCleef in the Deadmines.",
-      "stopgap": "Keep Gnoll War Harness.",
+      "stopgap": "Keep Bone-Studded Leather. It is close to both of these for Cat Form.",
       "links": [
         "https://www.wowhead.com/forever/item=10399"
       ],
@@ -51,10 +51,10 @@
       "slot": "Back",
       "itemId": 5193,
       "name": "Cape of the Brotherhood",
-      "level": 20,
-      "why": "+6 Agility and +3 Stamina.",
+      "level": 19,
+      "why": "+5 Agility and +3 Stamina.",
       "source": "Edwin VanCleef in the Deadmines.",
-      "stopgap": "Heavy Runed Cloak, level 20, from Morg Gnarltree in Duskwood. About 58 silver for +3 Stamina and +3 Spirit.",
+      "stopgap": "Keep Catacomb Cloak.",
       "links": [
         "https://www.wowhead.com/forever/item=5193"
       ]
@@ -66,7 +66,7 @@
       "level": 16,
       "why": "69 armor, +5 Stamina and +4 Spirit.",
       "source": "Gilnid in the Deadmines.",
-      "stopgap": "Keep Smith’s Trousers. Their Agility and Strength are better for Cat Form anyway.",
+      "stopgap": "Check the tooltip on your Bandit Pants first. Their bonus is not recorded yet.",
       "links": [
         "https://www.wowhead.com/forever/item=5199"
       ],
@@ -108,23 +108,23 @@
       "itemId": 1319,
       "name": "Ring of Iron Will",
       "level": null,
-      "why": "+4 Stamina and +2 Spirit in an empty slot.",
+      "why": "+4 Stamina and +2 Spirit.",
       "source": "Howling in the Hills, a Redridge quest you can take from level 15. It is a level 25 quest, so bring Kaleb.",
-      "stopgap": "Any ring with Stamina.",
+      "stopgap": "You have a ring here. Compare the tooltips before you make the trip.",
       "links": [
         "https://www.wowhead.com/forever/item=1319"
       ]
     },
     {
       "slot": "Shoulders",
-      "itemId": 4251,
-      "name": "Hillman’s Shoulders",
-      "level": 21,
-      "why": "65 armor, +5 Stamina and +3 Spirit in an empty slot.",
-      "source": "Leatherworking 105 from a trainer. Check the Auction House or ask a leatherworker.",
-      "stopgap": "Double-Stitched Woolen Shoulders, level 17. Wil can make them at Tailoring 85. +4 Stamina and +4 spell power.",
+      "itemId": 4252,
+      "name": "Dark Leather Shoulders",
+      "level": 23,
+      "why": "68 armor and +7 Agility. Better for Cat Form.",
+      "source": "Leatherworking 115. Check the Auction House.",
+      "stopgap": "Double-Stitched Woolen Shoulders, which you have. Keep them for healing afterwards, for their +4 spell power.",
       "links": [
-        "https://www.wowhead.com/forever/item=4251"
+        "https://www.wowhead.com/forever/item=4252"
       ],
       "second": {
         "itemId": 7352,
@@ -139,23 +139,23 @@
     },
     {
       "slot": "Hands",
-      "itemId": 7285,
-      "name": "Nimble Leather Gloves",
-      "level": 19,
-      "why": "+4 Agility and +4 Stamina.",
-      "source": "Leatherworking 95 from a trainer. Check the Auction House, or have Ciri make them later.",
+      "itemId": 4253,
+      "name": "Toughened Leather Gloves",
+      "level": 22,
+      "why": "+6 Agility, +6 Strength and +3 Stamina.",
+      "source": "Leatherworking 110 from a trainer. Check the Auction House.",
       "stopgap": "Keep Black Whelp Gloves.",
       "links": [
-        "https://www.wowhead.com/forever/item=7285"
+        "https://www.wowhead.com/forever/item=4253"
       ],
       "second": {
-        "itemId": 4253,
-        "name": "Toughened Leather Gloves",
-        "level": 22,
-        "why": "+6 Agility, +6 Strength and +3 Stamina.",
-        "source": "Leatherworking 110 from a trainer. Check the Auction House.",
+        "itemId": 7285,
+        "name": "Nimble Leather Gloves",
+        "level": 19,
+        "why": "+4 Agility and +4 Stamina.",
+        "source": "Leatherworking 95 from a trainer. Check the Auction House, or have Ciri make them later.",
         "links": [
-          "https://www.wowhead.com/forever/item=4253"
+          "https://www.wowhead.com/forever/item=7285"
         ]
       }
     },
@@ -188,7 +188,7 @@
       "level": null,
       "why": "59 armor, +6 Stamina and +1 Agility.",
       "source": "Return the Statuette, a level 25 Wetlands quest you can take from level 20.",
-      "stopgap": "Keep Fine Leather Boots. They are good.",
+      "stopgap": "Keep Disjointed Shoes. Their +12 attack power is better for Bear and Cat damage. These boots only add health.",
       "links": [
         "https://www.wowhead.com/forever/item=2949"
       ]
@@ -214,13 +214,15 @@
       "source": "Gilnid in the Deadmines. Let Kaleb take the first one.",
       "links": [
         "https://www.wowhead.com/forever/item=1156"
-      ]
+      ],
+      "stopgap": "You have a ring here. Compare the tooltips first."
     }
   ],
   "keep": [],
   "gearNotes": [
-    "One Deadmines run covers the staff, chest, cloak and legs, and finishes two quests in your log.",
-    "No helm, necklace or trinket worth chasing turned up for levels 20 to 25. The good leather helms bind to the leatherworker who makes them."
+    "One Deadmines run covers the hammer, staff, chest, cloak and legs, and finishes two quests in your log.",
+    "Carry two sets: Strength, Agility and weapon damage for Bear and Cat, and healing and spell power for when you heal.",
+    "Your head slot is empty. The good leather helms bind to the leatherworker who makes them, so try Azure Silk Hood at level 24. It is cloth, but it gives +8 Stamina. A tailor makes it."
   ],
   "cooking": {
     "writtenFor": [130, 150],
@@ -304,20 +306,140 @@
   ],
   "snapshot": {
     "schema": 1,
-    "id": "steezi-screens-2026-12-25",
+    "id": "steezi-screens-2026-12-28",
     "characterId": "steezi",
     "source": "screenshot",
-    "observedAt": "2026-12-26T06:51:00.000Z",
+    "observedAt": "2026-12-28T03:27:00.000Z",
     "preparedBy": "Claude",
-    "note": "Skills and Alchemy recipes from your screenshots.",
+    "note": "Level 23 and gear from your newest screenshot, with the skills and Alchemy recipes from the earlier ones. The rings have no names in it. The belt is left out because its icon does not match the name in the list.",
     "changes": [
+      {
+        "section": "sheet",
+        "key": "level",
+        "value": 23
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Head",
+        "value": null
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Neck",
+        "value": null
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Shoulders",
+        "value": {
+          "name": "Double-Stitched Woolen Shoulders",
+          "itemId": 4314
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Back",
+        "value": {
+          "name": "Catacomb Cloak"
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Chest",
+        "value": {
+          "name": "Bone-Studded Leather",
+          "itemId": 3431
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Shirt",
+        "value": null
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Tabard",
+        "value": null
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Wrists",
+        "value": {
+          "name": "Bandit Bracers",
+          "note": "The bonus after the name is not visible in the screenshot."
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Hands",
+        "value": {
+          "name": "Black Whelp Gloves",
+          "itemId": 1302
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Legs",
+        "value": {
+          "name": "Bandit Pants",
+          "note": "The bonus after the name is not visible in the screenshot."
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Feet",
+        "value": {
+          "name": "Disjointed Shoes",
+          "itemId": 277226
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Ring 1",
+        "value": {
+          "name": "Equipped ring (name unconfirmed)",
+          "note": "A ring is equipped. Its name needs a tooltip."
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Ring 2",
+        "value": {
+          "name": "Equipped ring (name unconfirmed)",
+          "note": "A ring is equipped. Its name needs a tooltip."
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Trinket 1",
+        "value": null
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Trinket 2",
+        "value": null
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Main hand",
+        "value": {
+          "name": "Shadowhide Maul",
+          "itemId": 1458
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Off-hand",
+        "value": null
+      },
       {
         "section": "sheet",
         "key": "skill.Alchemy",
         "value": [
           112,
           150
-        ]
+        ],
+        "observedAt": "2026-12-26T06:51:00.000Z"
       },
       {
         "section": "sheet",
@@ -325,7 +447,8 @@
         "value": [
           109,
           150
-        ]
+        ],
+        "observedAt": "2026-12-26T06:51:00.000Z"
       },
       {
         "section": "sheet",
@@ -333,7 +456,8 @@
         "value": [
           133,
           150
-        ]
+        ],
+        "observedAt": "2026-12-26T06:51:00.000Z"
       },
       {
         "section": "sheet",
@@ -341,7 +465,8 @@
         "value": [
           76,
           150
-        ]
+        ],
+        "observedAt": "2026-12-26T06:51:00.000Z"
       },
       {
         "section": "sheet",
@@ -349,82 +474,98 @@
         "value": [
           20,
           75
-        ]
+        ],
+        "observedAt": "2026-12-26T06:51:00.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.1245250",
-        "value": "learned"
+        "value": "learned",
+        "observedAt": "2026-12-26T06:51:00.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.1245246",
-        "value": "learned"
+        "value": "learned",
+        "observedAt": "2026-12-26T06:51:00.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.7183",
-        "value": "learned"
+        "value": "learned",
+        "observedAt": "2026-12-26T06:51:00.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.2329",
-        "value": "learned"
+        "value": "learned",
+        "observedAt": "2026-12-26T06:51:00.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.3170",
-        "value": "learned"
+        "value": "learned",
+        "observedAt": "2026-12-26T06:51:00.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.1230564",
-        "value": "learned"
+        "value": "learned",
+        "observedAt": "2026-12-26T06:51:00.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.2331",
-        "value": "learned"
+        "value": "learned",
+        "observedAt": "2026-12-26T06:51:00.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.1249630",
-        "value": "learned"
+        "value": "learned",
+        "observedAt": "2026-12-26T06:51:00.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.1249633",
-        "value": "learned"
+        "value": "learned",
+        "observedAt": "2026-12-26T06:51:00.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.2332",
-        "value": "learned"
+        "value": "learned",
+        "observedAt": "2026-12-26T06:51:00.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.2334",
-        "value": "learned"
+        "value": "learned",
+        "observedAt": "2026-12-26T06:51:00.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.7836",
-        "value": "learned"
+        "value": "learned",
+        "observedAt": "2026-12-26T06:51:00.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.7179",
-        "value": "learned"
+        "value": "learned",
+        "observedAt": "2026-12-26T06:51:00.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.3171",
-        "value": "learned"
+        "value": "learned",
+        "observedAt": "2026-12-26T06:51:00.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.7841",
-        "value": "learned"
+        "value": "learned",
+        "observedAt": "2026-12-26T06:51:00.000Z"
       }
     ]
   },
