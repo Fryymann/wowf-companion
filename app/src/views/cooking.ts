@@ -1,8 +1,9 @@
 import { cookingSkill, cookingSteps, matches, type Food } from '../../../shared/src/guides.ts';
-import { dialog, h } from '../dom.ts';
+import { h } from '../dom.ts';
 import { card, section } from '../fold.ts';
 import { COOKING, links, PLANS, search } from '../guides.ts';
-import { canEdit, changed, isPending, sections, state, tap } from '../store.ts';
+import { editSkill } from '../skill.ts';
+import { canEdit, changed, isPending, sections, state } from '../store.ts';
 
 let find = '';
 const food = (id: number) => COOKING.foods.find(f => f.id === id)!;
@@ -19,7 +20,7 @@ export function cookingView(id: string) {
   return [
     h('header', { class: 'hero' }, h('div', null, h('h1', null, 'Cooking'), h('p', null, c.name)),
       h('div', { class: 'level' }, h('span', { 'data-testid': 'cooking', class: isPending(id, 'sheet', 'skill.Cooking') && 'pending' }, h('small', null, 'Cooking'), skill ? `${skill[0]} / ${skill[1]}` : 'Unknown'),
-        canEdit(id) && h('button', { id: 'cooking-edit', class: 'plain', onclick: () => edit(id, skill) }, 'Update'))),
+        canEdit(id) && h('button', { id: 'cooking-edit', class: 'plain', onclick: () => editSkill(id, 'cooking', 'Cooking', COOKING.ranks, skill) }, 'Update'))),
     h('div', { class: 'columns' },
       section('cooking.next', 'What to cook next', () => h('ol', null, cookingSteps(COOKING, plan, skill).map(s => h('li', null, s))), { open: true, testid: 'cooking-next' }),
       section('cooking.keep', 'Food worth keeping', () => [h('p', null, 'Eat one before a dungeon or a hard quest. It lasts 15 minutes.'), h('ul', null, best.map(row))], { open: true }),
@@ -36,18 +37,4 @@ export function cookingView(id: string) {
       section('cooking.tips', 'Good to know', () => h('ul', null, COOKING.tips.map(t => h('li', null, t))))),
     h('p', { class: 'note' }, `Checked ${COOKING.checkedAt}. Sources: `, links(Object.values(COOKING.sources)), '. Where ingredients drop is based on Classic, so a place can differ in Forever.'),
   ];
-}
-
-function edit(id: string, skill: [number, number] | null) {
-  const rank = h('input', { id: 'cooking-rank', type: 'number', min: 1, max: 300, inputmode: 'numeric', value: skill?.[0] ?? '' });
-  const cap = h('select', { id: 'cooking-cap' }, COOKING.ranks.map(r => h('option', { value: r.cap, selected: r.cap === (skill?.[1] ?? 75) }, `${r.cap} (${r.name})`)));
-  const problem = h('p', { role: 'alert' });
-  dialog('Update Cooking', [h('label', null, 'Skill now', rank), h('label', null, 'Highest you can reach', cap), problem], close => [
-    h('button', { onclick: close }, 'Cancel'),
-    h('button', { class: 'primary', onclick: () => {
-      const now = Number(rank.value), most = Number(cap.value);
-      if (!Number.isInteger(now) || now < 1 || now > most) { problem.textContent = `Enter a whole number from 1 to ${most}.`; return; }
-      void tap(id, { section: 'sheet', key: 'skill.Cooking', value: [now, most] });
-      close();
-    } }, 'Save')]);
 }

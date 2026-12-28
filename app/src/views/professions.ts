@@ -1,8 +1,9 @@
 import { matches } from '../../../shared/src/guides.ts';
-import { chaseList, difficulty, marked, nextSteps, professionSkill, shopping, type Difficulty, type Ingredient, type Profession, type Recipe, type Skill, type Step } from '../../../shared/src/professions.ts';
-import { dialog, h } from '../dom.ts';
+import { chaseList, difficulty, marked, nextSteps, professionSkill, shopping, type Difficulty, type Ingredient, type Profession, type Recipe, type Step } from '../../../shared/src/professions.ts';
+import { h } from '../dom.ts';
 import { card, section } from '../fold.ts';
 import { links, PLANS, PROFESSIONS, search } from '../guides.ts';
+import { editSkill } from '../skill.ts';
 import { canEdit, changed, isPending, sections, state, tap } from '../store.ts';
 
 let find = '';
@@ -45,7 +46,7 @@ export function professionsView(id: string) {
   return [
     h('header', { class: 'hero' }, h('div', null, h('h1', null, p.name), h('p', null, c.name)),
       h('div', { class: 'level' }, h('span', { 'data-testid': 'profession', class: isPending(id, 'sheet', `skill.${p.name}`) && 'pending' }, h('small', null, p.name), skill ? `${skill[0]} / ${skill[1]}` : 'Unknown'),
-        canEdit(id) && h('button', { id: 'profession-edit', class: 'plain', onclick: () => edit(id, p, skill) }, 'Update'))),
+        canEdit(id) && h('button', { id: 'profession-edit', class: 'plain', onclick: () => editSkill(id, 'profession', p.name, p.ranks, skill) }, 'Update'))),
     h('div', { class: 'choice filters', role: 'group', 'aria-label': 'Profession' }, PROFESSIONS.map(x => h('button', { id: `profession-${x.id}`, 'aria-pressed': String(x === p), onclick: () => { open.set(id, x.id); find = ''; changed(); } }, x.name))),
     h('div', { class: 'columns' },
       section('professions.next', 'What to make next', () => [plan?.note && !skill && h('p', { class: 'note' }, plan.note),
@@ -94,18 +95,4 @@ function stepView(p: Profession, { rank, blocked, make }: Step, materials: (need
     r.tools && h('small', null, `You need: ${r.tools.join(', ')}.`),
     h('h3', null, `What to gather for ${sure ? '' : 'at least '}${crafts}`), materials(shopping(p, r, crafts)),
     others.length > 0 && h('small', null, `${list(others.map(o => o.name))} would work too.`));
-}
-
-function edit(id: string, p: Profession, skill: Skill | null) {
-  const rank = h('input', { id: 'profession-rank', type: 'number', min: 1, max: 300, inputmode: 'numeric', value: skill?.[0] ?? '' });
-  const cap = h('select', { id: 'profession-cap' }, p.ranks.map(r => h('option', { value: r.cap, selected: r.cap === (skill?.[1] ?? 75) }, `${r.cap} (${r.name})`)));
-  const problem = h('p', { role: 'alert' });
-  dialog(`Update ${p.name}`, [h('label', null, 'Skill now', rank), h('label', null, 'Highest you can reach', cap), problem], close => [
-    h('button', { onclick: close }, 'Cancel'),
-    h('button', { class: 'primary', onclick: () => {
-      const now = Number(rank.value), most = Number(cap.value);
-      if (!Number.isInteger(now) || now < 1 || now > most) { problem.textContent = `Enter a whole number from 1 to ${most}.`; return; }
-      void tap(id, { section: 'sheet', key: `skill.${p.name}`, value: [now, most] });
-      close();
-    } }, 'Save')]);
 }

@@ -3,6 +3,7 @@ export { guideQuests, PROFESSIONS, suggestions } from '../guides.ts';
 export { baseView as base } from './base.ts';
 export { buildsView as builds } from './builds.ts';
 export { cookingView as cooking } from './cooking.ts';
+export { fishingView as fishing } from './fishing.ts';
 export { macrosView as macros } from './macros.ts';
 export { planView as plan } from './plan.ts';
 export { professionsView as professions } from './professions.ts';

@@ -8,7 +8,7 @@ import { base, firstName, setBase } from '../base.ts';
 import { h, type Child } from '../dom.ts';
 import { card, section } from '../fold.ts';
 import { QUESTS, ZONES } from '../format.ts';
-import { BASES, BUILDS, COOKING, PLANS, PROFESSIONS, ZONE_LIST } from '../guides.ts';
+import { BASES, BUILDS, COOKING, FISHING, PLANS, PROFESSIONS, ZONE_LIST } from '../guides.ts';
 import { piecesFor, setPlan } from '../plan.ts';
 import { partnerOf, play, playing } from '../playing.ts';
 import { canEdit, changed, isPending, sections, state, tap, type Character } from '../store.ts';
@@ -54,7 +54,7 @@ function where(c: Character, zone: Zone | undefined, edit: boolean) {
       h('option', { value: '' }, 'Pick a zone'), PLACES.map(z => h('option', { value: z.id, selected: z.id === zone?.id }, `${z.name}, ${z.minLevel}–${z.maxLevel}`))));
 }
 
-const findsFor = (c: Character, zone: Zone) => findsIn(zone, sections(c.id), PLANS.get(c.id), PROFESSIONS, COOKING, FINDS);
+const findsFor = (c: Character, zone: Zone) => findsIn(zone, sections(c.id), PLANS.get(c.id), PROFESSIONS, COOKING, FINDS, FISHING);
 const STATUS = { known: '', wanted: ', on your list', next: ', coming up', skill: ', if you know the recipe' };
 /** One line to glance at: what it is and where. Pressing it shows what it is for. */
 const findRow = (f: Find, whose: string, also?: string) => card(`side.${whose}.${f.name}`, [h('b', null, f.name), also && h('span', { class: 'tag home' }, `+ ${also}`), h('small', null, f.need ? `${f.skill} ${f.need}, now ${f.have}` : f.where || `For ${f.uses[0]!.name}`)],

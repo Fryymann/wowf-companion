@@ -1,3 +1,4 @@
+import { fishIn, type Fishing } from './fishing.ts';
 import type { Cooking, Link, Plan } from './guides.ts';
 import { chaseList, difficulty, marked, professionSkill, shopping, type Profession, type Recipe } from './professions.ts';
 import type { Sections } from './types.ts';
@@ -28,17 +29,22 @@ export function placesIn(zone: Place, s: Sections, finds: Finds): Record<string,
 }
 
 /** What to look for in a zone, for every profession this character has. Things only needed for food come after things for recipes, because nobody's cooking recipes are recorded. */
-export function findsIn(zone: Place, s: Sections, plan: Plan | undefined, all: Profession[], cooking: Cooking, finds: Finds): Find[] {
-  const here = placesIn(zone, s, finds), classic = new Set(finds.classic[zone.id]), out = new Map<string, Find>();
+export function findsIn(zone: Place, s: Sections, plan: Plan | undefined, all: Profession[], cooking: Cooking, finds: Finds, fishing?: Fishing): Find[] {
+  // Fish show only for someone who has Fishing.
+  const rod = professionSkill(s, 'Fishing')?.[0], fish = fishing && rod !== undefined ? fishIn(fishing, zone) : {};
+  const here = { ...placesIn(zone, s, finds), ...Object.fromEntries(Object.entries(fish).map(([name, x]) => [name, x.where])) }, classic = new Set(finds.classic[zone.id]), out = new Map<string, Find>();
   const learned = marked(s.goals, 'learned'), wanted = marked(s.goals, 'wanted');
   const gather = { herb: professionSkill(s, 'Herbalism')?.[0] ?? null, mine: professionSkill(s, 'Mining')?.[0] ?? null };
   // One profession may leave out the skill that another one gives, such as the Mining for a Silver Bar.
   const takes = new Map(all.flatMap(p => Object.entries(p.ingredients).flatMap(([name, i]) => (i.herb ? [[name, ['Herbalism', i.herb, gather.herb]]] : i.mine ? [[name, ['Mining', i.mine, gather.mine]]] : []) as [string, readonly [string, number, number | null]][])));
+  for (const [name, x] of Object.entries(fish)) takes.set(name, ['Fishing', x.at, rod!]);
   const add = (name: string, use: Find['uses'][number], extra: Partial<Find> = {}) => {
     const f = out.get(name) ?? { name, where: here[name]!, uses: [], ...(classic.has(name) && { classic: true }), ...extra };
     if (!f.uses.some(u => u.name === use.name)) f.uses.push(use);
     out.set(name, f);
   };
+  /** What this character still lacks to get it. */
+  const short = (take: readonly [string, number, number | null] | undefined): Partial<Find> => (take && take[2]! < take[1] ? { skill: take[0], need: take[1], have: take[2]! } : {});
   for (const p of all) {
     const skill = professionSkill(s, p.name), own = plan?.professions?.find(x => x.id === p.id);
     if (!skill && !own) continue;
@@ -56,14 +62,14 @@ export function findsIn(zone: Place, s: Sections, plan: Plan | undefined, all: P
         const take = takes.get(name);
         // Someone without the gathering skill cannot pick it up at all, so it is not worth a line.
         if (!(name in here) || p.ingredients[name]?.vendor || (take && take[2] === null)) continue;
-        add(name, { name: r.name, status: as, pick: as === 'wanted' || using.has(r.id) || chase.has(r.id) }, take && take[2]! < take[1] ? { skill: take[0], need: take[1], have: take[2]! } : {});
+        add(name, { name: r.name, status: as, pick: as === 'wanted' || using.has(r.id) || chase.has(r.id) }, short(take));
       }
     }
   }
   const cook = professionSkill(s, 'Cooking')?.[0];
   if (cook !== undefined) for (const f of cooking.foods) {
     if (f.skill > cook || (f.grey <= cook + 20 && !plan?.cooking.foods.includes(f.id))) continue;
-    for (const [, name] of f.ingredients) if (name in here) add(name, { name: `${f.name}${f.buff ? ` (${f.buff})` : ''}`, status: 'skill', pick: !!plan?.cooking.foods.includes(f.id) });
+    for (const [, name] of f.ingredients) if (name in here) add(name, { name: `${f.name}${f.buff ? ` (${f.buff})` : ''}`, status: 'skill', pick: !!plan?.cooking.foods.includes(f.id) }, short(takes.get(name)));
   }
   for (const f of out.values()) f.uses.sort(byUse);
   // Between equals, the one that takes more skill is harder to find elsewhere.
