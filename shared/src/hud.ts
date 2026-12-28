@@ -1,23 +1,39 @@
-import type { Cooking, Plan } from './guides.ts';
+import type { Cooking, Link, Plan } from './guides.ts';
 import { chaseList, difficulty, marked, professionSkill, shopping, type Profession, type Recipe } from './professions.ts';
 import type { Sections } from './types.ts';
 
 /** Something worth picking up in a zone. `need` is the gathering skill it takes, when this character is still below it. */
-export interface Find { name: string; where: string; uses: { name: string; status: 'known' | 'wanted' | 'next' }[]; skill?: string; need?: number; have?: number | null }
-/** Where things are found, by zone and then by name. */
-export type Finds = Record<string, Record<string, string>>;
+export interface Find { name: string; where: string; uses: { name: string; status: 'known' | 'wanted' | 'next'; /** Suggested for this character or marked by the player, so it comes first. */ pick: boolean }[]; skill?: string; need?: number; have?: number;
+  /** True when only Classic sources put it in this zone. */
+  classic?: boolean }
+/** Where things are found. `zones` gives a spot for each thing by zone, empty when no source names one. `levels` are drops that depend on how strong the creatures are, and `skill` is what it takes to get them. */
+export interface Finds {
+  checkedAt: string; sources: Link[]; zones: Record<string, Record<string, string>>; classic: Record<string, string[]>;
+  levels: { name: string; from: number; to: number; where: string; skill?: string }[];
+}
 
 const RANK = { known: 0, wanted: 1, next: 2 };
 /** How far above the skill a recipe may be and still be worth gathering for. */
 const SOON = 15;
+/** How many levels a zone has to share with a drop before it counts. At the edges too few creatures have it. */
+const SHARED = 3;
+
+export type Place = { id: string; minLevel: number; maxLevel: number };
+/** Everything listed for a zone, with its spot. Drops by level are left out for someone without the skill to get them. */
+export function placesIn(zone: Place, s: Sections, finds: Finds): Record<string, string> {
+  const byLevel = finds.levels.filter(l => Math.min(l.to, zone.maxLevel) - Math.max(l.from, zone.minLevel) >= SHARED && (!l.skill || professionSkill(s, l.skill)));
+  return { ...Object.fromEntries(byLevel.map(l => [l.name, l.where])), ...finds.zones[zone.id] };
+}
 
 /** What to look for in a zone, for every profession this character has. Things needed by a recipe they already know come first. */
-export function findsIn(zone: string, s: Sections, plan: Plan | undefined, all: Profession[], cooking: Cooking, finds: Finds): Find[] {
-  const here = finds[zone] ?? {}, out = new Map<string, Find>();
+export function findsIn(zone: Place, s: Sections, plan: Plan | undefined, all: Profession[], cooking: Cooking, finds: Finds): Find[] {
+  const here = placesIn(zone, s, finds), classic = new Set(finds.classic[zone.id]), out = new Map<string, Find>();
   const learned = marked(s.goals, 'learned'), wanted = marked(s.goals, 'wanted');
   const gather = { herb: professionSkill(s, 'Herbalism')?.[0] ?? null, mine: professionSkill(s, 'Mining')?.[0] ?? null };
+  // One profession may leave out the skill that another one gives, such as the Mining for a Silver Bar.
+  const takes = new Map(all.flatMap(p => Object.entries(p.ingredients).flatMap(([name, i]) => (i.herb ? [[name, ['Herbalism', i.herb, gather.herb]]] : i.mine ? [[name, ['Mining', i.mine, gather.mine]]] : []) as [string, readonly [string, number, number | null]][])));
   const add = (name: string, use: Find['uses'][number], extra: Partial<Find> = {}) => {
-    const f = out.get(name) ?? { name, where: here[name]!, uses: [], ...extra };
+    const f = out.get(name) ?? { name, where: here[name]!, uses: [], ...(classic.has(name) && { classic: true }), ...extra };
     if (!f.uses.some(u => u.name === use.name)) f.uses.push(use);
     out.set(name, f);
   };
@@ -35,20 +51,21 @@ export function findsIn(zone: string, s: Sections, plan: Plan | undefined, all: 
       const as = status(r);
       if (!as) continue;
       for (const [, name] of shopping(p, r, 1)) {
-        const i = p.ingredients[name];
-        if (!(name in here) || !i || i.vendor) continue;
-        const [what, need, have] = i.herb ? ['Herbalism', i.herb, gather.herb] as const : i.mine ? ['Mining', i.mine, gather.mine] as const : [];
-        add(name, { name: r.name, status: as }, need && (have === null || have! < need) ? { skill: what!, need, have: have ?? null } : {});
+        const take = takes.get(name);
+        // Someone without the gathering skill cannot pick it up at all, so it is not worth a line.
+        if (!(name in here) || p.ingredients[name]?.vendor || (take && take[2] === null)) continue;
+        add(name, { name: r.name, status: as, pick: as === 'wanted' || using.has(r.id) || chase.has(r.id) }, take && take[2]! < take[1] ? { skill: take[0], need: take[1], have: take[2]! } : {});
       }
     }
   }
   const cook = professionSkill(s, 'Cooking')?.[0];
   if (cook !== undefined) for (const f of cooking.foods) {
     if (f.skill > cook || (f.grey <= cook + 20 && !plan?.cooking.foods.includes(f.id))) continue;
-    for (const [, name] of f.ingredients) if (name in here) add(name, { name: `${f.name}${f.buff ? ` (${f.buff})` : ''}`, status: 'known' });
+    for (const [, name] of f.ingredients) if (name in here) add(name, { name: `${f.name}${f.buff ? ` (${f.buff})` : ''}`, status: 'known', pick: !!plan?.cooking.foods.includes(f.id) });
   }
-  for (const f of out.values()) f.uses.sort((a, b) => RANK[a.status] - RANK[b.status]);
-  return [...out.values()].sort((a, b) => Number(!!a.need) - Number(!!b.need) || RANK[a.uses[0]!.status] - RANK[b.uses[0]!.status] || b.uses.length - a.uses.length);
+  for (const f of out.values()) f.uses.sort((a, b) => Number(b.pick) - Number(a.pick) || RANK[a.status] - RANK[b.status]);
+  // Between equals, the one that takes more skill is harder to find elsewhere.
+  return [...out.values()].sort((a, b) => Number(!!a.need) - Number(!!b.need) || Number(b.uses[0]!.pick) - Number(a.uses[0]!.pick) || RANK[a.uses[0]!.status] - RANK[b.uses[0]!.status] || (takes.get(b.name)?.[1] ?? 0) - (takes.get(a.name)?.[1] ?? 0));
 }
 
 /** What one character can make for the other: what the guide suggests for them, known recipes first. */

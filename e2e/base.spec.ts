@@ -49,7 +49,7 @@ test('the hub lists what later levels bring, and drops a class quest once it is 
 
 test('visitors see a base and cannot change it, and the menu stays three rows high on a phone', async ({ page }, info) => {
   await page.goto('/#/base/steezi');
-  await expect(page.getByText('No base set')).toBeVisible();
+  await expect(page.getByRole('main').getByText('No base set')).toBeVisible();
   await expect(page.locator('main select')).toHaveCount(0);
   const offer = page.locator('.hero').getByTestId('base-sign-in');
   await expect(offer).toContainText('Sign in to choose a base');

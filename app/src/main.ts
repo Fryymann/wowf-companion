@@ -32,10 +32,10 @@ function draw() {
   const [, tab = 'character', wanted = ''] = location.hash.split('/');
   const me = playing(), pair = SHARED.includes(tab) ? [...state.pairs.values()] : [];
   const choices = [...state.characters.values(), ...pair];
-  // Every page opens on the character being played. The list at the top is for looking at someone else.
+  // A page opens on the character being played. The list at the top is for looking at someone else.
   const id = choices.some(c => c.id === wanted) ? wanted : (me?.id ?? '');
   if (tab !== 'updates') watchHistory('');
-  const link = (t: string) => `#/${t}/${t === 'settings' ? '' : me?.id ?? ''}`;
+  const link = (t: string, who = state.characters.has(id) || SHARED.includes(t) ? id : me?.id ?? '') => `#/${t}/${t === 'settings' ? '' : who}`;
 
   const guide = GUIDES.find(g => g === tab);
   if (guide || state.ready) loadGuides();
@@ -49,7 +49,7 @@ function draw() {
       tab !== 'settings' && h('select', { id: 'who', 'aria-label': 'Character', onchange: (e: Event) => { location.hash = `#/${tab}/${(e.target as HTMLSelectElement).value}`; } },
         choices.map(c => h('option', { value: c.id, selected: c.id === id }, c.name)))),
     state.ready && state.error && h('p', { class: 'message', role: 'alert' }, state.error),
-    looking && me && h('p', { class: 'message looking' }, `You are looking at ${looking.name}. `, h('a', { href: link(tab) }, `Back to ${me.name}`)),
+    looking && me && h('p', { class: 'message looking' }, `You are looking at ${looking.name}. `, h('a', { href: link(tab, me.id) }, `Back to ${me.name}`)),
     h('main', null, state.ready && OFFERS.includes(tab) && !(tab === 'updates' && reviewing()) && guides?.waitingUpdate(id), ...view),
     queueBar(), // Last, and kept at the bottom of the screen, so that it never moves what a player is about to tap.
   ))]);
