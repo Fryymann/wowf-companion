@@ -51,6 +51,8 @@ describe('a plan', () => {
     expect(new Set(all.map(x => x.id)).size).toBe(all.length);
     expect(all.find(x => x.g.name === 'Smite’s Mighty Hammer')!.place!.id).toBe('the-deadmines');
     expect(all.find(x => x.g.name === 'Smelting Pants')!.place!.id).toBe('the-deadmines');
+    // The atlas lists this one only for a Mage, but it still drops in the same place.
+    expect(all.find(x => x.g.name === 'Lavishly Jeweled Ring')!.place?.id).toBe('the-deadmines');
     expect(all.find(x => x.g.name === 'Dark Leather Belt')!.place).toBeUndefined();
     expect(all.some(x => x.g.name === 'Emberstone Staff')).toBe(false);
     const slots = bySlot(all).map(([s]) => s);

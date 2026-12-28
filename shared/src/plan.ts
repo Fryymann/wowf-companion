@@ -48,7 +48,8 @@ export function pieces(className: string, zones: Zone[], anywhere: Gear[], sugge
   const add = (g: Gear, place?: Zone) => { const id = slug(g.name); if (g.classes.includes(className) && !all.has(id)) all.set(id, { id, g, ...(place && { place }) }); };
   for (const z of zones) for (const g of z.gear) add(g, z);
   for (const g of anywhere) add(g);
-  for (const p of suggested) add({ name: p.name, classes: [className], slot: p.slot.replace(/ \d$/, ''), opensAt: p.level, stats: p.why, from: p.source }, zones.find(z => z.id === p.zone));
+  // The atlas may list a suggestion for other classes only. It still says where the piece comes from.
+  for (const p of suggested) add({ name: p.name, classes: [className], slot: p.slot.replace(/ \d$/, ''), opensAt: p.level, stats: p.why, from: p.source }, zones.find(z => z.id === p.zone) ?? zones.find(z => z.gear.some(g => slug(g.name) === slug(p.name))));
   return [...all.values()];
 }
 
