@@ -28,7 +28,7 @@ export function readiness(q: Quest, s: Sections): Readiness {
 }
 
 /** A pair is held back by its lower level. Unknown if either level is. */
-export function zoneFit(z: Zone, group: Sections[]): 'fits' | 'later' | 'outgrown' | 'unknown' {
+export function zoneFit(z: Pick<Zone, 'minLevel' | 'maxLevel'>, group: Sections[]): 'fits' | 'later' | 'outgrown' | 'unknown' {
   const levels = group.map(levelOf);
   if (!levels.length || levels.includes(null)) return 'unknown';
   const low = Math.min(...(levels as number[]));

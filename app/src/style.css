@@ -55,6 +55,8 @@ table.plain th{white-space:nowrap}
 .level span small{font-weight:400}
 .chart{min-width:900px}.scale{position:relative;height:2.9rem;color:var(--soft);font-size:.85rem}.scale span,.scale b{position:absolute}.scale b{top:1.3rem;color:var(--orange);white-space:nowrap}.bars{position:relative}.bars i{position:absolute;top:0;bottom:0;border-left:1px solid var(--line)}.bars .me{border-left:3px solid var(--orange)}
 .bar{position:absolute;height:2.2rem;min-height:0;padding:0 .5rem;font-size:.82rem;text-align:left;white-space:nowrap;overflow:clip;color:var(--soft);background:var(--sea)}.bar span{display:inline-block;position:sticky;left:.5rem}.bar.fits{background:var(--land);color:var(--text);border-color:var(--gold)}.bar.dungeon{border-style:dashed}
+.tag.home{background:var(--gold);color:var(--ink);font-weight:600}.homes-pick{display:flex;gap:1rem;flex-wrap:wrap}.homes-pick select{display:block;margin-top:.2rem;color:var(--text)}.hub+.hub{margin-top:2.5rem}.hub>.group{margin-top:0}
+.spread{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 1.5rem;align-items:start}ul.folds:empty{display:none}.levels>li{display:grid;grid-template-columns:5.5rem 1fr;gap:0 1rem}.levels h3{margin:.3rem 0}@media(max-width:600px){.levels>li{display:block}}
 /* Charcoal has little color of its own, so edges and accents separate the parts. Teal does not use these rules. */
 :root[data-theme=charcoal]{
  h1,h2{font-weight:600}h2{color:var(--gold)}h2 small{color:var(--soft)}h3{color:var(--blue)}

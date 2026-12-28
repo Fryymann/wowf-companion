@@ -1,4 +1,5 @@
 import alchemy from '../../data/game/alchemy.json';
+import bases from '../../data/game/bases.json';
 import builds from '../../data/game/builds.json';
 import cooking from '../../data/game/cooking.json';
 import engineering from '../../data/game/engineering.json';
@@ -15,6 +16,7 @@ import philip from '../../data/plans/philip-fore.json';
 import steezi from '../../data/plans/steezi.json';
 import toki from '../../data/plans/toki-ironlung.json';
 import wil from '../../data/plans/wil-jones.json';
+import type { Bases } from '../../shared/src/base.ts';
 import type { Builds, Duo } from '../../shared/src/builds.ts';
 import type { Cooking, Macros, Plan } from '../../shared/src/guides.ts';
 import type { Profession } from '../../shared/src/professions.ts';
@@ -23,6 +25,7 @@ import { fillZones, type ZoneGuide } from '../../shared/src/zone-guide.ts';
 import { h } from './dom.ts';
 import { ZONES } from './format.ts';
 
+export const BASES = bases as unknown as Bases;
 export const BUILDS = builds as unknown as Builds;
 /** Every guide for two characters. Adding one here is all it takes to show it. */
 export const DUOS = [steeziKaleb, tokiPhilip] as unknown as Duo[];
