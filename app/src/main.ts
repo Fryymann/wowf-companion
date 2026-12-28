@@ -42,8 +42,6 @@ function draw() {
   const view = !state.ready ? [h('p', { class: 'loading' }, state.error || 'Loading…')]
     : tab === 'atlas' ? atlasView(id) : guide ? guides?.[guide](id) ?? waiting() : tab === 'updates' ? updatesView(id) : tab === 'settings' ? settingsView() : characterView(id);
   const looking = id !== me?.id && !state.pairs.has(id) && tab !== 'settings' ? state.characters.get(id) : undefined;
-  // The sidebar scrolls by itself, so it keeps its place when the page is drawn again.
-  const scrolled = root.querySelector('.side')?.scrollTop ?? 0;
   redraw(root, [h('div', { class: 'shell' }, state.ready && guides?.sidebar(tab), h('div', { class: 'page' },
     h('nav', { 'aria-label': 'Main' }, TABS.map(([t, name]) => h('a', { href: link(t), 'aria-current': t === tab && 'page' }, name)),
       tab !== 'settings' && h('select', { id: 'who', 'aria-label': 'Character', onchange: (e: Event) => { location.hash = `#/${tab}/${(e.target as HTMLSelectElement).value}`; } },
@@ -52,9 +50,7 @@ function draw() {
     looking && me && h('p', { class: 'message looking' }, `You are looking at ${looking.name}. `, h('a', { href: link(tab, me.id) }, `Back to ${me.name}`)),
     h('main', null, state.ready && OFFERS.includes(tab) && !(tab === 'updates' && reviewing()) && guides?.waitingUpdate(id), ...view),
     queueBar(), // Last, and kept at the bottom of the screen, so that it never moves what a player is about to tap.
-  ))]);
-  const side = root.querySelector('.side');
-  if (side) side.scrollTop = scrolled;
+  ))], '.side');
 }
 
 onChange(holdWhilePressed(draw));

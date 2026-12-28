@@ -63,6 +63,53 @@ test('a base fills the sidebar on every page, and the partner can join it', asyn
   await expect(page.locator('.queue')).toHaveCount(0);
 });
 
+test('opening a card in a scrolled sidebar moves neither the sidebar nor the page', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'On a phone the sidebar scrolls with the page.');
+  await page.setViewportSize({ width: 1280, height: 500 });
+  await signIn(page, 'Ian');
+  await side(page).getByRole('button', { name: 'Steezi', exact: true }).click();
+  await side(page).getByLabel('Where Steezi is based').selectOption('wetlands');
+  await expect(page.locator('.queue')).toHaveCount(0);
+  await page.goto('/#/character/steezi');
+  await expect(page.getByTestId('level')).toBeVisible();
+  const at = () => page.evaluate(() => [scrollY, document.querySelector('.side')!.scrollTop]);
+  await side(page).evaluate(el => { el.scrollTop = 300; });
+  expect(await at()).toEqual([0, 300]);
+  const id = await side(page).locator('li .fold[aria-expanded=false]').evaluateAll(all => all.find(b => { const { top, bottom } = b.getBoundingClientRect(); return top > 100 && bottom < 400; })!.id);
+  const card = page.locator(`[id="${id}"]`);
+  await card.click();
+  await expect(card).toHaveAttribute('aria-expanded', 'true');
+  expect(await at()).toEqual([0, 300]);
+});
+
+test('gear a character wears is not listed, for the one being played or the partner', async ({ page }) => {
+  await signIn(page, 'Ian');
+  const wear = async (who: string, item: string) => {
+    await page.goto(`/#/character/${who}`);
+    await page.getByRole('button', { name: 'Add another slot' }).click();
+    await page.locator('#gear-slot').selectOption('Relic');
+    await page.locator('#gear-name').fill(item);
+    await page.getByRole('button', { name: 'Save', exact: true }).click();
+    await expect(page.locator('#gear-Relic')).toContainText(item);
+  };
+  await open(page);
+  for (const name of ['Kaleb', 'Steezi']) {
+    await side(page).getByRole('button', { name, exact: true }).click();
+    while (Number(await side(page).locator('.lvl b').textContent()) < 24) await side(page).getByRole('button', { name: /^Raise/ }).click();
+    await side(page).getByLabel(`Where ${name} is based`).selectOption('wetlands');
+  }
+  // One planned piece and one suggestion.
+  const own = side(page).getByTestId('side-gear'), theirs = side(page).getByTestId('side-partner');
+  await own.getByRole('button', { name: /^Mariner Boots/ }).click();
+  await own.getByRole('button', { name: 'Add to plan' }).click();
+  await expect(own.getByRole('button', { name: /^Mariner Boots/ })).toContainText('Planned');
+  await expect(theirs).toContainText('Fen Keeper Robe');
+  await wear('steezi', 'Mariner Boots');
+  await expect(own).not.toContainText('Mariner Boots');
+  await wear('kaleb-mart', 'Fen Keeper Robe');
+  await expect(theirs).not.toContainText('Fen Keeper Robe');
+});
+
 test('a level gained is saved from the sidebar', async ({ page }) => {
   await signIn(page, 'Ian');
   await open(page);

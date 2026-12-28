@@ -14,17 +14,24 @@ export function h<K extends keyof HTMLElementTagNameMap>(tag: K, props: Props | 
   return el;
 }
 
-/** Redraws, then puts keyboard focus and the text cursor back where they were. What the player just used stays in place on the screen, even when something new appears above it. */
-export function redraw(root: HTMLElement, content: Child[]) {
+/** Redraws, then puts keyboard focus and the text cursor back where they were. What the player just used stays in place on the screen, even when something new appears above it. `beside` finds a part that scrolls by itself: it keeps its own place, and using it never moves the page. */
+export function redraw(root: HTMLElement, content: Child[], beside: string) {
   const was = document.activeElement as HTMLTextAreaElement | null;
   const id = was && root.contains(was) ? was.id : '';
   const range = id && 'selectionStart' in was! ? [was.selectionStart, was.selectionEnd] as const : null;
   const top = id ? was!.getBoundingClientRect().top : 0;
+  const scrolled = root.querySelector(beside)?.scrollTop ?? 0;
   root.replaceChildren(h('div', null, ...content));
+  const part = root.querySelector(beside);
+  if (part) part.scrollTop = scrolled;
   if (!id) return;
   const now = document.getElementById(id) as HTMLTextAreaElement | null;
   now?.focus({ preventScroll: true });
-  if (now && top >= 0 && top < innerHeight) scrollBy(0, now.getBoundingClientRect().top - top);
+  if (now && top >= 0 && top < innerHeight) {
+    const moved = now.getBoundingClientRect().top - top;
+    // On a phone that part is not sticky and scrolls with the page.
+    if (part?.contains(now) && getComputedStyle(part).position === 'sticky') part.scrollTop += moved; else scrollBy(0, moved);
+  }
   if (range?.[0] != null && now && 'setSelectionRange' in now) now.setSelectionRange(range[0], range[1]);
 }
 

@@ -1,7 +1,7 @@
 import { gearReadiness, isDone, levelOf, readiness, zoneFit, type Gear } from '../../../shared/src/atlas.ts';
 import { around, upcoming } from '../../../shared/src/base.ts';
 import { findsIn, makesFor, type Find, type Finds } from '../../../shared/src/hud.ts';
-import { planned, slug } from '../../../shared/src/plan.ts';
+import { planned, slug, worn } from '../../../shared/src/plan.ts';
 import { professionSkill } from '../../../shared/src/professions.ts';
 import finds from '../../../data/game/finds.json';
 import { base, firstName, setBase } from '../base.ts';
@@ -69,10 +69,10 @@ function look(c: Character, mate: Character | undefined, zone: Zone) {
 /** Keeps a long list short. The rest opens in place. */
 const more = (key: string, n: number, content: () => Child) => n > 0 && h('ul', { class: 'folds rest' }, card(key, h('small', null, `${n} more`), content));
 
-/** Pieces from this zone and its dungeons only. Planned ones always show. A suggestion shows once it is within reach. */
+/** Pieces from this zone and its dungeons only. Planned ones always show until the character has them. A suggestion shows once it is within reach. */
 function gearHere(c: Character, zone: string) {
-  const s = sections(c.id), plan = planned(s, 'gear'), places = around(zone, { ...BASES.zones[zone]!, near: [] }, ZONE_LIST, ZONES);
-  const rows = piecesFor({ id: c.id, class: c.class }).flatMap(x => { const z = places.find(p => p.id === x.place?.id); return z && plan.get(x.id) !== 'got' ? [{ x, z, wanted: plan.has(x.id), ready: gearReadiness(x.g, QUESTS, { class: c.class, s }, z), at: Math.max(x.g.opensAt ?? 0, z.dungeon ? z.minLevel : 0) }] : []; })
+  const s = sections(c.id), plan = planned(s, 'gear'), on = worn(s), places = around(zone, { ...BASES.zones[zone]!, near: [] }, ZONE_LIST, ZONES);
+  const rows = piecesFor({ id: c.id, class: c.class }).flatMap(x => { const z = places.find(p => p.id === x.place?.id); return z && plan.get(x.id) !== 'got' && !on.has(x.id) ? [{ x, z, wanted: plan.has(x.id), ready: gearReadiness(x.g, QUESTS, { class: c.class, s }, z), at: Math.max(x.g.opensAt ?? 0, z.dungeon ? z.minLevel : 0) }] : []; })
     .filter(r => r.ready !== null);
   const show = rows.filter(r => r.wanted || r.ready === 'now' || r.ready === 'hard').sort((a, b) => Number(b.wanted) - Number(a.wanted) || a.at - b.at);
   return { show, later: rows.length - show.length, level: levelOf(s) };
