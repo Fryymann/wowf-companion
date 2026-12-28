@@ -1,5 +1,6 @@
 import { h, holdWhilePressed, redraw } from './dom.ts';
 import { nameRecipes } from './format.ts';
+import { addSuggested } from './plan.ts';
 import { changed, onChange, start, state, watchHistory } from './store.ts';
 import { atlasView } from './views/atlas.ts';
 import { characterView } from './views/character.ts';
@@ -7,19 +8,20 @@ import { settingsView } from './views/settings.ts';
 import { queueBar, reviewing, updatesView } from './views/updates.ts';
 
 const root = document.getElementById('app')!;
-const TABS = [['character', 'Character'], ['stats', 'Stats'], ['builds', 'Builds'], ['atlas', 'Atlas'], ['base', 'Base'], ['zones', 'Zones'], ['professions', 'Professions'], ['cooking', 'Cooking'], ['macros', 'Macros'], ['updates', 'Updates'], ['settings', 'Settings']] as const;
+/** The character and their plan come first, then the guides. */
+const TABS = [['character', 'Character'], ['plan', 'Plan'], ['atlas', 'Atlas'], ['base', 'Base'], ['builds', 'Builds'], ['stats', 'Stats'], ['zones', 'Zones'], ['professions', 'Professions'], ['cooking', 'Cooking'], ['macros', 'Macros'], ['updates', 'Updates'], ['settings', 'Settings']] as const;
 
 /** Pages that can show both characters of a pair at once. */
 const SHARED = ['atlas', 'base'];
 /** Pages that show an update which is ready to save. */
 const OFFERS = ['character', 'professions', 'updates'];
-const GUIDES = ['base', 'stats', 'builds', 'professions', 'cooking', 'macros', 'zones'] as const;
+const GUIDES = ['plan', 'base', 'stats', 'builds', 'professions', 'cooking', 'macros', 'zones'] as const;
 let guides: typeof import('./views/guides.ts') | null = null, loading = false, problem = '';
 /** Once loaded, the guides work offline like the rest of the app. After a failure, a tap or a new connection tries again. */
 function loadGuides() {
   if (guides || loading || problem) return;
   loading = true;
-  import('./views/guides.ts').then(m => { nameRecipes(m.PROFESSIONS); guides = m; },
+  import('./views/guides.ts').then(m => { nameRecipes(m.PROFESSIONS); addSuggested(m.suggestions()); guides = m; },
     (e: Error) => { problem = `The guides could not load: ${e.message}. Check your connection and reload the page.`; })
     .finally(() => { loading = false; changed(); });
 }

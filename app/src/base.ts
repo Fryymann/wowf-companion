@@ -12,7 +12,7 @@ export const setBase = (id: string, zone: string | null) => void tap(id, { secti
 type Who = Pick<Character, 'id' | 'name'>;
 
 /** Stands where a base would be chosen while nobody is signed in. Nothing shows until Firebase has said so. */
-export const signInToChoose = (where: string) => state.signInKnown && !state.user && h('div', { class: 'message', 'data-testid': 'base-sign-in' }, h('p', null, 'Sign in to choose a base.'),
+export const signInToChoose = (where: string, what = 'choose a base') => state.signInKnown && !state.user && h('div', { class: 'message', 'data-testid': 'base-sign-in' }, h('p', null, `Sign in to ${what}.`),
   h('button', { id: `${where}-sign-in`, class: 'primary', onclick: () => signIn() }, 'Sign in with Google'), signInProblem() && h('p', { role: 'alert' }, signInProblem()));
 
 /** Buttons that make a zone the base of each character, for the ones this player can change. Signed out, it offers to sign in. */

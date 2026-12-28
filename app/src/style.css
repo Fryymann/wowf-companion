@@ -66,3 +66,6 @@ table.plain th{white-space:nowrap}
  .tag{border:1px solid var(--line)}.tag.fits{background:var(--green);border-color:var(--green);color:#14200e}.tag.unverified{border-color:var(--orange)}
  .tick.good small,.tick.open small{color:var(--green)}
 }
+.tick.plan{display:inline-flex;gap:.7rem;cursor:pointer;margin-top:.5rem}.tick.plan.on{border-color:var(--gold)}.tick.plan.on small{color:var(--gold)}.piece .actions,.step .actions{margin:.4rem 0 .3rem}.actions.pending{opacity:.7}
+.link{background:none;border:0;padding:0;min-height:32px;color:var(--blue);text-decoration:underline;text-align:left}h3 small{display:inline;margin-left:.5rem;font-weight:400}
+.folds>[data-slot]:has(>[aria-expanded=true]){grid-column:1/-1}nav select{min-width:0}@media(min-width:601px) and (max-width:1450px){nav{gap:.1rem}nav a{padding:.6rem .5rem}}

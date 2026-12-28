@@ -17,6 +17,7 @@
       "second": {
         "itemId": 6677,
         "name": "Spellcrafter Wand",
+        "zone": "stonetalon-mountains",
         "level": 17,
         "why": "+4 spell power and about 20 damage per second. The trip is long, so do it only if you are going there.",
         "source": "Retrieval for Mauren, a level 26 Stonetalon Mountains quest you can take from level 17.",
@@ -39,6 +40,7 @@
       "second": {
         "itemId": 271095,
         "name": "Fang of Magmatus",
+        "zone": "hall-of-thanes",
         "level": 13,
         "why": "+18 spell power and +4 Intellect. This is what Wil uses.",
         "source": "Magmatus in the Hall of Thanes. Use it with a caster off-hand such as Dwarven Tome.",
@@ -145,6 +147,7 @@
       "slot": "Legs",
       "itemId": 273289,
       "name": "Ogre Loincloth",
+      "zone": "the-deadmines",
       "level": 17,
       "why": "+6 spell power and +6 Stamina.",
       "source": "Rhahk’Zor, the first Deadmines boss.",
@@ -157,6 +160,7 @@
       "slot": "Wrists",
       "itemId": 271096,
       "name": "Aetherwisp Bracers",
+      "zone": "hall-of-thanes",
       "level": 13,
       "why": "+3 spell power and more armor than green bracers.",
       "source": "Faldrim Anvilmar in the Hall of Thanes.",

@@ -2,6 +2,7 @@ import anywhere from '../../data/game/gear-anywhere.json';
 import quests from '../../data/game/quests.json';
 import zones from '../../data/game/zones.json';
 import { BASE_KEY } from '../../shared/src/base.ts';
+import { planPart, slug } from '../../shared/src/plan.ts';
 import type { Gear, Quest, Zone } from '../../shared/src/atlas.ts';
 import type { Profession } from '../../shared/src/professions.ts';
 import type { Fact, Json } from '../../shared/src/types.ts';
@@ -13,6 +14,9 @@ export const ANYWHERE = anywhere as Gear[];
 /** Empty until the guides have loaded. Until then a recipe shows its number. */
 const recipeName = new Map<string, string>();
 export const nameRecipes = (all: Profession[]) => { for (const p of all) for (const r of p.recipes) recipeName.set(String(r.id), `${p.name}: ${r.name}`); };
+/** Names behind the IDs in a plan. The guides add theirs once they have loaded. */
+export const planNames = new Map([...ZONES.flatMap(z => z.gear), ...ANYWHERE].map(g => [slug(g.name), g.name]));
+const PLAN_TITLE = { gear: 'Gear plan', talent: 'Talent plan', build: 'Build plan' };
 const questName = new Map(QUESTS.map(q => [q.id, q.name]));
 
 /** The guide knows more zones than the atlas, but loads later, so a zone it alone knows is named after its ID. */
@@ -30,7 +34,11 @@ export function factName(key: string): string {
     case 'log': return `Quest log: ${quest()}`;
     case 'recipe': return recipeName.get(name) ?? `Recipe ${name}`;
     case 'zone': return `Zone finished: ${ZONES.find(z => z.id === name)?.name ?? name}`;
-    case 'session': if (name === 'base') return 'Operating out of';
+    case 'session': {
+      if (name === 'base') return 'Operating out of';
+      const part = planPart(key);
+      if (part) return `${PLAN_TITLE[part.kind]}: ${planNames.get(part.id) ?? part.id.replaceAll('-', ' ')}`;
+    }
     // falls through
     case 'route': return name.replaceAll('-', ' ');
     default: return name;
@@ -49,4 +57,5 @@ export function valueText(v: Json | undefined): string {
 }
 const date = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
 export const when = (iso: string | null) => (iso ? date.format(new Date(iso)) : 'time unknown');
-export const factText = (f: Fact | null, key = '') => (f ? `${key === BASE_KEY && typeof f.value === 'string' ? zoneName(f.value) : valueText(f.value)}${f.confidence === 'uncertain' ? ' (uncertain)' : ''}` : 'Unknown');
+const goalText = (key: string, v: Json) => (key === BASE_KEY && typeof v === 'string' ? zoneName(v) : planPart(key) ? (v === 'got' ? 'Got it' : v ? 'In the plan' : 'Not in the plan') : valueText(v));
+export const factText = (f: Fact | null, key = '') => (f ? `${goalText(key, f.value)}${f.confidence === 'uncertain' ? ' (uncertain)' : ''}` : 'Unknown');

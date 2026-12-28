@@ -41,6 +41,7 @@
       "second": {
         "itemId": 11304,
         "name": "Fine Longbow",
+        "zone": "westfall",
         "level": 14,
         "why": "+4 Attack Power and about 7.4 damage per second.",
         "source": "William MacGregor in Westfall or Cliff Hadin in Loch Modan.",
@@ -109,6 +110,7 @@
       "second": {
         "itemId": 3511,
         "name": "Cloak of the People’s Militia",
+        "zone": "westfall",
         "level": null,
         "why": "+2 Agility.",
         "source": "Red Leather Bandanas in Westfall, from level 10.",
@@ -121,6 +123,7 @@
       "slot": "Main hand",
       "itemId": 1566,
       "name": "Edge of the People’s Militia",
+      "zone": "westfall",
       "level": null,
       "why": "+5 Stamina and a big step up in melee damage.",
       "source": "The People’s Militia quests in Westfall, from level 9. You need two-handed swords trained.",
@@ -131,6 +134,7 @@
       "second": {
         "itemId": 5200,
         "name": "Impaling Harpoon",
+        "zone": "the-deadmines",
         "level": 20,
         "why": "+7 Agility, and it is the polearm you wanted.",
         "source": "Captain Greenskin in the Deadmines. Hunters can train polearms at 20.",
