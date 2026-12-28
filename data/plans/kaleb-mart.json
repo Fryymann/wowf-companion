@@ -239,7 +239,7 @@
         },
         {
           "recipe": 1257410,
-          "why": "The strongest chest here for Arcane spells at level 22. It costs a lot of silk, so compare it with Lesser Wizard’s Robe first."
+          "why": "The strongest chest here for Arcane spells at level 22. It does nothing for Frostbolt and costs a lot of silk, so compare it with Lesser Wizard’s Robe first."
         },
         {
           "recipe": 3813,
@@ -282,7 +282,7 @@
   "milestones": [
     {
       "level": "20",
-      "goal": "Blink, Evocation, Mana Shield, Polymorph Rank 2, Frostbolt Rank 4, and teleports to Stormwind and Ironforge. Arcane Blast if you have the talent points"
+      "goal": "Blink, Evocation, Mana Shield, Polymorph Rank 2, Frostbolt Rank 4, and teleports to Stormwind and Ironforge. Ice Lance if you went that way with your talents"
     },
     {
       "level": "22",

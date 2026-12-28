@@ -7,7 +7,7 @@ test.beforeEach(async () => { await fetch(DOCS, { method: 'DELETE' }); execFileS
 test('every section on every page opens and closes', async ({ page }) => {
   await page.goto('/#/settings/'); await page.getByRole('button', { name: 'Sign in as Ian' }).click();
   await expect(page.getByText('Signed in as Ian')).toBeVisible();
-  for (const hash of ['character/steezi', 'stats/steezi', 'builds/toki-ironlung', 'atlas/steezi-kaleb', 'professions/steezi', 'cooking/steezi', 'macros/steezi', 'updates/steezi', 'settings/']) {
+  for (const hash of ['character/steezi', 'stats/steezi', 'builds/toki-ironlung', 'builds/steezi', 'atlas/steezi-kaleb', 'professions/steezi', 'cooking/steezi', 'macros/steezi', 'updates/steezi', 'settings/']) {
     await page.goto(`/#/${hash}`); await expect(page.locator('.columns .card').first()).toBeVisible();
     // Search and filter boxes sit above the sections and always stay in view.
     const stuck = await page.evaluate(async () => {

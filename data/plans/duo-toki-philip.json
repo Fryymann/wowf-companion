@@ -5,13 +5,25 @@
     "toki-ironlung",
     "philip-fore"
   ],
+  "names": [
+    "Toki",
+    "Philip"
+  ],
+  "classes": [
+    "shaman",
+    "hunter"
+  ],
   "checkedAt": "2026-12-26",
+  "title": "Two dwarves, one team",
   "intro": "The Shaman brings heals, totems and an interrupt. The Hunter brings a pet that takes the hits, traps and steady damage. Between you there is an answer to almost anything, so the real choice is who the enemies should be hitting.",
+  "pairsNote": "Five ideas, not five rules. You can change your mind between fights, because the talents only make one of them stronger.",
   "pairs": [
     {
       "name": "The pet holds, Toki swings",
-      "toki": "melee",
-      "philip": "pet",
+      "picks": [
+        "melee",
+        "pet"
+      ],
       "how": "Philip’s pet goes in first. Toki joins it with a two-handed weapon and Flametongue, and Philip shoots.",
       "good": [
         "The easiest one to start with, and both of you level well alone too",
@@ -23,8 +35,10 @@
     },
     {
       "name": "The pet holds, both stay back",
-      "toki": "caster",
-      "philip": "pet",
+      "picks": [
+        "caster",
+        "pet"
+      ],
       "how": "The pet fights alone at the front while lightning and bullets come from behind.",
       "good": [
         "Enemies rarely reach either of you",
@@ -37,8 +51,10 @@
     },
     {
       "name": "Toki holds, Philip shoots",
-      "toki": "tank",
-      "philip": "lone",
+      "picks": [
+        "tank",
+        "lone"
+      ],
       "how": "Toki stands in front with a shield and Rockbiter. Philip either plays Lone Wolf from level 20, or keeps the pet with Growl off.",
       "good": [
         "Philip’s own damage is at its highest",
@@ -52,8 +68,10 @@
     },
     {
       "name": "Everyone up close",
-      "toki": "melee",
-      "philip": "melee",
+      "picks": [
+        "melee",
+        "melee"
+      ],
       "how": "Both dwarves and the pet pile on one enemy. Toki’s Strength of Earth and Windfury Totems now help Philip too.",
       "good": [
         "The pairing where Toki’s totems help Philip the most",
@@ -67,8 +85,10 @@
     },
     {
       "name": "Toki heals, the pet never dies",
-      "toki": "healer",
-      "philip": "pet",
+      "picks": [
+        "healer",
+        "pet"
+      ],
       "how": "Toki keeps the pet and Philip healthy, with a shock or a bolt when nothing needs healing.",
       "good": [
         "The safest one for elite quests and tough bosses",
@@ -206,50 +226,66 @@
   "levels": [
     {
       "level": 10,
-      "toki": "Call of Fire for Searing Totem. Strength of Earth Totem.",
-      "philip": "The pet quest and Aspect of the Hawk.",
+      "each": [
+        "Call of Fire for Searing Totem. Strength of Earth Totem.",
+        "The pet quest and Aspect of the Hawk."
+      ],
       "both": "The two quests both start around Dun Morogh, and Toki’s goes on into Loch Modan. Do Philip’s first, so the pet can help."
     },
     {
       "level": 12,
-      "toki": "Ancestral Spirit and Purge.",
-      "philip": "Mend Pet and Wing Clip.",
+      "each": [
+        "Ancestral Spirit and Purge.",
+        "Mend Pet and Wing Clip."
+      ],
       "both": "You can now heal the pet two ways, and Toki can bring Philip back."
     },
     {
       "level": 16,
-      "toki": "Cure Poison.",
-      "philip": "Immolation Trap.",
+      "each": [
+        "Cure Poison.",
+        "Immolation Trap."
+      ],
       "both": "Drop a trap where the pet is fighting."
     },
     {
       "level": 20,
-      "toki": "Ghost Wolf and Healing Stream Totem.",
-      "philip": "Aimed Shot, Freezing Trap, Aspect of the Cheetah.",
+      "each": [
+        "Ghost Wolf and Healing Stream Totem.",
+        "Aimed Shot, Freezing Trap, Aspect of the Cheetah."
+      ],
       "both": "You both travel faster from the same level. This is also the first chance for Lone Wolf."
     },
     {
       "level": 25,
-      "toki": "Stormstrike or Earthbound, if you went that way.",
-      "philip": "Summon Hawk, Trueshot Aura or Counterattack, if you went that way.",
+      "each": [
+        "Stormstrike or Earthbound, if you went that way.",
+        "Summon Hawk, Trueshot Aura or Counterattack, if you went that way."
+      ],
       "both": "The first level where your builds feel really different. A good time to talk about whether you like them."
     },
     {
       "level": 30,
-      "toki": "Windfury Weapon, Reincarnation. Spirit Weapons is open.",
-      "philip": "Feign Death and Aspect of the Beast.",
+      "each": [
+        "Windfury Weapon, Reincarnation. Spirit Weapons is open.",
+        "Feign Death and Aspect of the Beast."
+      ],
       "both": "If a fight goes wrong, Philip plays dead and Toki comes back. Carry an Ankh."
     },
     {
       "level": 32,
-      "toki": "Windfury Totem.",
-      "philip": "",
+      "each": [
+        "Windfury Totem.",
+        ""
+      ],
       "both": "Big for two melee fighters. A gun gets nothing from it."
     },
     {
       "level": 40,
-      "toki": "Chain Heal and mail armor.",
-      "philip": "Aspect of the Pack and mail armor.",
+      "each": [
+        "Chain Heal and mail armor.",
+        "Aspect of the Pack and mail armor."
+      ],
       "both": "You can each have a second set of talents. One for playing together and one for playing alone is a good use of it."
     }
   ],

@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-26",
+  "checkedAt": "2026-12-27",
   "talents": [
     "You get your first talent point at level 10, and one more each level.",
     "A tree has 7 rows. Each row opens after 5 more points in that same tree, so the last one takes until level 40.",
@@ -1192,6 +1192,1257 @@
         {
           "name": "Leave Growl on",
           "text": "Growl is how your pet keeps enemies off you. Turn it off only when a friend is meant to be holding them."
+        }
+      ]
+    },
+    {
+      "id": "druid",
+      "name": "Druid",
+      "intro": "A druid can take the hits as a bear, fight up close as a cat, cast from range, or heal. You learn the forms and the heals whatever you choose. Talents decide which of them you are best at, and some help more than one.",
+      "questions": [
+        {
+          "like": "You want enemies to hit you instead of your friend",
+          "look": "Feral Combat, the bear"
+        },
+        {
+          "like": "You want to sneak up and fight fast",
+          "look": "Feral Combat, the cat"
+        },
+        {
+          "like": "You want strong forms and good heals on the same character",
+          "look": "Restoration, forms and healing"
+        },
+        {
+          "like": "You want keeping people alive to be your main job",
+          "look": "Restoration, full healer"
+        },
+        {
+          "like": "You want to stand back and cast",
+          "look": "Balance, casting"
+        }
+      ],
+      "directions": [
+        {
+          "id": "bear",
+          "name": "Feral Combat, the bear",
+          "tree": "feral",
+          "feel": "Charge in, keep everything on you with Swipe and Maul, and let your friend do the rest.",
+          "good": [
+            "Lets a friend who breaks easily fight in peace",
+            "Shares many talents with the cat, so you can do both",
+            "Being a bear costs no mana, so you keep it for heals after the fight"
+          ],
+          "cost": [
+            "You kill slowly alone",
+            "You have to leave Bear Form to heal, and you are easy to hurt while you do",
+            "Blizzard lowered the attention Maul draws on December 7, so give it a moment before others attack"
+          ],
+          "key": [
+            "Feral Instinct",
+            "Feral Charge",
+            "Lacerate",
+            "Natural Reaction"
+          ],
+          "gear": "A two-handed weapon with high damage per second, then Stamina, armor and Agility."
+        },
+        {
+          "id": "cat",
+          "name": "Feral Combat, the cat",
+          "tree": "feral",
+          "feel": "Prowl up behind an enemy, open hard, then claw until it drops. It starts at level 20.",
+          "good": [
+            "Most guides call it the smoothest way for a druid to level",
+            "Attacks use energy instead of mana, so you rarely stop to drink",
+            "Leader of the Pack helps your friend’s spells as well as your claws"
+          ],
+          "cost": [
+            "The best openers work from behind, which is hard when the enemy is looking at you",
+            "Less armor than a bear when a fight goes wrong"
+          ],
+          "key": [
+            "Furor",
+            "Sharpened Claws",
+            "Predatory Strikes",
+            "Leader of the Pack"
+          ],
+          "gear": "A weapon with high damage per second, then Strength and Agility."
+        },
+        {
+          "id": "both",
+          "name": "Restoration, forms and healing",
+          "tree": "restoration",
+          "feel": "Fight as a bear or a cat, step out to heal, and go back in. A few Restoration talents make both halves better, and the rest of your points can go into Feral Combat.",
+          "good": [
+            "Heart of the Wild gives a bear Stamina, a cat Strength and a healer Intellect",
+            "Naturalist raises all your damage and speeds up Healing Touch",
+            "You can change jobs from one fight to the next without changing talents"
+          ],
+          "cost": [
+            "Every point here makes you wait longer for the strong Feral Combat talents, such as Lacerate and Leader of the Pack",
+            "You heal less than a full healer",
+            "Changing form costs mana each time, so you have to plan it"
+          ],
+          "key": [
+            "Heart of the Wild",
+            "Naturalist",
+            "Natural Shapeshifter"
+          ],
+          "gear": "Gear for your forms, and one healing weapon in your bags."
+        },
+        {
+          "id": "healer",
+          "name": "Restoration, full healer",
+          "tree": "restoration",
+          "feel": "Keep heals ticking on everyone before they need them, with a few instant ones for emergencies.",
+          "good": [
+            "Dungeon groups always need healers",
+            "Swiftmend and Nature’s Swiftness save people who are about to die"
+          ],
+          "cost": [
+            "Guides advise against it for leveling, because killing things is slow",
+            "Your forms get little from most of these talents"
+          ],
+          "key": [
+            "Gift of Nature",
+            "Swiftmend",
+            "Nature’s Swiftness",
+            "Wild Growth"
+          ],
+          "gear": "Healing, then Intellect and Spirit."
+        },
+        {
+          "id": "caster",
+          "name": "Balance, casting",
+          "tree": "balance",
+          "feel": "Moonfire, then Wrath and Starfire from range, with roots to hold enemies away.",
+          "good": [
+            "Cheaper Wrath makes the first levels smooth",
+            "Roots can hold more than one enemy later on"
+          ],
+          "cost": [
+            "You stop to drink more often than a cat",
+            "It feels finished only with Moonkin Form, near level 40",
+            "It does little for your bear and cat"
+          ],
+          "key": [
+            "Starlight Wrath",
+            "Insect Swarm",
+            "Eclipse",
+            "Moonkin Form"
+          ],
+          "gear": "Spell damage and Intellect, with some Spirit."
+        }
+      ],
+      "keepOpen": [
+        {
+          "talent": "Heart of the Wild",
+          "why": "It helps the bear, the cat and the healer. No other early talent covers all three."
+        },
+        {
+          "talent": "Naturalist",
+          "why": "10% more damage from everything you do, and a faster Healing Touch."
+        },
+        {
+          "talent": "Feral Swiftness",
+          "why": "The extra dodge always works, and the cat moves much faster."
+        },
+        {
+          "talent": "Ferocity",
+          "why": "Cheaper attacks in both Bear and Cat Form."
+        }
+      ],
+      "keepOpenNote": "The first two are in Restoration and the other two are in Feral Combat. Points in one tree do not count toward talents deeper in another, so choosing one tree gets you its strong talents sooner.",
+      "mixes": [
+        "Feral Combat with Heart of the Wild and Naturalist is the usual way to be good at forms and healing together. The more you put into Restoration early, the later Lacerate and Leader of the Pack arrive.",
+        "You can heal in any build, because Healing Touch, Rejuvenation and Regrowth need no talents.",
+        "Bear and cat share a tree. Sharpened Claws, Savage Fury and Predatory Strikes help both.",
+        "Natural Instinct, deep in Feral Combat, turns some of your Intellect into healing, so a cat or bear can keep healing without leaving the tree."
+      ],
+      "trees": [
+        {
+          "id": "feral",
+          "name": "Feral Combat",
+          "talents": [
+            {
+              "name": "Ferocity",
+              "row": 1,
+              "ranks": 5,
+              "text": "Maul, Primal Bite, Swipe, Claw and Rake cost 5 less rage or energy."
+            },
+            {
+              "name": "Furor",
+              "row": 1,
+              "ranks": 5,
+              "text": "You start Bear Form with 10 rage, and Cat Form gives back the energy you had, plus more for time spent outside your forms."
+            },
+            {
+              "name": "Feral Swiftness",
+              "row": 2,
+              "ranks": 2,
+              "text": "Cat Form moves 30% faster, and you dodge 4% more often."
+            },
+            {
+              "name": "Feral Instinct",
+              "row": 2,
+              "ranks": 3,
+              "text": "Swipe deals 30% more damage, and enemies notice you less while you prowl."
+            },
+            {
+              "name": "Brutal Impact",
+              "row": 2,
+              "ranks": 2,
+              "text": "Bash and Pounce stun for 1 second longer, and Bash is ready 30 seconds sooner."
+            },
+            {
+              "name": "Thick Hide",
+              "row": 2,
+              "ranks": 3,
+              "text": "More armor in every form."
+            },
+            {
+              "name": "Shredding Attacks",
+              "row": 3,
+              "ranks": 3,
+              "text": "Shred costs 18 less energy, and Lacerate costs 3 less rage."
+            },
+            {
+              "name": "Savage Fury",
+              "row": 3,
+              "ranks": 2,
+              "text": "Claw, Rake, Shred, Maul and Swipe deal 10% more damage."
+            },
+            {
+              "name": "Feral Charge",
+              "row": 3,
+              "ranks": 1,
+              "text": "A bear charges an enemy, holds it in place and interrupts its spell. A cat leaps behind its target."
+            },
+            {
+              "name": "Sharpened Claws",
+              "row": 3,
+              "ranks": 2,
+              "text": "6% more critical strike chance in Bear and Cat Form."
+            },
+            {
+              "name": "Predatory Strikes",
+              "row": 4,
+              "ranks": 3,
+              "text": "More attack power in Bear and Cat Form, and it grows with your level."
+            },
+            {
+              "name": "Lacerate",
+              "row": 4,
+              "ranks": 1,
+              "text": "A bleed that stacks up to 5 times and draws a lot of attention to you.",
+              "needs": "Savage Fury"
+            },
+            {
+              "name": "Predatory Discipline",
+              "row": 4,
+              "ranks": 1,
+              "text": "Ferocious Bite no longer uses up your extra energy, but still hits harder for it."
+            },
+            {
+              "name": "Blood Frenzy",
+              "row": 4,
+              "ranks": 2,
+              "text": "Critical hits give a bear 5 more rage, and a cat an extra combo point.",
+              "needs": "Sharpened Claws"
+            },
+            {
+              "name": "Leader of the Pack",
+              "row": 5,
+              "ranks": 1,
+              "text": "While you are in Bear or Cat Form, your group gets 3% more critical strike chance. Sites say this includes spells."
+            },
+            {
+              "name": "Natural Instinct",
+              "row": 5,
+              "ranks": 2,
+              "text": "Your melee critical hits deal 20% more bonus damage, and a quarter of your Intellect is added to your healing."
+            },
+            {
+              "name": "Rend and Tear",
+              "row": 6,
+              "ranks": 5,
+              "text": "15% more melee damage against bleeding enemies.",
+              "needs": "Predatory Strikes"
+            },
+            {
+              "name": "Natural Reaction",
+              "row": 6,
+              "ranks": 5,
+              "text": "10% more chance to dodge, and each dodge gives a bear 5 rage."
+            },
+            {
+              "name": "Primal Bite",
+              "row": 7,
+              "ranks": 1,
+              "text": "A strong bite for Bear Form that draws a lot of attention to you.",
+              "needs": "Leader of the Pack"
+            },
+            {
+              "name": "Shifting Power",
+              "row": 7,
+              "ranks": 1,
+              "text": "Turns mana into 40 energy at once.",
+              "needs": "Predatory Discipline"
+            }
+          ]
+        },
+        {
+          "id": "restoration",
+          "name": "Restoration",
+          "talents": [
+            {
+              "name": "Nature’s Focus",
+              "row": 1,
+              "ranks": 5,
+              "text": "A 70% chance that being hit does not slow your Arcane and Nature spells."
+            },
+            {
+              "name": "Heart of the Wild",
+              "row": 1,
+              "ranks": 5,
+              "text": "10% more Intellect. Also 20% more Stamina in Bear Form and 10% more Strength in Cat Form."
+            },
+            {
+              "name": "Naturalist",
+              "row": 2,
+              "ranks": 5,
+              "text": "All your damage is 10% higher, and Healing Touch and Wild Growth cast half a second faster."
+            },
+            {
+              "name": "Reflection",
+              "row": 2,
+              "ranks": 3,
+              "text": "Half your mana regeneration keeps going while you cast."
+            },
+            {
+              "name": "Natural Shapeshifter",
+              "row": 2,
+              "ranks": 3,
+              "text": "Changing form costs 30% less mana."
+            },
+            {
+              "name": "Subtlety",
+              "row": 3,
+              "ranks": 3,
+              "text": "Your Nature and Arcane spells draw 30% less attention."
+            },
+            {
+              "name": "Gift of Nature",
+              "row": 3,
+              "ranks": 5,
+              "text": "All your heals are 10% stronger."
+            },
+            {
+              "name": "Bloom",
+              "row": 3,
+              "ranks": 1,
+              "text": "When Rejuvenation or Regrowth runs out, it heals once more, based on your Spirit."
+            },
+            {
+              "name": "Tranquil Spirit",
+              "row": 4,
+              "ranks": 5,
+              "text": "Healing Touch and Tranquility cost 10% less mana."
+            },
+            {
+              "name": "Improved Rejuvenation",
+              "row": 4,
+              "ranks": 3,
+              "text": "Rejuvenation heals 15% more."
+            },
+            {
+              "name": "Swiftmend",
+              "row": 4,
+              "ranks": 1,
+              "text": "Instantly heals someone who has your Rejuvenation or Regrowth on them."
+            },
+            {
+              "name": "Nature’s Swiftness",
+              "row": 5,
+              "ranks": 1,
+              "text": "Press it, and your next Nature spell is instant.",
+              "needs": "Naturalist"
+            },
+            {
+              "name": "Living Spirit",
+              "row": 5,
+              "ranks": 3,
+              "text": "15% more Spirit."
+            },
+            {
+              "name": "Improved Tranquility",
+              "row": 5,
+              "ranks": 2,
+              "text": "Tranquility draws no attention and is ready much sooner."
+            },
+            {
+              "name": "Improved Regrowth",
+              "row": 6,
+              "ranks": 5,
+              "text": "Regrowth has a 50% higher chance to be a critical heal.",
+              "needs": "Improved Rejuvenation"
+            },
+            {
+              "name": "Wild Growth",
+              "row": 7,
+              "ranks": 1,
+              "text": "Heals your whole group over 7 seconds.",
+              "needs": "Living Spirit"
+            }
+          ]
+        },
+        {
+          "id": "balance",
+          "name": "Balance",
+          "talents": [
+            {
+              "name": "Starlight Wrath",
+              "row": 1,
+              "ranks": 5,
+              "text": "Wrath and Starfire cast half a second faster, and Wrath costs half as much mana."
+            },
+            {
+              "name": "Genesis",
+              "row": 1,
+              "ranks": 5,
+              "text": "Your damage and healing over time is 10% stronger."
+            },
+            {
+              "name": "Moonglow",
+              "row": 2,
+              "ranks": 3,
+              "text": "Damage spells cost 25% less mana."
+            },
+            {
+              "name": "Moon and Stars",
+              "row": 2,
+              "ranks": 2,
+              "text": "Moonfire deals 10% more damage and critically hits more often. Being hit does not slow Starfire."
+            },
+            {
+              "name": "Nature’s Majesty",
+              "row": 2,
+              "ranks": 2,
+              "text": "4% more critical strike chance with spells and melee attacks."
+            },
+            {
+              "name": "Nature’s Reach",
+              "row": 2,
+              "ranks": 2,
+              "text": "Balance spells reach 20% further and hit 4% more often."
+            },
+            {
+              "name": "Improved Entangling Roots",
+              "row": 3,
+              "ranks": 3,
+              "text": "Roots deal 75% more damage and break less easily when the enemy is hit."
+            },
+            {
+              "name": "Nature’s Splendor",
+              "row": 3,
+              "ranks": 1,
+              "text": "Moonfire, Rejuvenation, Regrowth and Insect Swarm last longer.",
+              "needs": "Nature’s Majesty"
+            },
+            {
+              "name": "Insect Swarm",
+              "row": 4,
+              "ranks": 1,
+              "text": "Nature damage over 12 seconds, and the enemy misses 2% more."
+            },
+            {
+              "name": "Vengeance",
+              "row": 4,
+              "ranks": 5,
+              "text": "Critical hits with Arcane and Nature spells deal 100% more bonus damage.",
+              "needs": "Moon and Stars"
+            },
+            {
+              "name": "Improved Starfire",
+              "row": 4,
+              "ranks": 2,
+              "text": "Starfire has a 15% chance to stun for 3 seconds."
+            },
+            {
+              "name": "Overgrowth",
+              "row": 5,
+              "ranks": 2,
+              "text": "Entangling Roots holds up to 2 more enemies."
+            },
+            {
+              "name": "Nature’s Grace",
+              "row": 5,
+              "ranks": 1,
+              "text": "After a critical hit with a spell, you cast 10% faster for 3 seconds."
+            },
+            {
+              "name": "Eclipse",
+              "row": 5,
+              "ranks": 3,
+              "text": "Wrath critically hits 20% more often, and makes your next 2 Starfires faster."
+            },
+            {
+              "name": "Dreamstate",
+              "row": 6,
+              "ranks": 5,
+              "text": "Using Innervate on a friend gives you its full effect too."
+            },
+            {
+              "name": "Moonkin Form",
+              "row": 7,
+              "ranks": 1,
+              "text": "A form for casting. 10% more Arcane and Nature damage, more armor, and more critical strike chance for your group."
+            }
+          ]
+        }
+      ],
+      "learn": [
+        {
+          "level": 10,
+          "text": "Bear Form, Maul and Growl, from a quest. Demoralizing Roar, Nature’s Grasp and Teleport: Moonglade."
+        },
+        {
+          "level": 12,
+          "text": "Regrowth, Revive and Enrage."
+        },
+        {
+          "level": 14,
+          "text": "Bash, and Cure Poison from a quest."
+        },
+        {
+          "level": 16,
+          "text": "Swipe, and Aquatic Form from a quest."
+        },
+        {
+          "level": 18,
+          "text": "Faerie Fire and Hibernate."
+        },
+        {
+          "level": 20,
+          "text": "Cat Form, Claw, Prowl and Rip, from a quest. Shred, Starfire, Omen of Clarity, and Rebirth, which brings a friend back during a fight."
+        },
+        {
+          "level": 24,
+          "text": "Rake, Ferocious Bite and Remove Curse."
+        },
+        {
+          "level": 26,
+          "text": "Dash and Abolish Poison."
+        },
+        {
+          "level": 28,
+          "text": "Challenging Roar, which makes every nearby enemy attack you."
+        },
+        {
+          "level": 30,
+          "text": "Travel Form and Tranquility."
+        },
+        {
+          "level": 36,
+          "text": "Frenzied Regeneration for the bear and Pounce for the cat."
+        },
+        {
+          "level": 40,
+          "text": "Dire Bear Form, Innervate, Hurricane and a second set of talents."
+        }
+      ],
+      "start": [
+        {
+          "name": "Do the form quests",
+          "text": "Bear Form at 10, Aquatic Form at 16 and Cat Form at 20 all come from quests. No talents needed."
+        },
+        {
+          "name": "Keep Mark of the Wild on everyone",
+          "text": "It is cheap, it lasts, and it helps every direction."
+        },
+        {
+          "name": "Check a weapon’s damage per second",
+          "text": "It counts in Bear and Cat Form in Forever, so a good weapon helps your forms as much as good armor."
+        }
+      ],
+      "extra": [
+        {
+          "title": "Healing without giving up your forms",
+          "items": [
+            {
+              "name": "Heal first, then change",
+              "text": "Put Rejuvenation on whoever will be hit, then go into your form. It keeps ticking while you fight."
+            },
+            {
+              "name": "Carry a healing weapon",
+              "text": "You can change weapons in a fight, but armor has to wait until it ends. So a staff or mace with healing on it is the piece to save first."
+            },
+            {
+              "name": "Pick a safe moment",
+              "text": "You cannot cast heals in Bear or Cat Form. Step out when the enemy is stunned, rooted, frozen or busy with someone else."
+            },
+            {
+              "name": "Save mana for the way back",
+              "text": "Each change costs mana. Leave enough for one heal and one form."
+            }
+          ]
+        }
+      ],
+      "unknown": [
+        "Blizzard has kept changing druid talents since launch. The numbers here include changes up to December 18.",
+        "Blizzard’s first post about druids describes some talents differently, such as Lacerate and Primal Bite. This page follows the talents players see now.",
+        "Sites disagree on how much each Lacerate adds to the next one: 10% or 20% of your weapon’s damage."
+      ],
+      "sources": [
+        {
+          "name": "Blizzard on druids",
+          "url": "https://worldofwarcraft.blizzard.com/en-us/news/24301515/"
+        },
+        {
+          "name": "Blizzard hotfixes",
+          "url": "https://worldofwarcraft.blizzard.com/en-us/news/24315281/"
+        },
+        {
+          "name": "Warcraft Wiki druid",
+          "url": "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)"
+        },
+        {
+          "name": "Timesaver druid talents",
+          "url": "https://timesaver.gg/tools/wow-forever/talent-calculator/druid"
+        },
+        {
+          "name": "Warcraft Tavern druid",
+          "url": "https://www.warcrafttavern.com/forever/guides/druid-leveling/"
+        },
+        {
+          "name": "Icy Veins feral druid",
+          "url": "https://www.icy-veins.com/wow-forever/feral-druid-leveling"
+        },
+        {
+          "name": "Every druid talent",
+          "url": "https://allthings.how/wow-forever-druid-talents-what-every-talent-does-across-all-three-trees/"
+        },
+        {
+          "name": "Leveling rankings",
+          "url": "https://foreverspec.com/tier-lists/leveling/"
+        },
+        {
+          "name": "Talent reset costs",
+          "url": "https://timesaver.gg/blog/wow-forever-dual-spec-respec-cost"
+        }
+      ]
+    },
+    {
+      "id": "mage",
+      "name": "Mage",
+      "intro": "A mage does a lot of damage from range and breaks easily, so the real question is how you stay out of reach. Every mage gets Frostbolt, Fireball, Arcane Missiles and Polymorph. Talents decide which spells carry you.",
+      "questions": [
+        {
+          "like": "You want enemies slowed, frozen and far away",
+          "look": "Frost, control"
+        },
+        {
+          "like": "You want Frost’s safety with more mana and free spells",
+          "look": "Frost with Arcane"
+        },
+        {
+          "like": "You want big single spells and have someone in front of you",
+          "look": "Arcane, burst"
+        },
+        {
+          "like": "You want critical hits and things on fire",
+          "look": "Fire, critical hits"
+        }
+      ],
+      "directions": [
+        {
+          "id": "frost",
+          "name": "Frost, control",
+          "tree": "frost",
+          "feel": "Slow them with Frostbolt, freeze them, then hit the frozen target with Ice Lance.",
+          "good": [
+            "Guides rate it the safest mage to level",
+            "Slows and freezes protect your friend as well as you",
+            "Frost Channeling makes Frost spells cheaper and draws less attention"
+          ],
+          "cost": [
+            "It comes together around level 25 to 30, with Shatter and Fingers of Frost",
+            "Some enemies cannot be frozen, so part of your damage is missing against them"
+          ],
+          "key": [
+            "Frostbite",
+            "Ice Lance",
+            "Shatter",
+            "Fingers of Frost"
+          ],
+          "gear": "Spell damage and Intellect. Damage for Frost only is fine too."
+        },
+        {
+          "id": "frost-arcane",
+          "name": "Frost with Arcane",
+          "tree": "frost",
+          "feel": "Play as a Frost mage, and add Arcane talents that work with Frostbolt. Missile Barrage can turn it into a free, faster Arcane Missiles, and Arcane Concentration can make your next damage spell free.",
+          "good": [
+            "Less drinking, because more of your spells cost nothing",
+            "You keep the slows and freezes",
+            "Missile Barrage gives you something strong to cast when nothing is frozen"
+          ],
+          "cost": [
+            "Points are the price. Arcane early means Shatter and Fingers of Frost come later, and Frost first means the free spells come later",
+            "Arcane Missiles leaves you standing still, so you need a safe moment"
+          ],
+          "key": [
+            "Improved Frostbolt",
+            "Frost Channeling",
+            "Shatter",
+            "Ice Barrier"
+          ],
+          "gear": "Spell damage that works for every school, then Intellect. Gear for only Frost or only Arcane helps half your spells."
+        },
+        {
+          "id": "arcane",
+          "name": "Arcane, burst",
+          "tree": "arcane",
+          "feel": "Build up Arcane Blast, spend free Arcane Missiles when they come, and finish with Arcane Wrath.",
+          "good": [
+            "Hits hard from level 20 and 25, before Frost comes together",
+            "Good mana talents, and works well in dungeons"
+          ],
+          "cost": [
+            "Few ways to stop an enemy that reaches you, so it is best with someone in front",
+            "It leans on luck for its free spells"
+          ],
+          "key": [
+            "Missile Barrage",
+            "Arcane Blast",
+            "Arcane Wrath",
+            "Presence of Mind"
+          ],
+          "gear": "Spell damage and Intellect. Two of its spells grow with your Intellect or mana."
+        },
+        {
+          "id": "fire",
+          "name": "Fire, critical hits",
+          "tree": "fire",
+          "feel": "Fireball and Fire Blast until something critically hits, then a quick Pyroblast.",
+          "good": [
+            "The biggest single hits",
+            "Critical hits keep burning, and can give some mana back"
+          ],
+          "cost": [
+            "Guides rate it the slowest mage early on, until you have more critical strike chance",
+            "It drinks the most, and has little to hold enemies away"
+          ],
+          "key": [
+            "Ignite",
+            "Pyroblast",
+            "Heating Up",
+            "Critical Mass"
+          ],
+          "gear": "Spell damage, then Intellect for critical hits."
+        }
+      ],
+      "keepOpen": [
+        {
+          "talent": "Improved Frostbolt",
+          "why": "Every mage slows enemies with Frostbolt while leveling, so a faster one helps in most directions."
+        },
+        {
+          "talent": "Arcane Concentration",
+          "why": "Any damage spell can set it off, whichever school you like."
+        },
+        {
+          "talent": "Missile Barrage",
+          "why": "Frostbolt, Fireball and the big Arcane spells can all trigger it."
+        },
+        {
+          "talent": "Wand Specialization",
+          "why": "A cheap 2 points if you finish enemies with your wand to save mana."
+        }
+      ],
+      "keepOpenNote": "The first is in Frost and the other three are in Arcane. Points in one tree do not count toward talents deeper in another, so choosing one tree gets you its strong talents sooner.",
+      "mixes": [
+        "Frost with Arcane: 5 points in Improved Channeling, or some of them in Wand Specialization, open the second Arcane row, where Missile Barrage and Arcane Concentration are. That is about 7 to 12 points in all, and Arcane Meditation is a little further down.",
+        "When to add the Arcane points is up to you. Before 30 they delay Shatter and Fingers of Frost. After Fingers of Frost they delay Ice Barrier. After Ice Barrier they delay nothing big in Frost.",
+        "Arcane with some Frost gets Precision, so fewer spells miss, or a faster Frostbolt.",
+        "Fire’s Incineration also helps Ice Lance and Arcane Blast critically hit, so Frost and Arcane mages can both use it later."
+      ],
+      "trees": [
+        {
+          "id": "frost",
+          "name": "Frost",
+          "talents": [
+            {
+              "name": "Frost Warding",
+              "row": 1,
+              "ranks": 2,
+              "text": "Frost and Ice Armor give 30% more. Ice Barrier and Frost Ward absorb 20% more."
+            },
+            {
+              "name": "Improved Frostbolt",
+              "row": 1,
+              "ranks": 5,
+              "text": "Frostbolt casts half a second faster."
+            },
+            {
+              "name": "Precision",
+              "row": 1,
+              "ranks": 3,
+              "text": "Your spells hit 6% more often."
+            },
+            {
+              "name": "Ice Shards",
+              "row": 2,
+              "ranks": 5,
+              "text": "Critical hits with Frost spells deal 100% more bonus damage."
+            },
+            {
+              "name": "Frostbite",
+              "row": 2,
+              "ranks": 3,
+              "text": "Your slows have a 15% chance to freeze the enemy for 5 seconds."
+            },
+            {
+              "name": "Improved Frost Nova",
+              "row": 2,
+              "ranks": 2,
+              "text": "Frost Nova is ready 4 seconds sooner."
+            },
+            {
+              "name": "Permafrost",
+              "row": 2,
+              "ranks": 3,
+              "text": "Your slows last a third longer and slow by 10% more."
+            },
+            {
+              "name": "Frost Channeling",
+              "row": 3,
+              "ranks": 3,
+              "text": "Frost spells cost 15% less mana and draw 30% less attention."
+            },
+            {
+              "name": "Improved Blizzard",
+              "row": 3,
+              "ranks": 3,
+              "text": "Blizzard also slows enemies by 40%."
+            },
+            {
+              "name": "Ice Lance",
+              "row": 3,
+              "ranks": 1,
+              "text": "An instant spell that deals 300% more damage to a frozen enemy."
+            },
+            {
+              "name": "Arctic Reach",
+              "row": 4,
+              "ranks": 2,
+              "text": "Frostbolt, Ice Lance and Blizzard reach 20% further. Frost Nova and Cone of Cold cover 20% more."
+            },
+            {
+              "name": "Ice Block",
+              "row": 4,
+              "ranks": 1,
+              "text": "Nothing can hurt you for 10 seconds, but you cannot act either."
+            },
+            {
+              "name": "Shatter",
+              "row": 4,
+              "ranks": 3,
+              "text": "50% more critical strike chance against frozen enemies, with every spell."
+            },
+            {
+              "name": "Improved Cone of Cold",
+              "row": 5,
+              "ranks": 3,
+              "text": "Cone of Cold deals 35% more damage."
+            },
+            {
+              "name": "Cold Snap",
+              "row": 5,
+              "ranks": 1,
+              "text": "All your other Frost spells are ready again at once."
+            },
+            {
+              "name": "Fingers of Frost",
+              "row": 5,
+              "ranks": 2,
+              "text": "Your slows have a 15% chance to make your next 2 spells treat the enemy as frozen.",
+              "needs": "Ice Lance"
+            },
+            {
+              "name": "Winter’s Chill",
+              "row": 6,
+              "ranks": 5,
+              "text": "Frostbolt makes the enemy take more damage from your next Cone of Cold, and it stacks up to 5 times."
+            },
+            {
+              "name": "Ice Barrier",
+              "row": 7,
+              "ranks": 1,
+              "text": "A shield that also raises your Frost damage by 15% for a minute.",
+              "needs": "Cold Snap"
+            }
+          ]
+        },
+        {
+          "id": "arcane",
+          "name": "Arcane",
+          "talents": [
+            {
+              "name": "Wand Specialization",
+              "row": 1,
+              "ranks": 2,
+              "text": "Your wand deals 25% more damage."
+            },
+            {
+              "name": "Improved Channeling",
+              "row": 1,
+              "ranks": 5,
+              "text": "Being hit does not cut Arcane Missiles short, and has a 70% chance not to slow Arcane Blast and Arcane Wrath."
+            },
+            {
+              "name": "Arcane Resilience",
+              "row": 1,
+              "ranks": 3,
+              "text": "Adds armor equal to 75% of your Intellect."
+            },
+            {
+              "name": "Arcane Subtlety",
+              "row": 2,
+              "ranks": 2,
+              "text": "Enemies resist all your spells less, and Arcane spells draw 30% less attention."
+            },
+            {
+              "name": "Magic Absorption",
+              "row": 2,
+              "ranks": 2,
+              "text": "A little more resistance to every school, and mana back when you fully resist a spell."
+            },
+            {
+              "name": "Arcane Concentration",
+              "row": 2,
+              "ranks": 5,
+              "text": "Any damage spell has a 10% chance to make your next one free."
+            },
+            {
+              "name": "Missile Barrage",
+              "row": 2,
+              "ranks": 2,
+              "text": "A 20% chance from Frostbolt, Fireball, Frostfire Bolt and Arcane Wrath, or 40% from Arcane Blast, to make your next Arcane Missiles free and twice as fast."
+            },
+            {
+              "name": "Arcane Geometry",
+              "row": 3,
+              "ranks": 2,
+              "text": "Arcane spells reach 6 yards further."
+            },
+            {
+              "name": "Arcane Impact",
+              "row": 3,
+              "ranks": 3,
+              "text": "Arcane spells critically hit 6% more often."
+            },
+            {
+              "name": "Arcane Blast",
+              "row": 3,
+              "ranks": 1,
+              "text": "Each cast makes the next ones stronger and more expensive, up to 4 times."
+            },
+            {
+              "name": "Arcane Shielding",
+              "row": 4,
+              "ranks": 2,
+              "text": "Mana Shield uses a third less mana, and Mage Armor gives 50% more resistance."
+            },
+            {
+              "name": "Improved Counterspell",
+              "row": 4,
+              "ranks": 2,
+              "text": "Counterspell also silences for 4 seconds."
+            },
+            {
+              "name": "Arcane Meditation",
+              "row": 4,
+              "ranks": 3,
+              "text": "Half your mana regeneration keeps going while you cast.",
+              "needs": "Arcane Concentration"
+            },
+            {
+              "name": "Arcane Wrath",
+              "row": 4,
+              "ranks": 1,
+              "text": "A strong Arcane hit that grows with your maximum mana.",
+              "needs": "Arcane Blast"
+            },
+            {
+              "name": "Presence of Mind",
+              "row": 5,
+              "ranks": 1,
+              "text": "Press it, and your next spell with a cast time is instant."
+            },
+            {
+              "name": "Arcane Mind",
+              "row": 5,
+              "ranks": 5,
+              "text": "10% more Intellect, and critical hits with Arcane spells deal 100% more bonus damage."
+            },
+            {
+              "name": "Arcane Instability",
+              "row": 6,
+              "ranks": 3,
+              "text": "3% more spell damage and 3% more critical strike chance."
+            },
+            {
+              "name": "Arcane Power",
+              "row": 7,
+              "ranks": 1,
+              "text": "For 15 seconds your spells deal 30% more damage and cost 30% more mana.",
+              "needs": "Presence of Mind"
+            }
+          ]
+        },
+        {
+          "id": "fire",
+          "name": "Fire",
+          "talents": [
+            {
+              "name": "Incineration",
+              "row": 1,
+              "ranks": 5,
+              "text": "Fire Blast, Scorch, Ice Lance and Arcane Blast critically hit 10% more often."
+            },
+            {
+              "name": "Accelerant",
+              "row": 1,
+              "ranks": 5,
+              "text": "Fireball, Frostfire Bolt and Arcane Wrath cast half a second faster."
+            },
+            {
+              "name": "Ignite",
+              "row": 2,
+              "ranks": 5,
+              "text": "Critical hits with Fire spells burn for another 40% of the damage over 4 seconds."
+            },
+            {
+              "name": "Flame Throwing",
+              "row": 2,
+              "ranks": 2,
+              "text": "Fire spells reach 6 yards further."
+            },
+            {
+              "name": "Impact",
+              "row": 2,
+              "ranks": 3,
+              "text": "Fire spells have a 10% chance to stun for 2 seconds."
+            },
+            {
+              "name": "Burning Soul",
+              "row": 3,
+              "ranks": 3,
+              "text": "Fire spells draw 30% less attention, and being hit has a 70% chance not to slow them."
+            },
+            {
+              "name": "Improved Flamestrike",
+              "row": 3,
+              "ranks": 3,
+              "text": "Flamestrike critically hits 15% more often."
+            },
+            {
+              "name": "Pyroblast",
+              "row": 3,
+              "ranks": 1,
+              "text": "A slow, very strong Fire spell that keeps burning for 12 seconds."
+            },
+            {
+              "name": "Improved Fire Blast",
+              "row": 3,
+              "ranks": 2,
+              "text": "Fire Blast is ready 2 seconds sooner and reaches 15 yards further."
+            },
+            {
+              "name": "Improved Scorch",
+              "row": 4,
+              "ranks": 3,
+              "text": "Each Scorch makes the enemy take 3% more Fire damage, up to 5 times."
+            },
+            {
+              "name": "Improved Fire Ward",
+              "row": 4,
+              "ranks": 2,
+              "text": "Fire Ward has a 20% chance to send Fire spells back."
+            },
+            {
+              "name": "Heating Up",
+              "row": 4,
+              "ranks": 1,
+              "text": "Critical hits with Fire spells make your next Pyroblast 25% faster, up to 3 times.",
+              "needs": "Pyroblast"
+            },
+            {
+              "name": "Master of Elements",
+              "row": 4,
+              "ranks": 3,
+              "text": "Critical hits with Fire and Frost spells give back 30% of their mana."
+            },
+            {
+              "name": "Critical Mass",
+              "row": 5,
+              "ranks": 3,
+              "text": "Fire spells critically hit 6% more often."
+            },
+            {
+              "name": "Blast Wave",
+              "row": 5,
+              "ranks": 1,
+              "text": "Burns everything around you and slows it for 6 seconds."
+            },
+            {
+              "name": "Fire Power",
+              "row": 6,
+              "ranks": 3,
+              "text": "Fire spells deal more damage for each of your Fire effects on the enemy, up to 12%."
+            },
+            {
+              "name": "Combustion",
+              "row": 7,
+              "ranks": 1,
+              "text": "Your Fire spells critically hit more and more often, until you land 3 critical hits.",
+              "needs": "Critical Mass"
+            }
+          ]
+        }
+      ],
+      "learn": [
+        {
+          "level": 10,
+          "text": "Frost Nova, which freezes everything around you in place."
+        },
+        {
+          "level": 12,
+          "text": "Slow Fall and Dampen Magic."
+        },
+        {
+          "level": 14,
+          "text": "Arcane Explosion."
+        },
+        {
+          "level": 16,
+          "text": "Flamestrike."
+        },
+        {
+          "level": 18,
+          "text": "Remove Lesser Curse."
+        },
+        {
+          "level": 20,
+          "text": "Blink, Evocation, Mana Shield, Blizzard, and teleports to your cities."
+        },
+        {
+          "level": 22,
+          "text": "Scorch and Frost Ward."
+        },
+        {
+          "level": 24,
+          "text": "Counterspell, which stops an enemy’s spell."
+        },
+        {
+          "level": 26,
+          "text": "Cone of Cold."
+        },
+        {
+          "level": 28,
+          "text": "Conjure Mana Agate, a mana gem to carry for later."
+        },
+        {
+          "level": 30,
+          "text": "Ice Armor."
+        },
+        {
+          "level": 34,
+          "text": "Mage Armor, for more mana while you fight."
+        },
+        {
+          "level": 40,
+          "text": "Frostfire Bolt, portals to your cities and a second set of talents."
+        }
+      ],
+      "start": [
+        {
+          "name": "Get a wand",
+          "text": "It costs no mana, so finish enemies with it and drink less."
+        },
+        {
+          "name": "Use Frostbolt to open",
+          "text": "The slow gives you a second or third spell before anything reaches you, in every direction."
+        },
+        {
+          "name": "Learn to Polymorph the extra one",
+          "text": "Turn a second enemy into a sheep before the fight starts. Damage wakes it, so keep area spells away."
+        }
+      ],
+      "extra": [
+        {
+          "title": "What to do with a frozen enemy",
+          "items": [
+            {
+              "name": "Ways to freeze",
+              "text": "Frost Nova always works from level 10. Frostbite is a lucky extra, and Fingers of Frost lets you treat the enemy as frozen when it is not."
+            },
+            {
+              "name": "Ways to spend it",
+              "text": "Ice Lance is made for it. With Shatter, any spell has a much better chance to critically hit."
+            },
+            {
+              "name": "Mind the distance",
+              "text": "Frost Nova holds an enemy’s feet, not its arms. Step back, and tell a friend beside it to step back too."
+            },
+            {
+              "name": "It breaks",
+              "text": "Damage can end Frost Nova early, so choose your best hit first."
+            }
+          ]
+        }
+      ],
+      "unknown": [
+        "Blizzard has kept changing mage talents since launch. The numbers here include changes up to December 18.",
+        "The Warcraft Wiki lists 3 points for Improved Channeling. The talent calculator and the build guides say 5, so this page does too.",
+        "Guides describe Winter’s Chill in two ways. This page follows the talent calculator, which matches Blizzard’s December 14 change to how it triggers."
+      ],
+      "sources": [
+        {
+          "name": "Blizzard on mages",
+          "url": "https://worldofwarcraft.blizzard.com/en-us/news/24302097"
+        },
+        {
+          "name": "Blizzard hotfixes",
+          "url": "https://worldofwarcraft.blizzard.com/en-us/news/24315281/"
+        },
+        {
+          "name": "Warcraft Wiki mage",
+          "url": "https://warcraft.wiki.gg/wiki/Mage_abilities_(Forever)"
+        },
+        {
+          "name": "Timesaver mage talents",
+          "url": "https://timesaver.gg/tools/wow-forever/talent-calculator/mage"
+        },
+        {
+          "name": "Timesaver mage leveling",
+          "url": "https://timesaver.gg/guides/wow-forever/mage/leveling"
+        },
+        {
+          "name": "Warcraft Tavern mage",
+          "url": "https://www.warcrafttavern.com/forever/guides/mage-leveling/"
+        },
+        {
+          "name": "Icy Veins frost mage",
+          "url": "https://www.icy-veins.com/wow-forever/frost-mage-leveling"
+        },
+        {
+          "name": "Leveling rankings",
+          "url": "https://foreverspec.com/tier-lists/leveling/"
+        },
+        {
+          "name": "Talent reset costs",
+          "url": "https://timesaver.gg/blog/wow-forever-dual-spec-respec-cost"
         }
       ]
     }
