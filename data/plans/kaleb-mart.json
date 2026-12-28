@@ -1,51 +1,52 @@
 {
   "character": "kaleb-mart",
   "macroClass": "mage",
-  "checkedAt": "2026-12-25",
+  "checkedAt": "2026-12-28",
   "gear": [
     {
       "slot": "Wand",
-      "itemId": 5198,
-      "name": "Cookie’s Stirring Rod",
-      "level": 17,
-      "why": "About 22 damage per second, against 17.5 for Greater Magic Wand.",
-      "source": "Cookie in the Deadmines.",
-      "stopgap": "Greater Magic Wand, level 13. Buy this today if the slot is still empty. An enchanter makes it from 1 Simple Wood and 2 Lesser Magic Essence.",
+      "itemId": 7001,
+      "name": "Gravestone Scepter",
+      "zone": "blackfathom-deeps",
+      "level": 18,
+      "why": "About 29 damage per second and +3 Spirit.",
+      "source": "Blackfathom Villainy, for killing Twilight Lord Kelris in Blackfathom Deeps.",
+      "stopgap": "You have a wand, but the screenshot does not name it. Compare its damage per second first.",
       "links": [
-        "https://www.wowhead.com/forever/item=5198"
+        "https://metaforge.app/wow-forever/database/weapons/gravestone-scepter"
       ],
       "second": {
-        "itemId": 6677,
-        "name": "Spellcrafter Wand",
-        "zone": "stonetalon-mountains",
+        "itemId": 5198,
+        "name": "Cookie’s Stirring Rod",
         "level": 17,
-        "why": "+4 spell power and about 20 damage per second. The trip is long, so do it only if you are going there.",
-        "source": "Retrieval for Mauren, a level 26 Stonetalon Mountains quest you can take from level 17.",
+        "source": "Cookie in the Deadmines.",
         "links": [
-          "https://www.wowhead.com/forever/item=6677"
-        ]
+          "https://www.wowhead.com/forever/item=5198"
+        ],
+        "why": "About 22 damage per second. You can get it sooner."
       }
     },
     {
       "slot": "Main hand",
-      "itemId": 2042,
-      "name": "Staff of Westfall",
-      "level": null,
-      "why": "+16 spell damage, +5 Intellect and +6 Spirit. Guaranteed once the quest is done.",
-      "source": "The Defias Brotherhood. Start the chain with Gryan Stoutmantle in Westfall at level 14 or later and finish it by killing VanCleef in the Deadmines.",
-      "stopgap": "Golemheart Stave, level 13, from Plunder in the Hall of Thanes. +18 spell power.",
+      "itemId": 5201,
+      "name": "Emberstone Staff",
+      "zone": "the-deadmines",
+      "level": 17,
+      "why": "+24 spell damage and +8 Stamina. Icicle Rod gives +10, and only to Frost spells.",
+      "source": "Captain Greenskin in the Deadmines.",
+      "stopgap": "Keep Icicle Rod.",
       "links": [
-        "https://www.wowhead.com/forever/item=2042"
+        "https://metaforge.app/wow-forever/database/weapons/emberstone-staff"
       ],
       "second": {
-        "itemId": 271095,
-        "name": "Fang of Magmatus",
-        "zone": "hall-of-thanes",
-        "level": 13,
-        "why": "+18 spell power and +4 Intellect. This is what Wil uses.",
-        "source": "Magmatus in the Hall of Thanes. Use it with a caster off-hand such as Dwarven Tome.",
+        "itemId": 1155,
+        "name": "Rod of the Sleepwalker",
+        "zone": "blackfathom-deeps",
+        "level": 24,
+        "why": "+32 spell damage and +11 Spirit. It beats Emberstone Staff.",
+        "source": "Twilight Lord Kelris in Blackfathom Deeps.",
         "links": [
-          "https://www.wowhead.com/forever/item=271095"
+          "https://metaforge.app/wow-forever/database/weapons/rod-of-the-sleepwalker"
         ]
       }
     },
@@ -54,34 +55,24 @@
       "itemId": 4315,
       "name": "Reinforced Woolen Shoulders",
       "level": 19,
-      "why": "+4 Intellect and +5 spell power in an empty slot.",
+      "why": "+4 Intellect and +5 spell power.",
       "source": "Tailoring 95. The pattern is a world drop, so check the Auction House for the pattern or the finished shoulders.",
-      "stopgap": "Double-Stitched Woolen Shoulders, level 17. Wil can learn them from a trainer at Tailoring 85 and make them from 3 Bolts of Woolen Cloth and 2 Fine Thread.",
+      "stopgap": "Keep Double-Stitched Woolen Shoulders.",
       "links": [
         "https://www.wowhead.com/forever/item=4315"
       ]
     },
     {
       "slot": "Chest",
-      "itemId": 2585,
-      "name": "Gray Woolen Robe",
-      "level": 16,
-      "why": "+5 Intellect and +4 spell power. The starter gown gives +2 and +2.",
-      "source": "Tailoring 80. The pattern is a world drop, so check the Auction House.",
-      "stopgap": "Keep Apprentice Wizard’s Gown until this is cheap.",
+      "itemId": 5766,
+      "name": "Lesser Wizard’s Robe",
+      "level": 22,
+      "why": "+8 Intellect and +5 spell power. Manaweave Robe gives +6 Intellect.",
+      "source": "Tailoring 110 from a trainer. 2 Bolts of Silk Cloth, 2 Fine Thread and 2 Spider’s Silk.",
+      "stopgap": "Keep Manaweave Robe.",
       "links": [
-        "https://www.wowhead.com/forever/item=2585"
-      ],
-      "second": {
-        "itemId": 5766,
-        "name": "Lesser Wizard’s Robe",
-        "level": 22,
-        "why": "+8 Intellect and +5 spell power.",
-        "source": "Tailoring 110 from a trainer. 2 Bolts of Silk Cloth, 2 Fine Thread and 2 Spider’s Silk.",
-        "links": [
-          "https://www.wowhead.com/forever/item=5766"
-        ]
-      }
+        "https://www.wowhead.com/forever/item=5766"
+      ]
     },
     {
       "slot": "Feet",
@@ -90,7 +81,7 @@
       "level": 20,
       "why": "+7 spell power, +4 Intellect and +4 Stamina.",
       "source": "Tailoring 100 from a trainer. 2 Bolts of Silk Cloth, 4 Medium Leather, 4 Spider’s Silk and 1 Iridescent Pearl. They can be traded.",
-      "stopgap": "Woolen Boots, level 14. Wil can already learn them from a trainer (Tailoring 70).",
+      "stopgap": "Keep Incinerator’s Boots. They give +6 Intellect and +3 Stamina.",
       "links": [
         "https://www.wowhead.com/forever/item=4320"
       ]
@@ -100,9 +91,8 @@
       "itemId": 1449,
       "name": "Minor Channeling Ring",
       "level": 17,
-      "why": "+5 spell power and +2 Intellect.",
+      "why": "+5 spell power and +2 Intellect. One of your ring slots is empty.",
       "source": "WANTED: Chok’sul, a level 22 Loch Modan quest you can take from level 17. Bring a group. Kimbra Boots are the other reward.",
-      "stopgap": "Any ring with Intellect or Stamina.",
       "links": [
         "https://www.wowhead.com/forever/item=1449"
       ]
@@ -114,21 +104,22 @@
       "level": 16,
       "why": "+4 spell power and +4 Spirit.",
       "source": "Tailoring 80. The pattern is a world drop, so check the Auction House.",
-      "stopgap": "Pearl-clasped Cloak, level 14. Wil can already learn it from a trainer (Tailoring 70). It needs 3 Bolts of Woolen Cloth, 2 Fine Thread and 1 Small Lustrous Pearl.",
+      "stopgap": "You have Ivycloth Cloak. Check the bonus on its tooltip first.",
       "links": [
         "https://www.wowhead.com/forever/item=4311"
       ]
     },
     {
       "slot": "Waist",
-      "itemId": 4828,
-      "name": "Nightwind Belt",
+      "itemId": 6908,
+      "name": "Ghamoo-ra’s Bind",
+      "zone": "blackfathom-deeps",
       "level": 22,
-      "why": "+6 Intellect and +3 Stamina.",
-      "source": "Charys Yserian in Stormwind. About 34 silver. Stock may be limited.",
-      "stopgap": "Captain Sander’s Sash from Captain Sander’s Hidden Treasure in Westfall. +2 Stamina and +2 Spirit.",
+      "why": "+8 spell power and +7 Stamina.",
+      "source": "Ghamoo-ra in Blackfathom Deeps.",
+      "stopgap": "Keep Wizard’s Belt. It gives +8 Intellect.",
       "links": [
-        "https://www.wowhead.com/forever/item=4828"
+        "https://metaforge.app/wow-forever/database/armor/ghamoo-ras-bind"
       ]
     },
     {
@@ -138,7 +129,7 @@
       "level": 21,
       "why": "+5 spell power and +7 Spirit.",
       "source": "Tailoring 105 from a trainer. 4 Bolts of Woolen Cloth, 3 Fine Thread and 1 Elixir of Wisdom. They can be traded.",
-      "stopgap": "Any cheap cloth gloves with Intellect.",
+      "stopgap": "You have Shimmering Gloves. Check the bonus on their tooltip first.",
       "links": [
         "https://www.wowhead.com/forever/item=4318"
       ]
@@ -151,7 +142,7 @@
       "level": 17,
       "why": "+6 spell power and +6 Stamina.",
       "source": "Rhahk’Zor, the first Deadmines boss.",
-      "stopgap": "Colorful Kilt, level 14, if one is cheap at the Auction House. +5 spell power and +5 Spirit.",
+      "stopgap": "You have Disciple’s Pants. Check the bonus on their tooltip first.",
       "links": [
         "https://www.wowhead.com/forever/item=273289"
       ]
@@ -164,7 +155,7 @@
       "level": 13,
       "why": "+3 spell power and more armor than green bracers.",
       "source": "Faldrim Anvilmar in the Hall of Thanes.",
-      "stopgap": "Any cheap cloth bracers with Intellect or Stamina.",
+      "stopgap": "Keep Bracers of the People’s Militia.",
       "links": [
         "https://www.wowhead.com/forever/item=271096"
       ]
@@ -196,7 +187,7 @@
   "keep": [],
   "gearNotes": [
     "Kaleb is taking up Tailoring. Pearly pieces bind to whoever makes them, so they are on the Professions page and not in this list. Spidersilk Boots, Gloves of Meditation and the woolen pieces can be traded, so Wil can make those until Kaleb’s skill is high enough.",
-    "One Deadmines run covers the wand, a ring, the legs and the staff quest.",
+    "One Deadmines run covers the staff, a wand, a ring and the legs. Blackfathom Deeps comes next, from about level 24, for the better staff and wand and a belt.",
     "No necklace or trinket worth chasing turned up for levels 20 to 25."
   ],
   "cooking": {
@@ -278,6 +269,159 @@
       ]
     }
   ],
+  "snapshot": {
+    "schema": 1,
+    "id": "kaleb-mart-screens-2026-12-28",
+    "characterId": "kaleb-mart",
+    "source": "screenshot",
+    "observedAt": "2026-12-28T19:58:00.000Z",
+    "preparedBy": "Claude",
+    "note": "Level 23, gear and Defense from the newest screenshot. The ring and the wand have no names in it, so they are marked as unconfirmed.",
+    "changes": [
+      {
+        "section": "sheet",
+        "key": "level",
+        "value": 23
+      },
+      {
+        "section": "sheet",
+        "key": "skill.Defense",
+        "value": [
+          105,
+          115
+        ]
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Head",
+        "value": null
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Neck",
+        "value": null
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Shoulders",
+        "value": {
+          "name": "Double-Stitched Woolen Shoulders",
+          "itemId": 4314
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Back",
+        "value": {
+          "name": "Ivycloth Cloak",
+          "note": "The bonus after the name is not visible in the screenshot."
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Chest",
+        "value": {
+          "name": "Manaweave Robe",
+          "itemId": 7509
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Shirt",
+        "value": {
+          "name": "Apprentice’s Shirt"
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Tabard",
+        "value": null
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Wrists",
+        "value": {
+          "name": "Bracers of the People’s Militia"
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Hands",
+        "value": {
+          "name": "Shimmering Gloves",
+          "itemId": 6565,
+          "note": "The bonus after the name is not visible in the screenshot."
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Waist",
+        "value": {
+          "name": "Wizard’s Belt"
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Legs",
+        "value": {
+          "name": "Disciple’s Pants",
+          "note": "The bonus after the name is not visible in the screenshot."
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Feet",
+        "value": {
+          "name": "Incinerator’s Boots",
+          "itemId": 277218
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Ring 1",
+        "value": {
+          "name": "Equipped ring (name unconfirmed)",
+          "note": "Its picture is the same as Steezi’s Ring of Iron Will. Its name needs a tooltip."
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Ring 2",
+        "value": null
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Trinket 1",
+        "value": null
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Trinket 2",
+        "value": null
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Main hand",
+        "value": {
+          "name": "Icicle Rod",
+          "itemId": 2950
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Off-hand",
+        "value": null
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Wand",
+        "value": {
+          "name": "Equipped wand (name unconfirmed)",
+          "note": "A green wand is equipped. Its name needs a tooltip."
+        }
+      }
+    ]
+  },
   "rotation": [
     "Open with Frostbolt when a slow helps. In a duo, give your partner time to get the target’s attention.",
     "Use Arcane Missiles when Missile Barrage lights up or when you can channel safely.",
