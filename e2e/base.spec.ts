@@ -51,5 +51,17 @@ test('visitors see a base and cannot change it, and the menu stays three rows hi
   await page.goto('/#/base/steezi');
   await expect(page.getByText('No base set')).toBeVisible();
   await expect(page.locator('main select')).toHaveCount(0);
+  const offer = page.locator('.hero').getByTestId('base-sign-in');
+  await expect(offer).toContainText('Sign in to choose a base');
+  await expect(offer.getByRole('button', { name: 'Sign in with Google' })).toBeVisible();
   if (info.project.name === 'phone') expect((await page.locator('nav').boundingBox())!.height).toBeLessThan(220);
+  await page.goto('/#/atlas/steezi');
+  const westfall = page.getByTestId('zone-westfall');
+  await westfall.getByRole('button', { name: /^Westfall/ }).click();
+  await expect(westfall.getByRole('button', { name: 'Sign in with Google' })).toBeVisible();
+  // Signed in, the hint gives way to the choice itself.
+  await signIn(page, 'Ian');
+  await page.goto('/#/base/steezi');
+  await expect(page.getByLabel(/^Steezi, level/)).toBeVisible();
+  await expect(page.getByTestId('base-sign-in')).toHaveCount(0);
 });

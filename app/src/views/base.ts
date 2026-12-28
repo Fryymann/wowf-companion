@@ -2,7 +2,7 @@ import { gearReadiness, isDone, levelOf, zoneFit } from '../../../shared/src/atl
 import { around, classQuests, questTime, storyFit, trainersNear, upcoming, type Base, type ClassQuest } from '../../../shared/src/base.ts';
 import { professionSkill } from '../../../shared/src/professions.ts';
 import { suits, type FullZone, type Start } from '../../../shared/src/zone-guide.ts';
-import { base, baseButtons, firstName, group, setBase } from '../base.ts';
+import { base, baseButtons, firstName, group, setBase, signInToChoose } from '../base.ts';
 import { h, type Child } from '../dom.ts';
 import { card, section } from '../fold.ts';
 import { QUESTS, ZONES } from '../format.ts';
@@ -30,7 +30,7 @@ export function baseView(id: string) {
   const hubs = Map.groupBy(people, p => PLACES.find(z => z.id === base(p.id))), lost = hubs.get(undefined) ?? [], places = [...hubs.keys()].filter(z => z !== undefined);
   return [
     h('header', { class: 'hero' }, h('div', null, h('h1', null, `Operating out of${places.length === 1 && !lost.length ? ` ${places[0]!.name}` : ''}`), h('p', { class: 'note' }, 'Set your hearthstone, unpack, and see what is worth doing from here. These are options, not a plan.')),
-      h('div', { class: 'homes-pick' }, people.map(choose))),
+      h('div', { class: 'homes-pick' }, people.map(choose)), signInToChoose('base')),
     [...hubs].map(([z, who]) => z && hub(id, z, who)),
     lost.length > 0 && noBase(id, lost),
     h('p', { class: 'note' }, `Checked ${BASES.checkedAt}. If the game says something else, trust the game. Sources: `, links(BASES.sources), '.'),
