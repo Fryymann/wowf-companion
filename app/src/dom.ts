@@ -26,6 +26,25 @@ export function redraw(root: HTMLElement, content: Child[]) {
   if (range?.[0] != null && now && 'setSelectionRange' in now) now.setSelectionRange(range[0], range[1]);
 }
 
+/**
+ * A browser drops a click when its button is replaced between press and release, so drawing waits for the click.
+ * Some presses never end, such as one that opens a native menu, so it waits a second at most.
+ */
+export function holdWhilePressed(draw: () => void): () => void {
+  let timer: ReturnType<typeof setTimeout> | undefined, late = false;
+  const wait = (ms: number) => { clearTimeout(timer); timer = setTimeout(release, ms); };
+  function release() {
+    clearTimeout(timer); timer = undefined;
+    if (late) { late = false; draw(); }
+  }
+  addEventListener('pointerdown', () => wait(1000), true);
+  // On a touch screen the click can come a moment after the finger lifts.
+  addEventListener('pointerup', () => wait(50), true);
+  addEventListener('pointercancel', release, true);
+  addEventListener('click', release);
+  return () => { if (timer === undefined) draw(); else late = true; };
+}
+
 export function dialog(title: string, content: Child[], actions: (close: () => void) => Child[]) {
   const d = h('dialog', { 'aria-labelledby': 'dialog-title' });
   const close = () => d.close();

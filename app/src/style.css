@@ -28,7 +28,7 @@ ul{list-style:none;margin:0 0 .6rem;padding:0}li{border-top:1px solid var(--line
 .tag{display:inline-block;border-radius:99px;padding:.1rem .7rem;font-size:.85rem;background:var(--land)}.tag.fits{background:var(--text);color:var(--deep);font-weight:600}
 em{font-style:normal;font-size:.85rem;color:var(--orange);font-weight:500}.pending{color:var(--orange)}.empty,.loading,.note{color:var(--soft)}.loading{padding:3rem;text-align:center}
 .message{background:var(--land);border-left:4px solid var(--gold);padding:.6rem .9rem;border-radius:6px;overflow-wrap:anywhere}.errors li{color:var(--red)}
-.queue{background:var(--alert);padding:.5rem clamp(.8rem,4vw,3rem)}.queue div{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;padding:.25rem 0}.queue .failed span{color:var(--red)}
+.queue{position:sticky;bottom:0;z-index:1;background:var(--alert);padding:.5rem clamp(.8rem,4vw,3rem)}.queue div{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;padding:.25rem 0}.queue .failed span{color:var(--red)}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:.55rem .6rem;border-top:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}thead th{border:0;color:var(--soft);font-weight:500}
 tr.stale td,tr.same td{color:var(--soft)}tr.conflict{background:var(--alert)}.choice,.actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.6rem}.actions{justify-content:flex-end}.card .actions{justify-content:flex-start}
 .history li{display:flex;justify-content:space-between;gap:1rem;align-items:start}.history div{min-width:0;overflow-wrap:anywhere}
@@ -48,12 +48,15 @@ table.plain th{white-space:nowrap}
 .tiles.two{grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr))}ul.talents li{border:0;padding:.15rem 0}
 .folds{align-items:start;gap:.5rem .8rem}.folds>li{padding:0 .8rem}.folds>li:has([aria-expanded=true]){padding-bottom:.8rem}
 .fold{display:flex;justify-content:space-between;align-items:center;gap:.6rem;width:100%;text-align:left;background:none;border:0;padding:.3rem 0;font-weight:600}h2 .fold{font-weight:inherit;color:inherit}li .fold .tag{font-weight:500}h2 .tag{font:500 .85rem var(--body)}h2:has([aria-expanded=false]){margin:0}
+.fold small{font-weight:400}.folds>.suits{border-color:var(--gold)}.folds>[data-zone]:has(>[aria-expanded=true]){grid-column:1/-1}.starts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 1.5rem}
 .fold::after{content:'+' / '';color:var(--soft);font:1.2rem var(--mono)}.fold[aria-expanded=true]::after{content:'−' / ''}
 [aria-invalid=true]{border-color:var(--red)}.effects{margin:.3rem 0 0}.effects li{border:0;padding:.1rem 0}
 .group{margin:1.8rem 0 .2rem}.group+.note{margin:0 0 .8rem}.zone.later,.zone.outgrown{opacity:.85}.summary{color:var(--gold);font-size:.9rem}.watch b{color:var(--orange)}.columns+.group{margin-top:2rem}
 .level span small{font-weight:400}
 .chart{min-width:900px}.scale{position:relative;height:2.9rem;color:var(--soft);font-size:.85rem}.scale span,.scale b{position:absolute}.scale b{top:1.3rem;color:var(--orange);white-space:nowrap}.bars{position:relative}.bars i{position:absolute;top:0;bottom:0;border-left:1px solid var(--line)}.bars .me{border-left:3px solid var(--orange)}
 .bar{position:absolute;height:2.2rem;min-height:0;padding:0 .5rem;font-size:.82rem;text-align:left;white-space:nowrap;overflow:clip;color:var(--soft);background:var(--sea)}.bar span{display:inline-block;position:sticky;left:.5rem}.bar.fits{background:var(--land);color:var(--text);border-color:var(--gold)}.bar.dungeon{border-style:dashed}
+.tag.home{background:var(--gold);color:var(--ink);font-weight:600}.homes-pick{display:flex;gap:1rem;flex-wrap:wrap}.homes-pick select{display:block;margin-top:.2rem;color:var(--text)}.hub+.hub{margin-top:2.5rem}.hub>.group{margin-top:0}
+.spread{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 1.5rem;align-items:start}ul.folds:empty{display:none}.levels>li{display:grid;grid-template-columns:5.5rem 1fr;gap:0 1rem}.levels h3{margin:.3rem 0}@media(max-width:600px){.levels>li{display:block}}
 /* Charcoal has little color of its own, so edges and accents separate the parts. Teal does not use these rules. */
 :root[data-theme=charcoal]{
  h1,h2{font-weight:600}h2{color:var(--gold)}h2 small{color:var(--soft)}h3{color:var(--blue)}

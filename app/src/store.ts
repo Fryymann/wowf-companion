@@ -1,7 +1,7 @@
 import { GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut as firebaseSignOut } from 'firebase/auth';
 import { collection, doc, getDocs, limit, onSnapshot, orderBy, query, type QueryDocumentSnapshot, type Timestamp } from 'firebase/firestore';
 import { eachFact, loadFact, type ChangedKeys, type StoredFact } from '../../shared/src/history.ts';
-import { blockers, merge } from '../../shared/src/merge.ts';
+import { blockers, merge, tapTime } from '../../shared/src/merge.ts';
 import { splitPatch, type Reviewed } from '../../shared/src/split.ts';
 import { SECTIONS, type AppliedChange, type Change, type Patch, type Removed, type Sections } from '../../shared/src/types.ts';
 import { auth, db } from './firebase.ts';
@@ -57,6 +57,21 @@ export function sections(id: string): Sections {
   }
   return s;
 }
+/**
+ * A save can finish just before the page hears the new value. Until then the change stays in the queue, or the old value
+ * would show for a moment and a tap would count from it. Gives up after two seconds, because the change is already saved.
+ */
+const landing = new Set<() => void>();
+const heard = (patch: Patch) => new Promise<void>(done => {
+  const check = () => {
+    if (merge(state.saved.get(patch.characterId) ?? {}, patch).changed.length) return;
+    finish();
+  };
+  const finish = () => { clearTimeout(timer); landing.delete(check); done(); };
+  const timer = setTimeout(finish, 2000);
+  landing.add(check);
+  check();
+});
 export const isPending = (id: string, section: string, key: string) => queued().some(i =>
   i.status === 'pending' && i.patch.characterId === id && i.patch.changes.some(c => c.section === section && c.key === key));
 
@@ -74,7 +89,7 @@ export async function submit(patch: Patch, reviewed?: Reviewed): Promise<SubmitS
 }
 /** A tap on the screen: the player says this is true right now. */
 export const tap = (characterId: string, ...changes: Change[]) =>
-  submit({ schema: 1, id: newId(), characterId, source: 'player', observedAt: new Date().toISOString(), changes });
+  submit({ schema: 1, id: newId(), characterId, source: 'player', observedAt: tapTime(sections(characterId), changes, Date.now()), changes });
 export const retry = (id: string) => queue?.retry(id);
 export const discard = (id: string) => queue?.discard(id);
 
@@ -138,6 +153,7 @@ export function start() {
           ...Object.fromEntries(SECTIONS.map(n => [n, eachFact(field(n, 'facts') as Record<string, StoredFact<Timestamp>>, loadFact)])),
           removed: Object.fromEntries(SECTIONS.map(n => [n, field(n, 'removed')])) as Removed,
         });
+        for (const check of landing) check();
         changed();
       }, fail));
     }
@@ -160,7 +176,11 @@ export function start() {
         me.role = m?.role ?? null;
         if (m) me.name = m.name;
         if (m && !queue) {
-          queue = new SaveQueue({ uid: user.uid, storage: localStorage, online: () => navigator.onLine, changed, send: (p, approval) => savePatch(db, me, p, approval) });
+          queue = new SaveQueue({ uid: user.uid, storage: localStorage, online: () => navigator.onLine, changed, send: async (p, approval) => {
+            const result = await savePatch(db, me, p, approval);
+            if (result.status === 'saved') await heard(p);
+            return result;
+          } });
           void queue.flush();
         }
         if (!m) queue = null;

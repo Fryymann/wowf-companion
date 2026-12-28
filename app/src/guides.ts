@@ -1,4 +1,5 @@
 import alchemy from '../../data/game/alchemy.json';
+import bases from '../../data/game/bases.json';
 import builds from '../../data/game/builds.json';
 import cooking from '../../data/game/cooking.json';
 import engineering from '../../data/game/engineering.json';
@@ -6,6 +7,7 @@ import leatherworking from '../../data/game/leatherworking.json';
 import macros from '../../data/game/macros.json';
 import stats from '../../data/game/stats.json';
 import tailoring from '../../data/game/tailoring.json';
+import zoneGuide from '../../data/game/zone-guide.json';
 import ciri from '../../data/plans/ciri-beezi.json';
 import steeziKaleb from '../../data/plans/duo-steezi-kaleb.json';
 import tokiPhilip from '../../data/plans/duo-toki-philip.json';
@@ -14,18 +16,24 @@ import philip from '../../data/plans/philip-fore.json';
 import steezi from '../../data/plans/steezi.json';
 import toki from '../../data/plans/toki-ironlung.json';
 import wil from '../../data/plans/wil-jones.json';
+import type { Bases } from '../../shared/src/base.ts';
 import type { Builds, Duo } from '../../shared/src/builds.ts';
 import type { Cooking, Macros, Plan } from '../../shared/src/guides.ts';
 import type { Profession } from '../../shared/src/professions.ts';
 import type { Stats } from '../../shared/src/stats.ts';
+import { fillZones, type ZoneGuide } from '../../shared/src/zone-guide.ts';
 import { h } from './dom.ts';
+import { ZONES } from './format.ts';
 
+export const BASES = bases as unknown as Bases;
 export const BUILDS = builds as unknown as Builds;
 /** Every guide for two characters. Adding one here is all it takes to show it. */
 export const DUOS = [steeziKaleb, tokiPhilip] as unknown as Duo[];
 export const COOKING = cooking as unknown as Cooking;
 export const MACROS = macros as unknown as Macros;
 export const STATS = stats as unknown as Stats;
+export const ZONE_GUIDE = zoneGuide as unknown as ZoneGuide;
+export const ZONE_LIST = fillZones(ZONE_GUIDE, ZONES);
 /** Every profession guide. Adding one here is all it takes to show it. */
 export const PROFESSIONS = [alchemy, engineering, leatherworking, tailoring] as unknown as Profession[];
 export const PLANS = new Map(([ciri, kaleb, philip, steezi, toki, wil] as unknown as Plan[]).map(p => [p.character, p]));

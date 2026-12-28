@@ -1,0 +1,1138 @@
+{
+ "checkedAt": "2026-12-27",
+ "sources": [
+  {"name": "Zone and dungeon levels", "url": "https://games.gg/world-of-warcraft/guides/wow-forever-zone-levels-where-to-level-at-every-level-1-to-60/"},
+  {"name": "Quest starters", "url": "https://metabot.gg/en/wow-forever/leveling/alliance"},
+  {"name": "New zones", "url": "https://outof.games/realms/forever/quests/"},
+  {"name": "Dungeon guides", "url": "https://www.warcrafttavern.com/forever/guides/dungeons/"}
+ ],
+ "zones": [
+  {
+   "id": "elwynn-forest",
+   "name": "Elwynn Forest",
+   "land": "Eastern Kingdoms",
+   "side": "Alliance",
+   "minLevel": 1,
+   "maxLevel": 10,
+   "getThere": "Humans start here, in Northshire. Goldshire follows from about level 5. From elsewhere, walk out of Stormwind.",
+   "watch": "Hogger, a level 11 elite, waits in the southwest. Bring a friend.",
+   "about": "The human starting land, around Northshire and Goldshire, with Stormwind on its edge.",
+   "base": "Goldshire",
+   "see": ["Kobold mines at Fargodeep", "The feuding Stonefield and Maclure farms", "Murlocs, for Remy \"Two Times\" in Goldshire"],
+   "dungeons": [
+    {"name": "The Stockade"}
+   ],
+   "starts": [
+    {"name": "A Threat Within", "who": "Deputy Willem", "at": "48.2, 42.9", "level": "1–5", "leads": "The whole Northshire story", "url": "https://metabot.gg/en/wow-forever/quests/a-threat-within-783"},
+    {"name": "Young Lovers", "who": "Maybell Maclure", "at": "43.2, 89.6", "level": "6–7", "leads": "The Escape", "url": "https://metabot.gg/en/wow-forever/quests/young-lovers-106"},
+    {"name": "Lost Necklace", "who": "\"Auntie\" Bernice Stonefield", "at": "34.5, 84.3", "level": "6–8", "leads": "Goldtooth", "url": "https://metabot.gg/en/wow-forever/quests/lost-necklace-85"},
+    {"name": "The Fargodeep Mine", "who": "Marshal Dughan", "at": "42.1, 65.9", "level": "7–10", "leads": "Riverpaw Gnoll Bounty", "url": "https://metabot.gg/en/wow-forever/quests/the-fargodeep-mine-62"},
+    {"name": "A Fishy Peril", "who": "Remy \"Two Times\"", "at": "42.1, 67.3", "level": "10", "url": "https://metabot.gg/en/wow-forever/quests/a-fishy-peril-40"}
+   ],
+   "links": [
+    {"name": "All quests", "url": "https://metabot.gg/en/wow-forever/quests/zone/elwynn-forest"},
+    {"name": "Quest rewards", "url": "https://outof.games/realms/forever/quests/zone/12-elwynn-forest/"},
+    {"name": "Map and vendors", "url": "https://metabot.gg/en/wow-forever/zones/elwynn-forest"}
+   ]
+  },
+  {
+   "id": "dun-morogh",
+   "name": "Dun Morogh",
+   "land": "Eastern Kingdoms",
+   "side": "Alliance",
+   "minLevel": 1,
+   "maxLevel": 12,
+   "getThere": "Dwarves and gnomes start here, in Coldridge Valley. Kharanos follows from about level 5. From elsewhere, walk out of Ironforge or in from Loch Modan.",
+   "watch": "The troggs and gnomes outside Gnomeregan are elites at 24 to 26.",
+   "about": "Snowy home of the dwarves and gnomes, around Kharanos and Ironforge.",
+   "base": "Kharanos (46.4, 52)",
+   "see": ["The rival Barleybrew and Thunderbrew brewers", "Trolls around the starting valley", "Two dungeons, one under Ironforge and one in the lost gnome city"],
+   "dungeons": [
+    {"name": "Hall of Thanes"},
+    {"name": "Gnomeregan"}
+   ],
+   "starts": [
+    {"name": "Dwarven Outfitters", "who": "Sten Stoutarm", "at": "29.9, 71.2", "level": "1–2", "url": "https://metabot.gg/en/wow-forever/quests/dwarven-outfitters-179"},
+    {"name": "The Troll Cave", "who": "Grelin Whitebeard", "at": "25.1, 75.7", "level": "4–10", "leads": "The Reports", "url": "https://metabot.gg/en/wow-forever/quests/the-troll-cave-182"},
+    {"name": "Bitter Rivals", "who": "Marleth Barleybrew", "at": "30.2, 45.5", "level": "1–7", "leads": "Distracting Jarven", "url": "https://metabot.gg/en/wow-forever/quests/bitter-rivals-310"},
+    {"name": "Stocking Jetsteam", "who": "Pilot Bellowfiz", "at": "49.4, 48.4", "level": "6–8", "leads": "Return to Bellowfiz", "url": "https://metabot.gg/en/wow-forever/quests/stocking-jetsteam-317"},
+    {"name": "The Perfect Stout", "who": "Rejold Barleybrew", "at": "30.2, 45.7", "level": "9–10", "leads": "Stout to Kadrell", "url": "https://metabot.gg/en/wow-forever/quests/the-perfect-stout-315"}
+   ],
+   "links": [
+    {"name": "All quests", "url": "https://metabot.gg/en/wow-forever/quests/zone/dun-morogh"},
+    {"name": "Quest rewards", "url": "https://outof.games/realms/forever/quests/zone/1-dun-morogh/"},
+    {"name": "Map and vendors", "url": "https://metabot.gg/en/wow-forever/zones/dun-morogh"}
+   ]
+  },
+  {
+   "id": "teldrassil",
+   "name": "Teldrassil",
+   "land": "Kalimdor",
+   "side": "Alliance",
+   "minLevel": 1,
+   "maxLevel": 11,
+   "getThere": "Night elves start here, in Shadowglen. Dolanaar follows from about level 5. From elsewhere, fly from Auberdine to Rut’theran Village (58.4, 93.9).",
+   "about": "The great tree where night elves begin, with Darnassus at the top.",
+   "base": "Dolanaar",
+   "see": ["Moonwells and the Crown of the Earth story", "Timberlings at Lake Al’Ameth", "The Oracle Glade, for the last levels"],
+   "dungeons": [],
+   "starts": [
+    {"name": "The Balance of Nature", "who": "Conservator Ilthalaine", "at": "58.7, 44.3", "level": "1–3", "url": "https://metabot.gg/en/wow-forever/quests/the-balance-of-nature-456"},
+    {"name": "A Good Friend", "who": "Dirania Silvershine", "at": "60.9, 42", "level": "4", "leads": "Iverron’s Antidote", "url": "https://metabot.gg/en/wow-forever/quests/a-good-friend-4495"},
+    {"name": "Webwood Venom", "who": "Gilshalan Windwalker", "at": "57.8, 41.7", "level": "4–11", "leads": "Crown of the Earth", "url": "https://metabot.gg/en/wow-forever/quests/webwood-venom-916"},
+    {"name": "A Troubling Breeze", "who": "Athridas Bearmantle", "at": "56, 57.3", "level": "6–12", "leads": "Ursal the Mauler", "url": "https://metabot.gg/en/wow-forever/quests/a-troubling-breeze-475"},
+    {"name": "Timberling Seeds", "who": "Denalan", "at": "60.9, 68.5", "level": "7–9", "leads": "Oakenscowl", "note": "Bring a friend for the last one, an elite.", "url": "https://metabot.gg/en/wow-forever/quests/timberling-seeds-918"}
+   ],
+   "links": [
+    {"name": "All quests", "url": "https://metabot.gg/en/wow-forever/quests/zone/teldrassil"},
+    {"name": "Quest rewards", "url": "https://outof.games/realms/forever/quests/zone/141-teldrassil/"},
+    {"name": "Map and vendors", "url": "https://metabot.gg/en/wow-forever/zones/teldrassil"}
+   ]
+  },
+  {
+   "id": "zephras-isle",
+   "name": "Zephras Isle",
+   "land": "Elsewhere",
+   "side": "Shared",
+   "isNew": true,
+   "minLevel": 1,
+   "maxLevel": 12,
+   "getThere": "Skyborne start here. To leave for Stormwind, take the eastern skyboat at Valanaar, which goes by way of Dalaran.",
+   "about": "The floating home of the Skyborne, in the Elemental Plane of Air.",
+   "base": "Thendal Village, then Shen’dar Village and Valanaar",
+   "see": ["The Vulgara boss fight", "Walk on Air, to glide over rivers", "Speed tornadoes, and an Engineering trainer hidden in Shadowgale Forest", "Recording crystals that tell where the Skyborne come from"],
+   "dungeons": [],
+   "starts": [
+    {"name": "Coming of Age", "who": "Ailee Farheart", "where": "Thendal Village", "level": "1", "leads": "Rorian the Dayseeker"},
+    {"name": "Infestation Investigation", "who": "Elatrell Featherlight", "at": "43.4, 24.8", "where": "Thendal Village"},
+    {"name": "Welcome to Shen’dar Village", "who": "Constable Aonda", "at": "45.6, 45.5"},
+    {"name": "The High Order", "who": "Rathiril Sunlance", "at": "45, 46.4", "leads": "The Alliance side of the island"},
+    {"name": "Bugged", "who": "Talanis Shadowsong", "at": "66.2, 76.6", "where": "Valanaar"}
+   ],
+   "links": [
+    {"name": "Quest rewards", "url": "https://outof.games/realms/forever/quests/zone/16593-zephras-isle/"},
+    {"name": "Walkthrough", "url": "https://www.warcrafttavern.com/forever/guides/zephras-isle-walkthrough/"}
+   ]
+  },
+  {
+   "id": "westfall",
+   "name": "Westfall",
+   "land": "Eastern Kingdoms",
+   "side": "Alliance",
+   "about": "Farmland run over by the Defias. Its long story leads into the Deadmines.",
+   "base": "Sentinel Hill (56.3, 47.5)",
+   "see": ["The Defias Brotherhood story, ending in a dungeon", "A pirate treasure hunt along the coast"],
+   "dungeons": [
+    {"name": "The Deadmines"}
+   ],
+   "starts": [
+    {"name": "The People’s Militia", "who": "Gryan Stoutmantle", "at": "56.3, 47.5", "level": "12–17", "url": "https://metabot.gg/en/wow-forever/quests/the-peoples-militia-12"},
+    {"name": "The Defias Brotherhood", "who": "Gryan Stoutmantle", "at": "56.3, 47.5", "level": "17–22", "leads": "The Deadmines", "url": "https://metabot.gg/en/wow-forever/quests/the-defias-brotherhood-65"},
+    {"name": "Captain Sander’s Hidden Treasure", "who": "Captain Sander’s Treasure Map, an item", "level": "16", "url": "https://metabot.gg/en/wow-forever/quests/captain-sanders-hidden-treasure-136"},
+    {"name": "Sweet Amber", "who": "Grimbooze Thunderbrew", "at": "44.6, 80.3", "level": "44", "note": "One to come back for.", "url": "https://metabot.gg/en/wow-forever/quests/sweet-amber-48"}
+   ],
+   "links": [
+    {"name": "All quests", "url": "https://metabot.gg/en/wow-forever/quests/zone/westfall"},
+    {"name": "Quest rewards", "url": "https://outof.games/realms/forever/quests/zone/40-westfall/"},
+    {"name": "Map and vendors", "url": "https://metabot.gg/en/wow-forever/zones/westfall"}
+   ]
+  },
+  {
+   "id": "loch-modan",
+   "name": "Loch Modan",
+   "land": "Eastern Kingdoms",
+   "side": "Alliance",
+   "about": "A mountain lake, a giant dam, a dig site and an ogre stronghold.",
+   "base": "Thelsamar (33.9, 50.8)",
+   "see": ["Stonewrought Dam and the plot to blow it up", "Ironband’s dig site", "Hunting quests in the east"],
+   "dungeons": [],
+   "starts": [
+    {"name": "In Defense of the King’s Lands", "who": "Mountaineer Cobbleflint", "at": "22.1, 73.1", "level": "12–17", "url": "https://metabot.gg/en/wow-forever/quests/in-defense-of-the-kings-lands-224"},
+    {"name": "Excavation Progress Report", "who": "Prospector Ironband", "at": "65.9, 65.6", "level": "15", "leads": "Protecting the Shipment", "url": "https://metabot.gg/en/wow-forever/quests/excavation-progress-report-298"},
+    {"name": "A Hunter’s Boast", "who": "Daryl the Youngling", "at": "83.5, 65.5", "level": "16–20", "leads": "Vyrin’s Revenge", "note": "The last step is an elite.", "url": "https://metabot.gg/en/wow-forever/quests/a-hunters-boast-257"},
+    {"name": "A Dark Threat Looms", "who": "Chief Engineer Hinderweir VII", "at": "46, 13.6", "level": "18–20", "note": "Part 5 needs a group.", "url": "https://metabot.gg/en/wow-forever/quests/a-dark-threat-looms-250"}
+   ],
+   "links": [
+    {"name": "All quests", "url": "https://metabot.gg/en/wow-forever/quests/zone/loch-modan"},
+    {"name": "Quest rewards", "url": "https://outof.games/realms/forever/quests/zone/38-loch-modan/"},
+    {"name": "Map and vendors", "url": "https://metabot.gg/en/wow-forever/zones/loch-modan"}
+   ]
+  },
+  {
+   "id": "darkshore",
+   "name": "Darkshore",
+   "land": "Kalimdor",
+   "side": "Alliance",
+   "about": "The night elf coast, long and moody, with ruins and wrecks along the shore.",
+   "base": "Auberdine",
+   "see": ["The Tower of Althalaxx, a story that runs on into Ashenvale", "Wrecks and sea creatures along the beach", "Ruins at Bashal’Aran"],
+   "dungeons": [],
+   "starts": [
+    {"name": "Bashal’Aran", "who": "Thundris Windweaver", "at": "37.4, 40.1", "level": "12–13", "url": "https://metabot.gg/en/wow-forever/quests/bashalaran-954"},
+    {"name": "Buzzbox 827", "who": "Wizbang Cranktoggle", "at": "37, 44.1", "level": "10–16", "leads": "Buzzbox 525", "url": "https://metabot.gg/en/wow-forever/quests/buzzbox-827-983"},
+    {"name": "Washed Ashore", "who": "Gwennyth Bly’Leggonde", "at": "36.6, 45.6", "level": "13–19", "url": "https://metabot.gg/en/wow-forever/quests/washed-ashore-3524"},
+    {"name": "How Big a Threat?", "who": "Terenthis", "at": "39.4, 43.5", "level": "14–22", "url": "https://metabot.gg/en/wow-forever/quests/how-big-a-threat-984"},
+    {"name": "Plagued Lands", "who": "Tharnariun Treetender", "at": "38.8, 43.4", "level": "14–18", "leads": "Tharnariun’s Hope", "url": "https://metabot.gg/en/wow-forever/quests/plagued-lands-2118"},
+    {"name": "The Tower of Althalaxx", "who": "Sentinel Elissa Starbreeze", "at": "39, 43.6", "level": "18–31", "note": "Ends well above this zone’s levels.", "url": "https://metabot.gg/en/wow-forever/quests/the-tower-of-althalaxx-965"}
+   ],
+   "links": [
+    {"name": "All quests", "url": "https://metabot.gg/en/wow-forever/quests/zone/darkshore"},
+    {"name": "Quest rewards", "url": "https://outof.games/realms/forever/quests/zone/148-darkshore/"},
+    {"name": "Map and vendors", "url": "https://metabot.gg/en/wow-forever/zones/darkshore"}
+   ]
+  },
+  {
+   "id": "redridge-mountains",
+   "name": "Redridge Mountains",
+   "land": "Eastern Kingdoms",
+   "side": "Contested",
+   "about": "A lakeside town with gnolls on one side and Blackrock orcs on the other. The walk to Riverglades starts here.",
+   "base": "Lakeshire",
+   "see": ["Lakeshire and its bridge", "Orc camps and Stonewatch, for a group", "The Tower of Ilgalar, home of Morganth"],
+   "dungeons": [],
+   "starts": [
+    {"name": "Messenger to Stormwind", "who": "Magistrate Solomon", "at": "24.9, 44.5", "level": "14–18", "leads": "Messenger to Darkshire", "url": "https://metabot.gg/en/wow-forever/quests/messenger-to-stormwind-120"},
+    {"name": "A Free Lunch", "who": "Darcy", "at": "21.5, 44.3", "level": "15", "leads": "Delivering Daffodils", "url": "https://metabot.gg/en/wow-forever/quests/a-free-lunch-129"},
+    {"name": "The Price of Shoes", "who": "Verner Osgood", "at": "25.9, 47.3", "level": "18–25", "leads": "Howling in the Hills", "url": "https://metabot.gg/en/wow-forever/quests/the-price-of-shoes-118"},
+    {"name": "Blackrock Menace", "who": "Marshal Marris", "at": "28.4, 49", "level": "21–25", "leads": "Tharil’zun", "note": "The last two steps need a group.", "url": "https://metabot.gg/en/wow-forever/quests/blackrock-menace-20"},
+    {"name": "A Watchful Eye", "who": "Theocritus", "where": "Elwynn Forest", "level": "21–27", "leads": "Morganth", "note": "The last two steps need a group.", "url": "https://metabot.gg/en/wow-forever/quests/a-watchful-eye-94"}
+   ],
+   "links": [
+    {"name": "All quests", "url": "https://metabot.gg/en/wow-forever/quests/zone/redridge-mountains"},
+    {"name": "Quest rewards", "url": "https://outof.games/realms/forever/quests/zone/44-redridge-mountains/"},
+    {"name": "Map and vendors", "url": "https://metabot.gg/en/wow-forever/zones/redridge-mountains"}
+   ]
+  },
+  {
+   "id": "stonetalon-mountains",
+   "name": "Stonetalon Mountains",
+   "land": "Kalimdor",
+   "side": "Contested",
+   "about": "Peaks and burned valleys where goblins are cutting down the forest.",
+   "base": "Stonetalon Peak (37.1, 8.1)",
+   "see": ["Goblin loggers and their machines", "The Charred Vale"],
+   "dungeons": [],
+   "starts": [
+    {"name": "Journey to Stonetalon Peak", "who": "Faldreas Goeth’Shael", "at": "35.8, 49.1", "where": "Astranaar, Ashenvale", "level": "18–27", "leads": "Reclaiming the Charred Vale", "url": "https://metabot.gg/en/wow-forever/quests/journey-to-stonetalon-peak-1056"},
+    {"name": "Super Reaper 6000", "who": "Ziz Fizziks", "at": "59, 62.6", "level": "21–27", "leads": "Gerenzo Wrenchwhistle", "note": "Sputtervalve in Ratchet sends you to him.", "url": "https://metabot.gg/en/wow-forever/quests/super-reaper-6000-1093"},
+    {"name": "Covert Ops - Beta", "who": "Gaxim Rustfizzle", "at": "59.5, 67.1", "level": "21–28", "leads": "Reception from Tyrande", "url": "https://metabot.gg/en/wow-forever/quests/covert-ops-beta-1080"}
+   ],
+   "links": [
+    {"name": "All quests", "url": "https://metabot.gg/en/wow-forever/quests/zone/stonetalon-mountains"},
+    {"name": "Quest rewards", "url": "https://outof.games/realms/forever/quests/zone/406-stonetalon-mountains/"},
+    {"name": "Map and vendors", "url": "https://metabot.gg/en/wow-forever/zones/stonetalon-mountains"}
+   ]
+  },
+  {
+   "id": "wetlands",
+   "name": "Wetlands",
+   "land": "Eastern Kingdoms",
+   "side": "Contested",
+   "about": "Marsh, murlocs and a buried excavation, with a harbor that links the two continents.",
+   "base": "Menethil Harbor",
+   "see": ["The ghosts and curse of the Third Fleet", "Raptors around Whelgar’s dig", "Dragonmaw orcs, ending with Nek’rosh"],
+   "dungeons": [
+    {"name": "Excavation Site: Wetlands"}
+   ],
+   "starts": [
+    {"name": "The Greenwarden", "who": "First Mate Fitzsimmons", "at": "10.9, 59.6", "level": "21–26", "leads": "Blisters on The Land", "url": "https://metabot.gg/en/wow-forever/quests/the-greenwarden-463"},
+    {"name": "Claws from the Deep", "who": "Karl Boran", "at": "8.3, 58.6", "level": "22–25", "leads": "Return the Statuette", "url": "https://metabot.gg/en/wow-forever/quests/claws-from-the-deep-279"},
+    {"name": "Ormer’s Revenge", "who": "Ormer Ironbraid", "at": "38.2, 50.9", "level": "24–29", "url": "https://metabot.gg/en/wow-forever/quests/ormers-revenge-294"},
+    {"name": "The Third Fleet", "who": "First Mate Fitzsimmons", "at": "10.9, 59.6", "level": "27–30", "leads": "Cleansing the Eye", "url": "https://metabot.gg/en/wow-forever/quests/the-third-fleet-288"},
+    {"name": "Report to Captain Stoutfist", "who": "Valstag Ironjaw", "at": "10.1, 56.9", "level": "28–32", "leads": "Defeat Nek’rosh", "note": "The last step needs a group.", "url": "https://metabot.gg/en/wow-forever/quests/report-to-captain-stoutfist-473"}
+   ],
+   "links": [
+    {"name": "All quests", "url": "https://metabot.gg/en/wow-forever/quests/zone/wetlands"},
+    {"name": "Quest rewards", "url": "https://outof.games/realms/forever/quests/zone/11-wetlands/"},
+    {"name": "Map and vendors", "url": "https://metabot.gg/en/wow-forever/zones/wetlands"},
+    {"name": "Leveling guide", "url": "https://games.gg/world-of-warcraft/guides/wow-forever-wetlands-leveling-guide/"}
+   ]
+  },
+  {
+   "id": "duskwood",
+   "name": "Duskwood",
+   "land": "Eastern Kingdoms",
+   "side": "Contested",
+   "about": "Haunted woods with the best ghost stories in the game.",
+   "base": "Darkshire (75.8, 45.3)",
+   "see": ["The Legend of Stalvan, a murder story told in letters", "Morbent Fel and the Raven Hill graveyard", "Mor’Ladim, the undead knight", "Worgen in the woods"],
+   "dungeons": [],
+   "starts": [
+    {"name": "Raven Hill", "who": "Elaine Carevin", "at": "75.3, 48.7", "level": "20", "leads": "Return to Jitters", "url": "https://metabot.gg/en/wow-forever/quests/raven-hill-163"},
+    {"name": "Deliveries to Sven", "who": "Elaine Carevin", "at": "75.3, 48.7", "level": "23–32", "leads": "Morbent Fel", "note": "Morbent Fel is an elite.", "url": "https://metabot.gg/en/wow-forever/quests/deliveries-to-sven-164"},
+    {"name": "The Hermit", "who": "Elaine Carevin", "at": "75.3, 48.7", "level": "24–35", "leads": "Digging Through the Dirt", "url": "https://metabot.gg/en/wow-forever/quests/the-hermit-165"},
+    {"name": "The Night Watch", "who": "Commander Althea Ebonlocke", "at": "73.5, 46.8", "level": "24–30", "url": "https://metabot.gg/en/wow-forever/quests/the-night-watch-56"},
+    {"name": "Look To The Stars", "who": "Viktori Prism’Antras", "at": "79.8, 48", "level": "25–30", "url": "https://metabot.gg/en/wow-forever/quests/look-to-the-stars-174"},
+    {"name": "The Legend of Stalvan", "who": "Madame Eva", "at": "75.8, 45.3", "level": "28–35", "url": "https://metabot.gg/en/wow-forever/quests/the-legend-of-stalvan-66"},
+    {"name": "Worgen in the Woods", "who": "Calor", "at": "75.8, 47.6", "level": "28–31", "url": "https://metabot.gg/en/wow-forever/quests/worgen-in-the-woods-173"},
+    {"name": "The Weathered Grave", "who": "A Weathered Grave", "at": "17.7, 29.1", "level": "35", "leads": "Mor’Ladim, then A Daughter’s Love", "note": "Mor’Ladim is an elite.", "url": "https://metabot.gg/en/wow-forever/quests/the-weathered-grave-225"}
+   ],
+   "links": [
+    {"name": "All quests", "url": "https://metabot.gg/en/wow-forever/quests/zone/duskwood"},
+    {"name": "Quest rewards", "url": "https://outof.games/realms/forever/quests/zone/10-duskwood/"},
+    {"name": "Map and vendors", "url": "https://metabot.gg/en/wow-forever/zones/duskwood"},
+    {"name": "Leveling guide", "url": "https://games.gg/world-of-warcraft/guides/wow-forever-duskwood-guide/"}
+   ]
+  },
+  {
+   "id": "ashenvale",
+   "name": "Ashenvale",
+   "land": "Kalimdor",
+   "side": "Contested",
+   "about": "Night elf forest under attack from orcs, satyrs and naga.",
+   "base": "Astranaar",
+   "see": ["Raene’s Cleansing, a long story across the zone", "Satyr camps and the Howling Vale", "Blackfathom Deeps on the coast"],
+   "dungeons": [
+    {"name": "Blackfathom Deeps"}
+   ],
+   "starts": [
+    {"name": "Raene’s Cleansing", "who": "Raene Wolfrunner", "at": "36.6, 49.6", "level": "19–30", "url": "https://metabot.gg/en/wow-forever/quests/raenes-cleansing-991"},
+    {"name": "Bathran’s Hair", "who": "Orendil Broadleaf", "at": "26.4, 38.6", "level": "20–30", "leads": "Fallen Sky Lake", "url": "https://metabot.gg/en/wow-forever/quests/bathrans-hair-1010"},
+    {"name": "On Guard in Stonetalon", "who": "Sentinel Thenysil", "at": "34.9, 49.8", "level": "21–28", "leads": "Stonetalon Mountains", "url": "https://metabot.gg/en/wow-forever/quests/on-guard-in-stonetalon-1070"},
+    {"name": "Kayneth Stillwind", "who": "Shindrell Swiftfire", "at": "34.7, 48.8", "level": "29–32", "leads": "Insane Druids", "url": "https://metabot.gg/en/wow-forever/quests/kayneth-stillwind-4581"},
+    {"name": "The Howling Vale", "who": "Sentinel Melyria Frostshadow", "at": "22.2, 53", "level": "30", "leads": "Answered Questions", "url": "https://metabot.gg/en/wow-forever/quests/the-howling-vale-1022"},
+    {"name": "Vile Satyr! Dryads in Danger!", "who": "Illiyana", "at": "21.7, 53.3", "level": "32", "leads": "Satyr Slaying!", "url": "https://metabot.gg/en/wow-forever/quests/vile-satyr-dryads-in-danger-1021"}
+   ],
+   "links": [
+    {"name": "All quests", "url": "https://metabot.gg/en/wow-forever/quests/zone/ashenvale"},
+    {"name": "Quest rewards", "url": "https://outof.games/realms/forever/quests/zone/331-ashenvale/"},
+    {"name": "Map and vendors", "url": "https://metabot.gg/en/wow-forever/zones/ashenvale"}
+   ]
+  },
+  {
+   "id": "hillsbrad-foothills",
+   "name": "Hillsbrad Foothills",
+   "land": "Eastern Kingdoms",
+   "side": "Contested",
+   "about": "Farms and coast fought over by both factions, on the way to Dalaran.",
+   "base": "Southshore (49.4, 52.1)",
+   "see": ["Southshore, and Horde players just up the road", "Naga along the coast", "Way in to Alterac, Dalaran and Shadowfang Keep"],
+   "dungeons": [],
+   "starts": [
+    {"name": "Down the Coast", "who": "Lieutenant Farren Orinelle", "at": "51.5, 58.4", "level": "30–32", "leads": "Reassignment", "url": "https://metabot.gg/en/wow-forever/quests/down-the-coast-536"},
+    {"name": "Hints of a New Plague?", "who": "Phin Odelic", "at": "50.3, 59", "level": "33–37", "url": "https://metabot.gg/en/wow-forever/quests/hints-of-a-new-plague-659"},
+    {"name": "Syndicate Assassins", "who": "Magistrate Henry Maleb", "at": "48.1, 59.1", "level": "33"}
+   ],
+   "links": [
+    {"name": "All quests", "url": "https://metabot.gg/en/wow-forever/quests/zone/hillsbrad-foothills"},
+    {"name": "Quest rewards", "url": "https://outof.games/realms/forever/quests/zone/267-hillsbrad-foothills/"},
+    {"name": "Map and vendors", "url": "https://metabot.gg/en/wow-forever/zones/hillsbrad-foothills"}
+   ]
+  },
+  {
+   "id": "thousand-needles",
+   "name": "Thousand Needles",
+   "land": "Kalimdor",
+   "side": "Contested",
+   "about": "Canyons of stone pillars, and the goblin and gnome racetrack on the Shimmering Flats.",
+   "base": "Mirage Raceway (77.8, 77.3)",
+   "see": ["Mirage Raceway, where nearly all the Alliance quests are", "Flat salt desert that is quick to hunt in"],
+   "dungeons": [],
+   "starts": [
+    {"name": "Salt Flat Venom", "who": "Fizzle Brassbolts", "at": "78.1, 77.1", "level": "30–42", "note": "Later steps go to the Badlands and an elite.", "url": "https://metabot.gg/en/wow-forever/quests/salt-flat-venom-1104"},
+    {"name": "Load Lightening", "who": "Pozzik", "at": "80.2, 75.9", "level": "30–41", "leads": "Safety First", "url": "https://metabot.gg/en/wow-forever/quests/load-lightening-1176"},
+    {"name": "Rocket Car Parts", "who": "Kravel Koalbeard", "at": "77.8, 77.3", "level": "31"},
+    {"name": "Wharfmaster Dizzywig", "who": "Kravel Koalbeard", "at": "77.8, 77.3", "level": "36–44", "url": "https://metabot.gg/en/wow-forever/quests/wharfmaster-dizzywig-1111"}
+   ],
+   "links": [
+    {"name": "All quests", "url": "https://metabot.gg/en/wow-forever/quests/zone/thousand-needles"},
+    {"name": "Quest rewards", "url": "https://outof.games/realms/forever/quests/zone/400-thousand-needles/"},
+    {"name": "Map and vendors", "url": "https://metabot.gg/en/wow-forever/zones/thousand-needles"}
+   ]
+  },
+  {
+   "id": "arathi-highlands",
+   "name": "Arathi Highlands",
+   "land": "Eastern Kingdoms",
+   "side": "Contested",
+   "about": "Open hills with raptors, old stone circles and the ruined city of Stromgarde.",
+   "base": "Refuge Pointe (45.8, 46.1)",
+   "see": ["Myzrael, the princess trapped under the hills", "Stromgarde Keep, for a group", "A pirate cove with underwater treasure"],
+   "dungeons": [],
+   "starts": [
+    {"name": "Worth Its Weight in Gold", "who": "Apprentice Kryten", "at": "46.2, 47.8", "level": "36–39", "leads": "Malin’s Request", "note": "Four steps need a group.", "url": "https://metabot.gg/en/wow-forever/quests/worth-its-weight-in-gold-691"},
+    {"name": "The Princess Trapped", "who": "Shards of Myzrael", "at": "62.5, 33.7", "level": "37–50", "note": "Some steps need a group.", "url": "https://metabot.gg/en/wow-forever/quests/the-princess-trapped-642"},
+    {"name": "Sunken Treasure", "who": "Professor Phizzlethorpe", "at": "33.9, 80.5", "level": "40–44", "leads": "Death From Below", "url": "https://metabot.gg/en/wow-forever/quests/sunken-treasure-665"}
+   ],
+   "links": [
+    {"name": "All quests", "url": "https://metabot.gg/en/wow-forever/quests/zone/arathi-highlands"},
+    {"name": "Quest rewards", "url": "https://outof.games/realms/forever/quests/zone/45-arathi-highlands/"},
+    {"name": "Map and vendors", "url": "https://metabot.gg/en/wow-forever/zones/arathi-highlands"}
+   ]
+  },
+  {
+   "id": "stranglethorn-vale",
+   "name": "Stranglethorn Vale",
+   "land": "Eastern Kingdoms",
+   "side": "Contested",
+   "about": "Jungle with trolls, pirates and big game. The largest quest zone of the 30s.",
+   "base": "Rebel Camp, then Booty Bay (27.5, 77.7)",
+   "see": ["Nesingwary’s hunting quests", "Colonel Kurzen’s compound", "Booty Bay and its pirates", "The fighting pit at Gurubashi Arena"],
+   "dungeons": [
+    {"name": "The Drowned City", "minLevel": 35, "maxLevel": 40},
+    {"name": "Zul’Gurub", "minLevel": 60, "maxLevel": 60, "raid": true}
+   ],
+   "starts": [
+    {"name": "Welcome to the Jungle", "who": "Barnil Stonepot", "at": "35.7, 10.5", "level": "30–40", "leads": "Hemet Nesingwary’s hunts", "url": "https://metabot.gg/en/wow-forever/quests/welcome-to-the-jungle-583"},
+    {"name": "The Second Rebellion", "who": "Sergeant Yohwa", "at": "38, 3.3", "level": "33", "url": "https://metabot.gg/en/wow-forever/quests/the-second-rebellion-203"},
+    {"name": "Jungle Secrets", "who": "Private Thorsen", "at": "38, 3.4", "level": "33", "url": "https://metabot.gg/en/wow-forever/quests/jungle-secrets-215"},
+    {"name": "Kurzen’s Mystery", "who": "Brother Nimetz", "at": "37.8, 3.6", "level": "38–46", "leads": "Mai’Zoth", "note": "The end is an elite.", "url": "https://metabot.gg/en/wow-forever/quests/kurzens-mystery-207"},
+    {"name": "Supply and Demand", "who": "Drizzlik", "at": "28.3, 77.6", "level": "31–38", "leads": "Excelsior", "url": "https://metabot.gg/en/wow-forever/quests/supply-and-demand-575"},
+    {"name": "The Bloodsail Buccaneers", "who": "First Mate Crazz", "at": "28.1, 76.2", "level": "41–45", "url": "https://metabot.gg/en/wow-forever/quests/the-bloodsail-buccaneers-595"},
+    {"name": "Zanzil’s Secret", "who": "Crank Fizzlebub", "at": "27.1, 77.2", "level": "44", "url": "https://metabot.gg/en/wow-forever/quests/zanzils-secret-621"}
+   ],
+   "links": [
+    {"name": "All quests", "url": "https://metabot.gg/en/wow-forever/quests/zone/stranglethorn-vale"},
+    {"name": "Quest rewards", "url": "https://outof.games/realms/forever/quests/zone/33-stranglethorn-vale/"},
+    {"name": "Map and vendors", "url": "https://metabot.gg/en/wow-forever/zones/stranglethorn-vale"}
+   ]
+  },
+  {
+   "id": "alterac-mountains",
+   "name": "Alterac Mountains",
+   "land": "Eastern Kingdoms",
+   "side": "Contested",
+   "minLevel": 27,
+   "maxLevel": 39,
+   "getThere": "Walk north from Southshore. There is no Alliance flight here.",
+   "watch": "The Ruins of Alterac are full of elites at 36 to 43.",
+   "about": "Cold ruins held by ogres and the Syndicate, above Hillsbrad.",
+   "base": "None. Work from Southshore.",
+   "see": ["The ruined city of Alterac and its ogres", "Syndicate camps", "The magic city of Dalaran, now a dungeon"],
+   "dungeons": [
+    {"name": "City of Dalaran"}
+   ],
+   "starts": [
+    {"name": "Encrypted Letter", "who": "Syndicate Documents, on the ground", "at": "58.3, 67.9", "level": "34–40", "leads": "Dark Council", "url": "https://metabot.gg/en/wow-forever/quests/encrypted-letter-511"},
+    {"name": "Crushridge Warmongers", "who": "Marshal Redpath", "at": "49.5, 58.7", "where": "Southshore", "level": "40", "note": "Needs a group."}
+   ],
+   "links": [
+    {"name": "All quests", "url": "https://metabot.gg/en/wow-forever/quests/zone/alterac-mountains"},
+    {"name": "Quest rewards", "url": "https://outof.games/realms/forever/quests/zone/36-alterac-mountains/"},
+    {"name": "Map and vendors", "url": "https://metabot.gg/en/wow-forever/zones/alterac-mountains"}
+   ]
+  },
+  {
+   "id": "desolace",
+   "name": "Desolace",
+   "land": "Kalimdor",
+   "side": "Contested",
+   "minLevel": 30,
+   "maxLevel": 39,
+   "getThere": "Fly to Nijel’s Point, or walk from Stonetalon.",
+   "watch": "Helping one centaur clan turns the other against you.",
+   "about": "Grey wasteland split between warring centaur clans. Pick a side and it leads on to Shen’dralas.",
+   "base": "Nijel’s Point (64.7, 10.4)",
+   "see": ["Choose the Gelkis or the Magram centaurs", "A shipwreck to salvage", "Maraudon, for later"],
+   "dungeons": [
+    {"name": "Maraudon", "minLevel": 46, "maxLevel": 55}
+   ],
+   "starts": [
+    {"name": "Vahlarriel’s Search", "who": "Vahlarriel Demonslayer", "at": "66.4, 11.8", "level": "33–35", "leads": "Return to Vahlarriel", "url": "https://metabot.gg/en/wow-forever/quests/vahlarriels-search-1437"},
+    {"name": "Strange Alliance", "who": "Captain Pentigast", "at": "66.7, 10.9", "level": "35", "leads": "The Gelkis centaurs, then Shen’dralas"},
+    {"name": "Brutal Politics", "who": "Captain Pentigast", "at": "66.7, 10.9", "level": "35", "leads": "The Magram centaurs"},
+    {"name": "The Karnitol Shipwreck", "who": "Kreldig Ungor", "at": "66.2, 9.6", "level": "39"},
+    {"name": "Brother Anton", "who": "Brother Crowley", "where": "Stormwind", "level": "39–40", "leads": "In the Name of the Light", "url": "https://metabot.gg/en/wow-forever/quests/brother-anton-6141"}
+   ],
+   "links": [
+    {"name": "All quests", "url": "https://metabot.gg/en/wow-forever/quests/zone/desolace"},
+    {"name": "Quest rewards", "url": "https://outof.games/realms/forever/quests/zone/405-desolace/"},
+    {"name": "Map and vendors", "url": "https://metabot.gg/en/wow-forever/zones/desolace"}
+   ]
+  },
+  {
+   "id": "badlands",
+   "name": "Badlands",
+   "land": "Eastern Kingdoms",
+   "side": "Contested",
+   "minLevel": 36,
+   "maxLevel": 45,
+   "getThere": "Walk south from Loch Modan. There is no Alliance flight here.",
+   "watch": "Lethlor Ravine has elite dragons at 43 to 45.",
+   "about": "Red desert with a titan ruin, elementals and black dragons.",
+   "base": "None. The dwarves camp near 53.8, 43.3.",
+   "see": ["Uldaman, the titan city under the sand", "Lotwil’s elemental hunts", "Dragons in Lethlor Ravine"],
+   "dungeons": [
+    {"name": "Uldaman", "minLevel": 41, "maxLevel": 51}
+   ],
+   "starts": [
+    {"name": "A Sign of Hope", "who": "Crumpled Map, on the ground", "at": "53, 33.9", "level": "35–45", "leads": "The Lost Tablets of Will, in Uldaman", "note": "Some of it needs a group.", "url": "https://metabot.gg/en/wow-forever/quests/a-sign-of-hope-720"},
+    {"name": "Study of the Elements: Rock", "who": "Lotwil Veriatus", "at": "25.9, 44.9", "level": "37–45", "url": "https://metabot.gg/en/wow-forever/quests/study-of-the-elements-rock-710"},
+    {"name": "Mirages", "who": "Sigrun Ironhew", "at": "53.8, 43.3", "level": "38–50", "leads": "Seal of the Earth", "url": "https://metabot.gg/en/wow-forever/quests/mirages-718"},
+    {"name": "A Dwarf and His Tools", "who": "Prospector Ryedol", "at": "53.4, 43.4", "level": "35"}
+   ],
+   "links": [
+    {"name": "All quests", "url": "https://metabot.gg/en/wow-forever/quests/zone/badlands"},
+    {"name": "Quest rewards", "url": "https://outof.games/realms/forever/quests/zone/3-badlands/"},
+    {"name": "Map and vendors", "url": "https://metabot.gg/en/wow-forever/zones/badlands"}
+   ]
+  },
+  {
+   "id": "swamp-of-sorrows",
+   "name": "Swamp of Sorrows",
+   "land": "Eastern Kingdoms",
+   "side": "Contested",
+   "minLevel": 36,
+   "maxLevel": 43,
+   "getThere": "Walk east through Deadwind Pass from Duskwood, or fly to Nethergarde Keep in the Blasted Lands and walk in.",
+   "watch": "Walking in through Deadwind Pass means passing monsters at 55 and up. Stay on the road.",
+   "about": "Quiet marsh with a sunken troll temple. Mostly Horde quests.",
+   "base": "None. Work from Nethergarde Keep.",
+   "see": ["The Sunken Temple in the lake", "The Fallen Hero, whose long story runs into the Blasted Lands", "Magtoor and the lost draenei"],
+   "dungeons": [
+    {"name": "Sunken Temple", "minLevel": 50, "maxLevel": 60}
+   ],
+   "starts": [
+    {"name": "Encroaching Wildlife", "who": "Watcher Biggs", "at": "26.7, 59.8", "level": "35–42", "leads": "Deliver the Shipment", "url": "https://metabot.gg/en/wow-forever/quests/encroaching-wildlife-1396"},
+    {"name": "Draenethyst Crystals", "who": "Magtoor", "at": "26, 31.4", "level": "35"},
+    {"name": "Galen’s Escape", "who": "Galen Goodward", "at": "65.5, 18.2", "level": "38", "note": "An escort."}
+   ],
+   "links": [
+    {"name": "All quests", "url": "https://metabot.gg/en/wow-forever/quests/zone/swamp-of-sorrows"},
+    {"name": "Quest rewards", "url": "https://outof.games/realms/forever/quests/zone/8-swamp-of-sorrows/"},
+    {"name": "Map and vendors", "url": "https://metabot.gg/en/wow-forever/zones/swamp-of-sorrows"}
+   ]
+  },
+  {
+   "id": "dustwallow-marsh",
+   "name": "Dustwallow Marsh",
+   "land": "Kalimdor",
+   "side": "Contested",
+   "minLevel": 36,
+   "maxLevel": 43,
+   "getThere": "Fly to Theramore from Auberdine or Nijel’s Point.",
+   "watch": "Alcaz Island is elite, at 59 and up.",
+   "about": "Marsh around Jaina Proudmoore’s city of Theramore, with spiders, raptors and dragons.",
+   "base": "Theramore (67.5, 51.2)",
+   "see": ["Theramore and Lady Jaina", "The burned Shady Rest Inn, a small mystery", "Swamp Eye Jarl’s odd jobs"],
+   "dungeons": [
+    {"name": "Alcaz Prison", "minLevel": 48, "maxLevel": 53},
+    {"name": "Onyxia’s Lair", "minLevel": 60, "maxLevel": 60, "raid": true}
+   ],
+   "starts": [
+    {"name": "Soothing Spices", "who": "\"Swamp Eye\" Jarl", "at": "55.4, 26.3", "level": "35", "leads": "Jarl Needs a Blade", "url": "https://metabot.gg/en/wow-forever/quests/soothing-spices-1218"},
+    {"name": "The Black Shield", "who": "A black shield in the burned inn", "at": "29.6, 48.6", "level": "35", "url": "https://metabot.gg/en/wow-forever/quests/the-black-shield-1253"},
+    {"name": "Lieutenant Paval Reethe", "who": "Theramore Guard Badge, on the ground", "at": "29.8, 48.2", "level": "38–40", "leads": "The Deserters", "url": "https://metabot.gg/en/wow-forever/quests/lieutenant-paval-reethe-1252"},
+    {"name": "Stinky’s Escape", "who": "\"Stinky\" Ignatz", "at": "46.9, 17.5", "level": "37–40", "note": "An escort.", "url": "https://metabot.gg/en/wow-forever/quests/stinkys-escape-1222"}
+   ],
+   "links": [
+    {"name": "All quests", "url": "https://metabot.gg/en/wow-forever/quests/zone/dustwallow-marsh"},
+    {"name": "Quest rewards", "url": "https://outof.games/realms/forever/quests/zone/15-dustwallow-marsh/"},
+    {"name": "Map and vendors", "url": "https://metabot.gg/en/wow-forever/zones/dustwallow-marsh"}
+   ]
+  },
+  {
+   "id": "riverglades",
+   "name": "Riverglades",
+   "land": "Eastern Kingdoms",
+   "side": "Contested",
+   "isNew": true,
+   "minLevel": 36,
+   "maxLevel": 44,
+   "getThere": "Walk north from Lakeshire in Redridge and take the right-hand fork. You can fly in only after your first visit.",
+   "watch": "Come at 35 or higher. Twilight’s Shroud is full of level 44 elites, and every named rare is an elite.",
+   "about": "New in Forever, with more than 150 quests. The Brotherhood of the Horse is taking the land back from the Twilight’s Hammer.",
+   "base": "Farholde Keep (60.6, 81.6)",
+   "see": ["Farholde Keep, the Alliance town", "Powderfuse Port, a goblin harbor open to both sides", "Blue rewards for freeing Dunston Willis from Bolder’ok", "Twilight’s Shroud, for a group"],
+   "dungeons": [
+    {"name": "Krol’dok Stronghold", "minLevel": 40, "maxLevel": 45}
+   ],
+   "starts": [
+    {"name": "My Kingdom for a Horse", "who": "Demar Brant", "at": "66.7, 81", "level": "38", "url": "https://outof.games/realms/forever/quest/94613-my-kingdom-for-a-horse/"},
+    {"name": "Bats in the Belfry", "who": "Sister Rowland", "at": "61.8, 83.1", "level": "38", "url": "https://outof.games/realms/forever/quest/95603-bats-in-the-belfry/"},
+    {"name": "Unsavory Plant Food", "who": "Halligan Turner", "at": "41.2, 62.9", "level": "38", "url": "https://outof.games/realms/forever/quest/94842-unsavory-plant-food/"},
+    {"name": "Hunting the Hunters", "who": "Watcher Cornelius", "at": "59.5, 64", "level": "39", "url": "https://outof.games/realms/forever/quest/94924-hunting-the-hunters/"},
+    {"name": "Scraps of Knowledge", "who": "Ashe Amberhall", "at": "66.8, 81.1", "level": "40–46", "leads": "The Western Front, then Sergeant Riftan at 30.7, 49.1", "note": "Riftan’s last quest is an elite.", "url": "https://outof.games/realms/forever/quest/94879-scraps-of-knowledge/"},
+    {"name": "Saving Sunnyglade", "who": "Demar Brant", "at": "66.7, 81", "level": "40", "url": "https://outof.games/realms/forever/quest/94877-saving-sunnyglade/"},
+    {"name": "Unfriendly Competition", "who": "Wharfmaster Whizzbuzz", "at": "79.5, 52.7", "level": "43", "leads": "The pirates at Powderfuse Port", "url": "https://outof.games/realms/forever/quest/95119-unfriendly-competition/"}
+   ],
+   "links": [
+    {"name": "Quest rewards", "url": "https://outof.games/realms/forever/quests/zone/16591-riverglades/"},
+    {"name": "Map and vendors", "url": "https://metabot.gg/en/wow-forever/zones/riverglades"},
+    {"name": "Leveling guide", "url": "https://games.gg/world-of-warcraft/guides/wow-forever-riverglades-leveling-guide-how-to-get-there-and-quests/"}
+   ]
+  },
+  {
+   "id": "shendralas",
+   "name": "Shen’dralas",
+   "land": "Kalimdor",
+   "side": "Contested",
+   "isNew": true,
+   "minLevel": 40,
+   "maxLevel": 45,
+   "getThere": "Walk in from Desolace, through the Valley of Bones. The nearest Alliance flight is Thalanaar in Feralas.",
+   "about": "New in Forever: an old highborne land between Desolace and Feralas, with undead, quilboar and broken pylons.",
+   "base": "Shen’dralar village",
+   "see": ["The pylon story and the lost highborne", "Phantoms in the Forlorn Gardens", "The bone fields, where the centaur story ends"],
+   "dungeons": [],
+   "starts": [
+    {"name": "Strange Pylons", "who": "Shen’dralar Pylon, on the ground", "at": "43.7, 34.7", "level": "43", "leads": "Mordent Evenshade, the Magister and the Forlorn Gardens", "url": "https://outof.games/realms/forever/quest/92914-strange-pylons/"},
+    {"name": "Valley of Bones", "who": "Uthek the Wise", "at": "36.2, 79.3", "where": "Desolace", "level": "38", "leads": "Facing the Truth", "note": "Opens after the Gelkis centaur quests in Desolace.", "url": "https://outof.games/realms/forever/quest/93034-valley-of-bones/"},
+    {"name": "Valley of Bones", "who": "Warug", "at": "75, 68.2", "where": "Desolace", "level": "40", "leads": "Orgrul’s quests at Bristleback Retreat", "note": "The Magram side of the same story.", "url": "https://outof.games/realms/forever/quest/92841-valley-of-bones/"}
+   ],
+   "unsure": "The level range comes from quest databases, not from Blizzard. Other sites say 35 to 45.",
+   "links": [
+    {"name": "Quest rewards", "url": "https://outof.games/realms/forever/quests/zone/16651-shendralas/"},
+    {"name": "Map and areas", "url": "https://rankedboost.com/world-of-warcraft/forever/map/shendralas/"}
+   ]
+  },
+  {
+   "id": "the-hinterlands",
+   "name": "The Hinterlands",
+   "land": "Eastern Kingdoms",
+   "side": "Contested",
+   "minLevel": 41,
+   "maxLevel": 49,
+   "getThere": "Fly to Aerie Peak, or walk from Hillsbrad.",
+   "watch": "Jintha’Alor is elite, and a level 63 dragon guards Seradane.",
+   "about": "Green hills of the Wildhammer dwarves and their gryphons, with forest trolls below.",
+   "base": "Aerie Peak (11.1, 46.1)",
+   "see": ["Gryphon riders at Aerie Peak", "The troll city of Jintha’Alor, for a group", "A lost robot chicken"],
+   "dungeons": [],
+   "starts": [
+    {"name": "Gryphon Master Talonaxe", "who": "Falstad Wildhammer", "at": "11.8, 46.8", "level": "43", "leads": "The troll quests at Aerie Peak"},
+    {"name": "Witherbark Cages", "who": "Gryphon Master Talonaxe", "at": "9.8, 44.5", "level": "45–51", "leads": "Saving Sharpbeak", "note": "The end needs a group.", "url": "https://metabot.gg/en/wow-forever/quests/witherbark-cages-2988"},
+    {"name": "Rescue OOX-09/HL!", "who": "Homing Robot OOX-09/HL", "at": "49.4, 37.7", "level": "48", "note": "An escort."}
+   ],
+   "links": [
+    {"name": "All quests", "url": "https://metabot.gg/en/wow-forever/quests/zone/the-hinterlands"},
+    {"name": "Quest rewards", "url": "https://outof.games/realms/forever/quests/zone/47-the-hinterlands/"},
+    {"name": "Map and vendors", "url": "https://metabot.gg/en/wow-forever/zones/the-hinterlands"}
+   ]
+  },
+  {
+   "id": "tanaris",
+   "name": "Tanaris",
+   "land": "Kalimdor",
+   "side": "Contested",
+   "minLevel": 40,
+   "maxLevel": 50,
+   "getThere": "Fly to Gadgetzan from Theramore or Thalanaar.",
+   "about": "Desert with pirates, bandits and bugs, run by the goblins of Gadgetzan. One of the best quest zones of the 40s.",
+   "base": "Gadgetzan (51, 29.3)",
+   "see": ["Gadgetzan and Steamwheedle Port", "Pirates on the southern coast", "The entrance to the Caverns of Time"],
+   "dungeons": [
+    {"name": "Zul’Farrak", "minLevel": 44, "maxLevel": 54}
+   ],
+   "starts": [
+    {"name": "Screecher Spirits", "who": "Yeh’kinya", "at": "67, 22.4", "level": "44–58", "note": "Goes to Feralas, and later to dungeons.", "url": "https://metabot.gg/en/wow-forever/quests/screecher-spirits-3520"},
+    {"name": "Gadgetzan Water Survey", "who": "Senior Surveyor Fizzledowser", "at": "50.2, 27.5", "level": "46–49", "leads": "Rise of the Silithid", "url": "https://metabot.gg/en/wow-forever/quests/gadgetzan-water-survey-992"},
+    {"name": "Wastewander Justice", "who": "Chief Engineer Bilgewhizzle", "at": "52.5, 28.5"},
+    {"name": "Southsea Shakedown", "who": "Security Chief Bilgewhizzle", "at": "67.1, 23.9", "leads": "The pirate quests"},
+    {"name": "Gahz’ridian", "who": "Marvon Rivetseeker", "at": "52.7, 45.9", "level": "48"},
+    {"name": "The Thirsty Goblin", "who": "Marin Noggenfogger", "at": "51.8, 28.7", "level": "49", "leads": "Noggenfogger Elixir"}
+   ],
+   "links": [
+    {"name": "All quests", "url": "https://metabot.gg/en/wow-forever/quests/zone/tanaris"},
+    {"name": "Quest rewards", "url": "https://outof.games/realms/forever/quests/zone/440-tanaris/"},
+    {"name": "Map and vendors", "url": "https://metabot.gg/en/wow-forever/zones/tanaris"}
+   ]
+  },
+  {
+   "id": "feralas",
+   "name": "Feralas",
+   "land": "Kalimdor",
+   "side": "Contested",
+   "minLevel": 41,
+   "maxLevel": 60,
+   "getThere": "Fly to Feathermoon Stronghold or Thalanaar.",
+   "watch": "The Twin Colossals and the area around Dire Maul have elites at 48 and up.",
+   "about": "Lush forest with ogres, naga and giants, and the ruined city of Dire Maul in the middle.",
+   "base": "Feathermoon Stronghold (30.3, 43.3)",
+   "see": ["Naga ruins around Feathermoon", "Sprite darters to set free", "Giants on the west coast", "Dire Maul, for 54 and up"],
+   "dungeons": [
+    {"name": "Dire Maul East", "minLevel": 54, "maxLevel": 60},
+    {"name": "Dire Maul West and North", "minLevel": 56, "maxLevel": 60}
+   ],
+   "starts": [
+    {"name": "The Ruins of Solarsal", "who": "Shandris Feathermoon", "at": "30.3, 46.2", "level": "43–45", "leads": "Delivering the Relic", "url": "https://metabot.gg/en/wow-forever/quests/the-ruins-of-solarsal-2866"},
+    {"name": "The Missing Courier", "who": "Latronicus Moonspear", "at": "30.4, 46.2", "level": "43–46", "leads": "Rise of the Silithid", "url": "https://metabot.gg/en/wow-forever/quests/the-missing-courier-4124"},
+    {"name": "In Search of Knowledge", "who": "Troyas Moonbreeze", "at": "31.8, 45.5", "level": "47–50", "leads": "The Morrow Stone", "url": "https://metabot.gg/en/wow-forever/quests/in-search-of-knowledge-2939"},
+    {"name": "Freedom for All Creatures", "who": "Kindal Moonweaver", "at": "65.9, 45.7", "level": "47–48", "leads": "Becoming a Parent", "url": "https://metabot.gg/en/wow-forever/quests/freedom-for-all-creatures-2969"},
+    {"name": "Fuel for the Zapping", "who": "Zorbin Fandazzle", "at": "44.8, 43.4", "leads": "Zapped Giants"}
+   ],
+   "links": [
+    {"name": "All quests", "url": "https://metabot.gg/en/wow-forever/quests/zone/feralas"},
+    {"name": "Quest rewards", "url": "https://outof.games/realms/forever/quests/zone/357-feralas/"},
+    {"name": "Map and vendors", "url": "https://metabot.gg/en/wow-forever/zones/feralas"}
+   ]
+  },
+  {
+   "id": "searing-gorge",
+   "name": "Searing Gorge",
+   "land": "Eastern Kingdoms",
+   "side": "Contested",
+   "minLevel": 43,
+   "maxLevel": 48,
+   "getThere": "Fly to Thorium Point once you have found it. The first time, walk in from the Burning Steppes.",
+   "about": "A burned pit full of Dark Iron dwarves, on the north side of Blackrock Mountain.",
+   "base": "Thorium Point (37.9, 30.4)",
+   "see": ["Kalaran Windblade and his story of revenge", "The slag pit of the Cauldron", "The Thorium Brotherhood"],
+   "dungeons": [
+    {"name": "Blackrock Depths", "minLevel": 52, "maxLevel": 60},
+    {"name": "Lower Blackrock Spire", "minLevel": 55, "maxLevel": 60},
+    {"name": "Upper Blackrock Spire", "minLevel": 59, "maxLevel": 60},
+    {"name": "Molten Core", "minLevel": 60, "maxLevel": 60, "raid": true},
+    {"name": "Blackwing Lair", "minLevel": 60, "maxLevel": 60, "raid": true}
+   ],
+   "starts": [
+    {"name": "Divine Retribution", "who": "Kalaran Windblade", "at": "39.1, 39", "level": "48–52", "note": "One step needs a group.", "url": "https://metabot.gg/en/wow-forever/quests/divine-retribution-3441"},
+    {"name": "Suntara Stones", "who": "Dorius Stonetender", "at": "63.9, 61", "level": "48–55", "leads": "Rise, Obsidion!", "note": "The end needs a group.", "url": "https://metabot.gg/en/wow-forever/quests/suntara-stones-3367"},
+    {"name": "The Horn of the Beast", "who": "Margol’s Horn, from Margol the Rager", "level": "48", "leads": "At Last!", "note": "Margol is an elite.", "url": "https://metabot.gg/en/wow-forever/quests/the-horn-of-the-beast-3181"}
+   ],
+   "links": [
+    {"name": "All quests", "url": "https://metabot.gg/en/wow-forever/quests/zone/searing-gorge"},
+    {"name": "Quest rewards", "url": "https://outof.games/realms/forever/quests/zone/51-searing-gorge/"},
+    {"name": "Map and vendors", "url": "https://metabot.gg/en/wow-forever/zones/searing-gorge"}
+   ]
+  },
+  {
+   "id": "azshara",
+   "name": "Azshara",
+   "land": "Kalimdor",
+   "side": "Contested",
+   "minLevel": 42,
+   "maxLevel": 55,
+   "getThere": "Fly to Talrendis Point, or walk east from Ashenvale.",
+   "watch": "Azuregos, a level 63 dragon, roams the south.",
+   "about": "A long autumn coast of naga, blue dragons and ruins. Few quests, spread far apart.",
+   "base": "Talrendis Point (11.9, 77.5)",
+   "see": ["The Temple of Arkkoran and the Bay of Storms", "Archmage Xylem on his peak", "Duke Hydraxis, who starts the Molten Core quests"],
+   "dungeons": [
+    {"name": "Blackmaw Hold", "minLevel": 55, "maxLevel": 60}
+   ],
+   "starts": [
+    {"name": "A Land Filled with Hatred", "who": "Loh’atu", "at": "11.4, 78.2", "level": "47"},
+    {"name": "Beneath Nordrassil", "who": "Commander Truesong", "at": "11.8, 78.4", "level": "55", "leads": "Blackmaw Hold", "url": "https://outof.games/realms/forever/quest/92345-beneath-nordrassil/"},
+    {"name": "A Crew Under Fire", "who": "Captain Vanessa Beltis", "at": "53.1, 87.8", "level": "57", "url": "https://outof.games/realms/forever/quest/3382-a-crew-under-fire/"},
+    {"name": "Poisoned Water", "who": "Duke Hydraxis", "at": "79.2, 73.6", "level": "56–60", "leads": "The Molten Core", "note": "The end is a raid.", "url": "https://metabot.gg/en/wow-forever/quests/poisoned-water-6804"}
+   ],
+   "links": [
+    {"name": "All quests", "url": "https://metabot.gg/en/wow-forever/quests/zone/azshara"},
+    {"name": "Quest rewards", "url": "https://outof.games/realms/forever/quests/zone/16-azshara/"},
+    {"name": "Map and vendors", "url": "https://metabot.gg/en/wow-forever/zones/azshara"}
+   ]
+  },
+  {
+   "id": "blasted-lands",
+   "name": "Blasted Lands",
+   "land": "Eastern Kingdoms",
+   "side": "Contested",
+   "minLevel": 46,
+   "maxLevel": 55,
+   "getThere": "Fly to Nethergarde Keep, or walk south from the Swamp of Sorrows.",
+   "watch": "The Tainted Scar, in the southwest, has demons over 60 and Lord Kazzak.",
+   "about": "Red wasteland around the Dark Portal.",
+   "base": "Nethergarde Keep (65.5, 24.4)",
+   "see": ["The Dark Portal", "The Demon Hunter, a long story that ends at 60", "The draenei of the swamp and Kum’isha the Collector"],
+   "dungeons": [],
+   "starts": [
+    {"name": "Everything Counts In Large Amounts", "who": "Kum’isha the Collector", "at": "52, 35.7", "level": "55", "url": "https://outof.games/realms/forever/quest/3501-everything-counts-in-large-amounts/"},
+    {"name": "Petty Squabbles", "who": "Ambassador Ardalan", "at": "67.6, 19.3", "level": "57", "url": "https://outof.games/realms/forever/quest/2783-petty-squabbles/"},
+    {"name": "The Demon Hunter", "who": "Fallen Hero of the Horde", "at": "34.3, 66.1", "where": "Swamp of Sorrows", "level": "57–60", "leads": "You Are Rakh’likh, Demon", "note": "The last steps need a group.", "url": "https://metabot.gg/en/wow-forever/quests/the-demon-hunter-2744"}
+   ],
+   "links": [
+    {"name": "All quests", "url": "https://metabot.gg/en/wow-forever/quests/zone/blasted-lands"},
+    {"name": "Quest rewards", "url": "https://outof.games/realms/forever/quests/zone/4-blasted-lands/"},
+    {"name": "Map and vendors", "url": "https://metabot.gg/en/wow-forever/zones/blasted-lands"}
+   ]
+  },
+  {
+   "id": "western-plaguelands",
+   "name": "Western Plaguelands",
+   "land": "Eastern Kingdoms",
+   "side": "Contested",
+   "minLevel": 46,
+   "maxLevel": 57,
+   "getThere": "Fly to Chillwind Camp.",
+   "watch": "Hearthglen and the middle of Andorhal are elite.",
+   "about": "Dead farms around Andorhal, held by the Scourge and the Scarlet Crusade.",
+   "base": "Chillwind Camp (42.9, 85)",
+   "see": ["Chromie and the time quests in Andorhal", "The Redpath family, whose story goes on in the east", "Four haunted farms with cauldrons to shut down"],
+   "dungeons": [
+    {"name": "Scholomance", "minLevel": 58, "maxLevel": 60}
+   ],
+   "starts": [
+    {"name": "Better Late Than Never", "who": "Janice Felstone", "at": "38.4, 54.1", "level": "52–54", "leads": "Two Halves Become One", "url": "https://metabot.gg/en/wow-forever/quests/better-late-than-never-5021"},
+    {"name": "The Wildlife Suffers Too", "who": "Mulgris Deepriver", "at": "53.7, 64.7", "level": "54–56", "leads": "Glyphed Oaken Branch", "url": "https://metabot.gg/en/wow-forever/quests/the-wildlife-suffers-too-4984"},
+    {"name": "A Matter of Time", "who": "Chromie", "at": "39.5, 66.8", "level": "56", "leads": "Counting Out Time", "url": "https://metabot.gg/en/wow-forever/quests/a-matter-of-time-4971"},
+    {"name": "Unfinished Business", "who": "Kirsta Deepshadow", "at": "51.9, 28.1", "level": "56–58", "note": "The end needs a group.", "url": "https://metabot.gg/en/wow-forever/quests/unfinished-business-6004"}
+   ],
+   "links": [
+    {"name": "All quests", "url": "https://metabot.gg/en/wow-forever/quests/zone/western-plaguelands"},
+    {"name": "Quest rewards", "url": "https://outof.games/realms/forever/quests/zone/28-western-plaguelands/"},
+    {"name": "Map and vendors", "url": "https://metabot.gg/en/wow-forever/zones/western-plaguelands"},
+    {"name": "Leveling guide", "url": "https://games.gg/world-of-warcraft/guides/wow-forever-western-plaguelands-leveling-guide/"}
+   ]
+  },
+  {
+   "id": "felwood",
+   "name": "Felwood",
+   "land": "Kalimdor",
+   "side": "Contested",
+   "minLevel": 47,
+   "maxLevel": 54,
+   "getThere": "Fly to Talonbranch Glade, or walk north from Ashenvale.",
+   "about": "Sick green forest, corrupted by demons, with furbolgs who can become friends.",
+   "base": "Talonbranch Glade (62.5, 24.2)",
+   "see": ["Timbermaw furbolgs, a reputation worth starting early", "Corrupted plants to cleanse", "The tunnel to Winterspring and Moonglade"],
+   "dungeons": [],
+   "starts": [
+    {"name": "Timbermaw Ally", "who": "Grazle", "at": "50.9, 85", "level": "48–55", "leads": "Feathers for Grazle", "note": "Starts Timbermaw reputation.", "url": "https://metabot.gg/en/wow-forever/quests/timbermaw-ally-8460"},
+    {"name": "Forces of Jaedenar", "who": "Greta Mosshoof", "at": "51.2, 82.1", "level": "51–58", "leads": "A Final Blow", "url": "https://metabot.gg/en/wow-forever/quests/forces-of-jaedenar-5155"},
+    {"name": "Cleansing Felwood", "who": "Arathandris Silversky", "at": "54.1, 86.8", "level": "55", "url": "https://metabot.gg/en/wow-forever/quests/cleansing-felwood-4101"},
+    {"name": "A Strange Red Key", "who": "Blood Red Key, an item", "level": "55–57", "leads": "The Remains of Trey Lightforge", "url": "https://metabot.gg/en/wow-forever/quests/a-strange-red-key-5202"},
+    {"name": "To Winterspring!", "who": "Ivy Leafrunner", "at": "51, 81.6", "level": "56–58", "leads": "Winterspring", "url": "https://metabot.gg/en/wow-forever/quests/to-winterspring-5249"}
+   ],
+   "links": [
+    {"name": "All quests", "url": "https://metabot.gg/en/wow-forever/quests/zone/felwood"},
+    {"name": "Quest rewards", "url": "https://outof.games/realms/forever/quests/zone/361-felwood/"},
+    {"name": "Map and vendors", "url": "https://metabot.gg/en/wow-forever/zones/felwood"}
+   ]
+  },
+  {
+   "id": "ungoro-crater",
+   "name": "Un’Goro Crater",
+   "land": "Kalimdor",
+   "side": "Contested",
+   "minLevel": 48,
+   "maxLevel": 55,
+   "getThere": "Fly to Marshal’s Refuge, or walk west from Tanaris.",
+   "watch": "Devilsaurs are elites at 52 to 56 and walk the whole crater.",
+   "about": "Steaming jungle in a crater, full of dinosaurs and jokes from other games.",
+   "base": "Marshal’s Refuge (45.3, 6)",
+   "see": ["Linken’s story, a nod to Zelda", "Crystals to pick up all over the ground", "Devilsaurs, which sneak up on you"],
+   "dungeons": [
+    {"name": "Shaper’s Terrace", "minLevel": 58, "maxLevel": 60}
+   ],
+   "starts": [
+    {"name": "It’s a Secret to Everybody", "who": "A Wrecked Raft", "at": "63, 68.6", "level": "52–56", "leads": "It’s Dangerous to Go Alone", "note": "The end needs a group.", "url": "https://metabot.gg/en/wow-forever/quests/its-a-secret-to-everybody-3844"},
+    {"name": "Crystals of Power", "who": "J.D. Collie", "at": "41.9, 2.7", "level": "53", "url": "https://metabot.gg/en/wow-forever/quests/crystals-of-power-4284"},
+    {"name": "Muigin and Larion", "who": "Muigin", "at": "42.9, 9.6", "level": "52–53", "leads": "Bloodpetal Sprouts", "url": "https://metabot.gg/en/wow-forever/quests/muigin-and-larion-4141"},
+    {"name": "Chasing A-Me 01", "who": "Karna Remtravel", "at": "46.4, 13.4", "level": "53", "url": "https://metabot.gg/en/wow-forever/quests/chasing-a-me-01-4243"},
+    {"name": "The Fare of Lar’korwi", "who": "Torwa Pathfinder", "at": "71.6, 76", "level": "53–56", "leads": "The Bait for Lar’korwi", "url": "https://metabot.gg/en/wow-forever/quests/the-fare-of-larkorwi-4290"},
+    {"name": "Finding the Source", "who": "Krakle", "at": "30.9, 50.4", "level": "55–56", "url": "https://metabot.gg/en/wow-forever/quests/finding-the-source-974"}
+   ],
+   "links": [
+    {"name": "All quests", "url": "https://metabot.gg/en/wow-forever/quests/zone/ungoro-crater"},
+    {"name": "Quest rewards", "url": "https://outof.games/realms/forever/quests/zone/490-ungoro-crater/"},
+    {"name": "Map and vendors", "url": "https://metabot.gg/en/wow-forever/zones/ungoro-crater"}
+   ]
+  },
+  {
+   "id": "burning-steppes",
+   "name": "Burning Steppes",
+   "land": "Eastern Kingdoms",
+   "side": "Contested",
+   "minLevel": 50,
+   "maxLevel": 59,
+   "getThere": "Fly to Morgan’s Vigil from Stormwind or Lakeshire.",
+   "watch": "Nine quests here need a group.",
+   "about": "Black dragons, orcs and ogres on the south side of Blackrock Mountain.",
+   "base": "Morgan’s Vigil (84.4, 68.3)",
+   "see": ["Dragonkin Menace, a story of 13 quests", "Blackrock Mountain and its dungeons"],
+   "dungeons": [
+    {"name": "Blackrock Depths", "minLevel": 52, "maxLevel": 60},
+    {"name": "Lower Blackrock Spire", "minLevel": 55, "maxLevel": 60},
+    {"name": "Upper Blackrock Spire", "minLevel": 59, "maxLevel": 60},
+    {"name": "Molten Core", "minLevel": 60, "maxLevel": 60, "raid": true},
+    {"name": "Blackwing Lair", "minLevel": 60, "maxLevel": 60, "raid": true}
+   ],
+   "starts": [
+    {"name": "Extinguish the Firegut", "who": "Oralius", "at": "84.6, 68.7", "level": "52–53", "leads": "Ogre Head On A Stick = Party", "url": "https://metabot.gg/en/wow-forever/quests/extinguish-the-firegut-3823"},
+    {"name": "Dragonkin Menace", "who": "Helendis Riverhorn", "at": "85.8, 68.9", "level": "54–60", "note": "Needs a group and dungeons.", "url": "https://metabot.gg/en/wow-forever/quests/dragonkin-menace-4182"},
+    {"name": "Broodling Essence", "who": "Tinkee Steamboil", "at": "65.2, 24", "level": "52–60", "url": "https://metabot.gg/en/wow-forever/quests/broodling-essence-4726"},
+    {"name": "A Taste of Flame", "who": "Cyrus Therepentous", "at": "95.1, 31.6", "level": "54–58", "note": "The next step needs a group.", "url": "https://metabot.gg/en/wow-forever/quests/a-taste-of-flame-4022"}
+   ],
+   "links": [
+    {"name": "All quests", "url": "https://metabot.gg/en/wow-forever/quests/zone/burning-steppes"},
+    {"name": "Quest rewards", "url": "https://outof.games/realms/forever/quests/zone/46-burning-steppes/"},
+    {"name": "Map and vendors", "url": "https://metabot.gg/en/wow-forever/zones/burning-steppes"}
+   ]
+  },
+  {
+   "id": "deadwind-pass",
+   "name": "Deadwind Pass",
+   "land": "Eastern Kingdoms",
+   "side": "Contested",
+   "minLevel": 50,
+   "maxLevel": 60,
+   "getThere": "Walk east from Duskwood.",
+   "watch": "The road is short, but monsters beside it are 55 and up.",
+   "about": "A bare, windy gorge around the tower of Karazhan. A place to pass through more than to quest in.",
+   "see": ["Karazhan, seen from outside", "The road to the Swamp of Sorrows"],
+   "dungeons": [],
+   "starts": [],
+   "unsure": "The sites list only 8 quests here, and none says who starts them. All but one are Dalaran relics.",
+   "links": [
+    {"name": "Quest rewards", "url": "https://outof.games/realms/forever/quests/zone/41-deadwind-pass/"},
+    {"name": "Map and vendors", "url": "https://metabot.gg/en/wow-forever/zones/deadwind-pass"}
+   ]
+  },
+  {
+   "id": "eastern-plaguelands",
+   "name": "Eastern Plaguelands",
+   "land": "Eastern Kingdoms",
+   "side": "Contested",
+   "minLevel": 54,
+   "maxLevel": 59,
+   "getThere": "Fly to Light’s Hope Chapel, or walk east from the Western Plaguelands.",
+   "watch": "Tyr’s Hand and Plaguewood are elite.",
+   "about": "The heart of the Scourge, and one of the best stories at the end of the game.",
+   "base": "Light’s Hope Chapel (71.7, 49.6)",
+   "see": ["Tirion Fordring, in his hut by the river", "Pamela and the lost village of Darrowshire", "The Argent Dawn at Light’s Hope"],
+   "dungeons": [
+    {"name": "Stratholme", "minLevel": 58, "maxLevel": 60},
+    {"name": "Naxxramas", "minLevel": 60, "maxLevel": 60, "raid": true}
+   ],
+   "starts": [
+    {"name": "Demon Dogs", "who": "Tirion Fordring", "at": "5.2, 35.6", "level": "56–58", "url": "https://metabot.gg/en/wow-forever/quests/demon-dogs-5542"},
+    {"name": "Little Pamela", "who": "Marlene Redpath", "where": "Western Plaguelands", "level": "55–60", "leads": "Hidden Treasures", "url": "https://metabot.gg/en/wow-forever/quests/little-pamela-5142"},
+    {"name": "Fragments of the Past", "who": "Aurora Skycaller", "at": "46.5, 16", "level": "56–58", "note": "Part 5 needs a group.", "url": "https://metabot.gg/en/wow-forever/quests/fragments-of-the-past-5246"}
+   ],
+   "links": [
+    {"name": "All quests", "url": "https://metabot.gg/en/wow-forever/quests/zone/eastern-plaguelands"},
+    {"name": "Quest rewards", "url": "https://outof.games/realms/forever/quests/zone/139-eastern-plaguelands/"},
+    {"name": "Map and vendors", "url": "https://metabot.gg/en/wow-forever/zones/eastern-plaguelands"}
+   ]
+  },
+  {
+   "id": "winterspring",
+   "name": "Winterspring",
+   "land": "Kalimdor",
+   "side": "Contested",
+   "minLevel": 55,
+   "maxLevel": 60,
+   "getThere": "Walk through the furbolg tunnel from Felwood, then unlock the flight at Everlook.",
+   "watch": "Darkwhisper Gorge has elite giants and demons.",
+   "about": "Snowy valley with owlbears, yetis and the goblin town of Everlook. The way to Mount Hyjal.",
+   "base": "Everlook (62.3, 36.6)",
+   "see": ["Umi’s mechanical yeti", "The Winterfall furbolgs, for Timbermaw reputation", "Darkwhisper Gorge, the road to Mount Hyjal"],
+   "dungeons": [],
+   "starts": [
+    {"name": "Are We There, Yeti?", "who": "Umi Rumplesnicker", "at": "60.9, 37.6", "level": "56–60", "leads": "A Yeti of Your Own", "url": "https://metabot.gg/en/wow-forever/quests/are-we-there-yeti-3783"},
+    {"name": "Winterfall Firewater", "who": "Empty Firewater Flask, from Winterfall furbolgs", "level": "56–59", "leads": "High Chief Winterfall", "note": "The end needs a group.", "url": "https://metabot.gg/en/wow-forever/quests/winterfall-firewater-5083"},
+    {"name": "Enraged Wildkin", "who": "Harlo Wigglesworth", "at": "61.1, 38.4", "level": "59", "url": "https://metabot.gg/en/wow-forever/quests/enraged-wildkin-6604"}
+   ],
+   "links": [
+    {"name": "All quests", "url": "https://metabot.gg/en/wow-forever/quests/zone/winterspring"},
+    {"name": "Quest rewards", "url": "https://outof.games/realms/forever/quests/zone/618-winterspring/"},
+    {"name": "Map and vendors", "url": "https://metabot.gg/en/wow-forever/zones/winterspring"}
+   ]
+  },
+  {
+   "id": "silithus",
+   "name": "Silithus",
+   "land": "Kalimdor",
+   "side": "Contested",
+   "minLevel": 55,
+   "maxLevel": 59,
+   "getThere": "Fly to Cenarion Hold, or walk west from Un’Goro.",
+   "watch": "The hives are elite, at 57 to 61.",
+   "about": "Desert overrun by bugs and the Twilight’s Hammer.",
+   "base": "Cenarion Hold (50.7, 34.6)",
+   "see": ["Cenarion Hold and its reputation", "Three giant bug hives", "The gates of Ahn’Qiraj"],
+   "dungeons": [
+    {"name": "Ruins of Ahn’Qiraj", "minLevel": 60, "maxLevel": 60, "raid": true},
+    {"name": "Temple of Ahn’Qiraj", "minLevel": 60, "maxLevel": 60, "raid": true}
+   ],
+   "starts": [
+    {"name": "Deadly Desert Venom", "who": "Beetix Ficklespragg", "at": "51.6, 38.6", "level": "55–57", "leads": "Stepping Up Security", "url": "https://metabot.gg/en/wow-forever/quests/deadly-desert-venom-8277"},
+    {"name": "The Twilight Mystery", "who": "Geologist Larksbane", "at": "49.7, 37.3", "level": "58–60", "leads": "Armaments of War", "note": "The last two steps are for a raid.", "url": "https://metabot.gg/en/wow-forever/quests/the-twilight-mystery-8284"},
+    {"name": "Dearest Natalia", "who": "Commander Mar’alith", "at": "49.2, 34.2", "level": "60", "note": "Needs a group.", "url": "https://metabot.gg/en/wow-forever/quests/dearest-natalia-8304"},
+    {"name": "What Tomorrow Brings", "who": "Baristolth of the Shifting Sands", "at": "49.5, 36.4", "level": "60", "note": "Some steps need a group.", "url": "https://metabot.gg/en/wow-forever/quests/what-tomorrow-brings-8286"}
+   ],
+   "links": [
+    {"name": "All quests", "url": "https://metabot.gg/en/wow-forever/quests/zone/silithus"},
+    {"name": "Quest rewards", "url": "https://outof.games/realms/forever/quests/zone/1377-silithus/"},
+    {"name": "Map and vendors", "url": "https://metabot.gg/en/wow-forever/zones/silithus"}
+   ]
+  },
+  {
+   "id": "moonglade",
+   "name": "Moonglade",
+   "land": "Kalimdor",
+   "side": "Contested",
+   "minLevel": 55,
+   "maxLevel": 60,
+   "getThere": "Walk through the furbolg tunnel from Felwood, or fly. Druids can teleport.",
+   "about": "A peaceful druid sanctuary. Druids come here from level 10, and everyone else mostly passes through.",
+   "base": "Nighthaven (48.1, 34.4)",
+   "see": ["Nighthaven, open to both sides", "Druid class quests", "The Shrine of Remulos", "The Lunar Festival, when it is on"],
+   "dungeons": [],
+   "starts": [
+    {"name": "Great Bear Spirit", "who": "Dendrite Starblaze", "at": "56.2, 30.6", "level": "10", "leads": "Bear Form", "note": "Druids only.", "url": "https://metabot.gg/en/wow-forever/quests/great-bear-spirit-5929"},
+    {"name": "Trial of the Lake", "who": "Dendrite Starblaze", "at": "56.2, 30.6", "level": "16", "leads": "Aquatic Form", "note": "Druids only.", "url": "https://metabot.gg/en/wow-forever/quests/trial-of-the-lake-29"},
+    {"name": "Wasteland", "who": "Rabine Saturna", "at": "51.7, 45.1", "level": "55", "url": "https://metabot.gg/en/wow-forever/quests/wasteland-1124"},
+    {"name": "Uncovering Past Secrets", "who": "Umber", "at": "44.9, 35.6", "level": "57", "url": "https://metabot.gg/en/wow-forever/quests/uncovering-past-secrets-6845"}
+   ],
+   "unsure": "No site gives a level range for Moonglade. 55 to 60 is where its quests for every class sit.",
+   "links": [
+    {"name": "All quests", "url": "https://metabot.gg/en/wow-forever/quests/zone/moonglade"},
+    {"name": "Quest rewards", "url": "https://outof.games/realms/forever/quests/zone/493-moonglade/"},
+    {"name": "Map and vendors", "url": "https://metabot.gg/en/wow-forever/zones/moonglade"}
+   ]
+  },
+  {
+   "id": "mount-hyjal",
+   "name": "Mount Hyjal",
+   "land": "Kalimdor",
+   "side": "Contested",
+   "isNew": true,
+   "minLevel": 55,
+   "maxLevel": 60,
+   "getThere": "From Everlook in Winterspring, go south through Darkwhisper Gorge into the Tainted Foothills. You can fly in after the first visit.",
+   "watch": "Most quests need level 54. Do not attack the Barkskin furbolgs: they start out hostile, and you want them as friends.",
+   "about": "New in Forever: the burned slopes below the World Tree, with about 200 quests and two raids.",
+   "base": "Tainted Foothills (55.1, 82.5), then the Summit of Eternity (68.6, 44.1)",
+   "see": ["An 18-slot bag from Sebelia’s mail quests", "A choice of five rare items at the end of the Blackthorne Pact story", "Nordrassil, the World Tree", "Two reputations, Guardians of Hyjal and Barkskin Burrow"],
+   "dungeons": [
+    {"name": "Hyjal Summit", "minLevel": 60, "maxLevel": 60, "raid": true},
+    {"name": "The Barrow Deeps", "minLevel": 60, "maxLevel": 60, "raid": true}
+   ],
+   "starts": [
+    {"name": "Seeds for a New Season", "who": "Ketharas", "at": "73.3, 81.9", "level": "56", "url": "https://outof.games/realms/forever/quest/95568-seeds-for-a-new-season/"},
+    {"name": "Hope for Hatchlings", "who": "Ketharas", "at": "73.3, 81.9", "level": "56", "url": "https://outof.games/realms/forever/quest/95569-hope-for-hatchlings/"},
+    {"name": "Leaves to Ligatures", "who": "Hyacinth", "at": "54.1, 84.4", "level": "56", "url": "https://outof.games/realms/forever/quest/91755-leaves-to-ligatures/"},
+    {"name": "Area Denial Skunks", "who": "Johun \"Punchy\" Dillas", "at": "43.9, 37.8", "level": "56", "url": "https://outof.games/realms/forever/quest/92015-area-denial-skunks/"},
+    {"name": "Balance Through Strength", "who": "Brerufa", "at": "20.6, 71.7", "level": "57", "url": "https://outof.games/realms/forever/quest/93952-balance-through-strength/"},
+    {"name": "Barkskin Breakout", "who": "Barkskin Matriarch", "at": "31.5, 58.6", "level": "58", "url": "https://outof.games/realms/forever/quest/91698-barkskin-breakout/"},
+    {"name": "Mending Communications", "who": "Sebelia", "at": "70.9, 51.6", "level": "58", "url": "https://outof.games/realms/forever/quest/93197-mending-communications/"}
+   ],
+   "links": [
+    {"name": "Quest rewards", "url": "https://outof.games/realms/forever/quests/zone/616-mount-hyjal/"},
+    {"name": "Zone guide", "url": "https://games.gg/world-of-warcraft/guides/wow-forever-mount-hyjal-guide-level-quests-rewards-and-raids/"}
+   ]
+  },
+  {
+   "id": "the-barrens",
+   "name": "The Barrens",
+   "land": "Kalimdor",
+   "side": "Horde",
+   "minLevel": 10,
+   "maxLevel": 25,
+   "getThere": "Fly to Ratchet from Theramore.",
+   "watch": "Everything outside Ratchet is Horde land.",
+   "about": "Wide Horde savanna. For the Alliance, the neutral port of Ratchet and three dungeons.",
+   "base": "Ratchet (63.1, 37.1)",
+   "see": ["Ratchet’s goblin quests, open to both sides", "Three dungeons"],
+   "dungeons": [
+    {"name": "Wailing Caverns"},
+    {"name": "Razorfen Kraul"},
+    {"name": "Razorfen Downs", "minLevel": 37, "maxLevel": 46}
+   ],
+   "starts": [
+    {"name": "Southsea Freebooters", "who": "Gazlowe", "at": "62.7, 36.2", "level": "14–16", "leads": "Stolen Booty", "url": "https://metabot.gg/en/wow-forever/quests/southsea-freebooters-887"},
+    {"name": "Samophlange", "who": "Sputtervalve", "at": "63, 37.2", "level": "14–16", "url": "https://metabot.gg/en/wow-forever/quests/samophlange-894"},
+    {"name": "Ziz Fizziks", "who": "Sputtervalve", "at": "63, 37.2", "level": "21", "leads": "Stonetalon Mountains", "url": "https://metabot.gg/en/wow-forever/quests/ziz-fizziks-1483"}
+   ],
+   "links": [
+    {"name": "All quests", "url": "https://metabot.gg/en/wow-forever/quests/zone/the-barrens"},
+    {"name": "Quest rewards", "url": "https://outof.games/realms/forever/quests/zone/17-the-barrens/"},
+    {"name": "Map and vendors", "url": "https://metabot.gg/en/wow-forever/zones/the-barrens"}
+   ]
+  },
+  {
+   "id": "durotar",
+   "name": "Durotar",
+   "land": "Kalimdor",
+   "side": "Horde",
+   "minLevel": 1,
+   "maxLevel": 10,
+   "getThere": "Orcs and trolls start here, in the Valley of Trials.",
+   "about": "Red desert where orcs and trolls begin.",
+   "base": "Razor Hill",
+   "see": ["Quests here are for the Horde", "Orgrimmar and Ragefire Chasm"],
+   "dungeons": [
+    {"name": "Ragefire Chasm", "minLevel": 13, "maxLevel": 18}
+   ],
+   "starts": [
+    {"name": "Vile Familiars", "who": "Zureetha Fargaze", "at": "42.8, 69.1", "level": "4", "leads": "Report to Sen’jin Village", "url": "https://metabot.gg/en/wow-forever/quests/vile-familiars-792"},
+    {"name": "Report to Orgnil", "who": "Master Gadrin", "at": "55.9, 74.7", "level": "7", "url": "https://metabot.gg/en/wow-forever/quests/report-to-orgnil-823"}
+   ],
+   "links": [
+    {"name": "All quests", "url": "https://metabot.gg/en/wow-forever/quests/zone/durotar"},
+    {"name": "Quest rewards", "url": "https://outof.games/realms/forever/quests/zone/14-durotar/"}
+   ]
+  },
+  {
+   "id": "mulgore",
+   "name": "Mulgore",
+   "land": "Kalimdor",
+   "side": "Horde",
+   "minLevel": 1,
+   "maxLevel": 10,
+   "getThere": "Tauren start here, at Camp Narache.",
+   "about": "Green plains below Thunder Bluff, where tauren begin.",
+   "base": "Bloodhoof Village",
+   "see": ["Quests here are for the Horde"],
+   "dungeons": [],
+   "starts": [
+    {"name": "The Hunt Begins", "who": "Grull Hawkwind", "at": "44.5, 77.5", "level": "1–4", "leads": "The Battleboars", "url": "https://metabot.gg/en/wow-forever/quests/the-hunt-begins-747"},
+    {"name": "A Humble Task", "who": "Chief Hawkwind", "at": "43.9, 76.7", "level": "2–14", "leads": "Rites of the Earthmother", "url": "https://metabot.gg/en/wow-forever/quests/a-humble-task-752"},
+    {"name": "Poison Water", "who": "Mull Thunderhorn", "at": "47.5, 63.6", "level": "5–10", "leads": "Wildmane Cleansing", "url": "https://metabot.gg/en/wow-forever/quests/poison-water-748"},
+    {"name": "The Ravaged Caravan", "who": "Morin Cloudstalker", "at": "50.3, 62.9", "level": "8–12", "leads": "Supervisor Fizsprocket", "url": "https://metabot.gg/en/wow-forever/quests/the-ravaged-caravan-749"}
+   ],
+   "links": [
+    {"name": "All quests", "url": "https://metabot.gg/en/wow-forever/quests/zone/mulgore"},
+    {"name": "Quest rewards", "url": "https://outof.games/realms/forever/quests/zone/215-mulgore/"},
+    {"name": "Map and vendors", "url": "https://metabot.gg/en/wow-forever/zones/mulgore"}
+   ]
+  },
+  {
+   "id": "tirisfal-glades",
+   "name": "Tirisfal Glades",
+   "land": "Eastern Kingdoms",
+   "side": "Horde",
+   "minLevel": 1,
+   "maxLevel": 12,
+   "getThere": "Undead start here, in Deathknell.",
+   "about": "Gloomy woods above Undercity, where the undead begin.",
+   "base": "Brill",
+   "see": ["Quests here are for the Horde", "The Scarlet Monastery, which the Alliance visits too"],
+   "dungeons": [
+    {"name": "Ruins of Lordaeron"},
+    {"name": "Scarlet Monastery Graveyard"},
+    {"name": "Scarlet Monastery Library", "minLevel": 33, "maxLevel": 41},
+    {"name": "Scarlet Monastery Armory", "minLevel": 36, "maxLevel": 44},
+    {"name": "Scarlet Monastery Cathedral", "minLevel": 38, "maxLevel": 46}
+   ],
+   "starts": [
+    {"name": "Rude Awakening", "who": "Undertaker Mordo", "at": "30.2, 71.7", "level": "1–3", "leads": "Rattling the Rattlecages", "url": "https://metabot.gg/en/wow-forever/quests/rude-awakening-363"},
+    {"name": "The Damned", "who": "Novice Elreth", "at": "30.9, 66.1", "level": "2–12", "url": "https://metabot.gg/en/wow-forever/quests/the-damned-376"},
+    {"name": "A New Plague", "who": "Apothecary Johaan", "at": "59.4, 52.4", "level": "6–11", "url": "https://metabot.gg/en/wow-forever/quests/a-new-plague-367"},
+    {"name": "Graverobbers", "who": "Magistrate Sevren", "at": "61.3, 50.8", "level": "8–12", "url": "https://metabot.gg/en/wow-forever/quests/graverobbers-358"}
+   ],
+   "links": [
+    {"name": "All quests", "url": "https://metabot.gg/en/wow-forever/quests/zone/tirisfal-glades"},
+    {"name": "Quest rewards", "url": "https://outof.games/realms/forever/quests/zone/85-tirisfal-glades/"}
+   ]
+  },
+  {
+   "id": "silverpine-forest",
+   "name": "Silverpine Forest",
+   "land": "Eastern Kingdoms",
+   "side": "Horde",
+   "minLevel": 10,
+   "maxLevel": 20,
+   "getThere": "Walk west from Hillsbrad.",
+   "about": "Dark pine forest with worgen, and Shadowfang Keep at its south end.",
+   "base": "The Sepulcher (45.6, 42.4)",
+   "see": ["Quests here are for the Horde", "Shadowfang Keep, which the Alliance visits too"],
+   "dungeons": [
+    {"name": "Shadowfang Keep"}
+   ],
+   "starts": [
+    {"name": "Prove Your Worth", "who": "Dalar Dawnweaver", "at": "44.2, 39.8", "level": "10–15", "leads": "Arugal’s Folly", "url": "https://metabot.gg/en/wow-forever/quests/prove-your-worth-421"},
+    {"name": "A Recipe For Death", "who": "Apothecary Renferrel", "at": "42.8, 40.9", "level": "12–18", "url": "https://metabot.gg/en/wow-forever/quests/a-recipe-for-death-447"},
+    {"name": "The Dead Fields", "who": "High Executor Hadrec", "at": "43.4, 40.9", "level": "14–24", "url": "https://metabot.gg/en/wow-forever/quests/the-dead-fields-437"},
+    {"name": "Border Crossings", "who": "Shadow Priest Allister", "at": "44, 40.9", "level": "14–22", "leads": "The Weaver", "url": "https://metabot.gg/en/wow-forever/quests/border-crossings-477"}
+   ],
+   "links": [
+    {"name": "All quests", "url": "https://metabot.gg/en/wow-forever/quests/zone/silverpine-forest"},
+    {"name": "Quest rewards", "url": "https://outof.games/realms/forever/quests/zone/130-silverpine-forest/"},
+    {"name": "Map and vendors", "url": "https://metabot.gg/en/wow-forever/zones/silverpine-forest"}
+   ]
+  }
+ ]
+}

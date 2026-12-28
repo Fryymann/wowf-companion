@@ -33,6 +33,14 @@ function time(f: Fact): number | null {
   return times.length ? Math.max(...times) : null;
 }
 
+/**
+ * When a tap counts as seen. A person taps on what is on their screen, so a tap is always newer than that, even when
+ * this clock has stepped back or the last change came from a device whose clock runs ahead.
+ */
+export function tapTime(shown: Sections, changes: Change[], now: number): string {
+  return new Date(Math.max(now, ...changes.map(c => { const f = shown[c.section]?.[c.key]; return (f ? time(f) ?? 0 : 0) + 1; }))).toISOString();
+}
+
 /** The last update to change a fact, including one that made it unknown. */
 export const lastUpdate = (s: Sections, section: SectionName, key: string): string | undefined =>
   s[section]?.[key]?.updateId ?? s.removed?.[section]?.[key];

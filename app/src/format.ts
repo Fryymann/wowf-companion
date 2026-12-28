@@ -1,6 +1,7 @@
 import anywhere from '../../data/game/gear-anywhere.json';
 import quests from '../../data/game/quests.json';
 import zones from '../../data/game/zones.json';
+import { BASE_KEY } from '../../shared/src/base.ts';
 import type { Gear, Quest, Zone } from '../../shared/src/atlas.ts';
 import type { Profession } from '../../shared/src/professions.ts';
 import type { Fact, Json } from '../../shared/src/types.ts';
@@ -14,6 +15,9 @@ const recipeName = new Map<string, string>();
 export const nameRecipes = (all: Profession[]) => { for (const p of all) for (const r of p.recipes) recipeName.set(String(r.id), `${p.name}: ${r.name}`); };
 const questName = new Map(QUESTS.map(q => [q.id, q.name]));
 
+/** The guide knows more zones than the atlas, but loads later, so a zone it alone knows is named after its ID. */
+export const zoneName = (id: string) => ZONES.find(z => z.id === id)?.name ?? id.split('-').map((w, i) => (i && ['of', 'the'].includes(w) ? w : w.charAt(0).toUpperCase() + w.slice(1))).join(' ');
+
 export function factName(key: string): string {
   const [kind = '', ...rest] = key.split('.');
   const name = rest.join('.');
@@ -26,7 +30,9 @@ export function factName(key: string): string {
     case 'log': return `Quest log: ${quest()}`;
     case 'recipe': return recipeName.get(name) ?? `Recipe ${name}`;
     case 'zone': return `Zone finished: ${ZONES.find(z => z.id === name)?.name ?? name}`;
-    case 'route': case 'session': return name.replaceAll('-', ' ');
+    case 'session': if (name === 'base') return 'Operating out of';
+    // falls through
+    case 'route': return name.replaceAll('-', ' ');
     default: return name;
   }
 }
@@ -43,4 +49,4 @@ export function valueText(v: Json | undefined): string {
 }
 const date = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
 export const when = (iso: string | null) => (iso ? date.format(new Date(iso)) : 'time unknown');
-export const factText = (f: Fact | null) => (f ? `${valueText(f.value)}${f.confidence === 'uncertain' ? ' (uncertain)' : ''}` : 'Unknown');
+export const factText = (f: Fact | null, key = '') => (f ? `${key === BASE_KEY && typeof f.value === 'string' ? zoneName(f.value) : valueText(f.value)}${f.confidence === 'uncertain' ? ' (uncertain)' : ''}` : 'Unknown');

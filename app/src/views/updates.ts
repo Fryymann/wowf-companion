@@ -80,9 +80,9 @@ function preview(p: Patch) {
       h('tbody', null, first.results.map(r => {
         const key = `${r.change.section}/${r.change.key}`, choice = madeAbout(settled, r);
         const choose = (v: 'use' | 'keep', label: string) => h('button', { id: `${v}-${key}`, 'aria-pressed': String(choice === v), onclick: () => { settled.set(key, { choice: v, before: r.before }); changed(); } }, label);
-        const incoming = 'value' in r.change ? factText({ value: r.change.value, observedAt: null, source: p.source, confidence: r.change.confidence ?? 'confirmed', updateId: p.id }) : factText(r.after);
+        const incoming = 'value' in r.change ? factText({ value: r.change.value, observedAt: null, source: p.source, confidence: r.change.confidence ?? 'confirmed', updateId: p.id }, r.change.key) : factText(r.after, r.change.key);
         return h('tr', { class: r.outcome, 'data-fact': key }, h('th', { scope: 'row' }, factName(r.change.key)),
-          h('td', null, factText(r.before), r.before && h('small', null, when(r.before.observedAt))), h('td', null, incoming),
+          h('td', null, factText(r.before, r.change.key), r.before && h('small', null, when(r.before.observedAt))), h('td', null, incoming),
           h('td', null, SAYS[r.outcome], r.outcome === 'conflict' && h('div', { class: 'choice' }, choose('keep', 'Keep current'), choose('use', 'Use new'))));
       })))),
     parts > 1 && h('p', { class: 'note' }, `This saves in ${parts} parts. History shows each part.`),
@@ -101,7 +101,7 @@ function history(id: string) {
       h('div', null, h('b', null, u.undoes ? 'Undo' : name),
         h('small', null, `${u.writerName}${u.preparedBy ? `, prepared by ${u.preparedBy}` : ''}${u.part ? ` · part ${u.part} of ${u.parts}` : ''} · ${u.source} · ${u.recordedAt ? when(u.recordedAt.toDate().toISOString()) : 'saving'}`),
         u.note && h('small', null, u.note),
-        u.complete ? total <= 5 && u.changes.map(x => h('small', null, `${factName(x.key)}: ${factText(x.before)} → ${factText(x.after)}`))
+        u.complete ? total <= 5 && u.changes.map(x => h('small', null, `${factName(x.key)}: ${factText(x.before, x.key)} → ${factText(x.after, x.key)}`))
           : h('small', null, 'Not everything in this update has loaded yet. It will be tried again.')),
       // Undoing half an update would look like undoing all of it.
       canEdit(id) && u.complete && h('button', { onclick: () => undo(id, u), 'aria-label': `Undo ${name}` }, 'Undo'));
