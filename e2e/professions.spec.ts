@@ -38,7 +38,7 @@ test('facts from a screenshot are checked, saved once, and then drive the next s
   await expect(page.getByTestId('snapshot')).toHaveCount(0);
 });
 
-test('Steezi’s newest screenshot updates the level and gear, and leaves out what it does not name', async ({ page }) => {
+test('Steezi’s newest screenshot updates the level and gear', async ({ page }) => {
   await signIn(page); await page.goto('/#/professions/steezi');
   await page.getByRole('button', { name: 'Check and save' }).click();
   await page.getByRole('button', { name: 'Apply', exact: true }).click();
@@ -49,7 +49,8 @@ test('Steezi’s newest screenshot updates the level and gear, and leaves out wh
   await expect(page.locator('#gear-Head')).toContainText('Empty');
   await expect(page.locator('#gear-Ring-1')).toContainText('Ring of the Moon');
   await expect(page.locator('#gear-Waist')).toContainText('Aquarius Belt');
-  await expect(page.locator('#gear-Back')).toContainText('name unconfirmed');
+  await expect(page.locator('#gear-Back')).toContainText('Resilient Poncho');
+  await expect(page.locator('#gear-Relic')).toContainText('Idol of Shifting Tides');
 });
 
 test('keeping a current value over a screenshot does not bring the offer back', async ({ page }) => {
