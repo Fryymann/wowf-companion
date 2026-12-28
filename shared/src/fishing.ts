@@ -30,8 +30,8 @@ export interface Fishing {
 }
 
 export const catchesAt = (f: Fishing, s: Spot): Catch[] => s.catches ?? f.waters[s.water!]!;
-/** The best lure that is easy to buy at this skill. */
-export const lureFor = (f: Fishing, rank: number) => f.lures.filter(l => !l.rare && l.skill <= rank).reduce<Lure | undefined>((a, b) => (a && a.bonus >= b.bonus ? a : b), undefined);
+/** The best lure that is easy to buy at this skill. A saved skill can be 0, which fishes like 1. */
+export const lureFor = (f: Fishing, rank: number) => f.lures.filter(l => !l.rare && l.skill <= Math.max(rank, 1)).reduce<Lure | undefined>((a, b) => (a && a.bonus >= b.bonus ? a : b), undefined);
 export const withLure = (f: Fishing, rank: number) => rank + (lureFor(f, rank)?.bonus ?? 0);
 /** The lowest Fishing at which a lure from a vendor reaches `need`. */
 export function opensAt(f: Fishing, need: number): number {
@@ -52,6 +52,13 @@ export function bite(f: Fishing, rank: number | null, takes: Partial<Takes>): Bi
 export function usesOf(f: Fishing, fish: string, cooking: Cooking, all: Profession[]): Use[] {
   return [...cooking.foods.filter(x => x.ingredients.some(i => i[1] === fish)).map(x => ({ name: x.name, profession: 'Cooking', skill: x.skill })),
     ...all.flatMap(p => p.recipes.filter(r => r.ingredients.some(i => i[1] === fish)).map(r => ({ name: r.name, profession: p.name, skill: r.skill }))), ...(f.fish[fish]?.uses ?? [])];
+}
+
+/** Where one fish bites in a zone, pools first, and the least Fishing any of those spots takes. */
+export function spotsWith(f: Fishing, z: FishingZone, fish: string): { names: string[]; catch?: number } {
+  const pools = (z.pools ?? []).filter(n => f.pools.find(p => p.name === n)!.gives === fish), spots = z.spots.filter(s => catchesAt(f, s).some(c => c[0] === fish));
+  const takes = [...pools.map(() => z.catch), ...spots.map(s => s.catch ?? z.catch)].filter(n => n !== undefined);
+  return { names: [...pools, ...spots.map(s => s.name)], ...(takes.length && { catch: Math.min(...takes) }) };
 }
 
 export interface FishingStep { rank?: Rank; blocked?: boolean; full?: boolean; lure?: Lure; reach?: number; /** The hardest water where nothing gets away, and otherwise the easiest one. */ water?: Takes; sure?: boolean; /** The next harder water, and the skill that opens it. */ next?: Takes & { at: number } }

@@ -1,5 +1,5 @@
 import { levelOf } from '../../../shared/src/atlas.ts';
-import { bite, catchesAt, fishingStep, lureFor, opensAt, usesOf, withLure, type Bite, type Catch, type FishingZone, type Spot, type Takes } from '../../../shared/src/fishing.ts';
+import { bite, catchesAt, fishingStep, lureFor, opensAt, spotsWith, usesOf, withLure, type Bite, type Catch, type FishingZone, type Spot, type Takes } from '../../../shared/src/fishing.ts';
 import { matches } from '../../../shared/src/guides.ts';
 import { professionSkill, type Skill } from '../../../shared/src/professions.ts';
 import { basedHere } from '../base.ts';
@@ -95,8 +95,8 @@ const row = ([fish, share]: Catch) => h('li', null, h('b', null, fish), share !=
 
 function fishCard(name: string, s: ReturnType<typeof sections>) {
   const uses = USES.get(name)!, ready = uses.some(u => (professionSkill(s, u.profession)?.[0] ?? 0) >= u.skill), note = FISHING.fish[name]!.note;
-  const where = PLACES.map(z => ({ z, spots: [...(z.pools ?? []).filter(p => gives(p) === name), ...z.spots.filter(x => catchesAt(FISHING, x).some(c => c[0] === name)).map(x => x.name)] })).filter(x => x.spots.length);
+  const where = PLACES.map(z => ({ z, at: spotsWith(FISHING, z as FishingZone, name) })).filter(x => x.at.names.length);
   return card(`fish.${name}`, [name, ' ', ready && h('span', { class: 'tag fits' }, 'You have the skill to use it')], () => [
     uses.length > 0 && [h('h3', null, 'What it is for'), h('ul', { class: 'effects' }, uses.map(u => { const have = professionSkill(s, u.profession)?.[0]; return h('li', null, u.name, h('span', { class: 'slot' }, ` ${u.profession} ${u.skill}${have === undefined ? '' : `, you have ${have}`}`)); }))],
-    note && h('p', null, note), h('h3', null, 'Where it bites'), h('ul', { class: 'effects' }, where.map(({ z, spots }) => h('li', null, h('b', null, z.name), z.catch !== undefined && h('span', { class: 'slot' }, z.catch <= 1 ? ' any skill' : ` Fishing ${z.catch}`), h('small', null, spots.join('. ')))))], { 'data-fish': name });
+    note && h('p', null, note), h('h3', null, 'Where it bites'), h('ul', { class: 'effects' }, where.map(({ z, at }) => h('li', null, h('b', null, z.name), at.catch !== undefined && h('span', { class: 'slot' }, at.catch <= 1 ? ' any skill' : ` Fishing ${at.catch}`), h('small', null, at.names.join('. ')))))], { 'data-fish': name });
 }

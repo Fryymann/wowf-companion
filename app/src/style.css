@@ -70,7 +70,7 @@ table.plain th{white-space:nowrap}
 }
 .tick.plan{display:inline-flex;gap:.7rem;cursor:pointer;margin-top:.5rem}.tick.plan.on{border-color:var(--gold)}.tick.plan.on small{color:var(--gold)}.piece .actions,.step .actions{margin:.4rem 0 .3rem}.actions.pending{opacity:.7}
 .link{background:none;border:0;padding:0;min-height:32px;color:var(--blue);text-decoration:underline;text-align:left}h3 small{display:inline;margin-left:.5rem;font-weight:400}
-.folds>[data-slot]:has(>[aria-expanded=true]){grid-column:1/-1}nav select{min-width:0}@media(min-width:601px) and (max-width:1450px){nav{gap:.1rem}nav a{padding:.6rem .5rem}}
+.folds>[data-slot]:has(>[aria-expanded=true]){grid-column:1/-1}nav select{min-width:0}@media(min-width:601px) and (max-width:1450px){nav{gap:.1rem}nav a{padding:.6rem .5rem}}@media(min-width:601px) and (max-width:1365px){:root[data-theme=charcoal] nav a{padding:.6rem .25rem}}
 /* The sidebar for the character being played. It stays on every page, so its rows are tighter than the rest of the app. */
 .shell{display:grid;grid-template-columns:300px minmax(0,1fr)}.shell>.page:first-child{grid-column:1/-1}.page{min-width:0;min-height:100vh}
 .side{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--deep);border-right:1px solid var(--line);scrollbar-width:thin;line-height:1.35}

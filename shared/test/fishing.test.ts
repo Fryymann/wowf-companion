@@ -5,7 +5,7 @@ import engineering from '../../data/game/engineering.json';
 import finds from '../../data/game/finds.json';
 import data from '../../data/game/fishing.json';
 import zoneGuide from '../../data/game/zone-guide.json';
-import { bite, catchesAt, fishIn, fishingStep, lureFor, opensAt, usesOf, type Fishing } from '../src/fishing.ts';
+import { bite, catchesAt, fishIn, fishingStep, lureFor, opensAt, spotsWith, usesOf, type Fishing } from '../src/fishing.ts';
 import type { Cooking } from '../src/guides.ts';
 import { findsIn, type Finds } from '../src/hud.ts';
 import type { Profession } from '../src/professions.ts';
@@ -46,6 +46,17 @@ describe('fishing at a skill', () => {
   it('counts the best easy lure', () => {
     expect([1, 49, 50, 100, 300].map(r => lureFor(F, r)!.name)).toEqual(['Shiny Bauble', 'Shiny Bauble', 'Nightcrawlers', 'Bright Baubles', 'Bright Baubles']);
     expect([1, 55, 130, 205, 330].map(n => opensAt(F, n))).toEqual([1, 30, 80, 130, 255]);
+  });
+  it('shows the skill of the spot a fish bites at, not the zone’s', () => {
+    expect(spotsWith(F, zone('azshara'), 'Darkclaw Lobster').catch).toBe(330);
+    expect(spotsWith(F, zone('azshara'), 'Raw Winter Squid').catch).toBe(205);
+    expect(spotsWith(F, zone('stranglethorn-vale'), 'Raw Glossy Mightfish').catch).toBe(205);
+    expect(spotsWith(F, zone('riverglades'), 'Oily Blackmouth').catch).toBeUndefined();
+  });
+  it('works for a saved skill of 0', () => {
+    expect(lureFor(F, 0)!.name).toBe('Shiny Bauble');
+    expect(fishingStep(F, [0, 75], 5)).toMatchObject({ reach: 25, sure: true, water: { sure: 25 } });
+    expect(bite(F, 0, zone('wetlands'))).toBe('later');
   });
   it('says how a zone goes, and nothing when the skill or the zone is unknown', () => {
     expect([20, 30, 100].map(r => bite(F, r, zone('wetlands')))).toEqual(['later', 'some', 'sure']);

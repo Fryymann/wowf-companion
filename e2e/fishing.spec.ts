@@ -41,4 +41,8 @@ test('searching for a fish finds its zones and the fish itself', async ({ page }
   await expect(page.locator('[data-fishing]')).toHaveCount(1);
   await expect(page.locator('[data-fishing=loch-modan]')).toBeVisible();
   await expect(page.locator('[data-fish]')).toHaveCount(1);
+  await page.getByLabel('Find a zone, a spot or a fish').fill('darkclaw');
+  const lobster = page.locator('[data-fish="Darkclaw Lobster"]');
+  await lobster.locator('.fold').click();
+  await expect(lobster).toContainText('Azshara Fishing 330');
 });
