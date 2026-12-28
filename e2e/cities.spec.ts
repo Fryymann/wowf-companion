@@ -25,6 +25,23 @@ test('a city shows what each of a pair can do there, and a quest can be ticked o
   await expect(page.locator('.history')).toContainText('Completed: Humble Beginnings');
 });
 
+test('a finished quest stays on the city card, where it can be unticked', async ({ page }) => {
+  await page.goto('/#/settings/');
+  await page.getByRole('button', { name: 'Sign in as Ian' }).click();
+  await expect(page.getByText('Signed in as Ian')).toBeVisible();
+  await page.goto('/#/base/steezi');
+  const city = page.locator('[data-city=stormwind]'), tick = city.getByRole('checkbox', { name: 'Steezi Beezi finished Humble Beginnings' });
+  await city.getByRole('button', { name: 'Stormwind', exact: true }).click();
+  await city.getByRole('button', { name: /^Quests good now/ }).click();
+  await tick.click();
+  await expect(tick).toHaveCount(0);
+  await city.getByRole('button', { name: /^Done, or little XP now/ }).click();
+  await expect(tick).toBeChecked();
+  await tick.click();
+  await expect(tick).not.toBeChecked();
+  await expect(page.locator('.queue')).toHaveCount(0);
+});
+
 test('the zone guide finds a city by a quest giver', async ({ page }) => {
   await page.goto('/#/zones/steezi');
   await expect(page.locator('[data-city]')).toHaveCount(3);

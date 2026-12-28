@@ -23,7 +23,7 @@ export function cities(people: Person[], where: string, open: boolean, find = ''
 
 function city(c: City, people: Person[], where: string) {
   return card(`${where}.city.${c.id}`, c.name, () => {
-    const quests = Map.groupBy(cityQuests(c, QUESTS), q => questTime(q, people)), now = quests.get('now') ?? [], later = quests.get('later') ?? [];
+    const quests = Map.groupBy(cityQuests(c, QUESTS), q => questTime(q, people));
     return [
       h('p', null, c.about),
       people.map(p => {
@@ -33,8 +33,8 @@ function city(c: City, people: Person[], where: string) {
           : h('p', { class: 'empty' }, 'Nothing to learn here that is listed.')];
       }),
       h('ul', { class: 'folds' },
-        now.length > 0 && card(`${where}.city.${c.id}.now`, `${people.every(p => levelOf(p.s) !== null) ? 'Quests good now' : 'Quests that start here'}: ${now.length}`, () => h('ul', { class: 'quests spread' }, now.map(q => questRow(q, people, `${where}-city`)))),
-        later.length > 0 && card(`${where}.city.${c.id}.later`, `Quests for later: ${later.length}`, () => h('p', null, `${later.map(q => `${q.name} (level ${q.level ?? q.opensAt ?? 'not known'})`).join(', ')}.`))),
+        ([['now', people.every(p => levelOf(p.s) !== null) ? 'Quests good now' : 'Quests that start here'], ['later', 'Quests for later'], ['past', 'Done, or little XP now']] as const).map(([time, title]) => quests.has(time)
+          && card(`${where}.city.${c.id}.${time}`, `${title}: ${quests.get(time)!.length}`, () => h('ul', { class: 'quests spread' }, quests.get(time)!.map(q => questRow(q, people, `${where}-city`)))))),
       h('h3', null, 'Before you leave'),
       h('ul', { class: 'effects spread' }, c.services.filter(s => !s.class || people.some(p => p.class === s.class)).map(s => h('li', null, h('b', null, `${s.what}: `), [s.who, s.at].filter(Boolean).join(', ')))),
       h('p', null, h('b', null, 'Getting there: '), c.getThere), h('p', null, h('b', null, 'More: '), links(c.links))];
