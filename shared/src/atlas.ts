@@ -7,8 +7,9 @@ export interface Zone {
   id: string; name: string; minLevel: number; maxLevel: number; dungeon?: string; why: string; getThere: string; watch?: string;
   gear: Gear[]; source: string; sources: { name: string; url: string }[]; checkedAt: string | null;
 }
+/** `alias` is the key an import used before the game ID was known. */
 export interface Quest {
-  id: string; name: string; zone: string; level: number | null; opensAt: number | null;
+  id: string; alias?: string; name: string; zone: string; level: number | null; opensAt: number | null;
   class?: string; tag: string; elite?: boolean; note?: string; source: string; checkedAt: string | null;
 }
 export type Readiness = 'done' | 'unknown' | 'unrated' | 'locked' | 'too-hard' | 'hard' | 'good' | 'easy' | 'low-xp' | 'open';
@@ -16,9 +17,16 @@ export type Readiness = 'done' | 'unknown' | 'unrated' | 'locked' | 'too-hard' |
 export const levelOf = (s: Sections) => { const v = s.sheet?.level?.value; return typeof v === 'number' ? v : null; };
 export const isDone = (s: Sections, questId: string) => s.quests?.[`done.${questId}`]?.value === true;
 
+/** The ID a character's facts for this quest are saved under. It is the alias when only that has facts, so one quest never gets two answers. */
+export function savedId(q: Pick<Quest, 'id' | 'alias'>, s: Sections): string {
+  if (!q.alias || isDone(s, q.id)) return q.id;
+  const has = (id: string) => !!(s.quests?.[`done.${id}`] || s.quests?.[`log.${id}`]);
+  return isDone(s, q.alias) || (has(q.alias) && !has(q.id)) ? q.alias : q.id;
+}
+
 /** Follows the game's quest colours: within 2 levels is even, 3 or 4 above is hard, 5 below is worth little. */
 export function readiness(q: Quest, s: Sections): Readiness {
-  if (isDone(s, q.id)) return 'done';
+  if (isDone(s, savedId(q, s))) return 'done';
   const level = levelOf(s);
   if (level === null) return 'unknown';
   if (q.opensAt !== null && q.opensAt > level) return 'locked';

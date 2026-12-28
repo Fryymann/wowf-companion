@@ -1,5 +1,5 @@
 import { h, holdWhilePressed, redraw } from './dom.ts';
-import { nameRecipes } from './format.ts';
+import { nameQuests, nameRecipes } from './format.ts';
 import { addSuggested } from './plan.ts';
 import { playing } from './playing.ts';
 import { changed, onChange, start, state, watchHistory } from './store.ts';
@@ -22,7 +22,7 @@ let guides: typeof import('./views/guides.ts') | null = null, loading = false, p
 function loadGuides() {
   if (guides || loading || problem) return;
   loading = true;
-  import('./views/guides.ts').then(m => { nameRecipes(m.PROFESSIONS); addSuggested(m.suggestions()); guides = m; },
+  import('./views/guides.ts').then(m => { nameRecipes(m.PROFESSIONS); nameQuests(m.guideQuests()); addSuggested(m.suggestions()); guides = m; },
     (e: Error) => { problem = `The guides could not load: ${e.message}. Check your connection and reload the page.`; })
     .finally(() => { loading = false; changed(); });
 }
