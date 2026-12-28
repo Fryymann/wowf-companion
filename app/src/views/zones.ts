@@ -1,5 +1,6 @@
 import { levelOf } from '../../../shared/src/atlas.ts';
 import { findZones, suits, type FullZone, type Start } from '../../../shared/src/zone-guide.ts';
+import { baseButtons, basedHere } from '../base.ts';
 import { h } from '../dom.ts';
 import { card, section } from '../fold.ts';
 import { links, search, ZONE_GUIDE, ZONE_LIST } from '../guides.ts';
@@ -36,9 +37,11 @@ export function zonesView(id: string) {
 }
 
 function tile(z: FullZone, level: number | null, id: string) {
+  const who = state.characters.get(id)!;
   const facts: [string, string | undefined][] = [['Getting there', z.getThere], ['Base', z.base], ['Watch out', z.watch], ['Not confirmed', z.unsure]];
   const good = level !== null && suits(z, level);
-  return card(`zone.${z.id}`, [z.name, h('small', null, `${z.minLevel}–${z.maxLevel}${z.isNew ? ' · New in Forever' : ''}${good ? ' · Fits now' : ''}`)], () => [
+  return card(`zone.${z.id}`, [z.name, h('small', null, `${z.minLevel}–${z.maxLevel}${z.isNew ? ' · New in Forever' : ''}${good ? ' · Fits now' : ''}`), basedHere(z.id, [who])], () => [
+    z.side !== 'Horde' && baseButtons(z.id, [who], 'zones'),
     h('p', null, z.about),
     facts.map(([name, text]) => text && h('p', { class: name === 'Watch out' ? 'watch' : undefined }, h('b', null, `${name}: `), text)),
     h('h3', null, 'Worth seeing'), h('ul', { class: 'effects' }, z.see.map(s => h('li', null, s))),

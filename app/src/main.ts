@@ -7,11 +7,13 @@ import { settingsView } from './views/settings.ts';
 import { queueBar, reviewing, updatesView } from './views/updates.ts';
 
 const root = document.getElementById('app')!;
-const TABS = [['character', 'Character'], ['stats', 'Stats'], ['builds', 'Builds'], ['atlas', 'Atlas'], ['zones', 'Zones'], ['professions', 'Professions'], ['cooking', 'Cooking'], ['macros', 'Macros'], ['updates', 'Updates'], ['settings', 'Settings']] as const;
+const TABS = [['character', 'Character'], ['stats', 'Stats'], ['builds', 'Builds'], ['atlas', 'Atlas'], ['base', 'Base'], ['zones', 'Zones'], ['professions', 'Professions'], ['cooking', 'Cooking'], ['macros', 'Macros'], ['updates', 'Updates'], ['settings', 'Settings']] as const;
 
+/** Pages that can show both characters of a pair at once. */
+const SHARED = ['atlas', 'base'];
 /** Pages that show an update which is ready to save. */
 const OFFERS = ['character', 'professions', 'updates'];
-const GUIDES = ['stats', 'builds', 'professions', 'cooking', 'macros', 'zones'] as const;
+const GUIDES = ['base', 'stats', 'builds', 'professions', 'cooking', 'macros', 'zones'] as const;
 let guides: typeof import('./views/guides.ts') | null = null, loading = false, problem = '';
 /** Once loaded, the guides work offline like the rest of the app. After a failure, a tap or a new connection tries again. */
 function loadGuides() {
@@ -26,11 +28,11 @@ const waiting = () => [problem ? h('p', { class: 'message', role: 'alert' }, pro
 function draw() {
   const [, tab = 'character', wanted = ''] = location.hash.split('/');
   const own = [...state.characters.values()].find(c => c.ownerUid === state.user?.uid) ?? [...state.characters.values()][0];
-  const pair = tab === 'atlas' ? [...state.pairs.values()] : [];
+  const pair = SHARED.includes(tab) ? [...state.pairs.values()] : [];
   const choices = [...pair, ...state.characters.values()];
   const id = choices.some(c => c.id === wanted) ? wanted : (pair[0]?.id ?? own?.id ?? '');
   if (tab !== 'updates') watchHistory('');
-  const link = (t: string) => `#/${t}/${t === 'settings' ? '' : state.characters.has(id) ? id : ''}`;
+  const link = (t: string) => `#/${t}/${t === 'settings' ? '' : state.characters.has(id) || SHARED.includes(t) ? id : ''}`;
 
   const guide = GUIDES.find(g => g === tab);
   if (guide || state.ready) loadGuides();
