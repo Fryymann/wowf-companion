@@ -68,6 +68,8 @@ describe('atlas', () => {
     expect(gearReadiness(reward, q(25), who(22))).toBe('hard');
     expect(gearReadiness(reward, q(23, true), who(22))).toBe('hard');
     expect(gearReadiness(reward, q(30), who(22))).toBe('later');
+    // Nothing is known about what the quest needs, so it cannot be called ready.
+    expect(gearReadiness(reward, [{ id: '1', level: null, opensAt: null } as Quest], who(29))).toBe('unknown');
     expect(gearReadiness(reward, q(23), who(22, { quests: { 'done.1': f(true) } }))).toBe(null);
   });
 });

@@ -62,5 +62,6 @@ export function gearReadiness(g: Gear, quests: Quest[], who: { class: string; s:
   if (level === null || (g.opensAt === null && !q)) return 'unknown';
   if (g.opensAt !== null && g.opensAt > level) return 'later';
   const ready = q ? readiness(q, who.s) : 'open';
+  if (ready === 'unrated') return 'unknown';
   return ready === 'locked' || ready === 'too-hard' ? 'later' : ready === 'hard' || q?.elite ? 'hard' : 'now';
 }
