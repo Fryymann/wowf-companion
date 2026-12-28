@@ -1,4 +1,4 @@
-import type { Sections } from './types.ts';
+import type { Change, Sections } from './types.ts';
 
 /** Something worth going to a place for. With `quest`, that quest gives it. `opensAt` is the lowest level that can get or wear it. */
 export interface Gear { name: string; classes: string[]; slot: string; opensAt: number | null; stats: string; from: string; quest?: string }
@@ -22,6 +22,12 @@ export function savedId(q: Pick<Quest, 'id' | 'alias'>, s: Sections): string {
   if (!q.alias || isDone(s, q.id)) return q.id;
   const has = (id: string) => !!(s.quests?.[`done.${id}`] || s.quests?.[`log.${id}`]);
   return isDone(s, q.alias) || (has(q.alias) && !has(q.id)) ? q.alias : q.id;
+}
+
+/** What a tick or an untick saves. Unticking clears every key the quest is done under, so one press is enough. */
+export function doneChanges(q: Pick<Quest, 'id' | 'alias'>, s: Sections, done: boolean): Change[] {
+  const under = done ? [] : [q.id, q.alias ?? []].flat().filter(id => isDone(s, id));
+  return (under.length ? under : [savedId(q, s)]).map(id => ({ section: 'quests', key: `done.${id}`, value: done }));
 }
 
 /** Follows the game's quest colours: within 2 levels is even, 3 or 4 above is hard, 5 below is worth little. */

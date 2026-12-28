@@ -3,7 +3,7 @@ import alchemy from '../../data/game/alchemy.json';
 import baseData from '../../data/game/bases.json';
 import data from '../../data/game/cities.json';
 import quests from '../../data/game/quests.json';
-import { readiness, savedId, type Quest } from '../src/atlas.ts';
+import { doneChanges, readiness, savedId, type Quest } from '../src/atlas.ts';
 import type { Bases } from '../src/base.ts';
 import { cityClassQuests, cityQuests, cityTodo, type Cities } from '../src/cities.ts';
 import type { Profession } from '../src/professions.ts';
@@ -59,6 +59,15 @@ describe('capital cities', () => {
     expect(readiness(q, s({ [`done.${old}`]: true }))).toBe('done');
     expect(readiness(q, s({ 'done.399': true, [`log.${old}`]: { title: q.name } }))).toBe('done');
     expect(readiness(q, s({ 'done.399': false, [`done.${old}`]: true }))).toBe('done');
+  });
+  it('clears a quest done under both keys with one untick', () => {
+    const q = cityQuests(city('stormwind'), atlas).find(x => x.name === 'Humble Beginnings')!, old = 'done.legacy:humble-beginnings';
+    const s = (...done: string[]): Sections => ({ ...at(14), quests: Object.fromEntries(done.map(k => [k, f(true)])) });
+    const after = (before: Sections, done: boolean): Sections => ({ ...before, quests: { ...before.quests, ...Object.fromEntries(doneChanges(q, before, done).map(c => [c.key, f(done)])) } });
+    for (const before of [s('done.399', old), s('done.399'), s(old)]) expect(readiness(q, after(before, false)), Object.keys(before.quests!).join()).toBe('good');
+    expect(doneChanges(q, s('done.399', old), false).map(c => c.key)).toEqual(['done.399', old]);
+    expect(doneChanges(q, s(), true)).toEqual([{ section: 'quests', key: 'done.399', value: true }]);
+    expect(readiness(q, after(after(s('done.399', old), false), true))).toBe('done');
   });
   it('adds teleports for mages and riding at 40 for the race', () => {
     expect(todo('stormwind', mage(at(21)))).toContain('Learn Teleport: Stormwind');
