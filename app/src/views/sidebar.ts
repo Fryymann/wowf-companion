@@ -55,7 +55,7 @@ function where(c: Character, zone: Zone | undefined, edit: boolean) {
 }
 
 const findsFor = (c: Character, zone: Zone) => findsIn(zone, sections(c.id), PLANS.get(c.id), PROFESSIONS, COOKING, FINDS);
-const STATUS = { known: '', wanted: ', on your list', next: ', coming up' };
+const STATUS = { known: '', wanted: ', on your list', next: ', coming up', skill: ', if you know the recipe' };
 /** One line to glance at: what it is and where. Pressing it shows what it is for. */
 const findRow = (f: Find, whose: string, also?: string) => card(`side.${whose}.${f.name}`, [h('b', null, f.name), also && h('span', { class: 'tag home' }, `+ ${also}`), h('small', null, f.need ? `${f.skill} ${f.need}, now ${f.have}` : f.where || `For ${f.uses[0]!.name}`)],
   () => [f.need && f.where && h('small', null, f.where), f.classic && h('small', null, 'This zone is from Classic. Nobody has confirmed it for Forever yet.'), h('ul', null, f.uses.map(u => h('li', null, `${u.name}${STATUS[u.status]}`)))], f.need ? { class: 'dim' } : {});

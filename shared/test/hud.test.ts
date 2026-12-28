@@ -28,6 +28,15 @@ test('lists what a zone has for the recipes a character knows, wants or is close
   expect(get('Goldthorn')).toBeUndefined();
   expect(get('Empty Vial')).toBeUndefined();
 });
+test('Cooking skill alone never makes a food known, and food comes after recipes that are known or wanted', () => {
+  const list = findsIn(wetlands, druid, STEEZI, ALL, COOKING, FINDS), foods = COOKING.foods.map(f => f.name);
+  const uses = list.flatMap(f => f.uses).filter(u => foods.some(n => u.name === n || u.name.startsWith(`${n} (`)));
+  expect(uses.find(u => u.name.startsWith('Curiously Tasty Omelet'))).toMatchObject({ status: 'skill' });
+  expect(uses.every(u => u.status === 'skill')).toBe(true);
+  const ready = list.filter(f => !f.need), food = ready.findIndex(f => f.uses[0]!.status === 'skill');
+  expect(food).toBeGreaterThan(0);
+  expect(ready.slice(food).every(f => f.uses.every(u => u.status === 'skill'))).toBe(true);
+});
 test('what a character cannot gather yet comes last, and says what it takes', () => {
   const last = findsIn(wetlands, druid, STEEZI, ALL, COOKING, FINDS).at(-1)!;
   expect(last).toMatchObject({ name: 'Liferoot', skill: 'Herbalism', need: 150, have: 135 });

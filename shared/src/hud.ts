@@ -3,7 +3,7 @@ import { chaseList, difficulty, marked, professionSkill, shopping, type Professi
 import type { Sections } from './types.ts';
 
 /** Something worth picking up in a zone. `need` is the gathering skill it takes, when this character is still below it. */
-export interface Find { name: string; where: string; uses: { name: string; status: 'known' | 'wanted' | 'next'; /** Suggested for this character or marked by the player, so it comes first. */ pick: boolean }[]; skill?: string; need?: number; have?: number;
+export interface Find { name: string; where: string; uses: { name: string; /** `skill` is for food: they have the Cooking for it, but the app has no record of which cooking recipes anyone learned. */ status: 'known' | 'wanted' | 'next' | 'skill'; /** Suggested for this character or marked by the player. */ pick: boolean }[]; skill?: string; need?: number; have?: number;
   /** True when only Classic sources put it in this zone. */
   classic?: boolean }
 /** Where things are found. `zones` gives a spot for each thing by zone, empty when no source names one. `levels` are drops that depend on how strong the creatures are, and `skill` is what it takes to get them. */
@@ -12,7 +12,9 @@ export interface Finds {
   levels: { name: string; from: number; to: number; where: string; skill?: string }[];
 }
 
-const RANK = { known: 0, wanted: 1, next: 2 };
+const RANK = { known: 0, wanted: 1, next: 2, skill: 3 };
+/** Suggested recipes first, then others they know, then food, which they may not know how to make. */
+const byUse = (a: Find['uses'][number], b: Find['uses'][number]) => Number(a.status === 'skill') - Number(b.status === 'skill') || Number(b.pick) - Number(a.pick) || RANK[a.status] - RANK[b.status];
 /** How far above the skill a recipe may be and still be worth gathering for. */
 const SOON = 15;
 /** How many levels a zone has to share with a drop before it counts. At the edges too few creatures have it. */
@@ -25,7 +27,7 @@ export function placesIn(zone: Place, s: Sections, finds: Finds): Record<string,
   return { ...Object.fromEntries(byLevel.map(l => [l.name, l.where])), ...finds.zones[zone.id] };
 }
 
-/** What to look for in a zone, for every profession this character has. Things needed by a recipe they already know come first. */
+/** What to look for in a zone, for every profession this character has. Things only needed for food come after things for recipes, because nobody's cooking recipes are recorded. */
 export function findsIn(zone: Place, s: Sections, plan: Plan | undefined, all: Profession[], cooking: Cooking, finds: Finds): Find[] {
   const here = placesIn(zone, s, finds), classic = new Set(finds.classic[zone.id]), out = new Map<string, Find>();
   const learned = marked(s.goals, 'learned'), wanted = marked(s.goals, 'wanted');
@@ -61,11 +63,11 @@ export function findsIn(zone: Place, s: Sections, plan: Plan | undefined, all: P
   const cook = professionSkill(s, 'Cooking')?.[0];
   if (cook !== undefined) for (const f of cooking.foods) {
     if (f.skill > cook || (f.grey <= cook + 20 && !plan?.cooking.foods.includes(f.id))) continue;
-    for (const [, name] of f.ingredients) if (name in here) add(name, { name: `${f.name}${f.buff ? ` (${f.buff})` : ''}`, status: 'known', pick: !!plan?.cooking.foods.includes(f.id) });
+    for (const [, name] of f.ingredients) if (name in here) add(name, { name: `${f.name}${f.buff ? ` (${f.buff})` : ''}`, status: 'skill', pick: !!plan?.cooking.foods.includes(f.id) });
   }
-  for (const f of out.values()) f.uses.sort((a, b) => Number(b.pick) - Number(a.pick) || RANK[a.status] - RANK[b.status]);
+  for (const f of out.values()) f.uses.sort(byUse);
   // Between equals, the one that takes more skill is harder to find elsewhere.
-  return [...out.values()].sort((a, b) => Number(!!a.need) - Number(!!b.need) || Number(b.uses[0]!.pick) - Number(a.uses[0]!.pick) || RANK[a.uses[0]!.status] - RANK[b.uses[0]!.status] || (takes.get(b.name)?.[1] ?? 0) - (takes.get(a.name)?.[1] ?? 0));
+  return [...out.values()].sort((a, b) => Number(!!a.need) - Number(!!b.need) || byUse(a.uses[0]!, b.uses[0]!) || (takes.get(b.name)?.[1] ?? 0) - (takes.get(a.name)?.[1] ?? 0));
 }
 
 /** What one character can make for the other: what the guide suggests for them, known recipes first. */
