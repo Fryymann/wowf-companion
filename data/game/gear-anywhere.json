@@ -1,0 +1,73 @@
+[
+  {
+    "name": "Toughened Leather Gloves",
+    "classes": [
+      "Druid"
+    ],
+    "slot": "Hands",
+    "opensAt": null,
+    "stats": "+6 Strength, +6 Agility, +3 Stamina",
+    "from": "Auction House or a leatherworker"
+  },
+  {
+    "name": "Earthen Leather Shoulders",
+    "classes": [
+      "Druid"
+    ],
+    "slot": "Shoulders",
+    "opensAt": null,
+    "stats": "+7 Stamina",
+    "from": "Auction House or a leatherworker"
+  },
+  {
+    "name": "Dark Leather Shoulders",
+    "classes": [
+      "Druid"
+    ],
+    "slot": "Shoulders",
+    "opensAt": 23,
+    "stats": "+7 Agility",
+    "from": "Auction House or a leatherworker"
+  },
+  {
+    "name": "Azure Silk Hood",
+    "classes": [
+      "Druid",
+      "Mage"
+    ],
+    "slot": "Head",
+    "opensAt": 24,
+    "stats": "+8 Stamina",
+    "from": "Auction House or a tailor"
+  },
+  {
+    "name": "Spidersilk Boots",
+    "classes": [
+      "Mage"
+    ],
+    "slot": "Feet",
+    "opensAt": null,
+    "stats": "Up to +7 spell damage and healing",
+    "from": "Auction House or a tailor"
+  },
+  {
+    "name": "Silk Headband",
+    "classes": [
+      "Mage"
+    ],
+    "slot": "Head",
+    "opensAt": 27,
+    "stats": "Up to +9 spell damage and healing, +8 Stamina",
+    "from": "Auction House or a tailor"
+  },
+  {
+    "name": "Erudite’s Amulet",
+    "classes": [
+      "Druid"
+    ],
+    "slot": "Neck",
+    "opensAt": null,
+    "stats": "+2 Agility, +3 Stamina",
+    "from": "Ten library books for Garion Wendell in Stormwind"
+  }
+]

@@ -1,11 +1,14 @@
+import anywhere from '../../data/game/gear-anywhere.json';
 import quests from '../../data/game/quests.json';
 import zones from '../../data/game/zones.json';
-import type { Quest, Zone } from '../../shared/src/atlas.ts';
+import type { Gear, Quest, Zone } from '../../shared/src/atlas.ts';
 import type { Profession } from '../../shared/src/professions.ts';
 import type { Fact, Json } from '../../shared/src/types.ts';
 
 export const QUESTS = quests as Quest[];
 export const ZONES = zones as Zone[];
+/** Gear that is made, bought or collected, so it belongs to no one place. */
+export const ANYWHERE = anywhere as Gear[];
 /** Empty until the guides have loaded. Until then a recipe shows its number. */
 const recipeName = new Map<string, string>();
 export const nameRecipes = (all: Profession[]) => { for (const p of all) for (const r of p.recipes) recipeName.set(String(r.id), `${p.name}: ${r.name}`); };

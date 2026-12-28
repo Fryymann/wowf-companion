@@ -1,4 +1,4 @@
-/** One-off: turns zones from the original duo atlas into game data. Usage: node tools/extract-atlas.ts */
+/** One-off: turns zones from the original duo atlas into game data. Do not run it again: zones.json and quests.json have grown since, and it would overwrite them. */
 import { readFileSync, writeFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { slug } from './slug.ts';

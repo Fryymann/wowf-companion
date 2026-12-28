@@ -21,6 +21,8 @@ async function player(browser: Browser, who: string, options = {}) {
 const go = (page: Page, hash: string) => page.goto(`/#/${hash}`);
 const level = (page: Page) => page.getByTestId('level');
 const bandanas = (page: Page, who: string) => page.getByRole('checkbox', { name: `${who} finished Red Leather Bandanas` });
+/** Opens Westfall, where the quest these tests tick is listed. */
+const openWestfall = async (...pages: Page[]) => { for (const p of pages) await p.getByTestId('zone-westfall').getByRole('button', { name: /^Westfall/, expanded: false }).click(); };
 const patch = (value: number, more: Partial<Patch> = {}): Patch => ({ schema: 1, id: crypto.randomUUID(), characterId: 'steezi', source: 'screenshot',
   observedAt: new Date().toISOString(), preparedBy: 'Codex', changes: [{ section: 'sheet', key: 'level', value }], ...more });
 async function paste(page: Page, p: Patch | string) {
@@ -33,6 +35,7 @@ test('a tick by one player reaches the other in both views without reloading', a
   const kaleb = await player(browser, 'Kaleb', info.project.use);
   const kalebSheet = await kaleb.context().newPage();
   await go(page, 'atlas/steezi-kaleb'); await go(kaleb, 'atlas/steezi-kaleb'); await go(kalebSheet, 'character/steezi');
+  await openWestfall(page, kaleb);
   await expect(bandanas(kaleb, 'Steezi Beezi')).not.toBeChecked();
   await bandanas(page, 'Steezi Beezi').check();
   await expect(bandanas(kaleb, 'Steezi Beezi')).toBeChecked();
@@ -72,7 +75,7 @@ test('an agent patch built from Copy for chat can be reviewed, applied and undon
 });
 
 test('visitors and strangers can look but not change anything', async ({ page }) => {
-  await go(page, 'atlas/steezi-kaleb');
+  await go(page, 'atlas/steezi-kaleb'); await openWestfall(page);
   await expect(bandanas(page, 'Steezi Beezi')).toBeDisabled();
   await signIn(page, 'Stranger');
   await expect(page.getByText(/waiting for access/)).toBeVisible();
@@ -85,12 +88,12 @@ test('visitors and strangers can look but not change anything', async ({ page })
 
 test('Kaleb can change only his character, and Ian can change both', async ({ page, browser }, info) => {
   const kaleb = await player(browser, 'Kaleb', info.project.use);
-  await go(kaleb, 'atlas/steezi-kaleb');
+  await go(kaleb, 'atlas/steezi-kaleb'); await openWestfall(kaleb);
   await expect(bandanas(kaleb, 'Steezi Beezi')).toBeDisabled();
   await expect(bandanas(kaleb, 'Kaleb Mart')).toBeEnabled();
   await go(kaleb, 'updates/kaleb-mart'); await paste(kaleb, patch(17));
   await expect(kaleb.getByRole('alert')).toContainText('only change your own');
-  await signIn(page, 'Ian'); await go(page, 'atlas/steezi-kaleb');
+  await signIn(page, 'Ian'); await go(page, 'atlas/steezi-kaleb'); await openWestfall(page);
   await bandanas(page, 'Kaleb Mart').check();
   await go(kaleb, 'atlas/steezi-kaleb'); await expect(bandanas(kaleb, 'Kaleb Mart')).toBeChecked();
 });

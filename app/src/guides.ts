@@ -14,7 +14,7 @@ import steezi from '../../data/plans/steezi.json';
 import toki from '../../data/plans/toki-ironlung.json';
 import wil from '../../data/plans/wil-jones.json';
 import type { Builds, Duo } from '../../shared/src/builds.ts';
-import type { Cooking, Link, Macros, Plan } from '../../shared/src/guides.ts';
+import type { Cooking, Macros, Plan } from '../../shared/src/guides.ts';
 import type { Profession } from '../../shared/src/professions.ts';
 import type { Stats } from '../../shared/src/stats.ts';
 import { h } from './dom.ts';
@@ -28,7 +28,7 @@ export const STATS = stats as unknown as Stats;
 export const PROFESSIONS = [alchemy, engineering, leatherworking, tailoring] as unknown as Profession[];
 export const PLANS = new Map(([ciri, kaleb, philip, steezi, toki, wil] as unknown as Plan[]).map(p => [p.character, p]));
 
-export const links = (list: Link[]) => list.flatMap((l, i) => [i ? ', ' : '', h('a', { href: l.url, target: '_blank', rel: 'noopener' }, l.name)]);
+export { links } from './links.ts';
 /** Kept outside the page, because every keystroke redraws it. */
 export const search = (id: string, label: string, hint: string, value: string, oninput: (text: string) => void) => [
   h('label', { for: id }, label),
