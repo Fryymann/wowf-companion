@@ -54,7 +54,7 @@ test('visitors see a base and cannot change it, and the menu stays three rows hi
   const offer = page.locator('.hero').getByTestId('base-sign-in');
   await expect(offer).toContainText('Sign in to choose a base');
   await expect(offer.getByRole('button', { name: 'Sign in with Google' })).toBeVisible();
-  if (info.project.name === 'phone') expect((await page.locator('nav').boundingBox())!.height).toBeLessThan(220);
+  if (info.project.name === 'phone') await expect.poll(async () => (await page.locator('nav').boundingBox())?.height ?? Infinity).toBeLessThan(220); // A redraw can replace the menu while it is measured.
   await page.goto('/#/atlas/steezi');
   const westfall = page.getByTestId('zone-westfall');
   await westfall.getByRole('button', { name: /^Westfall/ }).click();
