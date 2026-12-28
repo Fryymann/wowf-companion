@@ -82,7 +82,7 @@ test('opening a card in a scrolled sidebar moves neither the sidebar nor the pag
   expect(await at()).toEqual([0, 300]);
 });
 
-test('gear a character wears is not listed, for the one being played or the partner', async ({ page }) => {
+test('gear a character wears is not suggested, in the sidebar or on the Base page', async ({ page }) => {
   await signIn(page, 'Ian');
   const wear = async (who: string, item: string) => {
     await page.goto(`/#/character/${who}`);
@@ -104,10 +104,21 @@ test('gear a character wears is not listed, for the one being played or the part
   await own.getByRole('button', { name: 'Add to plan' }).click();
   await expect(own.getByRole('button', { name: /^Mariner Boots/ })).toContainText('Planned');
   await expect(theirs).toContainText('Fen Keeper Robe');
+  const onBase = async (who: string) => {
+    await page.goto(`/#/base/${who}`);
+    const gear = page.getByTestId(`base-gear-${who}`), title = gear.getByRole('button', { name: /^Gear for/ });
+    if (await title.getAttribute('aria-expanded') === 'false') await title.click();
+    await expect(gear.locator('.piece').first()).toBeVisible();
+    return gear;
+  };
+  await expect(await onBase('steezi')).toContainText('Mariner Boots');
+  await expect(await onBase('kaleb-mart')).toContainText('Fen Keeper Robe');
   await wear('steezi', 'Mariner Boots');
   await expect(own).not.toContainText('Mariner Boots');
   await wear('kaleb-mart', 'Fen Keeper Robe');
   await expect(theirs).not.toContainText('Fen Keeper Robe');
+  await expect(await onBase('steezi')).not.toContainText('Mariner Boots');
+  await expect(await onBase('kaleb-mart')).not.toContainText('Fen Keeper Robe');
 });
 
 test('a level gained is saved from the sidebar', async ({ page }) => {
