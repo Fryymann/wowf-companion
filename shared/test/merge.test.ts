@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { blockers, merge, resolveConflict, settle, type Choices } from '../src/merge.ts';
+import { blockers, merge, resolveConflict, settle, tapTime, type Choices } from '../src/merge.ts';
 import { undoPatch } from '../src/undo.ts';
 import type { Fact, Patch, Sections } from '../src/types.ts';
 
@@ -71,6 +71,17 @@ describe('merge', () => {
     const again = merge(merge(at16, p).next, p);
     expect(again.changed).toEqual([]);
   });
+});
+
+describe('a tap', () => {
+  const level = (value: number) => [{ section: 'sheet' as const, key: 'level', value }];
+  const tap = (now: string) => tapTime(at16, level(17), Date.parse(now));
+  it('counts from the clock when that is later than what is shown', () => expect(tap(T3)).toBe(T3));
+  it('still replaces what is shown when the clock is behind it', () => {
+    expect(outcome(at16, patch(17, T1))).toBe('stale');
+    expect(outcome(at16, patch(17, tap(T1)))).toBe('apply');
+  });
+  it('uses the clock when nobody gave the shown value a time', () => expect(tapTime({ sheet: { level: fact(16, null) } }, level(17), Date.parse(T1))).toBe(T1));
 });
 
 describe('settling a conflict', () => {

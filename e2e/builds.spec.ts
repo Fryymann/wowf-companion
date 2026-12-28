@@ -33,6 +33,28 @@ test('talents follow the saved level', async ({ page }) => {
   await expect(page.getByTestId('points')).toHaveCount(0); // Toki's level says nothing about a hunter.
 });
 
+test('pressing again while a save lands counts every press, and the old level never comes back', async ({ page }) => {
+  await page.goto('/#/settings/'); await page.getByRole('button', { name: 'Sign in as Ian' }).click();
+  await expect(page.getByText('Signed in as Ian')).toBeVisible();
+  await page.goto('/#/character/toki-ironlung');
+  const up = page.getByRole('button', { name: 'Level up' }); await expect(up).toBeVisible();
+  // Every level the page draws, even for a moment.
+  await page.evaluate(() => {
+    const seen: number[] = []; Object.assign(window, { seen });
+    new MutationObserver(() => seen.push(Number(/\d+/.exec(document.querySelector('[data-testid=level]')?.textContent ?? '')?.[0] ?? 0))).observe(document.getElementById('app')!, { childList: true });
+  });
+  for (let level = 2; level <= 10; level += 2) {
+    await up.click();
+    await up.hover(); await page.mouse.down();
+    await page.waitForTimeout(120); // The first press is saved while this one is held.
+    await page.mouse.up();
+    await expect(page.getByTestId('level')).toContainText(String(level));
+    await expect(page.locator('.queue')).toHaveCount(0);
+  }
+  const seen = await page.evaluate(() => (window as unknown as { seen: number[] }).seen);
+  expect(seen).toEqual(seen.toSorted((a, b) => a - b));
+});
+
 test('each duo guide opens from either character', async ({ page }) => {
   for (const [name, ids, second, ideas, talent] of [['Toki and Philip', ['toki-ironlung', 'philip-fore'], 'Philip', 5, 'Toki, Enhancement'], ['Steezi and Kaleb', ['steezi', 'kaleb-mart'], 'Kaleb', 4, 'Steezi, Restoration']] as const) {
     for (const id of ids) {
