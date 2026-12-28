@@ -1,6 +1,12 @@
 import type { Sections } from './types.ts';
 
-export interface Zone { id: string; name: string; minLevel: number; maxLevel: number; source: string; checkedAt: string | null }
+/** Something worth going to a place for. With `quest`, that quest gives it. `opensAt` is the lowest level that can get or wear it. */
+export interface Gear { name: string; classes: string[]; slot: string; opensAt: number | null; stats: string; from: string; quest?: string }
+/** A zone, or a dungeon when `dungeon` says where its entrance is. */
+export interface Zone {
+  id: string; name: string; minLevel: number; maxLevel: number; dungeon?: string; why: string; getThere: string; watch?: string;
+  gear: Gear[]; source: string; sources: { name: string; url: string }[]; checkedAt: string | null;
+}
 export interface Quest {
   id: string; name: string; zone: string; level: number | null; opensAt: number | null;
   class?: string; tag: string; elite?: boolean; note?: string; source: string; checkedAt: string | null;
@@ -27,4 +33,35 @@ export function zoneFit(z: Zone, group: Sections[]): 'fits' | 'later' | 'outgrow
   if (!levels.length || levels.includes(null)) return 'unknown';
   const low = Math.min(...(levels as number[]));
   return low < z.minLevel ? 'later' : low >= z.maxLevel ? 'outgrown' : 'fits';
+}
+
+/** The same progress seen from a higher level, to look ahead. Never lowers a level or fills in an unknown one. */
+export function atLeast(level: number, s: Sections): Sections {
+  const now = s.sheet?.level, own = levelOf(s);
+  return !now || own === null || own >= level ? s : { ...s, sheet: { ...s.sheet, level: { ...now, value: level } } };
+}
+const SUITS: Readiness[] = ['good', 'easy', 'open'];
+export interface Left { suits: number; some: number; tough: number }
+/** What a group still has to do in a place. A quest suits them if nobody has done it and it is at everyone's level. `some` counts those that part of the group has done. Elites and quests above their level are tough. */
+export function questsLeft(quests: Quest[], group: { class: string; s: Sections }[]): Left {
+  const left = { suits: 0, some: 0, tough: 0 };
+  for (const q of quests) {
+    const all = group.filter(p => !q.class || p.class === q.class).map(p => readiness(q, p.s)), ready = all.filter(r => r !== 'done');
+    if (!ready.length) continue;
+    if (ready.every(r => SUITS.includes(r)) && !q.elite) left[ready.length === all.length ? 'suits' : 'some']++;
+    else if (ready.some(r => r === 'hard' || r === 'too-hard' || (q.elite && SUITS.includes(r)))) left.tough++;
+  }
+  return left;
+}
+/** Whether one character can go for a piece now. Null when it is for another class or its quest is done. Pass the place it comes from, because a dungeon is out of reach below its levels even when the piece could be worn. */
+export function gearReadiness(g: Gear, quests: Quest[], who: { class: string; s: Sections }, place?: Zone): 'now' | 'hard' | 'later' | 'unknown' | null {
+  if (!g.classes.includes(who.class)) return null;
+  const q = quests.find(x => x.id === g.quest), level = levelOf(who.s);
+  if (q && isDone(who.s, q.id)) return null;
+  if (level !== null && place?.dungeon && level < place.minLevel) return 'later';
+  if (level === null || (g.opensAt === null && !q)) return 'unknown';
+  if (g.opensAt !== null && g.opensAt > level) return 'later';
+  const ready = q ? readiness(q, who.s) : 'open';
+  if (ready === 'unrated') return 'unknown';
+  return ready === 'locked' || ready === 'too-hard' ? 'later' : ready === 'hard' || q?.elite ? 'hard' : 'now';
 }

@@ -4,23 +4,1660 @@
     "name": "Westfall",
     "minLevel": 10,
     "maxLevel": 20,
-    "source": "atlas/duo-zone-atlas.html",
-    "checkedAt": null
-  },
-  {
-    "id": "redridge-mountains",
-    "name": "Redridge Mountains",
-    "minLevel": 16,
-    "maxLevel": 25,
-    "source": "atlas/duo-zone-atlas.html",
-    "checkedAt": null
+    "why": "Farmland run over by the Defias. Its long story leads into the Deadmines.",
+    "getThere": "Walk west from Goldshire, or fly to Sentinel Hill.",
+    "gear": [],
+    "source": "https://games.gg/world-of-warcraft/guides/wow-forever-zone-levels-where-to-level-at-every-level-1-to-60/",
+    "sources": [
+      {
+        "name": "Zone levels",
+        "url": "https://games.gg/world-of-warcraft/guides/wow-forever-zone-levels-where-to-level-at-every-level-1-to-60/"
+      }
+    ],
+    "checkedAt": "2026-12-27"
   },
   {
     "id": "loch-modan",
     "name": "Loch Modan",
     "minLevel": 10,
     "maxLevel": 20,
-    "source": "atlas/duo-zone-atlas.html",
-    "checkedAt": null
+    "why": "A mountain lake, a giant dam, a dig site and an ogre stronghold.",
+    "getThere": "Walk through the pass from Dun Morogh, or fly to Thelsamar.",
+    "watch": "The ogres in Mo’grosh Stronghold are elites.",
+    "gear": [
+      {
+        "name": "Minor Channeling Ring",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Ring",
+        "opensAt": 17,
+        "stats": "+2 Intellect, up to +5 spell damage and healing",
+        "from": "WANTED: Chok’sul",
+        "quest": "legacy:wanted-choksul"
+      },
+      {
+        "name": "Kimbra Boots",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Feet",
+        "opensAt": 17,
+        "stats": "+4 Intellect, +3 Spirit",
+        "from": "WANTED: Chok’sul",
+        "quest": "legacy:wanted-choksul"
+      }
+    ],
+    "source": "https://games.gg/world-of-warcraft/guides/wow-forever-zone-levels-where-to-level-at-every-level-1-to-60/",
+    "sources": [
+      {
+        "name": "Zone levels",
+        "url": "https://games.gg/world-of-warcraft/guides/wow-forever-zone-levels-where-to-level-at-every-level-1-to-60/"
+      },
+      {
+        "name": "WANTED: Chok’sul",
+        "url": "https://metaforge.app/wow-forever/database/quests/wanted-choksul"
+      }
+    ],
+    "checkedAt": "2026-12-27"
+  },
+  {
+    "id": "darkshore",
+    "name": "Darkshore",
+    "minLevel": 10,
+    "maxLevel": 24,
+    "why": "The night elf coast. Most of it is done by 20, but the southern half has quests up to 24.",
+    "getThere": "Ship from Stormwind or Menethil Harbor to Auberdine.",
+    "gear": [
+      {
+        "name": "Steadfast Cinch",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Waist",
+        "opensAt": 10,
+        "stats": "+4 Strength, +3 Stamina",
+        "from": "Escape Through Force",
+        "quest": "legacy:escape-through-force"
+      },
+      {
+        "name": "Windfelt Gloves",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Hands",
+        "opensAt": 15,
+        "stats": "+3 Intellect, up to +4 spell damage and healing",
+        "from": "The Absent Minded Prospector",
+        "quest": "legacy:the-absent-minded-prospector"
+      }
+    ],
+    "source": "https://www.hardcorehelper.com/forever/guides/wow-forever-leveling-guide-20-25",
+    "sources": [
+      {
+        "name": "Quests at 20 to 25",
+        "url": "https://www.hardcorehelper.com/forever/guides/wow-forever-leveling-guide-20-25"
+      },
+      {
+        "name": "Quest levels",
+        "url": "https://metaforge.app/wow-forever/database/quests?sub=Darkshore"
+      },
+      {
+        "name": "Steadfast Cinch",
+        "url": "https://metaforge.app/wow-forever/database/armor/steadfast-cinch"
+      }
+    ],
+    "checkedAt": "2026-12-27"
+  },
+  {
+    "id": "redridge-mountains",
+    "name": "Redridge Mountains",
+    "minLevel": 16,
+    "maxLevel": 27,
+    "why": "A tight quest hub at Lakeshire. The quests around the lake are 16 to 21.",
+    "getThere": "Walk east from Elwynn Forest, or fly to Lakeshire.",
+    "watch": "The orc camps and Stonewatch are full of elites at 23 to 26. If they are too hard now, come back at about 25 or bring a third player.",
+    "gear": [
+      {
+        "name": "Incinerator’s Boots",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Feet",
+        "opensAt": 16,
+        "stats": "+6 Intellect, +3 Stamina",
+        "from": "WANTED: Incinerator Gar’im",
+        "quest": "legacy:wanted-incinerator-garim"
+      },
+      {
+        "name": "Demonhide Bracers",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Wrists",
+        "opensAt": 20,
+        "stats": "+3 Strength, +4 Agility",
+        "from": "Morganth",
+        "quest": "legacy:morganth"
+      },
+      {
+        "name": "Rose Mantle",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Shoulders",
+        "opensAt": 20,
+        "stats": "+5 Intellect, up to +5 spell damage and healing",
+        "from": "Morganth",
+        "quest": "legacy:morganth"
+      }
+    ],
+    "source": "https://www.hardcorehelper.com/forever/guides/wow-forever-leveling-guide-20-25",
+    "sources": [
+      {
+        "name": "Quests at 20 to 25",
+        "url": "https://www.hardcorehelper.com/forever/guides/wow-forever-leveling-guide-20-25"
+      },
+      {
+        "name": "Quests at 25 to 30",
+        "url": "https://www.hardcorehelper.com/forever/guides/wow-forever-leveling-guide-25-30"
+      },
+      {
+        "name": "Caster rewards",
+        "url": "https://foreverupgrades.com/news-article.html?a=wow-forever-best-quest-rewards-for-casters-and-healers"
+      },
+      {
+        "name": "Druid gear by level",
+        "url": "https://buildsforge.com/en/wow-forever/guides/druid-leveling-gear/"
+      },
+      {
+        "name": "Incinerator’s Boots",
+        "url": "https://metaforge.app/wow-forever/database/armor/incinerators-boots"
+      }
+    ],
+    "checkedAt": "2026-12-27"
+  },
+  {
+    "id": "stonetalon-mountains",
+    "name": "Stonetalon Mountains",
+    "minLevel": 18,
+    "maxLevel": 27,
+    "why": "Few Alliance quests and a lot of walking, but one quick pair of bracers.",
+    "getThere": "On foot from Ashenvale, up the Talondeep Path.",
+    "watch": "Horde players share this zone.",
+    "gear": [
+      {
+        "name": "Courier’s Wristguards",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Wrists",
+        "opensAt": 20,
+        "stats": "+3 Agility, +3 Stamina",
+        "from": "Stonetalon Supply Run",
+        "quest": "legacy:stonetalon-supply-run"
+      },
+      {
+        "name": "Reclaimer’s Robes",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Chest",
+        "opensAt": 20,
+        "stats": "+8 Intellect, +5 Stamina",
+        "from": "Reclaiming the Charred Vale",
+        "quest": "legacy:reclaiming-the-charred-vale"
+      },
+      {
+        "name": "Grizzly Tunic",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Chest",
+        "opensAt": 17,
+        "stats": "+10 Stamina",
+        "from": "Reception from Tyrande",
+        "quest": "legacy:reception-from-tyrande"
+      }
+    ],
+    "source": "https://www.hardcorehelper.com/forever/guides/wow-forever-leveling-guide-20-25",
+    "sources": [
+      {
+        "name": "Quests at 20 to 25",
+        "url": "https://www.hardcorehelper.com/forever/guides/wow-forever-leveling-guide-20-25"
+      },
+      {
+        "name": "Quests at 25 to 30",
+        "url": "https://www.hardcorehelper.com/forever/guides/wow-forever-leveling-guide-25-30"
+      },
+      {
+        "name": "Quest levels",
+        "url": "https://metaforge.app/wow-forever/database/quests?sub=Stonetalon+Mountains"
+      },
+      {
+        "name": "Stonetalon Supply Run",
+        "url": "https://metaforge.app/wow-forever/database/quests/stonetalon-supply-run"
+      }
+    ],
+    "checkedAt": "2026-12-27"
+  },
+  {
+    "id": "wetlands",
+    "name": "Wetlands",
+    "minLevel": 20,
+    "maxLevel": 30,
+    "why": "Marsh, murlocs and a buried excavation. Forever added new quests here, and they run from 21 to 30 without a gap.",
+    "getThere": "Ship from Auberdine to Menethil Harbor, fly in, or walk north from Loch Modan.",
+    "watch": "Stay on the road through Dun Algaz. The dragonkin and orcs in the east are elites at 30 and up.",
+    "gear": [
+      {
+        "name": "Icicle Rod",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Two-hand staff",
+        "opensAt": 20,
+        "stats": "16.8 DPS, +4 Intellect, up to +10 Frost damage",
+        "from": "Return the Statuette",
+        "quest": "legacy:return-the-statuette"
+      },
+      {
+        "name": "Mariner Boots",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Feet",
+        "opensAt": 20,
+        "stats": "+6 Stamina, +1 Agility",
+        "from": "Return the Statuette",
+        "quest": "legacy:return-the-statuette"
+      },
+      {
+        "name": "Excavation Rod",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Wand",
+        "opensAt": 22,
+        "stats": "24.3 DPS, +2 Stamina, up to +2 spell damage and healing",
+        "from": "Ormer’s Revenge",
+        "quest": "legacy:ormers-revenge"
+      },
+      {
+        "name": "Raptorbane Armor",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Chest",
+        "opensAt": 22,
+        "stats": "+3 Stamina, +16 attack power",
+        "from": "Ormer’s Revenge",
+        "quest": "legacy:ormers-revenge"
+      },
+      {
+        "name": "Silk Mantle of Gamn",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Shoulders",
+        "opensAt": null,
+        "stats": "+6 Intellect, +4 Spirit",
+        "from": "Uncovering the Past",
+        "quest": "legacy:uncovering-the-past"
+      },
+      {
+        "name": "Fen Keeper Robe",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Chest",
+        "opensAt": 20,
+        "stats": "+9 Spirit",
+        "from": "Blisters on The Land",
+        "quest": "legacy:blisters-on-the-land"
+      },
+      {
+        "name": "Razormaw Shorts",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Legs",
+        "opensAt": 22,
+        "stats": "+8 Agility, +6 Stamina",
+        "from": "Carnage",
+        "quest": "legacy:carnage"
+      },
+      {
+        "name": "Carnage Trousers",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Legs",
+        "opensAt": 22,
+        "stats": "+8 Intellect, +6 Stamina",
+        "from": "Carnage",
+        "quest": "legacy:carnage"
+      }
+    ],
+    "source": "https://games.gg/world-of-warcraft/guides/wow-forever-wetlands-leveling-guide/",
+    "sources": [
+      {
+        "name": "Wetlands guide",
+        "url": "https://games.gg/world-of-warcraft/guides/wow-forever-wetlands-leveling-guide/"
+      },
+      {
+        "name": "Quests at 20 to 25",
+        "url": "https://www.hardcorehelper.com/forever/guides/wow-forever-leveling-guide-20-25"
+      },
+      {
+        "name": "Quests at 25 to 30",
+        "url": "https://www.hardcorehelper.com/forever/guides/wow-forever-leveling-guide-25-30"
+      },
+      {
+        "name": "Quest levels",
+        "url": "https://metaforge.app/wow-forever/database/quests?sub=Wetlands"
+      },
+      {
+        "name": "Icicle Rod",
+        "url": "https://metaforge.app/wow-forever/database/weapons/icicle-rod"
+      },
+      {
+        "name": "Razormaw Shorts",
+        "url": "https://metaforge.app/wow-forever/database/armor/razormaw-shorts"
+      }
+    ],
+    "checkedAt": "2026-12-27"
+  },
+  {
+    "id": "duskwood",
+    "name": "Duskwood",
+    "minLevel": 20,
+    "maxLevel": 30,
+    "why": "Haunted woods with the best ghost stories in the game, and more quests than any other zone in the 20s.",
+    "getThere": "Walk south from Elwynn Forest or Redridge, or fly to Darkshire.",
+    "watch": "Stitches, a level 35 elite, walks the road to Darkshire. Undead and worgen come in groups.",
+    "gear": [
+      {
+        "name": "Zodiac Gloves",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Hands",
+        "opensAt": 20,
+        "stats": "+4 Intellect, +7 Spirit",
+        "from": "Look To The Stars",
+        "quest": "legacy:look-to-the-stars"
+      },
+      {
+        "name": "Mantle of Honor",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Shoulders",
+        "opensAt": 20,
+        "stats": "+7 Intellect, +7 Spirit",
+        "from": "Bride of the Embalmer",
+        "quest": "legacy:bride-of-the-embalmer"
+      }
+    ],
+    "source": "https://games.gg/world-of-warcraft/guides/wow-forever-duskwood-guide/",
+    "sources": [
+      {
+        "name": "Duskwood guide",
+        "url": "https://games.gg/world-of-warcraft/guides/wow-forever-duskwood-guide/"
+      },
+      {
+        "name": "Quests at 20 to 25",
+        "url": "https://www.hardcorehelper.com/forever/guides/wow-forever-leveling-guide-20-25"
+      },
+      {
+        "name": "Quests at 25 to 30",
+        "url": "https://www.hardcorehelper.com/forever/guides/wow-forever-leveling-guide-25-30"
+      },
+      {
+        "name": "Quest levels",
+        "url": "https://metaforge.app/wow-forever/database/quests?sub=Duskwood"
+      },
+      {
+        "name": "Zodiac Gloves",
+        "url": "https://metaforge.app/wow-forever/database/armor/zodiac-gloves"
+      }
+    ],
+    "checkedAt": "2026-12-27"
+  },
+  {
+    "id": "ashenvale",
+    "name": "Ashenvale",
+    "minLevel": 20,
+    "maxLevel": 30,
+    "why": "Night elf forest south of Darkshore, with Blackfathom Deeps on its coast.",
+    "getThere": "Walk south from Darkshore, then fly from Astranaar.",
+    "watch": "Horde players quest here too.",
+    "gear": [
+      {
+        "name": "Replica Crescent Necklace",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Neck",
+        "opensAt": 25,
+        "stats": "+3 Agility, +3 Spirit",
+        "from": "Gleaming Crescent Necklace",
+        "quest": "legacy:gleaming-crescent-necklace"
+      },
+      {
+        "name": "Robes of Antiquity",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Chest",
+        "opensAt": 20,
+        "stats": "+2 Intellect, +8 Spirit",
+        "from": "Ruuzel",
+        "quest": "legacy:ruuzel"
+      },
+      {
+        "name": "Luminescent Amice",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Shoulders",
+        "opensAt": 20,
+        "stats": "+6 Stamina, +4 Intellect, +2 Spirit",
+        "from": "Fallen Sky Lake",
+        "quest": "legacy:fallen-sky-lake"
+      },
+      {
+        "name": "Everglow Lantern",
+        "classes": [
+          "Druid",
+          "Mage"
+        ],
+        "slot": "Off-hand",
+        "opensAt": 19,
+        "stats": "+3 Spirit, and a small heal every 30 minutes",
+        "from": "Supplies to Auberdine",
+        "quest": "legacy:supplies-to-auberdine"
+      }
+    ],
+    "source": "https://www.hardcorehelper.com/forever/guides/wow-forever-leveling-guide-20-25",
+    "sources": [
+      {
+        "name": "Quests at 20 to 25",
+        "url": "https://www.hardcorehelper.com/forever/guides/wow-forever-leveling-guide-20-25"
+      },
+      {
+        "name": "Quests at 25 to 30",
+        "url": "https://www.hardcorehelper.com/forever/guides/wow-forever-leveling-guide-25-30"
+      },
+      {
+        "name": "Quest levels",
+        "url": "https://metaforge.app/wow-forever/database/quests?sub=Ashenvale"
+      },
+      {
+        "name": "Replica Crescent Necklace",
+        "url": "https://metaforge.app/wow-forever/database/armor/replica-crescent-necklace"
+      }
+    ],
+    "checkedAt": "2026-12-27"
+  },
+  {
+    "id": "hillsbrad-foothills",
+    "name": "Hillsbrad Foothills",
+    "minLevel": 22,
+    "maxLevel": 30,
+    "why": "Only a few Alliance quests at Southshore, but it is the way to Dalaran and Shadowfang Keep.",
+    "getThere": "Ship to Southshore, or on foot through Arathi.",
+    "watch": "A Horde town sits just up the road.",
+    "gear": [
+      {
+        "name": "Humbert’s Helm",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Head",
+        "opensAt": 30,
+        "stats": "+7 Agility, +8 Stamina",
+        "from": "Dun Garok riflemen"
+      }
+    ],
+    "source": "https://www.hardcorehelper.com/forever/guides/wow-forever-leveling-guide-25-30",
+    "sources": [
+      {
+        "name": "Quests at 25 to 30",
+        "url": "https://www.hardcorehelper.com/forever/guides/wow-forever-leveling-guide-25-30"
+      },
+      {
+        "name": "Quest levels",
+        "url": "https://metaforge.app/wow-forever/database/quests?sub=Hillsbrad+Foothills"
+      },
+      {
+        "name": "Druid gear by level",
+        "url": "https://buildsforge.com/en/wow-forever/guides/druid-leveling-gear/"
+      }
+    ],
+    "checkedAt": "2026-12-27"
+  },
+  {
+    "id": "thousand-needles",
+    "name": "Thousand Needles",
+    "minLevel": 25,
+    "maxLevel": 35,
+    "why": "Canyons, and the racetrack on the Shimmering Flats. Most quests here open near 30.",
+    "getThere": "On foot through the southern Barrens.",
+    "watch": "A long walk through Horde land.",
+    "gear": [],
+    "source": "https://www.hardcorehelper.com/forever/guides/wow-forever-leveling-guide-25-30",
+    "sources": [
+      {
+        "name": "Quests at 25 to 30",
+        "url": "https://www.hardcorehelper.com/forever/guides/wow-forever-leveling-guide-25-30"
+      },
+      {
+        "name": "Zone levels",
+        "url": "https://games.gg/world-of-warcraft/guides/wow-forever-zone-levels-where-to-level-at-every-level-1-to-60/"
+      }
+    ],
+    "checkedAt": "2026-12-27"
+  },
+  {
+    "id": "arathi-highlands",
+    "name": "Arathi Highlands",
+    "minLevel": 30,
+    "maxLevel": 40,
+    "why": "Open hills with a small Alliance camp at Refuge Pointe.",
+    "getThere": "Walk north from the Wetlands over the Thandol Span.",
+    "watch": "Best kept for after 30.",
+    "gear": [],
+    "source": "https://games.gg/world-of-warcraft/guides/wow-forever-zone-levels-where-to-level-at-every-level-1-to-60/",
+    "sources": [
+      {
+        "name": "Zone levels",
+        "url": "https://games.gg/world-of-warcraft/guides/wow-forever-zone-levels-where-to-level-at-every-level-1-to-60/"
+      }
+    ],
+    "checkedAt": "2026-12-27"
+  },
+  {
+    "id": "stranglethorn-vale",
+    "name": "Stranglethorn Vale",
+    "minLevel": 30,
+    "maxLevel": 44,
+    "why": "The biggest quest zone of the 30s, with hunting quests that go fast with two.",
+    "getThere": "Walk south from Duskwood.",
+    "watch": "Expect Horde players.",
+    "gear": [],
+    "source": "https://games.gg/world-of-warcraft/guides/wow-forever-zone-levels-where-to-level-at-every-level-1-to-60/",
+    "sources": [
+      {
+        "name": "Zone levels",
+        "url": "https://games.gg/world-of-warcraft/guides/wow-forever-zone-levels-where-to-level-at-every-level-1-to-60/"
+      }
+    ],
+    "checkedAt": "2026-12-27"
+  },
+  {
+    "id": "hall-of-thanes",
+    "name": "Hall of Thanes",
+    "minLevel": 13,
+    "maxLevel": 20,
+    "dungeon": "Ironforge",
+    "why": "New in Forever, and right under Ironforge.",
+    "getThere": "Inside Ironforge.",
+    "gear": [
+      {
+        "name": "Robes of the Disgraced Thane",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Chest",
+        "opensAt": 13,
+        "stats": "+4 Spirit, up to +8 spell damage and healing",
+        "from": "Durgen Dirgehammer"
+      },
+      {
+        "name": "Flamefist Grips",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Hands",
+        "opensAt": 13,
+        "stats": "+5 Agility, +5 Spirit",
+        "from": "Magmatus"
+      },
+      {
+        "name": "Dwarven Tome",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Off-hand",
+        "opensAt": 10,
+        "stats": "+1 Spirit, up to +3 spell damage and healing",
+        "from": "Important Heirlooms",
+        "quest": "legacy:important-heirlooms"
+      }
+    ],
+    "source": "https://www.warcrafttavern.com/forever/guides/dungeons/",
+    "sources": [
+      {
+        "name": "Dungeon levels",
+        "url": "https://www.warcrafttavern.com/forever/guides/dungeons/"
+      },
+      {
+        "name": "Loot",
+        "url": "https://timesaver.gg/tools/wow-forever/dungeon-loot/the-hall-of-thanes"
+      }
+    ],
+    "checkedAt": "2026-12-27"
+  },
+  {
+    "id": "ruins-of-lordaeron",
+    "name": "Ruins of Lordaeron",
+    "minLevel": 15,
+    "maxLevel": 22,
+    "dungeon": "Tirisfal Glades",
+    "why": "New in Forever, beside Undercity. A long trip, best when a group is already forming.",
+    "getThere": "Ship to Southshore, then on foot through Silverpine.",
+    "watch": "It is deep in Horde land.",
+    "gear": [
+      {
+        "name": "Coldspire Staff",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Two-hand staff",
+        "opensAt": 19,
+        "stats": "Up to +32 Frost damage, +13 Frost resistance",
+        "from": "Rath’mael"
+      },
+      {
+        "name": "Scepter of the Abandoned",
+        "classes": [
+          "Druid",
+          "Mage"
+        ],
+        "slot": "Main-hand mace",
+        "opensAt": 17,
+        "stats": "Up to +24 spell damage and healing",
+        "from": "The Abandoned"
+      },
+      {
+        "name": "Rotmender’s Treads",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Feet",
+        "opensAt": 19,
+        "stats": "+7 Stamina, up to +5 spell damage",
+        "from": "Rath’mael"
+      },
+      {
+        "name": "Duty Bound Leggings",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Legs",
+        "opensAt": 15,
+        "stats": "+6 Agility, +4 Intellect",
+        "from": "Bloodied Insignia",
+        "quest": "legacy:bloodied-insignia"
+      },
+      {
+        "name": "Grave Shroud",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Back",
+        "opensAt": 15,
+        "stats": "+3 Strength, +3 Stamina",
+        "from": "Abominable Creatures",
+        "quest": "legacy:abominable-creatures"
+      }
+    ],
+    "source": "https://www.warcrafttavern.com/forever/guides/dungeons/",
+    "sources": [
+      {
+        "name": "Dungeon levels",
+        "url": "https://www.warcrafttavern.com/forever/guides/dungeons/"
+      },
+      {
+        "name": "Loot",
+        "url": "https://timesaver.gg/tools/wow-forever/dungeon-loot/ruins-of-lordaeron"
+      }
+    ],
+    "checkedAt": "2026-12-27"
+  },
+  {
+    "id": "wailing-caverns",
+    "name": "Wailing Caverns",
+    "minLevel": 15,
+    "maxLevel": 24,
+    "dungeon": "The Barrens",
+    "why": "A maze of serpents with the best leather set for this level.",
+    "getThere": "Through Ashenvale into the Barrens.",
+    "watch": "The entrance is in Horde land, so travel together.",
+    "gear": [
+      {
+        "name": "Leggings of the Fang",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Legs",
+        "opensAt": 17,
+        "stats": "+9 Agility, +5 Strength, +4 Stamina",
+        "from": "Lord Cobrahn"
+      },
+      {
+        "name": "Footpads of the Fang",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Feet",
+        "opensAt": 17,
+        "stats": "+6 Agility, +6 Stamina",
+        "from": "Lord Serpentis"
+      },
+      {
+        "name": "Gloves of the Fang",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Hands",
+        "opensAt": 14,
+        "stats": "+6 Agility, +4 Strength",
+        "from": "Druid of the Fang"
+      },
+      {
+        "name": "Serpent’s Shoulders",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Shoulders",
+        "opensAt": 18,
+        "stats": "+5 Agility, +7 Spirit",
+        "from": "Lady Anacondra"
+      },
+      {
+        "name": "Glowing Lizardscale Cloak",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Back",
+        "opensAt": 18,
+        "stats": "+6 Agility",
+        "from": "Skum"
+      },
+      {
+        "name": "Snake Eye Kaleidoscope",
+        "classes": [
+          "Druid",
+          "Mage"
+        ],
+        "slot": "Neck",
+        "opensAt": 17,
+        "stats": "+1 to every stat and resistance",
+        "from": "Lady Anacondra"
+      },
+      {
+        "name": "Serpent Gloves",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Hands",
+        "opensAt": 18,
+        "stats": "Up to +7 spell damage and healing, +6 Agility",
+        "from": "Lord Serpentis"
+      },
+      {
+        "name": "Feyscale Cloak",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Back",
+        "opensAt": 16,
+        "stats": "+5 Stamina, up to +3 spell damage and healing",
+        "from": "Deviate Faerie Dragon"
+      },
+      {
+        "name": "Living Root",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Two-hand staff",
+        "opensAt": 18,
+        "stats": "Up to +45 healing, +5 Spirit, +2 Stamina",
+        "from": "Verdan the Everliving"
+      }
+    ],
+    "source": "https://www.warcrafttavern.com/forever/guides/dungeons/",
+    "sources": [
+      {
+        "name": "Dungeon levels",
+        "url": "https://www.warcrafttavern.com/forever/guides/dungeons/"
+      },
+      {
+        "name": "Loot",
+        "url": "https://timesaver.gg/tools/wow-forever/dungeon-loot/wailing-caverns"
+      }
+    ],
+    "checkedAt": "2026-12-27"
+  },
+  {
+    "id": "the-deadmines",
+    "name": "The Deadmines",
+    "minLevel": 17,
+    "maxLevel": 26,
+    "dungeon": "Westfall",
+    "why": "The end of the Westfall story, and the most upgrades of any early dungeon.",
+    "getThere": "In Moonbrook, Westfall.",
+    "gear": [
+      {
+        "name": "Smite’s Mighty Hammer",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Two-hand mace",
+        "opensAt": 18,
+        "stats": "19.7 DPS, +11 Strength, +4 Agility",
+        "from": "Mr. Smite"
+      },
+      {
+        "name": "First Mate Band",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Ring",
+        "opensAt": 17,
+        "stats": "+4 Strength, +5 Stamina",
+        "from": "Mr. Smite"
+      },
+      {
+        "name": "Blackened Defias Belt",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Waist",
+        "opensAt": 17,
+        "stats": "+18 attack power",
+        "from": "Captain Greenskin"
+      },
+      {
+        "name": "Cape of the Brotherhood",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Back",
+        "opensAt": 19,
+        "stats": "+5 Agility, +3 Stamina",
+        "from": "Edwin VanCleef"
+      },
+      {
+        "name": "Tunic of Westfall",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Chest",
+        "opensAt": 14,
+        "stats": "+11 Agility, +5 Stamina",
+        "from": "The Defias Brotherhood",
+        "quest": "legacy:the-defias-brotherhood-50853fca"
+      },
+      {
+        "name": "Staff of Westfall",
+        "classes": [
+          "Druid",
+          "Mage"
+        ],
+        "slot": "Two-hand staff",
+        "opensAt": 14,
+        "stats": "15.2 DPS, up to +48 healing or +16 spell damage, +5 Intellect, +6 Spirit",
+        "from": "The Defias Brotherhood",
+        "quest": "legacy:the-defias-brotherhood-50853fca"
+      },
+      {
+        "name": "Emberstone Staff",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Two-hand staff",
+        "opensAt": 17,
+        "stats": "Up to +24 spell damage and healing, +8 Stamina",
+        "from": "Captain Greenskin"
+      },
+      {
+        "name": "Cookie’s Stirring Rod",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Wand",
+        "opensAt": 17,
+        "stats": "22 DPS",
+        "from": "Cookie"
+      },
+      {
+        "name": "Lavishly Jeweled Ring",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Ring",
+        "opensAt": 17,
+        "stats": "+6 Intellect, +2 Agility",
+        "from": "Gilnid"
+      }
+    ],
+    "source": "https://www.warcrafttavern.com/forever/guides/dungeons/",
+    "sources": [
+      {
+        "name": "Dungeon levels",
+        "url": "https://www.warcrafttavern.com/forever/guides/dungeons/"
+      },
+      {
+        "name": "Loot",
+        "url": "https://timesaver.gg/tools/wow-forever/dungeon-loot/the-deadmines"
+      }
+    ],
+    "checkedAt": "2026-12-27"
+  },
+  {
+    "id": "shadowfang-keep",
+    "name": "Shadowfang Keep",
+    "minLevel": 20,
+    "maxLevel": 30,
+    "dungeon": "Silverpine Forest",
+    "why": "A haunted castle full of worgen. Strong drops for both leather and cloth.",
+    "getThere": "Ship to Southshore, then west into Silverpine Forest.",
+    "watch": "The road runs through Horde land.",
+    "gear": [
+      {
+        "name": "Worgpelt Leggings",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Legs",
+        "opensAt": 21,
+        "stats": "+10 Agility, +5 Strength",
+        "from": "Wolf Master Nandos"
+      },
+      {
+        "name": "Silverlaine’s Family Seal",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Ring",
+        "opensAt": 21,
+        "stats": "+5 Strength, +2 Stamina",
+        "from": "Baron Silverlaine"
+      },
+      {
+        "name": "Wolfmaster Cape",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Back",
+        "opensAt": 22,
+        "stats": "+10 attack power, +3 Stamina",
+        "from": "Wolf Master Nandos"
+      },
+      {
+        "name": "Odo’s Ley Staff",
+        "classes": [
+          "Druid",
+          "Mage"
+        ],
+        "slot": "Two-hand staff",
+        "opensAt": 21,
+        "stats": "Up to +52 healing or +17 spell damage, +12 Spirit, +5 Stamina",
+        "from": "Odo the Blindwatcher"
+      },
+      {
+        "name": "Belt of Arugal",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Waist",
+        "opensAt": 23,
+        "stats": "Up to +9 spell damage and healing, +3 Intellect, +5 Spirit",
+        "from": "Archmage Arugal"
+      },
+      {
+        "name": "Feline Mantle",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Shoulders",
+        "opensAt": 23,
+        "stats": "+8 Intellect, up to +4 spell damage and healing",
+        "from": "Wolf Master Nandos"
+      },
+      {
+        "name": "Bloody Apron",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Chest",
+        "opensAt": 19,
+        "stats": "+10 Stamina, up to +4 spell damage",
+        "from": "Razorclaw the Butcher"
+      }
+    ],
+    "source": "https://www.warcrafttavern.com/forever/guides/dungeons/",
+    "sources": [
+      {
+        "name": "Dungeon levels",
+        "url": "https://www.warcrafttavern.com/forever/guides/dungeons/"
+      },
+      {
+        "name": "Loot",
+        "url": "https://timesaver.gg/tools/wow-forever/dungeon-loot/shadowfang-keep"
+      }
+    ],
+    "checkedAt": "2026-12-27"
+  },
+  {
+    "id": "blackfathom-deeps",
+    "name": "Blackfathom Deeps",
+    "minLevel": 24,
+    "maxLevel": 32,
+    "dungeon": "Ashenvale",
+    "why": "A drowned temple on the Ashenvale coast. Collect the quests in Darnassus, Auberdine and Ironforge first.",
+    "getThere": "On the coast at the Zoram Strand, Ashenvale.",
+    "watch": "You have to swim to the entrance.",
+    "gear": [
+      {
+        "name": "Rod of the Sleepwalker",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Two-hand staff",
+        "opensAt": 24,
+        "stats": "Up to +32 spell damage and healing, +11 Spirit",
+        "from": "Twilight Lord Kelris"
+      },
+      {
+        "name": "Gravestone Scepter",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Wand",
+        "opensAt": 18,
+        "stats": "29 DPS, +3 Spirit",
+        "from": "Blackfathom Villainy",
+        "quest": "legacy:blackfathom-villainy"
+      },
+      {
+        "name": "Gaze Dreamer Pants",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Legs",
+        "opensAt": 23,
+        "stats": "Up to +12 spell damage and healing, +9 Spirit",
+        "from": "Twilight Lord Kelris"
+      },
+      {
+        "name": "Ghamoo-ra’s Bind",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Waist",
+        "opensAt": 22,
+        "stats": "+7 Stamina, up to +8 spell damage and healing",
+        "from": "Ghamoo-ra"
+      },
+      {
+        "name": "Bands of Serra’kis",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Wrists",
+        "opensAt": 22,
+        "stats": "+6 Strength, +3 Stamina",
+        "from": "Old Serra’kis"
+      },
+      {
+        "name": "Cultist’s Armguards",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Wrists",
+        "opensAt": 18,
+        "stats": "+7 Stamina, +10 attack power",
+        "from": "Blackfathom Villainy",
+        "quest": "legacy:blackfathom-villainy"
+      },
+      {
+        "name": "Dark Ritual Leggings",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Legs",
+        "opensAt": 18,
+        "stats": "+9 Stamina, up to +14 spell damage and healing",
+        "from": "Blackfathom Villainy",
+        "quest": "legacy:blackfathom-villainy"
+      },
+      {
+        "name": "Naga Battle Gloves",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Hands",
+        "opensAt": 22,
+        "stats": "+4 Strength, +4 Stamina, up to +15 healing",
+        "from": "Lady Sarevess"
+      }
+    ],
+    "source": "https://www.warcrafttavern.com/forever/guides/dungeons/",
+    "sources": [
+      {
+        "name": "Dungeon levels",
+        "url": "https://www.warcrafttavern.com/forever/guides/dungeons/"
+      },
+      {
+        "name": "Loot",
+        "url": "https://timesaver.gg/tools/wow-forever/dungeon-loot/blackfathom-deeps"
+      }
+    ],
+    "checkedAt": "2026-12-27"
+  },
+  {
+    "id": "the-stockade",
+    "name": "The Stockade",
+    "minLevel": 24,
+    "maxLevel": 32,
+    "dungeon": "Stormwind",
+    "why": "Short, and in the middle of Stormwind. Its quest rewards are worth the trip on their own.",
+    "getThere": "Inside Stormwind.",
+    "gear": [
+      {
+        "name": "Headbasher",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Two-hand mace",
+        "opensAt": 25,
+        "stats": "23.7 DPS, +9 Strength, +5 Stamina, +10 Intellect",
+        "from": "The Fury Runs Deep",
+        "quest": "legacy:the-fury-runs-deep"
+      },
+      {
+        "name": "Belt of Vindication",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Waist",
+        "opensAt": 25,
+        "stats": "+7 Agility, +3 Stamina",
+        "from": "The Fury Runs Deep",
+        "quest": "legacy:the-fury-runs-deep"
+      },
+      {
+        "name": "Magistrate’s Pantaloons",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Legs",
+        "opensAt": 25,
+        "stats": "+13 Intellect, up to +7 spell damage and healing",
+        "from": "The Fury Runs Deep",
+        "quest": "legacy:the-fury-runs-deep"
+      },
+      {
+        "name": "Kam’s Walking Stick",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Two-hand staff",
+        "opensAt": 24,
+        "stats": "Up to +32 spell damage and healing, +3 Intellect",
+        "from": "Kam Deepfury"
+      },
+      {
+        "name": "Dark Horde Band",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Ring",
+        "opensAt": 21,
+        "stats": "+6 Stamina, up to +6 spell damage and healing",
+        "from": "Targorr the Dread"
+      },
+      {
+        "name": "Blackrock Harness",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Chest",
+        "opensAt": 21,
+        "stats": "+8 Stamina, +14 attack power",
+        "from": "Targorr the Dread"
+      },
+      {
+        "name": "Ambassador’s Boots",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Feet",
+        "opensAt": 22,
+        "stats": "+3 Agility, +5 Stamina, +4 Spirit",
+        "from": "Crime and Punishment",
+        "quest": "legacy:crime-and-punishment"
+      },
+      {
+        "name": "Town Clerk’s Mittens",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Hands",
+        "opensAt": 22,
+        "stats": "+7 Intellect, up to +3 spell damage and healing",
+        "from": "Crime and Punishment",
+        "quest": "legacy:crime-and-punishment"
+      },
+      {
+        "name": "Seal of Wrynn",
+        "classes": [
+          "Druid",
+          "Mage"
+        ],
+        "slot": "Ring",
+        "opensAt": null,
+        "stats": "+3 Strength, +3 Agility, +4 Stamina, +4 Intellect, +3 Spirit",
+        "from": "An Audience with the King, a chain that starts with VanCleef’s letter in the Deadmines"
+      }
+    ],
+    "source": "https://www.warcrafttavern.com/forever/guides/dungeons/",
+    "sources": [
+      {
+        "name": "Dungeon levels",
+        "url": "https://www.warcrafttavern.com/forever/guides/dungeons/"
+      },
+      {
+        "name": "Loot",
+        "url": "https://timesaver.gg/tools/wow-forever/dungeon-loot/the-stockade"
+      },
+      {
+        "name": "Seal of Wrynn",
+        "url": "https://www.wowhead.com/forever/item=2933"
+      },
+      {
+        "name": "Stockade quests",
+        "url": "https://www.warcrafttavern.com/forever/guides/the-stockade-quests/"
+      }
+    ],
+    "checkedAt": "2026-12-27"
+  },
+  {
+    "id": "excavation-site-wetlands",
+    "name": "Excavation Site: Wetlands",
+    "minLevel": 26,
+    "maxLevel": 33,
+    "dungeon": "Wetlands",
+    "why": "New in Forever. Its five Alliance quests grow out of the Wetlands ones, so quest there first.",
+    "getThere": "Up a path south of Thelgen Rock, near Dun Algaz.",
+    "watch": "The last boss knocks players around, so casters should stand well back.",
+    "gear": [
+      {
+        "name": "Garb of Florid Feathers",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Chest",
+        "opensAt": 26,
+        "stats": "+9 Agility, +15 Intellect",
+        "from": "Shadetooth"
+      },
+      {
+        "name": "Supple Bellyskin Leggings",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Legs",
+        "opensAt": 26,
+        "stats": "+6 Strength, +14 Stamina",
+        "from": "Saltspine"
+      },
+      {
+        "name": "Healer’s Staff",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Two-hand staff",
+        "opensAt": 24,
+        "stats": "Up to +67 healing or +22 spell damage, +12 Stamina",
+        "from": "Prehistoric Prism",
+        "quest": "legacy:prehistoric-prism"
+      },
+      {
+        "name": "Heavehammer",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Two-hand mace",
+        "opensAt": 24,
+        "stats": "+32 attack power, +60 armor",
+        "from": "Prehistoric Prism",
+        "quest": "legacy:prehistoric-prism"
+      },
+      {
+        "name": "Explorer’s League Dustcover",
+        "classes": [
+          "Druid",
+          "Mage"
+        ],
+        "slot": "Back",
+        "opensAt": 24,
+        "stats": "+5 Agility, +5 Intellect, +5 Spirit",
+        "from": "Prehistoric Prism",
+        "quest": "legacy:prehistoric-prism"
+      },
+      {
+        "name": "Glinteye Slippers",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Feet",
+        "opensAt": 26,
+        "stats": "+9 Stamina, +6 Spirit, up to +7 spell damage and healing",
+        "from": "Saltspine"
+      },
+      {
+        "name": "Daewyn’s Girdle",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Waist",
+        "opensAt": 24,
+        "stats": "+6 Spirit, up to +7 spell damage and healing",
+        "from": "Fallen in the Fen",
+        "quest": "legacy:fallen-in-the-fen"
+      },
+      {
+        "name": "Curl of Life",
+        "classes": [
+          "Druid",
+          "Mage"
+        ],
+        "slot": "Ring",
+        "opensAt": 24,
+        "stats": "+5 Stamina, up to +5 spell damage and healing",
+        "from": "Horrors in the Highland",
+        "quest": "legacy:horrors-in-the-highland"
+      }
+    ],
+    "source": "https://www.warcrafttavern.com/forever/guides/dungeons/",
+    "sources": [
+      {
+        "name": "Dungeon levels",
+        "url": "https://www.warcrafttavern.com/forever/guides/dungeons/"
+      },
+      {
+        "name": "Loot",
+        "url": "https://timesaver.gg/tools/wow-forever/dungeon-loot/excavation-site-wetlands"
+      },
+      {
+        "name": "Where the quests start",
+        "url": "https://blazingboost.com/wow-forever-classic/wow-forever-alliance-leveling-guide"
+      }
+    ],
+    "checkedAt": "2026-12-27"
+  },
+  {
+    "id": "city-of-dalaran",
+    "name": "City of Dalaran",
+    "minLevel": 28,
+    "maxLevel": 35,
+    "dungeon": "Alterac Mountains",
+    "why": "New in Forever: the mage city, with eight bosses from the sewers up.",
+    "getThere": "In the Alterac Mountains, north of Southshore.",
+    "watch": "The key needs level 30. One key opens the gate for the whole group.",
+    "gear": [
+      {
+        "name": "Unstable Crystalline Shoulderpads",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Shoulders",
+        "opensAt": null,
+        "stats": "+9 Agility, +6 Stamina",
+        "from": "Unstable Sentinel"
+      },
+      {
+        "name": "Slitherwrap Girdle",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Waist",
+        "opensAt": null,
+        "stats": "+9 Agility, +6 Stamina",
+        "from": "Mana Devourer"
+      },
+      {
+        "name": "Violet Sorcerer set",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Five pieces",
+        "opensAt": null,
+        "stats": "Cloth caster set. Check the tooltips for its stats",
+        "from": "Bosses and ordinary enemies"
+      }
+    ],
+    "source": "https://www.warcrafttavern.com/forever/guides/dungeons/",
+    "sources": [
+      {
+        "name": "Dungeon levels",
+        "url": "https://www.warcrafttavern.com/forever/guides/dungeons/"
+      },
+      {
+        "name": "Loot by boss",
+        "url": "https://wowtbc.gg/warcraftforever/loot-tables/dungeons/city-of-dalaran/"
+      },
+      {
+        "name": "Druid gear by level",
+        "url": "https://buildsforge.com/en/wow-forever/guides/druid-leveling-gear/"
+      }
+    ],
+    "checkedAt": "2026-12-27"
+  },
+  {
+    "id": "gnomeregan",
+    "name": "Gnomeregan",
+    "minLevel": 29,
+    "maxLevel": 38,
+    "dungeon": "Dun Morogh",
+    "why": "The lost gnome city. Long, with a stack of Alliance quests from Ironforge.",
+    "getThere": "In Dun Morogh, west of Ironforge.",
+    "watch": "Plan a long evening.",
+    "gear": [
+      {
+        "name": "Manual Crowd Pummeler",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Two-hand mace",
+        "opensAt": 29,
+        "stats": "29 DPS, +16 Strength, +5 Agility",
+        "from": "Crowd Pummeler 9-60"
+      },
+      {
+        "name": "Triprunner Dungarees",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Legs",
+        "opensAt": 25,
+        "stats": "+18 Agility, +3 Strength, +6 Stamina",
+        "from": "The Grand Betrayal",
+        "quest": "legacy:the-grand-betrayal"
+      },
+      {
+        "name": "Royal Diplomatic Scepter",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Main-hand mace",
+        "opensAt": 30,
+        "stats": "Up to +75 healing, +7 Spirit, +3 Stamina",
+        "from": "Dark Iron Ambassador"
+      },
+      {
+        "name": "Thermaplugg Medal of Honor",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Neck",
+        "opensAt": 29,
+        "stats": "+6 Stamina, +6 Spirit, +10 attack power",
+        "from": "Crowd Pummeler 9-60"
+      },
+      {
+        "name": "Hydrocane",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Two-hand staff",
+        "opensAt": 27,
+        "stats": "Up to +36 spell damage and healing",
+        "from": "Viscous Fallout"
+      },
+      {
+        "name": "Acidic Walkers",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Feet",
+        "opensAt": 27,
+        "stats": "+8 Intellect, +4 Spirit, up to +5 spell damage and healing",
+        "from": "Viscous Fallout"
+      },
+      {
+        "name": "Spidertank Oilrag",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Wrists",
+        "opensAt": 29,
+        "stats": "Up to +9 spell damage and healing",
+        "from": "Electrocutioner 6000"
+      }
+    ],
+    "source": "https://www.warcrafttavern.com/forever/guides/dungeons/",
+    "sources": [
+      {
+        "name": "Dungeon levels",
+        "url": "https://www.warcrafttavern.com/forever/guides/dungeons/"
+      },
+      {
+        "name": "Loot",
+        "url": "https://timesaver.gg/tools/wow-forever/dungeon-loot/gnomeregan"
+      }
+    ],
+    "checkedAt": "2026-12-27"
+  },
+  {
+    "id": "razorfen-kraul",
+    "name": "Razorfen Kraul",
+    "minLevel": 29,
+    "maxLevel": 38,
+    "dungeon": "The Barrens",
+    "why": "A quilboar warren in the thorns, with a good choice of rings from one quest.",
+    "getThere": "In the southern Barrens.",
+    "watch": "A long walk through Horde land.",
+    "gear": [
+      {
+        "name": "Monkey Ring",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Ring",
+        "opensAt": 22,
+        "stats": "+5 Agility, +5 Spirit",
+        "from": "Willix the Importer",
+        "quest": "legacy:willix-the-importer"
+      },
+      {
+        "name": "Snake Hoop",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Ring",
+        "opensAt": 22,
+        "stats": "+5 Intellect, up to +6 spell damage and healing",
+        "from": "Willix the Importer",
+        "quest": "legacy:willix-the-importer"
+      },
+      {
+        "name": "Death Prophet Spine",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Two-hand staff",
+        "opensAt": 26,
+        "stats": "Up to +34 spell damage and healing, +11 Stamina",
+        "from": "Aggem Thorncurse"
+      },
+      {
+        "name": "Death Speaker Mantle",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Shoulders",
+        "opensAt": 27,
+        "stats": "+11 Intellect, up to +6 spell damage and healing",
+        "from": "Death Speaker Jargba"
+      },
+      {
+        "name": "Wind Spirit Staff",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Two-hand staff",
+        "opensAt": 29,
+        "stats": "Up to +71 healing, +16 Spirit, +6 Stamina",
+        "from": "Earthcaller Halmgar"
+      },
+      {
+        "name": "Ferine Leggings",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Legs",
+        "opensAt": 29,
+        "stats": "+26 attack power, +12 Intellect",
+        "from": "Agathelos the Raging"
+      }
+    ],
+    "source": "https://www.warcrafttavern.com/forever/guides/dungeons/",
+    "sources": [
+      {
+        "name": "Dungeon levels",
+        "url": "https://www.warcrafttavern.com/forever/guides/dungeons/"
+      },
+      {
+        "name": "Loot",
+        "url": "https://timesaver.gg/tools/wow-forever/dungeon-loot/razorfen-kraul"
+      }
+    ],
+    "checkedAt": "2026-12-27"
+  },
+  {
+    "id": "scarlet-monastery-graveyard",
+    "name": "Scarlet Monastery Graveyard",
+    "minLevel": 30,
+    "maxLevel": 38,
+    "dungeon": "Tirisfal Glades",
+    "why": "The first and easiest wing of the Monastery. A place to aim for at 30.",
+    "getThere": "In Tirisfal Glades, north of Undercity.",
+    "watch": "Deep in Horde land.",
+    "gear": [],
+    "source": "https://www.warcrafttavern.com/forever/guides/dungeons/",
+    "sources": [
+      {
+        "name": "Dungeon levels",
+        "url": "https://www.warcrafttavern.com/forever/guides/dungeons/"
+      }
+    ],
+    "checkedAt": "2026-12-27"
   }
 ]

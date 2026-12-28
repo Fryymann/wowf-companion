@@ -50,6 +50,10 @@ table.plain th{white-space:nowrap}
 .fold{display:flex;justify-content:space-between;align-items:center;gap:.6rem;width:100%;text-align:left;background:none;border:0;padding:.3rem 0;font-weight:600}h2 .fold{font-weight:inherit;color:inherit}li .fold .tag{font-weight:500}h2 .tag{font:500 .85rem var(--body)}h2:has([aria-expanded=false]){margin:0}
 .fold::after{content:'+' / '';color:var(--soft);font:1.2rem var(--mono)}.fold[aria-expanded=true]::after{content:'−' / ''}
 [aria-invalid=true]{border-color:var(--red)}.effects{margin:.3rem 0 0}.effects li{border:0;padding:.1rem 0}
+.group{margin:1.8rem 0 .2rem}.group+.note{margin:0 0 .8rem}.zone.later,.zone.outgrown{opacity:.85}.summary{color:var(--gold);font-size:.9rem}.watch b{color:var(--orange)}.columns+.group{margin-top:2rem}
+.level span small{font-weight:400}
+.chart{min-width:900px}.scale{position:relative;height:2.9rem;color:var(--soft);font-size:.85rem}.scale span,.scale b{position:absolute}.scale b{top:1.3rem;color:var(--orange);white-space:nowrap}.bars{position:relative}.bars i{position:absolute;top:0;bottom:0;border-left:1px solid var(--line)}.bars .me{border-left:3px solid var(--orange)}
+.bar{position:absolute;height:2.2rem;min-height:0;padding:0 .5rem;font-size:.82rem;text-align:left;white-space:nowrap;overflow:clip;color:var(--soft);background:var(--sea)}.bar span{display:inline-block;position:sticky;left:.5rem}.bar.fits{background:var(--land);color:var(--text);border-color:var(--gold)}.bar.dungeon{border-style:dashed}
 /* Charcoal has little color of its own, so edges and accents separate the parts. Teal does not use these rules. */
 :root[data-theme=charcoal]{
  h1,h2{font-weight:600}h2{color:var(--gold)}h2 small{color:var(--soft)}h3{color:var(--blue)}
