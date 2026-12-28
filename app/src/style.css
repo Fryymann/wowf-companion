@@ -59,8 +59,8 @@ table.plain th{white-space:nowrap}
 .bar{position:absolute;height:2.2rem;min-height:0;padding:0 .5rem;font-size:var(--fine);text-align:left;white-space:nowrap;overflow:clip;color:var(--soft);background:var(--sea)}.bar span{display:inline-block;position:sticky;left:.5rem}.bar.fits{background:var(--land);color:var(--text);border-color:var(--gold)}.bar.dungeon{border-style:dashed}
 .tag.home{background:var(--gold);color:var(--ink);font-weight:600}.homes-pick{display:flex;gap:1rem;flex-wrap:wrap}.homes-pick select{display:block;margin-top:.2rem;color:var(--text)}.hub+.hub{margin-top:2.5rem}.hub>.group{margin-top:0}
 .spread{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 1.5rem;align-items:start}ul.folds:empty{display:none}.levels>li{display:grid;grid-template-columns:5.5rem 1fr;gap:0 1rem}.levels h3{margin:.3rem 0}@media(max-width:600px){.levels>li{display:block}}
-/* Charcoal has little color of its own, so edges and accents separate the parts. Teal does not use these rules. */
-:root[data-theme=charcoal]{
+/* Charcoal has little color of its own, so edges and accents separate the parts. Teal does not use these rules. `:where` keeps them weak enough for the sidebar's own rules below to win. */
+:where(:root[data-theme=charcoal]){
  h1,h2{font-weight:600}h2{color:var(--gold)}h2 small{color:var(--soft)}h3{color:var(--blue)}
  nav{border-bottom:1px solid var(--line)}nav a[aria-current]{color:var(--gold);font-weight:600;box-shadow:inset 0 -3px var(--gold)}
  .card{border:1px solid #41444b}.tiles>li,.tick{background:#2f3237}.tick.done{background:var(--land)}
@@ -81,7 +81,7 @@ table.plain th{white-space:nowrap}
 .side .card{background:none;border:0;border-radius:0;padding:0;margin-top:.8rem}.side h2{font:600 .9rem var(--body);margin:0;color:var(--gold)}.side h3{font-size:var(--fine);font-weight:500;margin:.5rem 0 0;color:var(--soft)}
 .side .fold{min-height:30px}.side h2 .fold::after{font-size:.9rem}.side ul{margin:0}.side li{padding:.36rem 0;border:0}.side li b{font-weight:500}.side .line{align-items:baseline}/* Plain colored words instead of pills, so that a list reads as one column. */.side .tag{flex:none;padding:0;background:none;border:0;border-radius:0;color:var(--soft);font-weight:500}.side .tag.home{color:var(--gold)}.side .tag.fits,.side .tag.now{color:var(--text)}.side .spot{color:var(--text)}.side .dim b,.side .dim .spot{color:var(--soft)}
 .side .link{min-height:24px;flex:none;font-size:var(--fine)}.more{display:inline-block;padding:.2rem 0;font-size:var(--fine);color:var(--soft)}.side input[type=checkbox]{width:16px;height:16px;margin-top:.1rem}.side .quests label{min-height:28px}.looking{margin:1rem clamp(.8rem,4vw,3rem) 0}
-.page nav{flex-wrap:wrap}.side li .fold .tag:last-child{margin-left:auto}
+.page nav{flex-wrap:wrap}.side li .fold .tag:last-child{margin-left:auto}/* A label that does not fit beside a long name goes under it. */.side li .fold>span:has(>.tag:last-child){flex-wrap:wrap;gap:0 .5rem}
 @media(min-width:901px) and (max-width:1699px){.page nav{padding-inline:1rem;gap:0}.page nav a{padding:.6rem .45rem}.page nav select{padding-inline:.5rem}}
 @media(min-width:1700px){.shell{grid-template-columns:570px minmax(0,1fr)}.shell:not(:has(.side)){display:block}.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.side-body,.side-body+.side-body{padding:1rem}.side-body+.side-body>.card:first-child{border:0;padding-top:0}}
 /* One line each: the name, then where or what. The rest is a press away. */
