@@ -10,6 +10,7 @@ import { BASES, BUILDS, COOKING, links, PROFESSIONS, ZONE_LIST } from '../guides
 import { canEdit, isPending, sections, tap } from '../store.ts';
 import { slug, targets } from '../../../shared/src/plan.ts';
 import { piecesFor, planTick } from '../plan.ts';
+import { cities } from './cities.ts';
 import { FIT, GEAR_RANK, gearRow, questRow, type Person as Seen } from './atlas.ts';
 
 type Person = Seen & { race: string };
@@ -35,6 +36,7 @@ export function baseView(id: string) {
       h('div', { class: 'homes-pick' }, people.map(choose)), signInToChoose('base')),
     [...hubs].map(([z, who]) => z && hub(id, z, who)),
     lost.length > 0 && noBase(id, lost),
+    cities(people, 'base', true),
     h('p', { class: 'note' }, `Checked ${BASES.checkedAt}. If the game says something else, trust the game. Sources: `, links(BASES.sources), '.'),
   ];
 }

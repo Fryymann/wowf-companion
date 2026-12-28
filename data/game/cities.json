@@ -1,0 +1,161 @@
+{
+  "checkedAt": "2026-12-28",
+  "sources": [
+    {"name": "Trainers", "url": "https://rankedboost.com/world-of-warcraft/forever/trainers/"},
+    {"name": "Services", "url": "https://wowforeverinfo.com/guides/where-is-it/"},
+    {"name": "Weapon trainers", "url": "https://www.warcrafttavern.com/forever/guides/weapon-trainers/"},
+    {"name": "Teleports", "url": "https://www.warcrafttavern.com/forever/guides/mage-portals/"},
+    {"name": "Riding", "url": "https://www.warcrafttavern.com/forever/guides/riding/"},
+    {"name": "Travel", "url": "https://www.method.gg/wow-forever/all-travel-routes-in-wow-forever-boats-zeppelins"},
+    {"name": "Quests", "url": "https://outof.games/realms/forever/leveling/alliance/16/"},
+    {"name": "Quest levels", "url": "https://metaforge.app/wow-forever/database/quests?sub=Stormwind%20City"}
+  ],
+  "weapons": {
+    "Druid": ["Daggers", "Fist Weapons", "One-Handed Maces", "Polearms", "Staves", "Two-Handed Maces"],
+    "Mage": ["Daggers", "One-Handed Swords", "Staves"],
+    "Shaman": ["Daggers", "Fist Weapons", "One-Handed Axes", "One-Handed Maces", "Staves", "Two-Handed Axes", "Two-Handed Maces"],
+    "Hunter": ["Bows", "Crossbows", "Daggers", "Fist Weapons", "Guns", "One-Handed Axes", "One-Handed Swords", "Polearms", "Staves", "Thrown", "Two-Handed Axes", "Two-Handed Swords"]
+  },
+  "cities": [
+    {
+      "id": "stormwind",
+      "name": "Stormwind",
+      "zone": "elwynn-forest",
+      "about": "The best stop before the Deadmines or the Stockade, because their quest givers stand here.",
+      "getThere": "Walk in from Elwynn Forest, fly, take the Deeprun Tram from Ironforge, or take the boat from Auberdine to Stormwind Harbor.",
+      "services": [
+        {"what": "Inn", "who": "Innkeeper Allison", "at": "60.4, 75.3"},
+        {"what": "Bank", "who": "Trade District", "at": "63.9, 81.1"},
+        {"what": "Auction House", "who": "Trade District", "at": "61.1, 71.2"},
+        {"what": "Flights", "who": "Dungar Longdrink", "at": "71.3, 72.2"},
+        {"what": "Tram to Ironforge", "who": "Dwarven District", "at": "63.9, 8.2"},
+        {"what": "Boat to Auberdine", "who": "Stormwind Harbor", "at": "21.8, 56.9"},
+        {"what": "Stables", "who": "Jenova Stoneshield", "at": "67, 38", "class": "Hunter"},
+        {"what": "Barber", "who": "Jelinek Sharpshear, Trade District", "at": "61, 71"},
+        {"what": "Transmog", "who": "Fyrenz Vishonar, Mage Quarter", "at": "48, 84.6"}
+      ],
+      "weapons": [
+        {"name": "Woo Ping", "at": "63.8, 69", "teaches": ["Crossbows", "Daggers", "One-Handed Swords", "Polearms", "Staves", "Two-Handed Swords"]}
+      ],
+      "portal": {"name": "Larimaine Purdue", "at": "50.3, 86", "teleport": 20, "portal": 40},
+      "riding": [
+        {"race": "Human", "name": "Randal Hunter", "where": "Eastvale Logging Camp, Elwynn Forest", "at": "84.3, 64.9"}
+      ],
+      "skills": {
+        "Herbalism": {"name": "Tannysa", "at": "54.5, 84", "cap": 300},
+        "Mining": {"name": "Gelman Stonehand", "at": "59.1, 37.8", "cap": 300},
+        "Skinning": {"name": "Maris Granger", "at": "72.2, 62.2", "cap": 300},
+        "First Aid": {"name": "Shaina Fuller", "at": "52.9, 44.8", "cap": 150},
+        "Fishing": {"name": "Arnold Leland", "at": "55, 69.6", "cap": 150},
+        "Cooking": {"name": "Stephen Ryback", "at": "78.2, 53.1", "cap": 150}
+      },
+      "quests": [
+        {"id": "95065", "name": "Fishin’ Time", "level": 12, "opensAt": 7, "who": "Gilbert Gray", "at": "26.1, 47.1"},
+        {"id": "97220", "name": "Philmor’s Favor", "level": 15, "opensAt": 9, "who": "Manifest Clerk Philmor", "at": "30.5, 28.8"},
+        {"id": "97222", "name": "Gatehouse Goods", "level": 15, "opensAt": 9, "who": "Elaine Trias", "at": "66.6, 73.4"},
+        {"id": "353", "name": "Stormpike’s Delivery", "level": 15, "opensAt": 9, "who": "Grimand Elmore", "at": "59.7, 33.8"},
+        {"id": "399", "name": "Humble Beginnings", "level": 15, "opensAt": 10, "who": "Baros Alexston", "at": "57.7, 47.9"},
+        {"id": "97894", "name": "Business in Auberdine", "level": 17, "opensAt": 13, "who": "Borgus Steelhand", "at": "59.4, 34.3"},
+        {"id": "97234", "name": "Reading Room", "level": 18, "opensAt": 13, "who": "Roy Lewells", "at": "38.8, 62.4"},
+        {"id": "97237", "name": "Shelf Picked", "level": 18, "opensAt": 13, "who": "Donyal Tovald", "at": "75.1, 30.1"},
+        {"id": "legacy:collecting-memories", "who": "Wilder Thistlenettle, Dwarven District", "note": "For the Deadmines."},
+        {"id": "legacy:oh-brother", "who": "Wilder Thistlenettle, Dwarven District", "note": "For the Deadmines."},
+        {"id": "legacy:underground-assault", "who": "Shoni the Shilent, Dwarven District", "note": "For the Deadmines. It starts with Gnoarn in Ironforge."},
+        {"id": "1076", "name": "Devils in Westfall", "level": 21, "opensAt": 17, "who": "Collin Mauren", "at": "53, 86.6"},
+        {"id": "95161", "name": "Remember That I Love You", "level": 22, "opensAt": 15, "who": "Orphan Matron Nightingale", "at": "56.3, 54", "note": "Marked as a dungeon quest, so bring a group."},
+        {"id": "legacy:quell-the-uprising", "who": "Warden Thelwater, outside the Stockade", "at": "51.5, 69.4", "note": "For the Stockade."},
+        {"id": "legacy:the-color-of-blood", "who": "Nikova Raskol, who walks around Old Town", "note": "For the Stockade."},
+        {"id": "3765", "name": "The Corruption Abroad", "level": 24, "opensAt": 18, "who": "Argos Nightwhisper", "at": "36.2, 67.6"},
+        {"id": "343", "name": "Speaking of Fortitude", "level": 24, "opensAt": 20, "who": "Brother Kristoff", "at": "55, 54.2", "note": "The first of a chain that goes through Elwynn and Redridge."},
+        {"id": "335", "name": "A Noble Brew", "level": 30, "opensAt": 25, "who": "Zardeth of the Black Claw", "at": "40.1, 85.3"},
+        {"id": "1274", "name": "The Missing Diplomat", "level": 28, "opensAt": 28, "who": "Thomas", "at": "49.6, 44.5", "note": "The first of a long chain."},
+        {"id": "1301", "name": "James Hyal", "level": 35, "opensAt": 30, "who": "Connor Rivers", "at": "51.1, 95.5"},
+        {"id": "1363", "name": "Mazen’s Behest", "level": 41, "opensAt": 37, "who": "Mazen Mac’Nadir"},
+        {"id": "1448", "name": "In Search of The Temple", "level": 43, "opensAt": 38, "who": "Brohann Caskbelly", "elite": true}
+      ],
+      "links": [{"name": "All quests", "url": "https://outof.games/realms/forever/quests/zone/1519-stormwind-city/"}, {"name": "City map", "url": "https://wowhandbook.com/zones/eastern-kingdoms/stormwind-city/"}]
+    },
+    {
+      "id": "ironforge",
+      "name": "Ironforge",
+      "zone": "dun-morogh",
+      "about": "The dwarf and gnome capital. The only place to learn maces, axes and guns, and the best stop for Engineering.",
+      "getThere": "Walk up from Dun Morogh, fly, or take the Deeprun Tram from Stormwind.",
+      "services": [
+        {"what": "Inn", "who": "Innkeeper Firebrew", "at": "18.1, 51.5"},
+        {"what": "Bank", "who": "The Commons", "at": "35.4, 59.3"},
+        {"what": "Auction House", "who": "The Commons", "at": "23.8, 71.8"},
+        {"what": "Flights", "who": "Gryth Thurden", "at": "55.5, 47.7"},
+        {"what": "Tram to Stormwind", "who": "Tinker Town", "at": "76.4, 51.1"},
+        {"what": "Stables", "who": "Ulbrek Firehand", "at": "69.3, 83.6", "class": "Hunter"},
+        {"what": "Barber", "who": "Pella Brassbrush, The Commons"},
+        {"what": "Cloth for reputation", "who": "Mistina Steelshield. Wool from level 12, silk from 26, mageweave from 40, runecloth from 50", "at": "43.2, 31.6"}
+      ],
+      "weapons": [
+        {"name": "Buliwyf Stonehand", "at": "62.2, 89.6", "teaches": ["Fist Weapons", "Guns", "One-Handed Axes", "One-Handed Maces", "Two-Handed Axes", "Two-Handed Maces"]},
+        {"name": "Bixi Wobblebonk", "at": "62.2, 89.6", "teaches": ["Crossbows", "Daggers", "Thrown"]}
+      ],
+      "portal": {"name": "Milstaff Stormeye", "at": "26, 8.6", "teleport": 20, "portal": 40},
+      "riding": [
+        {"race": "Dwarf", "name": "Ultham Ironhorn", "where": "Amberstill Ranch, Dun Morogh", "at": "63.7, 50.1"},
+        {"race": "Gnome", "name": "Binjy Featherwhistle", "where": "Steelgrill’s Depot, Dun Morogh", "at": "49.1, 48.2"}
+      ],
+      "skills": {
+        "Herbalism": {"name": "Reyna Stonebranch", "at": "55.7, 58.5", "cap": 300},
+        "Mining": {"name": "Geofram Bouldertoe", "at": "50.2, 26.1", "cap": 300},
+        "Skinning": {"name": "Balthus Stoneflayer", "at": "39.7, 32.5", "cap": 300},
+        "First Aid": {"name": "Nissa Firestone", "at": "54.8, 58.5", "cap": 150},
+        "Fishing": {"name": "Grimnur Stonebrand", "at": "48.3, 6.3", "cap": 150},
+        "Cooking": {"name": "Daryl Riknussun", "at": "60.1, 36.4", "cap": 150}
+      },
+      "quests": [
+        {"id": "95041", "name": "Data Hoarders", "level": 10, "opensAt": 7, "who": "Jemma Quikswitch", "at": "67.7, 44.2"},
+        {"id": "2039", "name": "Find Bingles", "level": 15, "opensAt": 12, "who": "Gnoarn", "at": "69.2, 50.6"},
+        {"id": "2041", "name": "Speak with Shoni", "level": 15, "opensAt": 15, "who": "Gnoarn", "at": "69.2, 50.6", "note": "Leads to Underground Assault, for the Deadmines."},
+        {"id": "1073", "name": "Ineptitude + Chemicals = Fun", "level": 21, "opensAt": 17, "who": "Lomac Gearstrip", "at": "72.1, 51.9", "note": "For Stonetalon Mountains."},
+        {"id": "686", "name": "A King’s Tribute", "level": 30, "opensAt": 25, "who": "King Magni Bronzebeard", "at": "39.1, 56.2"},
+        {"id": "2963", "name": "Portents of Uldum", "level": 50, "opensAt": 45, "who": "High Explorer Magellas", "at": "69.9, 18.6"},
+        {"id": "4512", "name": "A Little Slime Goes a Long Way", "level": 52, "opensAt": 48, "who": "Laris Geardawdle", "at": "75.8, 23.4"},
+        {"id": "3702", "name": "The Smoldering Ruins of Thaurissan", "level": 54, "opensAt": 50, "who": "Royal Historian Archesonus", "at": "38.4, 55.3"}
+      ],
+      "links": [{"name": "All quests", "url": "https://metaforge.app/wow-forever/database/quests?sub=Ironforge"}, {"name": "City map", "url": "https://wowhandbook.com/zones/eastern-kingdoms/ironforge/"}]
+    },
+    {
+      "id": "darnassus",
+      "name": "Darnassus",
+      "zone": "teldrassil",
+      "about": "The night elf capital. Druids come here for their form quests, and it has the Expert trainers for Alchemy and Leatherworking.",
+      "getThere": "Take the boat or a flight from Auberdine to Rut’theran Village, then the pink portal up into the city.",
+      "services": [
+        {"what": "Inn", "who": "Innkeeper Saelienne", "at": "67.4, 15.7"},
+        {"what": "Bank", "who": "In the middle of the city", "at": "39.5, 41.6"},
+        {"what": "Auction House", "who": "Four auctioneers", "at": "56.4, 53"},
+        {"what": "Flights", "who": "Vesprystus, down in Rut’theran Village", "at": "58.4, 94 in Teldrassil"},
+        {"what": "Stables", "who": "Alassin", "at": "39.3, 10.1", "class": "Hunter"},
+        {"what": "Cloth for reputation", "who": "Raedon Duskstriker. Wool from level 12, silk from 26, mageweave from 40, runecloth from 50", "at": "63.5, 22.8"}
+      ],
+      "weapons": [
+        {"name": "Ilyenia Moonfire", "at": "57.6, 46.7", "teaches": ["Bows", "Daggers", "Fist Weapons", "Staves", "Thrown"]}
+      ],
+      "portal": {"name": "Elissa Dumas", "at": "40.6, 82", "teleport": 30, "portal": 50},
+      "riding": [
+        {"race": "Night Elf", "name": "Jartsam", "where": "Darnassus", "at": "38.2, 15.9"}
+      ],
+      "skills": {
+        "Herbalism": {"name": "Firodren Mooncaller", "at": "47.9, 68.6", "cap": 300},
+        "Skinning": {"name": "Eladriel", "at": "64.2, 21.9", "cap": 300},
+        "First Aid": {"name": "Dannelor", "at": "51.6, 13.1", "cap": 150},
+        "Fishing": {"name": "Astaia", "at": "47.6, 56.6", "cap": 150},
+        "Cooking": {"name": "Alegorn", "at": "49, 21.2", "cap": 150}
+      },
+      "quests": [
+        {"id": "2519", "name": "The Temple of the Moon", "level": 10, "opensAt": 5, "who": "Sister Aquinne", "at": "28.9, 45.8"},
+        {"id": "6344", "name": "Nessa Shadowsong", "level": 10, "opensAt": 10, "who": "Mydrannul", "at": "70.7, 45.4"},
+        {"id": "730", "name": "Trouble In Darkshore?", "level": 14, "opensAt": 14, "who": "Chief Archaeologist Greywhisker", "at": "31.2, 84.5"},
+        {"id": "3763", "name": "Assisting Arch Druid Staghelm", "level": 50, "opensAt": 47, "who": "Innkeeper Saelienne", "at": "67.4, 15.7"},
+        {"id": "4493", "name": "March of the Silithid", "level": 53, "opensAt": 50, "who": "Gracina Spiritmight", "at": "41.8, 85.6"}
+      ],
+      "links": [{"name": "All quests", "url": "https://metaforge.app/wow-forever/database/quests?sub=Darnassus"}, {"name": "City map", "url": "https://wowhandbook.com/zones/kalimdor/darnassus/"}]
+    }
+  ]
+}
