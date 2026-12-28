@@ -7,7 +7,8 @@ import macros from '../../data/game/macros.json';
 import stats from '../../data/game/stats.json';
 import tailoring from '../../data/game/tailoring.json';
 import ciri from '../../data/plans/ciri-beezi.json';
-import duo from '../../data/plans/duo-toki-philip.json';
+import steeziKaleb from '../../data/plans/duo-steezi-kaleb.json';
+import tokiPhilip from '../../data/plans/duo-toki-philip.json';
 import kaleb from '../../data/plans/kaleb-mart.json';
 import philip from '../../data/plans/philip-fore.json';
 import steezi from '../../data/plans/steezi.json';
@@ -20,7 +21,8 @@ import type { Stats } from '../../shared/src/stats.ts';
 import { h } from './dom.ts';
 
 export const BUILDS = builds as unknown as Builds;
-export const DUO = duo as unknown as Duo;
+/** Every guide for two characters. Adding one here is all it takes to show it. */
+export const DUOS = [steeziKaleb, tokiPhilip] as unknown as Duo[];
 export const COOKING = cooking as unknown as Cooking;
 export const MACROS = macros as unknown as Macros;
 export const STATS = stats as unknown as Stats;

@@ -310,7 +310,7 @@ test('works by keyboard, keeps focus, and fits the screen', async ({ page }, inf
   const problems: string[] = [];
   page.on('pageerror', e => problems.push(e.message));
   await signIn(page, 'Ian');
-  for (const hash of ['character/steezi', 'stats/steezi', 'builds/toki-ironlung', 'atlas/steezi-kaleb', 'professions/steezi', 'cooking/steezi', 'macros/steezi', 'updates/steezi', 'settings/']) {
+  for (const hash of ['character/steezi', 'stats/steezi', 'builds/toki-ironlung', 'builds/steezi', 'atlas/steezi-kaleb', 'professions/steezi', 'cooking/steezi', 'macros/steezi', 'updates/steezi', 'settings/']) {
     await go(page, hash); await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     const fits = async () => expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), hash).toBeLessThanOrEqual(0);
     await expect(page.locator('nav a[aria-current=page]')).toHaveAttribute('href', new RegExp(`#/${hash.split('/')[0]}/`));

@@ -33,13 +33,23 @@ test('talents follow the saved level', async ({ page }) => {
   await expect(page.getByTestId('points')).toHaveCount(0); // Toki's level says nothing about a hunter.
 });
 
-test('the duo guide opens from either dwarf, and another class is told there is no guide yet', async ({ page }) => {
-  for (const id of ['toki-ironlung', 'philip-fore']) {
-    await page.goto(`/#/builds/${id}`);
-    await page.getByRole('button', { name: 'Toki and Philip' }).click(); await openAll(page);
-    await expect(page.getByTestId('pairs').getByText(/^Philip: /)).toHaveCount(5);
-    await expect(page.getByTestId('duo-talents')).toContainText('Toki, Enhancement');
+test('each duo guide opens from either character', async ({ page }) => {
+  for (const [name, ids, second, ideas, talent] of [['Toki and Philip', ['toki-ironlung', 'philip-fore'], 'Philip', 5, 'Toki, Enhancement'], ['Steezi and Kaleb', ['steezi', 'kaleb-mart'], 'Kaleb', 4, 'Steezi, Restoration']] as const) {
+    for (const id of ids) {
+      await page.goto(`/#/builds/${id}`);
+      await page.getByRole('button', { name, exact: true }).click(); await openAll(page);
+      await expect(page.getByTestId('pairs').getByText(new RegExp(`^${second}: `))).toHaveCount(ideas);
+      await expect(page.getByTestId('duo-talents')).toContainText(talent);
+    }
   }
+});
+
+test('a druid and a mage open on their own guides', async ({ page }) => {
   await page.goto('/#/builds/steezi');
-  await expect(page.getByText('There is no guide for a Druid yet.')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Druid', exact: true })).toHaveAttribute('aria-pressed', 'true'); await openAll(page);
+  await expect(page.locator('[data-direction=both]')).toContainText('Heart of the Wild Level 10');
+  await expect(page.getByTestId('points')).toHaveText('At level 15 you have 6 talent points in all.');
+  await page.goto('/#/builds/kaleb-mart');
+  await expect(page.getByRole('button', { name: 'Mage', exact: true })).toHaveAttribute('aria-pressed', 'true'); await openAll(page);
+  await expect(page.locator('[data-direction=frost-arcane]')).toContainText('Shatter Level 25');
 });

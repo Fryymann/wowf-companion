@@ -18,13 +18,17 @@ export interface ClassBuilds {
 }
 export interface Builds { checkedAt: string; talents: string[]; reset: string; classes: ClassBuilds[] }
 
-/** Two characters who play together. In `pairs`, `toki` and `philip` are direction IDs of the shaman and the hunter. */
+/** Two characters who play together. Every pair of values follows the order of `characters`. */
 export interface Duo {
-  id: string; name: string; characters: [string, string]; checkedAt: string; intro: string;
-  pairs: { name: string; toki: string; philip: string; how: string; good: string[]; cost: string[] }[];
+  id: string; name: string; characters: [string, string]; /** What the guide calls them. */ names: [string, string]; /** Class guide IDs. */ classes: [string, string];
+  checkedAt: string; title: string; intro: string; pairsNote: string;
+  /** `picks` are direction IDs, one from each class. */
+  pairs: { name: string; picks: [string, string]; how: string; good: string[]; cost: string[] }[];
   gives: { who: string; items: Named[] }[]; pull: string[]; pullNote: string; agree: Named[];
-  talents: { name: string; who: 'Toki' | 'Philip'; why: string }[];
-  levels: { level: number; toki: string; philip: string; both: string }[]; unknown: string[]; sources: Link[];
+  /** `who` is one of `names`. */
+  talents: { name: string; who: string; why: string }[];
+  /** `each` may hold an empty text when nothing changes for one of them. */
+  levels: { level: number; each: [string, string]; both: string }[]; unknown: string[]; sources: Link[];
 }
 
 const FIRST_POINT = 10, POINTS_PER_ROW = 5;

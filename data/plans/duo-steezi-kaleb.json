@@ -1,0 +1,304 @@
+{
+  "id": "steezi-kaleb",
+  "name": "Steezi and Kaleb",
+  "characters": [
+    "steezi",
+    "kaleb-mart"
+  ],
+  "names": [
+    "Steezi",
+    "Kaleb"
+  ],
+  "classes": [
+    "druid",
+    "mage"
+  ],
+  "checkedAt": "2026-12-27",
+  "title": "A shapeshifter and a mage",
+  "intro": "Steezi can stand in front, claw or heal. Kaleb slows, freezes and does a lot of damage from the back. Steezi leans toward beast forms and healing, and Kaleb toward Frost with some Arcane, so the ideas here start from that.",
+  "pairsNote": "Four ideas, not four rules. Steezi can change jobs between fights, and often during one.",
+  "pairs": [
+    {
+      "name": "The bear holds, the frost slows",
+      "picks": [
+        "both",
+        "frost-arcane"
+      ],
+      "how": "Steezi goes in first as a bear. Kaleb slows and freezes from range. When someone is hurt, Kaleb freezes the enemies and Steezi steps out to heal.",
+      "good": [
+        "It uses what both of you like most",
+        "Two safety nets: Steezi’s heals and Kaleb’s freezes",
+        "It suits elite quests and small dungeon pulls"
+      ],
+      "cost": [
+        "Steezi draws less attention without Lacerate, so Kaleb has to start gently",
+        "Healing in the middle of a fight takes practice from both of you"
+      ]
+    },
+    {
+      "name": "Claws and frost",
+      "picks": [
+        "cat",
+        "frost-arcane"
+      ],
+      "how": "Steezi fights as a cat while Kaleb slows the target. Nobody holds it, so whoever it chases backs off while the other finishes it.",
+      "good": [
+        "The fastest kills on ordinary quests",
+        "A frozen or slowed enemy makes it easier for Steezi to get behind it"
+      ],
+      "cost": [
+        "If two or three enemies come at once, nobody is tough",
+        "Damage can break a freeze, so a cat’s claws may set the enemy loose"
+      ]
+    },
+    {
+      "name": "Steezi heals, Kaleb fights",
+      "picks": [
+        "healer",
+        "frost"
+      ],
+      "how": "Steezi stays back and keeps both of you healthy. Kaleb’s slows and freezes do the work of a front line.",
+      "good": [
+        "Practice for healing dungeon groups",
+        "Steezi can still turn into a bear when something gets through"
+      ],
+      "cost": [
+        "Kaleb does nearly all the damage, so fights are longer",
+        "With no one in front, a bad pull lands on Kaleb first"
+      ]
+    },
+    {
+      "name": "The bear holds, Kaleb unloads",
+      "picks": [
+        "bear",
+        "arcane"
+      ],
+      "how": "Steezi goes all in on holding enemies. Kaleb stands still and builds up the biggest Arcane spells.",
+      "good": [
+        "Steezi holds enemies best this way, so Kaleb can stand still",
+        "It covers Arcane’s weak side, which is having few ways to stop an enemy"
+      ],
+      "cost": [
+        "If Steezi goes down, Kaleb has few ways to hold anything off",
+        "Kaleb gives up most of Frost’s control, and Steezi some healing"
+      ]
+    }
+  ],
+  "gives": [
+    {
+      "who": "What Steezi gives Kaleb",
+      "items": [
+        {
+          "name": "Someone in front",
+          "text": "Growl pulls a loose enemy back, and from level 28 Challenging Roar calls every enemy nearby."
+        },
+        {
+          "name": "Heals",
+          "text": "Rejuvenation before the fight, Regrowth and Healing Touch during it."
+        },
+        {
+          "name": "Better critical hits",
+          "text": "If Steezi takes Leader of the Pack, sites say it also raises Kaleb’s chance to critically hit with spells."
+        },
+        {
+          "name": "A second chance",
+          "text": "Rebirth brings Kaleb back during a fight, from level 20."
+        },
+        {
+          "name": "Mark of the Wild",
+          "text": "More armor and stats for both of you."
+        }
+      ]
+    },
+    {
+      "who": "What Kaleb gives Steezi",
+      "items": [
+        {
+          "name": "Time to heal",
+          "text": "Frost Nova holds enemies while Steezi steps back, changes and casts."
+        },
+        {
+          "name": "One less enemy",
+          "text": "Polymorph takes a beast or humanoid out of the fight."
+        },
+        {
+          "name": "Free food and water",
+          "text": "Kaleb can make water for the mana that heals and form changes use up."
+        },
+        {
+          "name": "Arcane Intellect",
+          "text": "More mana for heals, and it does not get in the way of Mark of the Wild."
+        },
+        {
+          "name": "An answer to casters",
+          "text": "Counterspell from level 24. With Steezi’s Bash or Feral Charge, you can stop several spells in a row."
+        }
+      ]
+    }
+  ],
+  "pull": [
+    "Kaleb picks one enemy to Polymorph, if there is a beast or humanoid to spare.",
+    "Steezi puts Rejuvenation on whoever will be hit, becomes a bear and goes in.",
+    "Count to three. Then Kaleb starts with Frostbolt, on the enemy Steezi is hitting.",
+    "If someone needs a big heal, say so. Kaleb uses Frost Nova, and Steezi steps back out of reach, changes and heals.",
+    "Steezi goes back in as a bear, and Kaleb uses Ice Lance on anything still frozen.",
+    "Afterwards, Kaleb makes water and you both drink."
+  ],
+  "pullNote": "This is for the first idea, with a bear in front. As a cat, Steezi can sneak in first and open from behind.",
+  "agree": [
+    {
+      "name": "Who calls the heal",
+      "text": "Pick one word for “I need a heal”. It tells Kaleb to freeze and Steezi to step out."
+    },
+    {
+      "name": "Frozen enemies still bite",
+      "text": "Frost Nova stops them from moving, not from hitting. Anyone beside them has to step back."
+    },
+    {
+      "name": "Leave the sheep alone",
+      "text": "Damage wakes it. Keep Swipe, Blizzard and Cone of Cold away from it."
+    },
+    {
+      "name": "Loot",
+      "text": "Strength, Agility and leather suit Steezi. Spell damage helps you both, but Kaleb uses it in every fight, so let Kaleb choose first. Pieces with mostly healing go to Steezi."
+    },
+    {
+      "name": "Steezi’s healing weapon",
+      "text": "Keep one in the bags. A weapon can be changed during a fight, and armor cannot."
+    }
+  ],
+  "talents": [
+    {
+      "name": "Heart of the Wild",
+      "who": "Steezi",
+      "why": "A tougher bear and more mana for heals, from one talent."
+    },
+    {
+      "name": "Naturalist",
+      "who": "Steezi",
+      "why": "Faster Healing Touch, so Kaleb has to hold enemies for less time."
+    },
+    {
+      "name": "Leader of the Pack",
+      "who": "Steezi",
+      "why": "Extra critical strike chance for both of you, spells included."
+    },
+    {
+      "name": "Lacerate",
+      "who": "Steezi",
+      "why": "Enemies stay on Steezi, so Kaleb can start sooner and hit harder."
+    },
+    {
+      "name": "Frost Channeling",
+      "who": "Kaleb",
+      "why": "Frost spells draw 30% less attention, which makes Steezi’s job easier."
+    },
+    {
+      "name": "Improved Frost Nova",
+      "who": "Kaleb",
+      "why": "More freezes means more safe moments for Steezi to heal."
+    },
+    {
+      "name": "Permafrost",
+      "who": "Kaleb",
+      "why": "Longer slows keep enemies away from both of you."
+    },
+    {
+      "name": "Missile Barrage",
+      "who": "Kaleb",
+      "why": "Free damage while Steezi holds the enemy. Its missiles are Arcane, so Frost Channeling does not make them quieter."
+    }
+  ],
+  "levels": [
+    {
+      "level": 20,
+      "each": [
+        "Cat Form and Rebirth. Feral Charge opens, if you went that way.",
+        "Blink, Evocation and Blizzard. Ice Lance opens, if you went that way."
+      ],
+      "both": "From here Steezi has every job: bear, cat and healer."
+    },
+    {
+      "level": 24,
+      "each": [
+        "Rake, Ferocious Bite and Remove Curse.",
+        "Counterspell."
+      ],
+      "both": "You can take on camps with casters now. Agree who stops the first spell."
+    },
+    {
+      "level": 25,
+      "each": [
+        "Lacerate or Swiftmend opens, if you went that way.",
+        "Shatter opens, if you went that way."
+      ],
+      "both": "Freezing an enemy now helps Kaleb’s damage as well as Steezi’s heals."
+    },
+    {
+      "level": 26,
+      "each": [
+        "Dash and Abolish Poison.",
+        "Cone of Cold."
+      ],
+      "both": "Another slow for a group that gets too close."
+    },
+    {
+      "level": 28,
+      "each": [
+        "Challenging Roar.",
+        "Conjure Mana Agate."
+      ],
+      "both": "If a pull goes wrong, Steezi can call everything over while Kaleb gets away."
+    },
+    {
+      "level": 30,
+      "each": [
+        "Travel Form and Tranquility. Leader of the Pack opens, if you went that way.",
+        "Ice Armor. Fingers of Frost opens, if you went that way."
+      ],
+      "both": "A good time to talk about what you like, and where the next points should go."
+    },
+    {
+      "level": 40,
+      "each": [
+        "Dire Bear Form, Innervate, and a second set of talents.",
+        "Ice Barrier opens, if you went that way. Portals, and a second set of talents."
+      ],
+      "both": "Steezi could keep one set for forms and one for healing."
+    }
+  ],
+  "unknown": [
+    "Which idea is strongest. Nobody has measured this pair, and the duo guide we found does not rate it. The ideas here are worked out from what the abilities do.",
+    "How well a bear without Lacerate holds enemies against a Frost mage. Blizzard changed how much attention bears draw on December 7. If Kaleb keeps getting hit, wait longer or look at Lacerate."
+  ],
+  "sources": [
+    {
+      "name": "Blizzard on druids",
+      "url": "https://worldofwarcraft.blizzard.com/en-us/news/24301515/"
+    },
+    {
+      "name": "Blizzard on mages",
+      "url": "https://worldofwarcraft.blizzard.com/en-us/news/24302097"
+    },
+    {
+      "name": "Blizzard hotfixes",
+      "url": "https://worldofwarcraft.blizzard.com/en-us/news/24315281/"
+    },
+    {
+      "name": "Duo rankings",
+      "url": "https://conquestcapped.com/guides/wow-forever/wow-forever-duo-leveling/"
+    },
+    {
+      "name": "Leader of the Pack and spells",
+      "url": "https://rankedboost.com/world-of-warcraft/forever/buffs/crit/"
+    },
+    {
+      "name": "Warcraft Wiki druid",
+      "url": "https://warcraft.wiki.gg/wiki/Druid_abilities_(Forever)"
+    },
+    {
+      "name": "Warcraft Wiki mage",
+      "url": "https://warcraft.wiki.gg/wiki/Mage_abilities_(Forever)"
+    }
+  ]
+}

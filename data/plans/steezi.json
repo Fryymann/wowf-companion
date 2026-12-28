@@ -18,7 +18,7 @@
         "itemId": 7230,
         "name": "Smite’s Mighty Hammer",
         "level": 18,
-        "why": "+11 Strength and +4 Agility for Bear and Cat. If it drops, take Tunic of Westfall from the quest instead of the staff.",
+        "why": "+11 Strength and +4 Agility for Bear and Cat. If it drops, use it for your forms and keep Staff of Westfall in your bags for healing.",
         "source": "Mr. Smite in the Deadmines. You need two-handed maces trained.",
         "links": [
           "https://www.wowhead.com/forever/item=7230"
@@ -431,7 +431,7 @@
   "rotation": [
     "Keep Mark of the Wild on both of you. When you’re tanking, start in Bear Form and establish threat before Kaleb opens up.",
     "Use Rejuvenation for incoming damage, Healing Touch when you have time to cast, and Regrowth if health is dropping quickly.",
-    "Ask Kaleb to Polymorph an extra enemy. Use Bear Form and Growl if you need to pull a mob off him, then shift out once you can safely heal."
+    "Ask Kaleb to Polymorph an extra enemy. Use Bear Form and Growl if you need to pull a mob off Kaleb, then shift out once you can safely heal."
   ],
   "milestones": [
     {
@@ -448,7 +448,7 @@
     },
     {
       "level": "28",
-      "goal": "Swiftmend, an instant heal, on the suggested talents"
+      "goal": "Challenging Roar, which makes every nearby enemy attack you for a few seconds"
     }
   ]
 }

@@ -1,7 +1,7 @@
 import { findTalent, opensAt, talentPoints, type ClassBuilds, type Duo, type Named, type Talent } from '../../../shared/src/builds.ts';
 import { h } from '../dom.ts';
 import { card, section } from '../fold.ts';
-import { BUILDS, DUO, links } from '../guides.ts';
+import { BUILDS, DUOS, links } from '../guides.ts';
 import { changed, sections, state } from '../store.ts';
 
 /** What the player opened, for the character it was opened on. Another character starts at their own class. */
@@ -18,13 +18,13 @@ export function buildsView(id: string) {
   const pick = (change: { guide?: string; tree?: string }) => { picked = { ...picked, ...change }; changed(); };
   const c = state.characters.get(id), own = BUILDS.classes.find(x => x.name === c?.class);
   const guide = picked.guide ?? own?.id ?? BUILDS.classes[0]!.id;
-  const cls = BUILDS.classes.find(x => x.id === guide);
+  const cls = BUILDS.classes.find(x => x.id === guide), duo = DUOS.find(d => d.id === guide);
   const choice = (key: string, name: string) => h('button', { id: `builds-${key}`, 'aria-pressed': String(key === guide), onclick: () => pick({ guide: key, tree: undefined }) }, name);
   return [
     h('header', { class: 'hero' }, h('div', null, h('h1', null, 'Builds'), h('p', null, 'What each class can become, so you can choose for yourself.'))),
-    h('section', { class: 'card filters' }, h('div', { class: 'choice', role: 'group', 'aria-label': 'Show the guide for' }, BUILDS.classes.map(x => choice(x.id, x.name)), choice('duo', DUO.name)),
-      c && !own && guide !== 'duo' && h('p', { class: 'empty' }, `There is no guide for a ${c.class} yet.`)),
-    ...(cls ? classGuide(cls, cls === own ? levelOf(id) : null, picked.tree, tree => pick({ tree })) : duoGuide(DUO)),
+    h('section', { class: 'card filters' }, h('div', { class: 'choice', role: 'group', 'aria-label': 'Show the guide for' }, BUILDS.classes.map(x => choice(x.id, x.name)), DUOS.map(d => choice(d.id, d.name))),
+      c && !own && !duo && h('p', { class: 'empty' }, `There is no guide for a ${c.class} yet.`)),
+    ...(cls ? classGuide(cls, cls === own ? levelOf(id) : null, picked.tree, tree => pick({ tree })) : duo ? duoGuide(duo) : []),
   ];
 }
 
@@ -55,25 +55,23 @@ function classGuide(c: ClassBuilds, level: number | null, wanted: string | undef
 }
 
 function duoGuide(d: Duo) {
-  const [shaman, hunter] = d.characters.map(id => { const cls = state.characters.get(id)?.class; return BUILDS.classes.find(c => c.name === cls); });
-  const one = shaman ?? BUILDS.classes[0]!, two = hunter ?? BUILDS.classes[1]!;
-  const direction = (c: ClassBuilds, id: string) => c.directions.find(x => x.id === id)!.name;
-  const [toki, philip] = d.characters.map(levelOf);
+  const guides = d.classes.map(id => BUILDS.classes.find(c => c.id === id)!), levels = d.characters.map(levelOf);
+  const direction = (i: number, id: string) => guides[i]!.directions.find(x => x.id === id)!.name;
   // A level counts as reached only when both of them have.
-  const both = toki == null || philip == null ? null : Math.min(toki, philip);
+  const both = levels.some(l => l === null) ? null : Math.min(...levels as number[]);
   return [h('div', { class: 'columns' },
-    section('duo.intro', 'Two dwarves, one team', () => h('p', null, d.intro), { open: true, class: 'wide' }),
-    section('duo.pairs', 'Ways to play together', () => [h('p', null, 'Five ideas, not five rules. You can change your mind between fights, because the talents only make one of them stronger.'),
-      h('ul', { class: 'tiles folds' }, d.pairs.map(p => card(`pair.${p.name}`, p.name, () => [h('small', null, `Toki: ${direction(one, p.toki)}`), h('small', null, `Philip: ${direction(two, p.philip)}`), h('p', null, p.how), tradeOff(p)])))], { open: true, class: 'wide', testid: 'pairs' }),
+    section('duo.intro', d.title, () => h('p', null, d.intro), { open: true, class: 'wide' }),
+    section('duo.pairs', 'Ways to play together', () => [h('p', null, d.pairsNote),
+      h('ul', { class: 'tiles folds' }, d.pairs.map(p => card(`pair.${d.id}.${p.name}`, p.name, () => [p.picks.map((id, i) => h('small', null, `${d.names[i]}: ${direction(i, id)}`)), h('p', null, p.how), tradeOff(p)])))], { open: true, class: 'wide', testid: 'pairs' }),
     d.gives.map(g => section(`duo.${g.who}`, g.who, () => named(g.items))),
     section('duo.fight', 'A fight, step by step', () => [h('ol', null, d.pull.map(x => h('li', null, x))), h('p', { class: 'note' }, d.pullNote)]),
     section('duo.agree', 'Agree on these', () => named(d.agree)),
     section('duo.talents', 'Talents your friend will notice', () => h('ul', null, d.talents.map(t => {
-      const c = t.who === 'Toki' ? one : two, found = findTalent(c, t.name)!;
-      return h('li', null, h('b', null, t.name), ' ', from(opensAt(found.talent), t.who === 'Toki' ? toki ?? null : philip ?? null), h('small', null, `${t.who}, ${found.tree.name}`), h('p', null, t.why));
+      const i = d.names.indexOf(t.who), found = findTalent(guides[i]!, t.name)!;
+      return h('li', null, h('b', null, t.name), ' ', from(opensAt(found.talent), levels[i]!), h('small', null, `${t.who}, ${found.tree.name}`), h('p', null, t.why));
     })), { testid: 'duo-talents' }),
-    section('duo.levels', 'What changes as you level', () => h('ul', { class: 'tiles folds' }, d.levels.map(l => card(`duo-level.${l.level}`, from(l.level, both), () => [h('p', null, l.both),
-      h('small', null, `Toki: ${l.toki}`), l.philip && h('small', null, `Philip: ${l.philip}`)]))), { class: 'wide', testid: 'duo-levels' }),
+    section('duo.levels', 'What changes as you level', () => h('ul', { class: 'tiles folds' }, d.levels.map(l => card(`duo-level.${d.id}.${l.level}`, from(l.level, both), () => [h('p', null, l.both),
+      l.each.map((text, i) => text && h('small', null, `${d.names[i]}: ${text}`))]))), { class: 'wide', testid: 'duo-levels' }),
     section('duo.unknown', 'What nobody has confirmed yet', () => list(d.unknown), { class: 'wide' })),
   h('p', { class: 'note' }, `Checked ${d.checkedAt}. “From Classic” means nobody has confirmed that part for Forever yet. Sources: `, links(d.sources), '.')];
 }
