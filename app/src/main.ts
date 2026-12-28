@@ -29,7 +29,7 @@ function loadGuides() {
 const waiting = () => [problem ? h('p', { class: 'message', role: 'alert' }, problem) : h('p', { class: 'loading' }, 'Loading…')];
 
 function draw() {
-  const [, tab = 'character', wanted = ''] = location.hash.split('/');
+  const [, page = '', wanted = ''] = location.hash.split('/'), tab = page || 'character';
   const me = playing(), pair = SHARED.includes(tab) ? [...state.pairs.values()] : [];
   const choices = [...state.characters.values(), ...pair];
   // A page opens on the character being played. The list at the top is for looking at someone else.
@@ -44,7 +44,7 @@ function draw() {
   const looking = id !== me?.id && !state.pairs.has(id) && tab !== 'settings' ? state.characters.get(id) : undefined;
   // The sidebar scrolls by itself, so it keeps its place when the page is drawn again.
   const scrolled = root.querySelector('.side')?.scrollTop ?? 0;
-  redraw(root, [h('div', { class: 'shell' }, state.ready && guides?.sidebar(), h('div', { class: 'page' },
+  redraw(root, [h('div', { class: 'shell' }, state.ready && guides?.sidebar(tab), h('div', { class: 'page' },
     h('nav', { 'aria-label': 'Main' }, TABS.map(([t, name]) => h('a', { href: link(t), 'aria-current': t === tab && 'page' }, name)),
       tab !== 'settings' && h('select', { id: 'who', 'aria-label': 'Character', onchange: (e: Event) => { location.hash = `#/${tab}/${(e.target as HTMLSelectElement).value}`; } },
         choices.map(c => h('option', { value: c.id, selected: c.id === id }, c.name)))),

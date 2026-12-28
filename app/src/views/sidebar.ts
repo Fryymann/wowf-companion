@@ -24,7 +24,7 @@ const SOON = 15;
 /** On a phone the sidebar is one line until it is pressed. */
 let open = false, moving = false;
 
-export function sidebar() {
+export function sidebar(tab: string) {
   const c = playing();
   if (!c) return null;
   const s = sections(c.id), level = levelOf(s), zone = PLACES.find(z => z.id === base(c.id)), edit = canEdit(c.id), mate = partnerOf(c.id);
@@ -35,7 +35,7 @@ export function sidebar() {
       h('div', { class: 'who' }, h('div', null, h('small', null, `Playing as ${c.class.toLowerCase()}`), h('b', { class: 'name' }, c.name)),
         h('div', { class: 'lvl' }, h('span', { class: isPending(c.id, 'sheet', 'level') && 'pending' }, h('small', null, 'Level'), h('b', null, level ?? '?')),
           edit && h('button', { id: 'side-level-up', 'aria-label': `Raise ${firstName(c)}’s level`, disabled: level !== null && level >= 60, onclick: () => setLevel((level ?? 0) + 1) }, '+'))),
-      h('div', { class: 'switch', role: 'group', 'aria-label': 'Switch character' }, [...state.characters.values()].map(x => h('button', { id: `play-${x.id}`, 'aria-pressed': String(x.id === c.id), onclick: () => { play(x.id); location.hash = location.hash.split('/').slice(0, 2).concat(x.id).join('/'); } }, firstName(x)))),
+      h('div', { class: 'switch', role: 'group', 'aria-label': 'Switch character' }, [...state.characters.values()].map(x => h('button', { id: `play-${x.id}`, 'aria-pressed': String(x.id === c.id), onclick: () => { play(x.id); location.hash = `#/${tab}/${x.id}`; } }, firstName(x)))),
       where(c, zone, edit),
       zone && [look(c, mate, zone), gear(c, zone.id, edit)]),
     // Beside the first part when the window is wide enough for both, and otherwise under it.

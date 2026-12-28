@@ -32,6 +32,20 @@ test('the character being played is remembered, and stays put while looking at s
   await expect(page.getByRole('heading', { name: 'Kaleb’s plan' })).toBeVisible();
 });
 
+test('switching character works when the app is opened at its plain address', async ({ page }) => {
+  await signIn(page, 'Ian');
+  for (const address of ['/', '/#/']) {
+    await page.goto('about:blank');
+    await page.goto(address);
+    await open(page);
+    for (const [id, name] of [['kaleb-mart', 'Kaleb'], ['steezi', 'Steezi']] as const) {
+      await side(page).getByRole('button', { name, exact: true }).click();
+      await expect(page).toHaveURL(new RegExp(`#/character/${id}$`));
+      await expect(page.getByRole('link', { name: 'Character', exact: true })).toHaveAttribute('aria-current', 'page');
+    }
+  }
+});
+
 test('a base fills the sidebar on every page, and the partner can join it', async ({ page }) => {
   await signIn(page, 'Ian');
   await open(page);
