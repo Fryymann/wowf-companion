@@ -1,4 +1,4 @@
-import { atLeast, gearReadiness, levelOf, questsLeft, readiness, savedId, zoneFit, type Left, type Quest, type Readiness, type Zone } from '../../../shared/src/atlas.ts';
+import { atLeast, doneChanges, gearReadiness, levelOf, questsLeft, readiness, savedId, zoneFit, type Left, type Quest, type Readiness, type Zone } from '../../../shared/src/atlas.ts';
 import { slug, targets } from '../../../shared/src/plan.ts';
 import type { Sections } from '../../../shared/src/types.ts';
 import { base, baseButtons, basedHere } from '../base.ts';
@@ -144,7 +144,7 @@ export function questRow(q: Quest, people: Person[], where = 'atlas') {
       const saved = savedId(q, p.s), ready = readiness(q, p.s), log = ready !== 'done' && !!p.s.quests?.[`log.${saved}`]?.value;
       return h('label', { class: `tick ${ready}` },
         h('input', { type: 'checkbox', id: `${where}-${p.id}-${q.id}`, checked: ready === 'done', disabled: !canEdit(p.id), 'aria-label': `${p.name} finished ${q.name}`,
-          onchange: (e: Event) => void tap(p.id, { section: 'quests', key: `done.${saved}`, value: (e.target as HTMLInputElement).checked }) }),
+          onchange: (e: Event) => void tap(p.id, ...doneChanges(q, p.s, (e.target as HTMLInputElement).checked)) }),
         h('span', null, first(p), h('small', null, isPending(p.id, 'quests', `done.${saved}`) ? 'Waiting to save' : log ? `${READY[ready]}, in the log` : READY[ready])));
     })));
 }
