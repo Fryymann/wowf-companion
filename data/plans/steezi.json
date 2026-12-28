@@ -1,27 +1,29 @@
 {
   "character": "steezi",
   "macroClass": "druid",
-  "checkedAt": "2026-12-27",
+  "checkedAt": "2026-12-28",
   "gear": [
     {
       "slot": "Main hand",
-      "itemId": 7230,
-      "name": "Smite’s Mighty Hammer",
-      "level": 18,
-      "why": "+11 Strength and +4 Agility, with 19.7 damage per second against 15.2 for Shadowhide Maul. Weapon damage counts in Bear and Cat Form.",
-      "source": "Mr. Smite in the Deadmines, about 1 time in 4.",
-      "stopgap": "Keep Shadowhide Maul. If the hammer never drops, Headbasher from The Fury Runs Deep in the Stockade is better than both. Its quest chain needs level 25.",
+      "itemId": 271766,
+      "name": "Heavehammer",
+      "zone": "excavation-site-wetlands",
+      "level": 24,
+      "why": "+32 attack power and +60 armor, with 27.9 damage per second against 19.7 for Smite’s Mighty Hammer. Weapon damage counts in Bear and Cat Form.",
+      "source": "Prehistoric Prism, after you beat the last boss of the Excavation Site in the Wetlands. You pick one reward, so it is this, Explorer’s League Dustcover or Healer’s Staff.",
+      "stopgap": "Keep Knight’s Lance. It does 16.8 damage per second and gives +7 Agility and +5 Stamina.",
       "links": [
-        "https://www.wowhead.com/forever/item=7230"
+        "https://metaforge.app/wow-forever/database/weapons/heavehammer",
+        "https://warcraft.wiki.gg/wiki/Prehistoric_Prism"
       ],
       "second": {
-        "itemId": 2042,
-        "name": "Staff of Westfall",
-        "level": null,
-        "why": "+48 healing, +16 spell damage, +5 Intellect and +6 Spirit. Keep it in your bags for healing. For Bear and Cat it has the same weapon damage as Shadowhide Maul and no Strength.",
-        "source": "The Defias Brotherhood, already in your log. Kill VanCleef in the Deadmines and turn in his head to Gryan Stoutmantle.",
+        "itemId": 7230,
+        "name": "Smite’s Mighty Hammer",
+        "level": 18,
+        "why": "+11 Strength and +4 Agility, with 19.7 damage per second against 16.8 for Knight’s Lance. You can get it sooner than Heavehammer.",
+        "source": "Mr. Smite in the Deadmines, about 1 time in 4.",
         "links": [
-          "https://www.wowhead.com/forever/item=2042"
+          "https://www.wowhead.com/forever/item=7230"
         ]
       }
     },
@@ -55,7 +57,7 @@
       "level": 19,
       "why": "+5 Agility and +3 Stamina.",
       "source": "Edwin VanCleef in the Deadmines.",
-      "stopgap": "Keep Catacomb Cloak.",
+      "stopgap": "You have a new cloak. Compare the tooltips first.",
       "links": [
         "https://www.wowhead.com/forever/item=5193"
       ]
@@ -109,26 +111,13 @@
       }
     },
     {
-      "slot": "Ring 1",
-      "itemId": 1319,
-      "name": "Ring of Iron Will",
-      "zone": "redridge-mountains",
-      "level": null,
-      "why": "+4 Stamina and +2 Spirit.",
-      "source": "Howling in the Hills, a Redridge quest you can take from level 15. It is a level 25 quest, so bring Kaleb.",
-      "stopgap": "You have a ring here. Compare the tooltips before you make the trip.",
-      "links": [
-        "https://www.wowhead.com/forever/item=1319"
-      ]
-    },
-    {
       "slot": "Shoulders",
       "itemId": 4252,
       "name": "Dark Leather Shoulders",
       "level": 23,
       "why": "68 armor and +7 Agility. Better for Cat Form.",
       "source": "Leatherworking 115. Check the Auction House.",
-      "stopgap": "Double-Stitched Woolen Shoulders, which you have. Keep them for healing afterwards, for their +4 spell power.",
+      "stopgap": "You have new shoulders. Compare the tooltips first. Keep Double-Stitched Woolen Shoulders for healing, for their +4 spell power.",
       "links": [
         "https://www.wowhead.com/forever/item=4252"
       ],
@@ -172,7 +161,7 @@
       "level": 20,
       "why": "+4 Agility and +4 Stamina.",
       "source": "Leatherworking 100 from a trainer. Check the Auction House.",
-      "stopgap": "Keep your current belt until you check its tooltip.",
+      "stopgap": "Keep Aquarius Belt. It gives +2 Stamina and +2 Intellect.",
       "links": [
         "https://www.wowhead.com/forever/item=4249"
       ],
@@ -221,14 +210,14 @@
       "links": [
         "https://www.wowhead.com/forever/item=1156"
       ],
-      "stopgap": "You have a ring here. Compare the tooltips first."
+      "stopgap": "Keep Ring of Iron Will for Bear Form. Swap this in for Ring of the Moon when you heal."
     }
   ],
   "keep": [],
   "gearNotes": [
-    "One Deadmines run covers the hammer, staff, chest, cloak and legs, and finishes two quests in your log.",
+    "One Deadmines run covers Smite’s Mighty Hammer, the chest, cloak and legs, and finishes two quests in your log. One of those gives Staff of Westfall, with +48 healing, for when you heal.",
     "Carry two sets: Strength, Agility and weapon damage for Bear and Cat, and healing and spell power for when you heal.",
-    "Your head slot is empty. The good leather helms bind to the leatherworker who makes them, so try Azure Silk Hood at level 24. It is cloth, but it gives +8 Stamina. A tailor makes it."
+    "Your head slot is empty. The good leather helms bind to the leatherworker who makes them, so try Azure Silk Hood, which you can wear now. It is cloth, but it gives +8 Stamina. A tailor makes it."
   ],
   "cooking": {
     "writtenFor": [145, 150],
@@ -312,17 +301,17 @@
   ],
   "snapshot": {
     "schema": 1,
-    "id": "steezi-screens-2026-12-28b",
+    "id": "steezi-screens-2026-12-28c",
     "characterId": "steezi",
     "source": "screenshot",
-    "observedAt": "2026-12-28T18:52:00.000Z",
+    "observedAt": "2026-12-28T20:02:00.000Z",
     "preparedBy": "Claude",
-    "note": "Level 23, skills and Alchemy recipes from your newest screenshots, with the gear from the one the night before. The rings have no names in it, and the belt’s icon does not match its name, so the belt is left out. Holy Protection Potion and Minor Mageblood Elixir are left out because the Alchemy guide does not have them yet.",
+    "note": "Level 24 and gear from your newest screenshot, with the skills and Alchemy recipes from the ones before it. Both rings now have names. The weapon and belt come from their own tooltips. The shoulders and cloak are new, but the screenshot does not name them. Holy Protection Potion and Minor Mageblood Elixir are left out because the Alchemy guide does not have them yet.",
     "changes": [
       {
         "section": "sheet",
         "key": "level",
-        "value": 23
+        "value": 24
       },
       {
         "section": "sheet",
@@ -330,7 +319,8 @@
         "value": [
           157,
           225
-        ]
+        ],
+        "observedAt": "2026-12-28T18:52:00.000Z"
       },
       {
         "section": "sheet",
@@ -338,7 +328,8 @@
         "value": [
           135,
           150
-        ]
+        ],
+        "observedAt": "2026-12-28T18:52:00.000Z"
       },
       {
         "section": "sheet",
@@ -346,7 +337,8 @@
         "value": [
           145,
           150
-        ]
+        ],
+        "observedAt": "2026-12-28T18:52:00.000Z"
       },
       {
         "section": "sheet",
@@ -354,7 +346,8 @@
         "value": [
           94,
           150
-        ]
+        ],
+        "observedAt": "2026-12-28T18:52:00.000Z"
       },
       {
         "section": "sheet",
@@ -362,7 +355,8 @@
         "value": [
           20,
           75
-        ]
+        ],
+        "observedAt": "2026-12-28T18:52:00.000Z"
       },
       {
         "section": "sheet",
@@ -370,7 +364,8 @@
         "value": [
           18,
           115
-        ]
+        ],
+        "observedAt": "2026-12-28T18:52:00.000Z"
       },
       {
         "section": "sheet",
@@ -378,7 +373,8 @@
         "value": [
           114,
           115
-        ]
+        ],
+        "observedAt": "2026-12-28T18:52:00.000Z"
       },
       {
         "section": "sheet",
@@ -386,7 +382,8 @@
         "value": [
           114,
           115
-        ]
+        ],
+        "observedAt": "2026-12-28T18:52:00.000Z"
       },
       {
         "section": "sheet",
@@ -394,7 +391,8 @@
         "value": [
           1,
           115
-        ]
+        ],
+        "observedAt": "2026-12-28T18:52:00.000Z"
       },
       {
         "section": "sheet",
@@ -402,7 +400,8 @@
         "value": [
           75,
           115
-        ]
+        ],
+        "observedAt": "2026-12-28T18:52:00.000Z"
       },
       {
         "section": "sheet",
@@ -410,7 +409,8 @@
         "value": [
           93,
           115
-        ]
+        ],
+        "observedAt": "2026-12-28T18:52:00.000Z"
       },
       {
         "section": "sheet",
@@ -418,146 +418,166 @@
         "value": [
           1,
           115
-        ]
+        ],
+        "observedAt": "2026-12-28T18:52:00.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.1230564",
-        "value": "learned"
+        "value": "learned",
+        "observedAt": "2026-12-28T18:52:00.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.7837",
-        "value": "learned"
+        "value": "learned",
+        "observedAt": "2026-12-28T18:52:00.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.1249631",
-        "value": "learned"
+        "value": "learned",
+        "observedAt": "2026-12-28T18:52:00.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.7836",
-        "value": "learned"
+        "value": "learned",
+        "observedAt": "2026-12-28T18:52:00.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.1249630",
-        "value": "learned"
+        "value": "learned",
+        "observedAt": "2026-12-28T18:52:00.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.1249633",
-        "value": "learned"
+        "value": "learned",
+        "observedAt": "2026-12-28T18:52:00.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.3173",
-        "value": "learned"
+        "value": "learned",
+        "observedAt": "2026-12-28T18:52:00.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.2332",
-        "value": "learned"
+        "value": "learned",
+        "observedAt": "2026-12-28T18:52:00.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.2331",
-        "value": "learned"
+        "value": "learned",
+        "observedAt": "2026-12-28T18:52:00.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.7841",
-        "value": "learned"
+        "value": "learned",
+        "observedAt": "2026-12-28T18:52:00.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.7845",
-        "value": "learned"
+        "value": "learned",
+        "observedAt": "2026-12-28T18:52:00.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.3177",
-        "value": "learned"
+        "value": "learned",
+        "observedAt": "2026-12-28T18:52:00.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.3176",
-        "value": "learned"
+        "value": "learned",
+        "observedAt": "2026-12-28T18:52:00.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.3171",
-        "value": "learned"
+        "value": "learned",
+        "observedAt": "2026-12-28T18:52:00.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.3230",
-        "value": "learned"
+        "value": "learned",
+        "observedAt": "2026-12-28T18:52:00.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.2334",
-        "value": "learned"
+        "value": "learned",
+        "observedAt": "2026-12-28T18:52:00.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.3170",
-        "value": "learned"
+        "value": "learned",
+        "observedAt": "2026-12-28T18:52:00.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.7183",
-        "value": "learned"
+        "value": "learned",
+        "observedAt": "2026-12-28T18:52:00.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.2329",
-        "value": "learned"
+        "value": "learned",
+        "observedAt": "2026-12-28T18:52:00.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.1245250",
-        "value": "learned"
+        "value": "learned",
+        "observedAt": "2026-12-28T18:52:00.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.1245246",
-        "value": "learned"
+        "value": "learned",
+        "observedAt": "2026-12-28T18:52:00.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.7179",
-        "value": "learned"
+        "value": "learned",
+        "observedAt": "2026-12-28T18:52:00.000Z"
       },
       {
         "section": "sheet",
         "key": "gear.Head",
-        "value": null,
-        "observedAt": "2026-12-28T03:27:00.000Z"
+        "value": null
       },
       {
         "section": "sheet",
         "key": "gear.Neck",
-        "value": null,
-        "observedAt": "2026-12-28T03:27:00.000Z"
+        "value": null
       },
       {
         "section": "sheet",
         "key": "gear.Shoulders",
         "value": {
-          "name": "Double-Stitched Woolen Shoulders",
-          "itemId": 4314
-        },
-        "observedAt": "2026-12-28T03:27:00.000Z"
+          "name": "Equipped shoulders (name unconfirmed)",
+          "note": "New shoulders are equipped. Their name needs a tooltip."
+        }
       },
       {
         "section": "sheet",
         "key": "gear.Back",
         "value": {
-          "name": "Catacomb Cloak"
-        },
-        "observedAt": "2026-12-28T03:27:00.000Z"
+          "name": "Equipped cloak (name unconfirmed)",
+          "note": "A new cloak is equipped. Its name needs a tooltip."
+        }
       },
       {
         "section": "sheet",
@@ -565,20 +585,17 @@
         "value": {
           "name": "Bone-Studded Leather",
           "itemId": 3431
-        },
-        "observedAt": "2026-12-28T03:27:00.000Z"
+        }
       },
       {
         "section": "sheet",
         "key": "gear.Shirt",
-        "value": null,
-        "observedAt": "2026-12-28T03:27:00.000Z"
+        "value": null
       },
       {
         "section": "sheet",
         "key": "gear.Tabard",
-        "value": null,
-        "observedAt": "2026-12-28T03:27:00.000Z"
+        "value": null
       },
       {
         "section": "sheet",
@@ -586,8 +603,7 @@
         "value": {
           "name": "Bandit Bracers",
           "note": "The bonus after the name is not visible in the screenshot."
-        },
-        "observedAt": "2026-12-28T03:27:00.000Z"
+        }
       },
       {
         "section": "sheet",
@@ -595,8 +611,16 @@
         "value": {
           "name": "Black Whelp Gloves",
           "itemId": 1302
-        },
-        "observedAt": "2026-12-28T03:27:00.000Z"
+        }
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Waist",
+        "value": {
+          "name": "Aquarius Belt",
+          "itemId": 16608,
+          "note": "It is made to look like Outfitter Belt."
+        }
       },
       {
         "section": "sheet",
@@ -604,8 +628,7 @@
         "value": {
           "name": "Bandit Pants",
           "note": "The bonus after the name is not visible in the screenshot."
-        },
-        "observedAt": "2026-12-28T03:27:00.000Z"
+        }
       },
       {
         "section": "sheet",
@@ -613,53 +636,45 @@
         "value": {
           "name": "Disjointed Shoes",
           "itemId": 277226
-        },
-        "observedAt": "2026-12-28T03:27:00.000Z"
+        }
       },
       {
         "section": "sheet",
         "key": "gear.Ring 1",
         "value": {
-          "name": "Equipped ring (name unconfirmed)",
-          "note": "A ring is equipped. Its name needs a tooltip."
-        },
-        "observedAt": "2026-12-28T03:27:00.000Z"
+          "name": "Ring of the Moon"
+        }
       },
       {
         "section": "sheet",
         "key": "gear.Ring 2",
         "value": {
-          "name": "Equipped ring (name unconfirmed)",
-          "note": "A ring is equipped. Its name needs a tooltip."
-        },
-        "observedAt": "2026-12-28T03:27:00.000Z"
+          "name": "Ring of Iron Will",
+          "itemId": 1319
+        }
       },
       {
         "section": "sheet",
         "key": "gear.Trinket 1",
-        "value": null,
-        "observedAt": "2026-12-28T03:27:00.000Z"
+        "value": null
       },
       {
         "section": "sheet",
         "key": "gear.Trinket 2",
-        "value": null,
-        "observedAt": "2026-12-28T03:27:00.000Z"
+        "value": null
       },
       {
         "section": "sheet",
         "key": "gear.Main hand",
         "value": {
-          "name": "Shadowhide Maul",
-          "itemId": 1458
-        },
-        "observedAt": "2026-12-28T03:27:00.000Z"
+          "name": "Knight’s Lance",
+          "itemId": 281296
+        }
       },
       {
         "section": "sheet",
         "key": "gear.Off-hand",
-        "value": null,
-        "observedAt": "2026-12-28T03:27:00.000Z"
+        "value": null
       }
     ]
   },
@@ -679,7 +694,7 @@
     },
     {
       "level": "24",
-      "goal": "Ferocious Bite, Swipe Rank 2, Regrowth Rank 3 and Remove Curse"
+      "goal": "Ferocious Bite, Rake, Swipe Rank 2, Regrowth Rank 3 and Remove Curse"
     },
     {
       "level": "28",
