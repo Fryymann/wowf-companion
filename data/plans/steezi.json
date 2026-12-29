@@ -57,7 +57,7 @@
       "level": 19,
       "why": "+5 Agility and +3 Stamina.",
       "source": "Edwin VanCleef in the Deadmines.",
-      "stopgap": "You have a new cloak. Compare the tooltips first.",
+      "stopgap": "Keep Resilient Poncho. It gives +5 Stamina, so it is still good for Bear Form afterwards.",
       "links": [
         "https://www.wowhead.com/forever/item=5193"
       ]
@@ -117,7 +117,7 @@
       "level": 23,
       "why": "68 armor and +7 Agility. Better for Cat Form.",
       "source": "Leatherworking 115. Check the Auction House.",
-      "stopgap": "You have new shoulders. Compare the tooltips first. Keep Double-Stitched Woolen Shoulders for healing, for their +4 spell power.",
+      "stopgap": "Replace Rawhide Shoulderpads first. They have 58 armor and no bonuses. Keep Double-Stitched Woolen Shoulders for healing, for their +4 spell power.",
       "links": [
         "https://www.wowhead.com/forever/item=4252"
       ],
@@ -186,18 +186,6 @@
       "stopgap": "Keep Disjointed Shoes. Their +12 attack power is better for Bear and Cat damage. These boots only add health.",
       "links": [
         "https://www.wowhead.com/forever/item=2949"
-      ]
-    },
-    {
-      "slot": "Relic",
-      "itemId": 263411,
-      "name": "Idol of Shifting Tides",
-      "level": null,
-      "why": "Shapeshifting costs 40 less mana. Your current relic may already be this one, so check its tooltip.",
-      "source": "The last Aquatic Form quest.",
-      "stopgap": "Keep your current relic.",
-      "links": [
-        "https://www.wowhead.com/forever/item=263411"
       ]
     },
     {
@@ -301,17 +289,18 @@
   ],
   "snapshot": {
     "schema": 1,
-    "id": "steezi-screens-2026-12-28c",
+    "id": "steezi-screens-2026-12-28d",
     "characterId": "steezi",
     "source": "screenshot",
-    "observedAt": "2026-12-28T20:02:00.000Z",
+    "observedAt": "2026-12-28T21:20:00.000Z",
     "preparedBy": "Claude",
-    "note": "Level 24 and gear from your newest screenshot, with the skills and Alchemy recipes from the ones before it. Both rings now have names. The weapon and belt come from their own tooltips. The shoulders and cloak are new, but the screenshot does not name them. Holy Protection Potion and Minor Mageblood Elixir are left out because the Alchemy guide does not have them yet.",
+    "note": "Level 24 and gear from your newest screenshot, with the skills and Alchemy recipes from the ones before it. Both rings now have names. The weapon, belt, shoulders, cloak and idol come from their own tooltips. Holy Protection Potion and Minor Mageblood Elixir are left out because the Alchemy guide does not have them yet.",
     "changes": [
       {
         "section": "sheet",
         "key": "level",
-        "value": 24
+        "value": 24,
+        "observedAt": "2026-12-28T20:02:00.000Z"
       },
       {
         "section": "sheet",
@@ -556,27 +545,29 @@
       {
         "section": "sheet",
         "key": "gear.Head",
-        "value": null
+        "value": null,
+        "observedAt": "2026-12-28T20:02:00.000Z"
       },
       {
         "section": "sheet",
         "key": "gear.Neck",
-        "value": null
+        "value": null,
+        "observedAt": "2026-12-28T20:02:00.000Z"
       },
       {
         "section": "sheet",
         "key": "gear.Shoulders",
         "value": {
-          "name": "Equipped shoulders (name unconfirmed)",
-          "note": "New shoulders are equipped. Their name needs a tooltip."
+          "name": "Rawhide Shoulderpads",
+          "itemId": 1801
         }
       },
       {
         "section": "sheet",
         "key": "gear.Back",
         "value": {
-          "name": "Equipped cloak (name unconfirmed)",
-          "note": "A new cloak is equipped. Its name needs a tooltip."
+          "name": "Resilient Poncho",
+          "itemId": 3561
         }
       },
       {
@@ -585,17 +576,20 @@
         "value": {
           "name": "Bone-Studded Leather",
           "itemId": 3431
-        }
+        },
+        "observedAt": "2026-12-28T20:02:00.000Z"
       },
       {
         "section": "sheet",
         "key": "gear.Shirt",
-        "value": null
+        "value": null,
+        "observedAt": "2026-12-28T20:02:00.000Z"
       },
       {
         "section": "sheet",
         "key": "gear.Tabard",
-        "value": null
+        "value": null,
+        "observedAt": "2026-12-28T20:02:00.000Z"
       },
       {
         "section": "sheet",
@@ -603,7 +597,8 @@
         "value": {
           "name": "Bandit Bracers",
           "note": "The bonus after the name is not visible in the screenshot."
-        }
+        },
+        "observedAt": "2026-12-28T20:02:00.000Z"
       },
       {
         "section": "sheet",
@@ -611,7 +606,8 @@
         "value": {
           "name": "Black Whelp Gloves",
           "itemId": 1302
-        }
+        },
+        "observedAt": "2026-12-28T20:02:00.000Z"
       },
       {
         "section": "sheet",
@@ -620,7 +616,8 @@
           "name": "Aquarius Belt",
           "itemId": 16608,
           "note": "It is made to look like Outfitter Belt."
-        }
+        },
+        "observedAt": "2026-12-28T20:02:00.000Z"
       },
       {
         "section": "sheet",
@@ -628,7 +625,8 @@
         "value": {
           "name": "Bandit Pants",
           "note": "The bonus after the name is not visible in the screenshot."
-        }
+        },
+        "observedAt": "2026-12-28T20:02:00.000Z"
       },
       {
         "section": "sheet",
@@ -636,14 +634,16 @@
         "value": {
           "name": "Disjointed Shoes",
           "itemId": 277226
-        }
+        },
+        "observedAt": "2026-12-28T20:02:00.000Z"
       },
       {
         "section": "sheet",
         "key": "gear.Ring 1",
         "value": {
           "name": "Ring of the Moon"
-        }
+        },
+        "observedAt": "2026-12-28T20:02:00.000Z"
       },
       {
         "section": "sheet",
@@ -651,17 +651,20 @@
         "value": {
           "name": "Ring of Iron Will",
           "itemId": 1319
-        }
+        },
+        "observedAt": "2026-12-28T20:02:00.000Z"
       },
       {
         "section": "sheet",
         "key": "gear.Trinket 1",
-        "value": null
+        "value": null,
+        "observedAt": "2026-12-28T20:02:00.000Z"
       },
       {
         "section": "sheet",
         "key": "gear.Trinket 2",
-        "value": null
+        "value": null,
+        "observedAt": "2026-12-28T20:02:00.000Z"
       },
       {
         "section": "sheet",
@@ -669,12 +672,22 @@
         "value": {
           "name": "Knight’s Lance",
           "itemId": 281296
-        }
+        },
+        "observedAt": "2026-12-28T20:02:00.000Z"
       },
       {
         "section": "sheet",
         "key": "gear.Off-hand",
-        "value": null
+        "value": null,
+        "observedAt": "2026-12-28T20:02:00.000Z"
+      },
+      {
+        "section": "sheet",
+        "key": "gear.Relic",
+        "value": {
+          "name": "Idol of Shifting Tides",
+          "itemId": 263411
+        }
       }
     ]
   },
