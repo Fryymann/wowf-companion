@@ -9,7 +9,7 @@
       "name": "Heavehammer",
       "zone": "excavation-site-wetlands",
       "level": 24,
-      "why": "+32 attack power and +60 armor, with 27.9 damage per second against 19.7 for Smite’s Mighty Hammer. Weapon damage counts in Bear and Cat Form.",
+      "why": "+32 attack power and +60 armor, with 27.9 damage per second against 23.7 for Headbasher. Weapon damage counts in Bear and Cat Form.",
       "source": "Prehistoric Prism, after you beat the last boss of the Excavation Site in the Wetlands. You pick one reward, so it is this, Explorer’s League Dustcover or Healer’s Staff.",
       "stopgap": "Keep Knight’s Lance. It does 16.8 damage per second and gives +7 Agility and +5 Stamina.",
       "links": [
@@ -17,13 +17,14 @@
         "https://warcraft.wiki.gg/wiki/Prehistoric_Prism"
       ],
       "second": {
-        "itemId": 7230,
-        "name": "Smite’s Mighty Hammer",
-        "level": 18,
-        "why": "+11 Strength and +4 Agility, with 19.7 damage per second against 16.8 for Knight’s Lance. You can get it sooner than Heavehammer.",
-        "source": "Mr. Smite in the Deadmines, about 1 time in 4.",
+        "itemId": 1264,
+        "name": "Headbasher",
+        "zone": "the-stockade",
+        "level": 25,
+        "why": "+9 Strength, +5 Stamina and +10 Intellect, with 23.7 damage per second against 16.8 for Knight’s Lance. You can get it sooner than Heavehammer.",
+        "source": "The Fury Runs Deep in the Stockade, once you finish The Dark Iron War in the Wetlands. Both need level 25. You pick one reward.",
         "links": [
-          "https://www.wowhead.com/forever/item=7230"
+          "https://warcraft.wiki.gg/wiki/Headbasher"
         ]
       }
     },
@@ -177,18 +178,6 @@
       }
     },
     {
-      "slot": "Feet",
-      "itemId": 2949,
-      "name": "Mariner Boots",
-      "level": null,
-      "why": "59 armor, +6 Stamina and +1 Agility.",
-      "source": "Return the Statuette, a level 25 Wetlands quest you can take from level 20.",
-      "stopgap": "Keep Disjointed Shoes. Their +12 attack power is better for Bear and Cat damage. These boots only add health.",
-      "links": [
-        "https://www.wowhead.com/forever/item=2949"
-      ]
-    },
-    {
       "slot": "Ring 2",
       "itemId": 1156,
       "name": "Lavishly Jeweled Ring",
@@ -203,15 +192,16 @@
   ],
   "keep": [],
   "gearNotes": [
-    "One Deadmines run covers Smite’s Mighty Hammer, the chest, cloak and legs, and finishes two quests in your log. One of those gives Staff of Westfall, with +48 healing, for when you heal.",
+    "One Deadmines run covers the chest, cloak and legs, and finishes two quests in your log. One of those gives Staff of Westfall, with +48 healing. Until then, Icicle Rod in your bags gives +18 healing and damage for when you heal.",
     "Carry two sets: Strength, Agility and weapon damage for Bear and Cat, and healing and spell power for when you heal.",
-    "Your head slot is empty. The good leather helms bind to the leatherworker who makes them, so try Azure Silk Hood, which you can wear now. It is cloth, but it gives +8 Stamina. A tailor makes it."
+    "Smite’s Mighty Hammer from the Deadmines is still better than Knight’s Lance, with 19.7 damage per second and +11 Strength. Skip it if you get Headbasher first.",
+    "Keep Disjointed Shoes. Mariner Boots are the other reward for the quest that gave you Icicle Rod, so you can no longer get them."
   ],
   "cooking": {
-    "writtenFor": [145, 150],
+    "writtenFor": [150, 150],
     "next": [
-      "Buy the Expert Cookbook from Shandrina in Ashenvale now. Cooking stops at 150 without it. Check the Auction House first.",
-      "Cook Crocolisk Gumbo from Wetlands crocolisks. It gives a point every time until 160, and +5 Agility for Cat Form.",
+      "Buy the Expert Cookbook from Shandrina in Ashenvale before you cook more for points. You are at the limit of 150. Check the Auction House first.",
+      "Then cook Crocolisk Gumbo from Wetlands crocolisks. It gives a point every time until 160, and +5 Agility for Cat Form.",
       "Goblin Deviled Clams give a point every time until 165. Keep those for tanking, because they give +5 Stamina."
     ],
     "foods": [3664, 5527, 2685, 1017]
@@ -289,63 +279,62 @@
   ],
   "snapshot": {
     "schema": 1,
-    "id": "steezi-screens-2026-12-28d",
+    "id": "steezi-screens-2026-12-29b",
     "characterId": "steezi",
     "source": "screenshot",
-    "observedAt": "2026-12-28T21:20:00.000Z",
+    "observedAt": "2026-12-29T01:33:00.000Z",
     "preparedBy": "Claude",
-    "note": "Level 24 and gear from your newest screenshot, with the skills and Alchemy recipes from the ones before it. Both rings now have names. The weapon, belt, shoulders, cloak and idol come from their own tooltips. Holy Protection Potion and Minor Mageblood Elixir are left out because the Alchemy guide does not have them yet.",
+    "note": "Level 25, gear and professions from your newest screenshots, with the weapon skills and Alchemy recipes from the ones before them. Icicle Rod is left out because you are not wearing it. Holy Protection Potion and Minor Mageblood Elixir are left out because the Alchemy guide does not have them yet.",
     "changes": [
       {
         "section": "sheet",
         "key": "level",
-        "value": 24,
-        "observedAt": "2026-12-28T20:02:00.000Z"
+        "value": 25
       },
       {
         "section": "sheet",
         "key": "skill.Alchemy",
         "value": [
-          157,
+          159,
           225
         ],
-        "observedAt": "2026-12-28T18:52:00.000Z"
+        "observedAt": "2026-12-29T01:27:00.000Z"
       },
       {
         "section": "sheet",
         "key": "skill.Herbalism",
         "value": [
-          135,
+          150,
           150
         ],
-        "observedAt": "2026-12-28T18:52:00.000Z"
+        "observedAt": "2026-12-29T01:27:00.000Z"
       },
       {
         "section": "sheet",
         "key": "skill.Cooking",
         "value": [
-          145,
+          150,
           150
         ],
-        "observedAt": "2026-12-28T18:52:00.000Z"
+        "observedAt": "2026-12-29T01:27:00.000Z"
       },
       {
         "section": "sheet",
         "key": "skill.First Aid",
         "value": [
-          94,
+          102,
           150
         ],
-        "observedAt": "2026-12-28T18:52:00.000Z"
+        "observedAt": "2026-12-29T01:27:00.000Z"
       },
       {
         "section": "sheet",
         "key": "skill.Fishing",
         "value": [
-          20,
+          75,
           75
         ],
-        "observedAt": "2026-12-28T18:52:00.000Z"
+        "observedAt": "2026-12-29T01:27:00.000Z"
       },
       {
         "section": "sheet",
@@ -545,14 +534,15 @@
       {
         "section": "sheet",
         "key": "gear.Head",
-        "value": null,
-        "observedAt": "2026-12-28T20:02:00.000Z"
+        "value": {
+          "name": "Azure Silk Hood",
+          "itemId": 7048
+        }
       },
       {
         "section": "sheet",
         "key": "gear.Neck",
-        "value": null,
-        "observedAt": "2026-12-28T20:02:00.000Z"
+        "value": null
       },
       {
         "section": "sheet",
@@ -576,20 +566,17 @@
         "value": {
           "name": "Bone-Studded Leather",
           "itemId": 3431
-        },
-        "observedAt": "2026-12-28T20:02:00.000Z"
+        }
       },
       {
         "section": "sheet",
         "key": "gear.Shirt",
-        "value": null,
-        "observedAt": "2026-12-28T20:02:00.000Z"
+        "value": null
       },
       {
         "section": "sheet",
         "key": "gear.Tabard",
-        "value": null,
-        "observedAt": "2026-12-28T20:02:00.000Z"
+        "value": null
       },
       {
         "section": "sheet",
@@ -597,8 +584,7 @@
         "value": {
           "name": "Bandit Bracers",
           "note": "The bonus after the name is not visible in the screenshot."
-        },
-        "observedAt": "2026-12-28T20:02:00.000Z"
+        }
       },
       {
         "section": "sheet",
@@ -606,8 +592,7 @@
         "value": {
           "name": "Black Whelp Gloves",
           "itemId": 1302
-        },
-        "observedAt": "2026-12-28T20:02:00.000Z"
+        }
       },
       {
         "section": "sheet",
@@ -616,8 +601,7 @@
           "name": "Aquarius Belt",
           "itemId": 16608,
           "note": "It is made to look like Outfitter Belt."
-        },
-        "observedAt": "2026-12-28T20:02:00.000Z"
+        }
       },
       {
         "section": "sheet",
@@ -625,8 +609,7 @@
         "value": {
           "name": "Bandit Pants",
           "note": "The bonus after the name is not visible in the screenshot."
-        },
-        "observedAt": "2026-12-28T20:02:00.000Z"
+        }
       },
       {
         "section": "sheet",
@@ -634,16 +617,14 @@
         "value": {
           "name": "Disjointed Shoes",
           "itemId": 277226
-        },
-        "observedAt": "2026-12-28T20:02:00.000Z"
+        }
       },
       {
         "section": "sheet",
         "key": "gear.Ring 1",
         "value": {
           "name": "Ring of the Moon"
-        },
-        "observedAt": "2026-12-28T20:02:00.000Z"
+        }
       },
       {
         "section": "sheet",
@@ -651,20 +632,17 @@
         "value": {
           "name": "Ring of Iron Will",
           "itemId": 1319
-        },
-        "observedAt": "2026-12-28T20:02:00.000Z"
+        }
       },
       {
         "section": "sheet",
         "key": "gear.Trinket 1",
-        "value": null,
-        "observedAt": "2026-12-28T20:02:00.000Z"
+        "value": null
       },
       {
         "section": "sheet",
         "key": "gear.Trinket 2",
-        "value": null,
-        "observedAt": "2026-12-28T20:02:00.000Z"
+        "value": null
       },
       {
         "section": "sheet",
@@ -672,14 +650,12 @@
         "value": {
           "name": "Knight’s Lance",
           "itemId": 281296
-        },
-        "observedAt": "2026-12-28T20:02:00.000Z"
+        }
       },
       {
         "section": "sheet",
         "key": "gear.Off-hand",
-        "value": null,
-        "observedAt": "2026-12-28T20:02:00.000Z"
+        "value": null
       },
       {
         "section": "sheet",

@@ -1,7 +1,7 @@
 {
   "character": "kaleb-mart",
   "macroClass": "mage",
-  "checkedAt": "2026-12-28",
+  "checkedAt": "2026-12-29",
   "gear": [
     {
       "slot": "Wand",
@@ -28,27 +28,16 @@
     },
     {
       "slot": "Main hand",
-      "itemId": 5201,
-      "name": "Emberstone Staff",
-      "zone": "the-deadmines",
-      "level": 17,
-      "why": "+24 spell damage and +8 Stamina. Icicle Rod gives +10, and only to Frost spells.",
-      "source": "Captain Greenskin in the Deadmines.",
-      "stopgap": "Keep Icicle Rod.",
+      "itemId": 1155,
+      "name": "Rod of the Sleepwalker",
+      "zone": "blackfathom-deeps",
+      "level": 24,
+      "why": "+32 damage for every spell and +11 Spirit. Icicle Rod gives +28 for Frost spells, +18 for the rest and +4 Intellect, so the gain is small for Frost and bigger for Arcane.",
+      "source": "Twilight Lord Kelris in Blackfathom Deeps.",
       "links": [
-        "https://metaforge.app/wow-forever/database/weapons/emberstone-staff"
+        "https://metaforge.app/wow-forever/database/weapons/rod-of-the-sleepwalker"
       ],
-      "second": {
-        "itemId": 1155,
-        "name": "Rod of the Sleepwalker",
-        "zone": "blackfathom-deeps",
-        "level": 24,
-        "why": "+32 spell damage and +11 Spirit. It beats Emberstone Staff.",
-        "source": "Twilight Lord Kelris in Blackfathom Deeps.",
-        "links": [
-          "https://metaforge.app/wow-forever/database/weapons/rod-of-the-sleepwalker"
-        ]
-      }
+      "stopgap": "Keep Icicle Rod. For Frost spells it beats Emberstone Staff, which gives +24."
     },
     {
       "slot": "Shoulders",
@@ -187,7 +176,7 @@
   "keep": [],
   "gearNotes": [
     "Kaleb is taking up Tailoring. Pearly pieces bind to whoever makes them, so they are on the Professions page and not in this list. Spidersilk Boots, Gloves of Meditation and the woolen pieces can be traded, so Wil can make those until Kaleb’s skill is high enough.",
-    "One Deadmines run covers the staff, a wand, a ring and the legs. Blackfathom Deeps comes next, from about level 24, for the better staff and wand and a belt.",
+    "One Deadmines run covers a wand, a ring and the legs. Blackfathom Deeps comes next, from about level 24, for a better staff and wand and a belt.",
     "No necklace or trinket worth chasing turned up for levels 20 to 25."
   ],
   "cooking": {

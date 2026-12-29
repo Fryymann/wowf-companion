@@ -17,12 +17,13 @@ test('facts from a screenshot are checked, saved once, and then drive the next s
   await page.getByRole('button', { name: 'Apply', exact: true }).click();
   await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
   await page.goto('/#/professions/steezi');
-  await expect(page.getByTestId('profession')).toContainText('157 / 225');
+  await expect(page.getByTestId('profession')).toContainText('159 / 225');
   await expect(page.getByTestId('snapshot')).toHaveCount(0);
   const next = page.getByTestId('profession-next');
   await expect(next).toContainText('Make Elixir of Fire Power until 160');
-  await expect(next).toContainText('3 Kingsblood');
+  await expect(next).toContainText('1 Kingsblood');
   await expect(next).toContainText('Herbalism 125, so you can gather it');
+  await expect(next).toContainText('Herbalism is at its limit of 150');
   await page.reload();
   await expect(next).toContainText('Make Elixir of Fire Power until 160');
   // Undoing one part offers just those facts again, and they can be saved again.
@@ -34,7 +35,7 @@ test('facts from a screenshot are checked, saved once, and then drive the next s
   await page.getByRole('button', { name: 'Apply', exact: true }).click();
   await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
   await page.goto('/#/professions/steezi');
-  await expect(page.getByTestId('profession')).toContainText('157 / 225');
+  await expect(page.getByTestId('profession')).toContainText('159 / 225');
   await expect(page.getByTestId('snapshot')).toHaveCount(0);
 });
 
@@ -44,9 +45,9 @@ test('Steezi’s newest screenshot updates the level and gear', async ({ page })
   await page.getByRole('button', { name: 'Apply', exact: true }).click();
   await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
   await page.goto('/#/character/steezi');
-  await expect(page.getByTestId('level')).toContainText('24');
+  await expect(page.getByTestId('level')).toContainText('25');
   await expect(page.locator('#gear-Main-hand')).toContainText('Knight’s Lance');
-  await expect(page.locator('#gear-Head')).toContainText('Empty');
+  await expect(page.locator('#gear-Head')).toContainText('Azure Silk Hood');
   await expect(page.locator('#gear-Ring-1')).toContainText('Ring of the Moon');
   await expect(page.locator('#gear-Waist')).toContainText('Aquarius Belt');
   await expect(page.locator('#gear-Back')).toContainText('Resilient Poncho');
@@ -67,7 +68,7 @@ test('keeping a current value over a screenshot does not bring the offer back', 
   await page.getByRole('button', { name: 'Apply', exact: true }).click();
   await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
   await page.goto('/#/professions/steezi');
-  await expect(page.getByTestId('profession')).toContainText('157 / 225');
+  await expect(page.getByTestId('profession')).toContainText('159 / 225');
   await expect(page.getByTestId('snapshot')).toHaveCount(0);
 });
 

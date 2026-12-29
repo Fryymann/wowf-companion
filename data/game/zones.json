@@ -257,7 +257,7 @@
         ],
         "slot": "Two-hand staff",
         "opensAt": 20,
-        "stats": "16.8 DPS, +4 Intellect, up to +10 Frost damage",
+        "stats": "+4 Intellect, up to +18 spell damage and healing, and up to +10 more for Frost spells",
         "from": "Return the Statuette",
         "quest": "legacy:return-the-statuette"
       },
