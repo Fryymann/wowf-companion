@@ -45,9 +45,9 @@ test('Steezi’s newest screenshot updates the level and gear', async ({ page })
   await page.getByRole('button', { name: 'Apply', exact: true }).click();
   await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
   await page.goto('/#/character/steezi');
-  await expect(page.getByTestId('level')).toContainText('24');
+  await expect(page.getByTestId('level')).toContainText('25');
   await expect(page.locator('#gear-Main-hand')).toContainText('Knight’s Lance');
-  await expect(page.locator('#gear-Head')).toContainText('Empty');
+  await expect(page.locator('#gear-Head')).toContainText('Azure Silk Hood');
   await expect(page.locator('#gear-Ring-1')).toContainText('Ring of the Moon');
   await expect(page.locator('#gear-Waist')).toContainText('Aquarius Belt');
   await expect(page.locator('#gear-Back')).toContainText('Resilient Poncho');
