@@ -10,13 +10,13 @@ import { queueBar, reviewing, updatesView } from './views/updates.ts';
 
 const root = document.getElementById('app')!;
 /** The character and their plan come first, then the guides. */
-const TABS = [['character', 'Character'], ['plan', 'Plan'], ['atlas', 'Atlas'], ['base', 'Base'], ['builds', 'Builds'], ['stats', 'Stats'], ['zones', 'Zones'], ['professions', 'Professions'], ['cooking', 'Cooking'], ['macros', 'Macros'], ['updates', 'Updates'], ['settings', 'Settings']] as const;
+const TABS = [['character', 'Character'], ['plan', 'Plan'], ['atlas', 'Atlas'], ['base', 'Base'], ['builds', 'Builds'], ['stats', 'Stats'], ['zones', 'Zones'], ['professions', 'Professions'], ['cooking', 'Cooking'], ['fishing', 'Fishing'], ['macros', 'Macros'], ['updates', 'Updates'], ['settings', 'Settings']] as const;
 
 /** Pages that can show both characters of a pair at once. */
 const SHARED = ['atlas', 'base'];
 /** Pages that show an update which is ready to save. */
 const OFFERS = ['character', 'professions', 'updates'];
-const GUIDES = ['plan', 'base', 'stats', 'builds', 'professions', 'cooking', 'macros', 'zones'] as const;
+const GUIDES = ['plan', 'base', 'stats', 'builds', 'professions', 'cooking', 'fishing', 'macros', 'zones'] as const;
 let guides: typeof import('./views/guides.ts') | null = null, loading = false, problem = '';
 /** Once loaded, the guides work offline like the rest of the app. After a failure, a tap or a new connection tries again. */
 function loadGuides() {
