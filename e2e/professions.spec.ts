@@ -17,12 +17,13 @@ test('facts from a screenshot are checked, saved once, and then drive the next s
   await page.getByRole('button', { name: 'Apply', exact: true }).click();
   await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
   await page.goto('/#/professions/steezi');
-  await expect(page.getByTestId('profession')).toContainText('157 / 225');
+  await expect(page.getByTestId('profession')).toContainText('159 / 225');
   await expect(page.getByTestId('snapshot')).toHaveCount(0);
   const next = page.getByTestId('profession-next');
   await expect(next).toContainText('Make Elixir of Fire Power until 160');
-  await expect(next).toContainText('3 Kingsblood');
+  await expect(next).toContainText('1 Kingsblood');
   await expect(next).toContainText('Herbalism 125, so you can gather it');
+  await expect(next).toContainText('Herbalism is at its limit of 150');
   await page.reload();
   await expect(next).toContainText('Make Elixir of Fire Power until 160');
   // Undoing one part offers just those facts again, and they can be saved again.
@@ -34,7 +35,7 @@ test('facts from a screenshot are checked, saved once, and then drive the next s
   await page.getByRole('button', { name: 'Apply', exact: true }).click();
   await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
   await page.goto('/#/professions/steezi');
-  await expect(page.getByTestId('profession')).toContainText('157 / 225');
+  await expect(page.getByTestId('profession')).toContainText('159 / 225');
   await expect(page.getByTestId('snapshot')).toHaveCount(0);
 });
 
@@ -67,7 +68,7 @@ test('keeping a current value over a screenshot does not bring the offer back', 
   await page.getByRole('button', { name: 'Apply', exact: true }).click();
   await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
   await page.goto('/#/professions/steezi');
-  await expect(page.getByTestId('profession')).toContainText('157 / 225');
+  await expect(page.getByTestId('profession')).toContainText('159 / 225');
   await expect(page.getByTestId('snapshot')).toHaveCount(0);
 });
 

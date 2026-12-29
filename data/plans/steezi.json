@@ -208,10 +208,10 @@
     "Your head slot is empty. The good leather helms bind to the leatherworker who makes them, so try Azure Silk Hood, which you can wear now. It is cloth, but it gives +8 Stamina. A tailor makes it."
   ],
   "cooking": {
-    "writtenFor": [145, 150],
+    "writtenFor": [150, 150],
     "next": [
-      "Buy the Expert Cookbook from Shandrina in Ashenvale now. Cooking stops at 150 without it. Check the Auction House first.",
-      "Cook Crocolisk Gumbo from Wetlands crocolisks. It gives a point every time until 160, and +5 Agility for Cat Form.",
+      "Buy the Expert Cookbook from Shandrina in Ashenvale before you cook more for points. You are at the limit of 150. Check the Auction House first.",
+      "Then cook Crocolisk Gumbo from Wetlands crocolisks. It gives a point every time until 160, and +5 Agility for Cat Form.",
       "Goblin Deviled Clams give a point every time until 165. Keep those for tanking, because they give +5 Stamina."
     ],
     "foods": [3664, 5527, 2685, 1017]
@@ -289,12 +289,12 @@
   ],
   "snapshot": {
     "schema": 1,
-    "id": "steezi-screens-2026-12-28d",
+    "id": "steezi-screens-2026-12-29",
     "characterId": "steezi",
     "source": "screenshot",
-    "observedAt": "2026-12-28T21:20:00.000Z",
+    "observedAt": "2026-12-29T01:27:00.000Z",
     "preparedBy": "Claude",
-    "note": "Level 24 and gear from your newest screenshot, with the skills and Alchemy recipes from the ones before it. Both rings now have names. The weapon, belt, shoulders, cloak and idol come from their own tooltips. Holy Protection Potion and Minor Mageblood Elixir are left out because the Alchemy guide does not have them yet.",
+    "note": "Professions from your newest screenshot, with the level 24 gear, weapon skills and Alchemy recipes from the ones before it. Both rings now have names. The weapon, belt, shoulders, cloak and idol come from their own tooltips. Holy Protection Potion and Minor Mageblood Elixir are left out because the Alchemy guide does not have them yet.",
     "changes": [
       {
         "section": "sheet",
@@ -306,46 +306,41 @@
         "section": "sheet",
         "key": "skill.Alchemy",
         "value": [
-          157,
+          159,
           225
-        ],
-        "observedAt": "2026-12-28T18:52:00.000Z"
+        ]
       },
       {
         "section": "sheet",
         "key": "skill.Herbalism",
         "value": [
-          135,
+          150,
           150
-        ],
-        "observedAt": "2026-12-28T18:52:00.000Z"
+        ]
       },
       {
         "section": "sheet",
         "key": "skill.Cooking",
         "value": [
-          145,
+          150,
           150
-        ],
-        "observedAt": "2026-12-28T18:52:00.000Z"
+        ]
       },
       {
         "section": "sheet",
         "key": "skill.First Aid",
         "value": [
-          94,
+          102,
           150
-        ],
-        "observedAt": "2026-12-28T18:52:00.000Z"
+        ]
       },
       {
         "section": "sheet",
         "key": "skill.Fishing",
         "value": [
-          20,
+          75,
           75
-        ],
-        "observedAt": "2026-12-28T18:52:00.000Z"
+        ]
       },
       {
         "section": "sheet",
@@ -560,7 +555,8 @@
         "value": {
           "name": "Rawhide Shoulderpads",
           "itemId": 1801
-        }
+        },
+        "observedAt": "2026-12-28T21:20:00.000Z"
       },
       {
         "section": "sheet",
@@ -568,7 +564,8 @@
         "value": {
           "name": "Resilient Poncho",
           "itemId": 3561
-        }
+        },
+        "observedAt": "2026-12-28T21:20:00.000Z"
       },
       {
         "section": "sheet",
@@ -687,7 +684,8 @@
         "value": {
           "name": "Idol of Shifting Tides",
           "itemId": 263411
-        }
+        },
+        "observedAt": "2026-12-28T21:20:00.000Z"
       }
     ]
   },
