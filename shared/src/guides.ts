@@ -30,7 +30,7 @@ export interface Macros {
 }
 
 /** One item to get. A null level means nobody has confirmed it. */
-export interface GearPick { itemId: number; name: string; level: number | null; why: string; source: string; /** The atlas place it comes from, when that is one place. */ zone?: string; stopgap?: string; links: string[] }
+export interface GearPick { /** Left out when no source gives it. */ itemId?: number; name: string; level: number | null; why: string; source: string; /** The atlas place it comes from, when that is one place. */ zone?: string; stopgap?: string; links: string[] }
 /** Suggestions written for one character. What the player chose from them is saved with the character, see plan.ts. */
 export interface Plan {
   character: string; macroClass: string; checkedAt: string;

@@ -4,6 +4,110 @@
   "checkedAt": "2026-12-31",
   "gear": [
     {
+      "slot": "Main hand",
+      "itemId": 249392,
+      "name": "Glimmering Staff",
+      "level": 25,
+      "why": "+34 spell power, +11 Intellect and +11 Stamina. Icicle Rod gives +28 for Frost spells, +18 for the rest and +4 Intellect.",
+      "source": "Enchanting 140. Alynsia at Three Corners in Redridge sells the formula for 45 Merchant’s Favor. It binds to whoever makes it, so only Kaleb can make this one.",
+      "stopgap": "Keep Icicle Rod.",
+      "links": [
+        "https://rankedboost.com/world-of-warcraft/forever/recipes/formula-glimmering-staff/"
+      ],
+      "second": {
+        "itemId": 273040,
+        "name": "Spine of the Devourer",
+        "zone": "city-of-dalaran",
+        "level": 28,
+        "why": "+36 spell power and +14 Stamina. A little more damage, but no Intellect.",
+        "source": "Mana Devourer in the City of Dalaran.",
+        "links": [
+          "https://metaforge.app/wow-forever/database/weapons/spine-of-the-devourer"
+        ]
+      }
+    },
+    {
+      "slot": "Legs",
+      "name": "Magistrate’s Pantaloons",
+      "zone": "the-stockade",
+      "level": 25,
+      "why": "+13 Intellect and +7 spell power.",
+      "source": "The Fury Runs Deep in the Stockade, after The Dark Iron War in the Wetlands. Steezi wants the same quest for a belt or a weapon.",
+      "stopgap": "You have Disciple’s Pants. Check the bonus on their tooltip first.",
+      "links": [
+        "https://metaforge.app/wow-forever/database/armor/magistrates-pantaloons"
+      ],
+      "second": {
+        "itemId": 286988,
+        "name": "Violet Sorcerer’s Leggings",
+        "zone": "city-of-dalaran",
+        "level": 29,
+        "why": "+12 spell power, +13 Intellect and +5 Spirit.",
+        "source": "Ordinary enemies in the City of Dalaran. They can be traded, so check the Auction House.",
+        "links": [
+          "https://metaforge.app/wow-forever/database/armor/violet-sorcerers-leggings"
+        ]
+      }
+    },
+    {
+      "slot": "Chest",
+      "itemId": 5766,
+      "name": "Lesser Wizard’s Robe",
+      "level": 22,
+      "why": "+8 Intellect and +5 spell power. Kaleb can make this now.",
+      "source": "Tailoring 110 from a trainer. 2 Bolts of Silk Cloth, 2 Fine Thread and 2 Spider’s Silk.",
+      "stopgap": "Keep Manaweave Robe.",
+      "links": [
+        "https://www.wowhead.com/forever/item=5766"
+      ],
+      "second": {
+        "itemId": 273044,
+        "name": "Violet Sorcerer’s Robes",
+        "zone": "city-of-dalaran",
+        "level": 27,
+        "why": "+15 Intellect and +9 spell power.",
+        "source": "Arcanic Enigma in the City of Dalaran.",
+        "links": [
+          "https://metaforge.app/wow-forever/database/armor/violet-sorcerers-robes"
+        ]
+      }
+    },
+    {
+      "slot": "Head",
+      "itemId": 7050,
+      "name": "Silk Headband",
+      "level": 27,
+      "why": "+9 spell power and +8 Stamina in an empty slot.",
+      "source": "Tailoring 125 from an Expert trainer. 3 Bolts of Silk Cloth and 2 Fine Thread.",
+      "links": [
+        "https://www.wowhead.com/forever/item=7050"
+      ]
+    },
+    {
+      "slot": "Waist",
+      "itemId": 251962,
+      "name": "Violet Sash",
+      "zone": "city-of-dalaran",
+      "level": 24,
+      "why": "+9 Intellect and +6 spell power.",
+      "source": "Power Overwhelming. Take it from High Sorcerer Andromath in Stormwind, then beat Arcanic Enigma in the City of Dalaran.",
+      "stopgap": "Keep Wizard’s Belt. It gives +8 Intellect.",
+      "links": [
+        "https://metaforge.app/wow-forever/database/armor/violet-sash"
+      ],
+      "second": {
+        "itemId": 6908,
+        "name": "Ghamoo-ra’s Bind",
+        "zone": "blackfathom-deeps",
+        "level": 22,
+        "why": "+8 spell power and +7 Stamina. You can get it sooner.",
+        "source": "Ghamoo-ra in Blackfathom Deeps.",
+        "links": [
+          "https://metaforge.app/wow-forever/database/armor/ghamoo-ras-bind"
+        ]
+      }
+    },
+    {
       "slot": "Wand",
       "itemId": 7001,
       "name": "Gravestone Scepter",
@@ -16,178 +120,166 @@
         "https://metaforge.app/wow-forever/database/weapons/gravestone-scepter"
       ],
       "second": {
-        "itemId": 5198,
-        "name": "Cookie’s Stirring Rod",
-        "level": 17,
-        "source": "Cookie in the Deadmines.",
+        "itemId": 273043,
+        "name": "Wand of Mana Concentration",
+        "zone": "city-of-dalaran",
+        "level": 27,
+        "why": "31.2 damage per second and +4 Intellect.",
+        "source": "Arcanic Enigma in the City of Dalaran.",
         "links": [
-          "https://www.wowhead.com/forever/item=5198"
-        ],
-        "why": "About 22 damage per second. You can get it sooner."
-      }
-    },
-    {
-      "slot": "Main hand",
-      "itemId": 249392,
-      "name": "Glimmering Staff",
-      "level": 25,
-      "why": "+34 spell power, +11 Intellect and +11 Stamina. Icicle Rod gives +28 for Frost spells, +18 for the rest and +4 Intellect.",
-      "source": "Enchanting 140. Alynsia at Three Corners in Redridge sells the formula for 45 Merchant’s Favor. It binds to whoever makes it, so only Kaleb can make this one.",
-      "stopgap": "Keep Icicle Rod. For Frost spells it beats Emberstone Staff, which gives +24.",
-      "links": [
-        "https://rankedboost.com/world-of-warcraft/forever/recipes/formula-glimmering-staff/"
-      ],
-      "second": {
-        "itemId": 1155,
-        "name": "Rod of the Sleepwalker",
-        "zone": "blackfathom-deeps",
-        "level": 24,
-        "why": "+32 damage for every spell and +11 Spirit. Close to Glimmering Staff, and it needs no Enchanting.",
-        "source": "Twilight Lord Kelris in Blackfathom Deeps.",
-        "links": [
-          "https://metaforge.app/wow-forever/database/weapons/rod-of-the-sleepwalker"
+          "https://metaforge.app/wow-forever/database/weapons/wand-of-mana-concentration"
         ]
       }
     },
     {
-      "slot": "Shoulders",
-      "itemId": 4315,
-      "name": "Reinforced Woolen Shoulders",
-      "level": 19,
-      "why": "+4 Intellect and +5 spell power.",
-      "source": "Tailoring 95. The pattern is a world drop, so check the Auction House for the pattern or the finished shoulders.",
-      "stopgap": "Keep Double-Stitched Woolen Shoulders.",
+      "slot": "Ring 1",
+      "name": "Curl of Life",
+      "zone": "excavation-site-wetlands",
+      "level": 24,
+      "why": "+5 spell power and +5 Stamina. One of your ring slots is empty.",
+      "source": "Horrors in the Highland in the Excavation Site. The Greenwarden gives it, at the end of his chain in the Wetlands.",
       "links": [
-        "https://www.wowhead.com/forever/item=4315"
-      ]
+        "https://metaforge.app/wow-forever/database/armor/curl-of-life"
+      ],
+      "second": {
+        "name": "Dark Horde Band",
+        "zone": "the-stockade",
+        "level": 21,
+        "why": "+6 spell power and +6 Stamina.",
+        "source": "Targorr the Dread in the Stockade.",
+        "links": [
+          "https://metaforge.app/wow-forever/database/armor/dark-horde-band"
+        ]
+      }
     },
     {
-      "slot": "Chest",
-      "itemId": 5766,
-      "name": "Lesser Wizard’s Robe",
+      "slot": "Ring 2",
+      "name": "Ring of Forlorn Spirits",
+      "zone": "duskwood",
       "level": 22,
-      "why": "+8 Intellect and +5 spell power. Manaweave Robe gives +6 Intellect.",
-      "source": "Tailoring 110 from a trainer. 2 Bolts of Silk Cloth, 2 Fine Thread and 2 Spider’s Silk.",
-      "stopgap": "Keep Manaweave Robe.",
+      "why": "+8 spell power and +2 Stamina.",
+      "source": "The Legend of Stalvan, a long Duskwood chain. The last step is level 35, so start it now and finish it later.",
       "links": [
-        "https://www.wowhead.com/forever/item=5766"
-      ]
+        "https://metaforge.app/wow-forever/database/armor/ring-of-forlorn-spirits"
+      ],
+      "second": {
+        "name": "Ladimore Heirloom Ring",
+        "zone": "duskwood",
+        "level": 28,
+        "why": "+6 Intellect and +5 spell power.",
+        "source": "A Daughter’s Love, a level 35 Duskwood quest that opens at 28.",
+        "links": [
+          "https://metaforge.app/wow-forever/database/armor/ladimore-heirloom-ring"
+        ]
+      }
     },
     {
       "slot": "Feet",
       "itemId": 4320,
       "name": "Spidersilk Boots",
       "level": 20,
-      "why": "+7 spell power, +4 Intellect and +4 Stamina.",
+      "why": "+7 spell power, +4 Intellect and +4 Stamina. Kaleb can make these now.",
       "source": "Tailoring 100 from a trainer. 2 Bolts of Silk Cloth, 4 Medium Leather, 4 Spider’s Silk and 1 Iridescent Pearl. They can be traded.",
-      "stopgap": "Keep Incinerator’s Boots. They give +6 Intellect and +3 Stamina.",
+      "stopgap": "Keep Incinerator’s Boots.",
       "links": [
         "https://www.wowhead.com/forever/item=4320"
-      ]
-    },
-    {
-      "slot": "Ring 1",
-      "itemId": 1449,
-      "name": "Minor Channeling Ring",
-      "level": 17,
-      "why": "+5 spell power and +2 Intellect. One of your ring slots is empty.",
-      "source": "WANTED: Chok’sul, a level 22 Loch Modan quest you can take from level 17. Bring a group. Kimbra Boots are the other reward.",
-      "links": [
-        "https://www.wowhead.com/forever/item=1449"
-      ]
-    },
-    {
-      "slot": "Back",
-      "itemId": 4311,
-      "name": "Heavy Woolen Cloak",
-      "level": 16,
-      "why": "+4 spell power and +4 Spirit.",
-      "source": "Tailoring 80. The pattern is a world drop, so check the Auction House.",
-      "stopgap": "You have Ivycloth Cloak. Check the bonus on its tooltip first.",
-      "links": [
-        "https://www.wowhead.com/forever/item=4311"
-      ]
-    },
-    {
-      "slot": "Waist",
-      "itemId": 6908,
-      "name": "Ghamoo-ra’s Bind",
-      "zone": "blackfathom-deeps",
-      "level": 22,
-      "why": "+8 spell power and +7 Stamina.",
-      "source": "Ghamoo-ra in Blackfathom Deeps.",
-      "stopgap": "Keep Wizard’s Belt. It gives +8 Intellect.",
-      "links": [
-        "https://metaforge.app/wow-forever/database/armor/ghamoo-ras-bind"
-      ]
+      ],
+      "second": {
+        "name": "Glinteye Slippers",
+        "zone": "excavation-site-wetlands",
+        "level": 26,
+        "why": "+7 spell power, +9 Stamina and +6 Spirit.",
+        "source": "Saltspine in the Excavation Site.",
+        "links": [
+          "https://metaforge.app/wow-forever/database/armor/glinteye-slippers"
+        ]
+      }
     },
     {
       "slot": "Hands",
       "itemId": 4318,
       "name": "Gloves of Meditation",
       "level": 21,
-      "why": "+5 spell power and +7 Spirit.",
+      "why": "+5 spell power and +7 Spirit. Kaleb can make these now.",
       "source": "Tailoring 105 from a trainer. 4 Bolts of Woolen Cloth, 3 Fine Thread and 1 Elixir of Wisdom. They can be traded.",
       "stopgap": "You have Shimmering Gloves. Check the bonus on their tooltip first.",
       "links": [
         "https://www.wowhead.com/forever/item=4318"
-      ]
+      ],
+      "second": {
+        "name": "Town Clerk’s Mittens",
+        "zone": "the-stockade",
+        "level": 22,
+        "why": "+7 Intellect and +3 spell power.",
+        "source": "Crime and Punishment in the Stockade.",
+        "links": [
+          "https://metaforge.app/wow-forever/database/armor/town-clerks-mittens"
+        ]
+      }
     },
     {
-      "slot": "Legs",
-      "itemId": 273289,
-      "name": "Ogre Loincloth",
-      "zone": "the-deadmines",
-      "level": 17,
-      "why": "+6 spell power and +6 Stamina.",
-      "source": "Rhahk’Zor, the first Deadmines boss.",
-      "stopgap": "You have Disciple’s Pants. Check the bonus on their tooltip first.",
+      "slot": "Shoulders",
+      "name": "Mantle of Honor",
+      "zone": "duskwood",
+      "level": 20,
+      "why": "+7 Intellect and +7 Spirit.",
+      "source": "Bride of the Embalmer, an elite Duskwood quest. Bring Steezi.",
+      "stopgap": "Keep Double-Stitched Woolen Shoulders.",
       "links": [
-        "https://www.wowhead.com/forever/item=273289"
-      ]
+        "https://metaforge.app/wow-forever/database/armor/mantle-of-honor"
+      ],
+      "second": {
+        "name": "Death Speaker Mantle",
+        "zone": "razorfen-kraul",
+        "level": 27,
+        "why": "+11 Intellect and +6 spell power.",
+        "source": "Death Speaker Jargba in Razorfen Kraul.",
+        "links": [
+          "https://metaforge.app/wow-forever/database/armor/death-speaker-mantle"
+        ]
+      }
+    },
+    {
+      "slot": "Back",
+      "name": "Vine Pruner’s Cloak",
+      "zone": "city-of-dalaran",
+      "level": 24,
+      "why": "+5 spell power and +6 Stamina.",
+      "source": "A Green Sample. Take it from Shylamiir in Stormwind Park, then do the City of Dalaran.",
+      "stopgap": "You have Ivycloth Cloak. Check the bonus on its tooltip first.",
+      "links": [
+        "https://metaforge.app/wow-forever/database/armor/vine-pruners-cloak"
+      ],
+      "second": {
+        "itemId": 4311,
+        "name": "Heavy Woolen Cloak",
+        "level": 16,
+        "why": "+4 spell power and +4 Spirit. You can get it sooner.",
+        "source": "Tailoring 80. The pattern is a world drop, so check the Auction House.",
+        "links": [
+          "https://www.wowhead.com/forever/item=4311"
+        ]
+      }
     },
     {
       "slot": "Wrists",
-      "itemId": 271096,
-      "name": "Aetherwisp Bracers",
-      "zone": "hall-of-thanes",
-      "level": 13,
-      "why": "+3 spell power and more armor than green bracers.",
-      "source": "Faldrim Anvilmar in the Hall of Thanes.",
+      "name": "Spidertank Oilrag",
+      "zone": "gnomeregan",
+      "level": 29,
+      "why": "+9 spell power.",
+      "source": "Electrocutioner 6000 in Gnomeregan.",
       "stopgap": "Keep Bracers of the People’s Militia.",
       "links": [
-        "https://www.wowhead.com/forever/item=271096"
-      ]
-    },
-    {
-      "slot": "Head",
-      "itemId": 4373,
-      "name": "Shadow Goggles",
-      "level": null,
-      "why": "+5 Intellect and +6 Spirit in an empty slot.",
-      "source": "Engineering 120. The recipe is a world drop, so check the Auction House for the finished goggles. Expect to need about level 19.",
-      "stopgap": "Leave the slot empty.",
-      "links": [
-        "https://www.wowhead.com/forever/item=4373"
-      ]
-    },
-    {
-      "slot": "Ring 2",
-      "itemId": 1156,
-      "name": "Lavishly Jeweled Ring",
-      "level": 17,
-      "why": "+6 Intellect.",
-      "source": "Gilnid in the Deadmines.",
-      "links": [
-        "https://www.wowhead.com/forever/item=1156"
+        "https://metaforge.app/wow-forever/database/armor/spidertank-oilrag"
       ]
     }
   ],
   "keep": [],
   "gearNotes": [
-    "Kaleb has Tailoring and Enchanting. Pearly pieces bind to whoever makes them, so they are on the Professions page and not in this list. At Tailoring 112, Kaleb can make Spidersilk Boots, Gloves of Meditation and Lesser Wizard’s Robe after learning them from a trainer.",
-    "One Deadmines run covers a wand, a ring and the legs. Blackfathom Deeps comes next, from about level 24, for a better staff and wand and a belt.",
-    "No necklace or trinket worth chasing turned up for levels 20 to 25."
+    "Start with what Kaleb can make at Tailoring 112: Spidersilk Boots, Gloves of Meditation and Lesser Wizard’s Robe. Silk Headband follows at 125.",
+    "Astral Knot Garment, the mage class quest at 26, gives a robe. One of its books is in a tower in Redridge, where you are based.",
+    "The Stockade is close by and covers the legs, a ring and gloves. From level 28 to 30, the City of Dalaran has the best pieces, and most of a set.",
+    "Pearly pieces bind to whoever makes them, so they are on the Professions page and not in this list."
   ],
   "cooking": {
     "writtenFor": [125, 225],
@@ -209,7 +301,7 @@
         },
         {
           "recipe": 6686,
-          "why": "The same 8 slots from linen, which Westfall is full of. The pattern is sold there too."
+          "why": "The same 8 slots from linen, if you have linen left over. The pattern is sold in Westfall."
         },
         {
           "recipe": 1257374,
@@ -217,7 +309,7 @@
         },
         {
           "recipe": 1257380,
-          "why": "+9 Arcane damage and Intellect from level 15. The pattern drops in the Deadmines, where you are both going anyway."
+          "why": "+9 Arcane damage and Intellect from level 15. The pattern drops in the Deadmines, so get it only if you go there."
         },
         {
           "recipe": 3855,
@@ -241,7 +333,7 @@
         },
         {
           "recipe": 8762,
-          "why": "+9 spell power and +8 Stamina for level 27, from cheap parts and a trainer."
+          "why": "On Kaleb’s gear list. +9 spell power and +8 Stamina for level 27, from cheap parts and a trainer."
         }
       ],
       "use": [
@@ -502,22 +594,22 @@
     ]
   },
   "rotation": [
-    "Open with Frostbolt when a slow helps. In a duo, give your partner time to get the target’s attention.",
-    "Use Arcane Missiles when Missile Barrage lights up or when you can channel safely.",
-    "Polymorph a second enemy before it reaches you. Shoot to finish low-health enemies and save mana."
+    "Open with Frostbolt, and give Steezi time to get the target’s attention.",
+    "Use Arcane Missiles when Missile Barrage lights up. Use Ice Lance on anything frozen.",
+    "When a group gets close, use Frost Nova, step back, then Cone of Cold if it follows. Wand the last bit of health to save mana."
   ],
   "milestones": [
     {
-      "level": "20",
-      "goal": "Blink, Evocation, Mana Shield, Polymorph Rank 2, Frostbolt Rank 4, and teleports to Stormwind and Ironforge. Ice Lance if you went that way with your talents"
+      "level": "26",
+      "goal": "Cone of Cold. Put its macro on your bar the same day"
     },
     {
-      "level": "22",
-      "goal": "Fire Blast Rank 3, Scorch, Frost Ward and Arcane Explosion Rank 2"
+      "level": "28",
+      "goal": "Conjure Mana Agate, a mana gem to carry"
     },
     {
-      "level": "24",
-      "goal": "Counterspell. Put its macro on your bar the same day"
+      "level": "30",
+      "goal": "Ice Armor"
     }
   ]
 }

@@ -369,7 +369,7 @@
    "base": "Rebel Camp, then Booty Bay (27.5, 77.7)",
    "see": ["Nesingwary’s hunting quests", "Colonel Kurzen’s compound", "Booty Bay and its pirates", "The fighting pit at Gurubashi Arena"],
    "dungeons": [
-    {"name": "The Drowned City", "minLevel": 35, "maxLevel": 40},
+    {"name": "The Drowned City"},
     {"name": "Zul’Gurub", "minLevel": 60, "maxLevel": 60, "raid": true}
    ],
    "starts": [
@@ -392,10 +392,6 @@
    "name": "Alterac Mountains",
    "land": "Eastern Kingdoms",
    "side": "Contested",
-   "minLevel": 27,
-   "maxLevel": 39,
-   "getThere": "Walk north from Southshore. There is no Alliance flight here.",
-   "watch": "The Ruins of Alterac are full of elites at 36 to 43.",
    "about": "Cold ruins held by ogres and the Syndicate, above Hillsbrad.",
    "base": "None. Work from Southshore.",
    "see": ["The ruined city of Alterac and its ogres", "Syndicate camps", "The magic city of Dalaran, now a dungeon"],
@@ -417,10 +413,6 @@
    "name": "Desolace",
    "land": "Kalimdor",
    "side": "Contested",
-   "minLevel": 30,
-   "maxLevel": 39,
-   "getThere": "Fly to Nijel’s Point, or walk from Stonetalon.",
-   "watch": "Helping one centaur clan turns the other against you.",
    "about": "Grey wasteland split between warring centaur clans. Pick a side and it leads on to Shen’dralas.",
    "base": "Nijel’s Point (64.7, 10.4)",
    "see": ["Choose the Gelkis or the Magram centaurs", "A shipwreck to salvage", "Maraudon, for later"],
@@ -1093,7 +1085,7 @@
    "dungeons": [
     {"name": "Ruins of Lordaeron"},
     {"name": "Scarlet Monastery Graveyard"},
-    {"name": "Scarlet Monastery Library", "minLevel": 33, "maxLevel": 41},
+    {"name": "Scarlet Monastery Library"},
     {"name": "Scarlet Monastery Armory", "minLevel": 36, "maxLevel": 44},
     {"name": "Scarlet Monastery Cathedral", "minLevel": 38, "maxLevel": 46}
    ],

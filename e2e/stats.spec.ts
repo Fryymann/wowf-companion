@@ -11,7 +11,7 @@ test('stats start at the character’s class and level, and another class can be
   await expect(page.getByLabel('Level')).toHaveValue('15');
   await openAll(page);
   await expect(page.getByTestId('wants')).toContainText('Bear Form');
-  await expect(page.getByTestId('stats-gear')).toContainText('Blackened Defias Armor');
+  await expect(page.getByTestId('stats-gear')).toContainText('Garb of Florid Feathers');
   await page.getByRole('button', { name: 'Shaman', exact: true }).click();
   await page.getByLabel('Level').fill('10');
   await expect(page.getByTestId('wants')).toContainText('Enhancement');

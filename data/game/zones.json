@@ -337,6 +337,94 @@
         "stats": "+8 Intellect, +6 Stamina",
         "from": "Carnage",
         "quest": "legacy:carnage"
+      },
+      {
+        "name": "Prospector’s Signet",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Ring",
+        "opensAt": 23,
+        "stats": "+4 Stamina, +4 Intellect",
+        "from": "Understanding Our Present",
+        "quest": "legacy:understanding-our-present"
+      },
+      {
+        "name": "Excavation Cloak",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Back",
+        "opensAt": 23,
+        "stats": "+4 Stamina, +4 Strength",
+        "from": "Understanding Our Present",
+        "quest": "legacy:understanding-our-present"
+      },
+      {
+        "name": "Golem War Cloak",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Back",
+        "opensAt": 24,
+        "stats": "+6 Strength",
+        "from": "Gleaning Our Future",
+        "quest": "legacy:gleaning-our-future"
+      },
+      {
+        "name": "Rune-Etched Ring",
+        "classes": [
+          "Druid",
+          "Mage"
+        ],
+        "slot": "Ring",
+        "opensAt": 24,
+        "stats": "+10 Stamina",
+        "from": "Gleaning Our Future",
+        "quest": "legacy:gleaning-our-future"
+      },
+      {
+        "name": "Fury Ring",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Ring",
+        "opensAt": 26,
+        "stats": "+6 Strength, +2 Spirit",
+        "from": "A Grim Task",
+        "quest": "legacy:a-grim-task"
+      },
+      {
+        "name": "Fallen Dragon’s Scepter",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Two-hand staff",
+        "opensAt": 24,
+        "stats": "+11 Intellect, +13 Spirit",
+        "from": "Stopping the Cycle",
+        "quest": "legacy:stopping-the-cycle"
+      },
+      {
+        "name": "Swampland Trousers",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Legs",
+        "opensAt": 28,
+        "stats": "+11 Stamina, +4 Intellect",
+        "from": "The Thandol Span",
+        "quest": "legacy:the-thandol-span"
+      },
+      {
+        "name": "Stalking Pants",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Legs",
+        "opensAt": 21,
+        "stats": "+6 Agility, +6 Stamina",
+        "from": "Wenna Silkbeard sells them, for about 79 silver"
       }
     ],
     "source": "https://games.gg/world-of-warcraft/guides/wow-forever-wetlands-leveling-guide/",
@@ -366,7 +454,7 @@
         "url": "https://metaforge.app/wow-forever/database/armor/razormaw-shorts"
       }
     ],
-    "checkedAt": "2026-12-27"
+    "checkedAt": "2026-12-31"
   },
   {
     "id": "duskwood",
@@ -398,6 +486,87 @@
         "stats": "+7 Intellect, +7 Spirit",
         "from": "Bride of the Embalmer",
         "quest": "legacy:bride-of-the-embalmer"
+      },
+      {
+        "name": "Ring of Ruin",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Ring",
+        "opensAt": 22,
+        "stats": "+6 Agility, +4 Strength",
+        "from": "The Legend of Stalvan",
+        "quest": "legacy:the-legend-of-stalvan"
+      },
+      {
+        "name": "Ring of Forlorn Spirits",
+        "classes": [
+          "Druid",
+          "Mage"
+        ],
+        "slot": "Ring",
+        "opensAt": 22,
+        "stats": "Up to +8 spell damage and healing, +2 Stamina",
+        "from": "The Legend of Stalvan",
+        "quest": "legacy:the-legend-of-stalvan"
+      },
+      {
+        "name": "Consecrated Wand",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Wand",
+        "opensAt": 23,
+        "stats": "24.3 DPS, +2 Intellect, +2 Spirit",
+        "from": "Worgen in the Woods",
+        "quest": "legacy:worgen-in-the-woods"
+      },
+      {
+        "name": "Cloak of the Faith",
+        "classes": [
+          "Druid",
+          "Mage"
+        ],
+        "slot": "Back",
+        "opensAt": 23,
+        "stats": "+4 Stamina, +4 Spirit",
+        "from": "Worgen in the Woods",
+        "quest": "legacy:worgen-in-the-woods"
+      },
+      {
+        "name": "Night Watch Pantaloons",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Legs",
+        "opensAt": 20,
+        "stats": "+9 Stamina, +8 Intellect",
+        "from": "Morbent Fel",
+        "quest": "legacy:morbent-fel"
+      },
+      {
+        "name": "Watch Master’s Cloak",
+        "classes": [
+          "Druid",
+          "Mage"
+        ],
+        "slot": "Back",
+        "opensAt": 20,
+        "stats": "+7 Stamina",
+        "from": "Morbent Fel",
+        "quest": "legacy:morbent-fel"
+      },
+      {
+        "name": "Ladimore Heirloom Ring",
+        "classes": [
+          "Druid",
+          "Mage"
+        ],
+        "slot": "Ring",
+        "opensAt": 28,
+        "stats": "+6 Intellect, up to +5 spell damage and healing",
+        "from": "A Daughter’s Love",
+        "quest": "legacy:a-daughters-love"
       }
     ],
     "source": "https://games.gg/world-of-warcraft/guides/wow-forever-duskwood-guide/",
@@ -423,7 +592,7 @@
         "url": "https://metaforge.app/wow-forever/database/armor/zodiac-gloves"
       }
     ],
-    "checkedAt": "2026-12-27"
+    "checkedAt": "2026-12-31"
   },
   {
     "id": "ashenvale",
@@ -519,6 +688,28 @@
         "opensAt": 30,
         "stats": "+7 Agility, +8 Stamina",
         "from": "Dun Garok riflemen"
+      },
+      {
+        "name": "Shepherd’s Gloves",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Hands",
+        "opensAt": 30,
+        "stats": "+7 Strength, +6 Agility",
+        "from": "Costly Menace",
+        "quest": "legacy:costly-menace"
+      },
+      {
+        "name": "Yeti Fur Cloak",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Back",
+        "opensAt": 29,
+        "stats": "+6 Agility, +3 Strength",
+        "from": "Bartolo’s Yeti Fur Cloak",
+        "quest": "legacy:bartolos-yeti-fur-cloak"
       }
     ],
     "source": "https://www.hardcorehelper.com/forever/guides/wow-forever-leveling-guide-25-30",
@@ -536,7 +727,7 @@
         "url": "https://buildsforge.com/en/wow-forever/guides/druid-leveling-gear/"
       }
     ],
-    "checkedAt": "2026-12-27"
+    "checkedAt": "2026-12-31"
   },
   {
     "id": "thousand-needles",
@@ -567,7 +758,7 @@
     "maxLevel": 40,
     "why": "Open hills with a small Alliance camp at Refuge Pointe.",
     "getThere": "Walk north from the Wetlands over the Thandol Span.",
-    "watch": "Best kept for after 30.",
+    "watch": "One quest opens at 30. Most of the others are 36 and up.",
     "gear": [],
     "source": "https://games.gg/world-of-warcraft/guides/wow-forever-zone-levels-where-to-level-at-every-level-1-to-60/",
     "sources": [
@@ -576,7 +767,7 @@
         "url": "https://games.gg/world-of-warcraft/guides/wow-forever-zone-levels-where-to-level-at-every-level-1-to-60/"
       }
     ],
-    "checkedAt": "2026-12-27"
+    "checkedAt": "2026-12-31"
   },
   {
     "id": "stranglethorn-vale",
@@ -586,7 +777,30 @@
     "why": "The biggest quest zone of the 30s, with hunting quests that go fast with two.",
     "getThere": "Walk south from Duskwood.",
     "watch": "Expect Horde players.",
-    "gear": [],
+    "gear": [
+      {
+        "name": "Palm Frond Mantle",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Shoulders",
+        "opensAt": 30,
+        "stats": "+7 Intellect, +6 Spirit",
+        "from": "Bad Medicine",
+        "quest": "legacy:bad-medicine"
+      },
+      {
+        "name": "Tiger Hunter Gloves",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Hands",
+        "opensAt": 28,
+        "stats": "+8 Agility, +7 Strength",
+        "from": "Tiger Mastery",
+        "quest": "legacy:tiger-mastery"
+      }
+    ],
     "source": "https://games.gg/world-of-warcraft/guides/wow-forever-zone-levels-where-to-level-at-every-level-1-to-60/",
     "sources": [
       {
@@ -594,7 +808,97 @@
         "url": "https://games.gg/world-of-warcraft/guides/wow-forever-zone-levels-where-to-level-at-every-level-1-to-60/"
       }
     ],
-    "checkedAt": "2026-12-27"
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "alterac-mountains",
+    "name": "Alterac Mountains",
+    "minLevel": 27,
+    "maxLevel": 39,
+    "why": "Syndicate camps next door to Hillsbrad, and the way into the City of Dalaran.",
+    "getThere": "Walk north from Southshore. There is no Alliance flight here.",
+    "watch": "The Ruins of Alterac are full of elites at 36 to 43.",
+    "gear": [],
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Alterac+Mountains",
+    "sources": [
+      {
+        "name": "Quest levels",
+        "url": "https://metaforge.app/wow-forever/database/quests?sub=Alterac+Mountains"
+      },
+      {
+        "name": "Zone levels",
+        "url": "https://games.gg/world-of-warcraft/guides/wow-forever-zone-levels-where-to-level-at-every-level-1-to-60/"
+      }
+    ],
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "desolace",
+    "name": "Desolace",
+    "minLevel": 30,
+    "maxLevel": 39,
+    "why": "Quests from Nijel’s Point, with a choice between two centaur clans.",
+    "getThere": "Fly to Nijel’s Point, or walk from Stonetalon.",
+    "watch": "Helping one centaur clan turns the other against you.",
+    "gear": [
+      {
+        "name": "Ring of Calm",
+        "classes": [
+          "Druid",
+          "Mage"
+        ],
+        "slot": "Ring",
+        "opensAt": 30,
+        "stats": "+7 Spirit",
+        "from": "Centaur Bounty",
+        "quest": "legacy:centaur-bounty"
+      },
+      {
+        "name": "Gloves of Insight",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Hands",
+        "opensAt": 30,
+        "stats": "+7 Stamina, up to +7 spell damage and healing",
+        "from": "Return to Vahlarriel",
+        "quest": "legacy:return-to-vahlarriel"
+      },
+      {
+        "name": "Moonlit Amice",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Shoulders",
+        "opensAt": 30,
+        "stats": "+7 Stamina, up to +7 spell damage and healing",
+        "from": "Return to Vahlarriel",
+        "quest": "legacy:return-to-vahlarriel"
+      },
+      {
+        "name": "Kodo Rustler Boots",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Feet",
+        "opensAt": 30,
+        "stats": "+8 Intellect, +5 Spirit, +3 Stamina",
+        "from": "Kodo Roundup",
+        "quest": "legacy:kodo-roundup"
+      }
+    ],
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Desolace",
+    "sources": [
+      {
+        "name": "Quest levels",
+        "url": "https://metaforge.app/wow-forever/database/quests?sub=Desolace"
+      },
+      {
+        "name": "Zone levels",
+        "url": "https://games.gg/world-of-warcraft/guides/wow-forever-zone-levels-where-to-level-at-every-level-1-to-60/"
+      }
+    ],
+    "checkedAt": "2026-12-31"
   },
   {
     "id": "hall-of-thanes",
@@ -943,6 +1247,16 @@
         "opensAt": 17,
         "stats": "+6 Intellect, +2 Agility",
         "from": "Gilnid"
+      },
+      {
+        "name": "Blackened Defias Armor",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Chest",
+        "opensAt": 17,
+        "stats": "+10 Stamina, +4 Strength, +3 Agility",
+        "from": "Edwin VanCleef"
       }
     ],
     "source": "https://www.warcrafttavern.com/forever/guides/dungeons/",
@@ -1383,6 +1697,26 @@
         "stats": "+5 Stamina, up to +5 spell damage and healing",
         "from": "Horrors in the Highland",
         "quest": "legacy:horrors-in-the-highland"
+      },
+      {
+        "name": "Ring of Power Regulation",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Ring",
+        "opensAt": 28,
+        "stats": "Up to +6 spell damage and healing, 3 mana every 5 seconds",
+        "from": "Relic Guardian"
+      },
+      {
+        "name": "Raptor’s Gaze",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Off-hand",
+        "opensAt": 26,
+        "stats": "+4 Stamina, +4 Intellect, up to +8 spell damage and healing",
+        "from": "Shadetooth"
       }
     ],
     "source": "https://www.warcrafttavern.com/forever/guides/dungeons/",
@@ -1400,7 +1734,7 @@
         "url": "https://blazingboost.com/wow-forever-classic/wow-forever-alliance-leveling-guide"
       }
     ],
-    "checkedAt": "2026-12-27"
+    "checkedAt": "2026-12-31"
   },
   {
     "id": "city-of-dalaran",
@@ -1409,16 +1743,112 @@
     "maxLevel": 35,
     "dungeon": "Alterac Mountains",
     "why": "New in Forever: the mage city, with eight bosses from the sewers up.",
-    "getThere": "In the Alterac Mountains, north of Southshore.",
-    "watch": "The key needs level 30. One key opens the gate for the whole group.",
+    "getThere": "Through the sewer grate in the west wall of Dalaran, at the west edge of the Alterac Mountains. Walk up from Southshore.",
+    "watch": "Someone in the group needs the sewer key, which opens at level 30. Sites also suggest level 30 for the last bosses.",
     "gear": [
+      {
+        "name": "Defender of Dalaran",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Two-hand mace",
+        "opensAt": 30,
+        "stats": "31.4 DPS, +9 Strength, +13 Stamina, +9 Intellect",
+        "from": "Heart of Disruption",
+        "quest": "legacy:heart-of-disruption"
+      },
+      {
+        "name": "Renewing Footpads",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Feet",
+        "opensAt": 30,
+        "stats": "+11 Intellect, +5 Stamina, up to +11 healing or +4 spell damage",
+        "from": "Heart of Disruption",
+        "quest": "legacy:heart-of-disruption"
+      },
+      {
+        "name": "Runebound Gloves",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Hands",
+        "opensAt": 24,
+        "stats": "+12 attack power, +7 Stamina, +4 Spirit",
+        "from": "Power Overwhelming",
+        "quest": "legacy:power-overwhelming"
+      },
+      {
+        "name": "Violet Sash",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Waist",
+        "opensAt": 24,
+        "stats": "+9 Intellect, up to +6 spell damage and healing",
+        "from": "Power Overwhelming",
+        "quest": "legacy:power-overwhelming"
+      },
+      {
+        "name": "Vine Pruner’s Cloak",
+        "classes": [
+          "Druid",
+          "Mage"
+        ],
+        "slot": "Back",
+        "opensAt": 24,
+        "stats": "+6 Stamina, up to +5 spell damage and healing",
+        "from": "A Green Sample",
+        "quest": "legacy:a-green-sample"
+      },
+      {
+        "name": "Ephemeral Grips",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Hands",
+        "opensAt": 27,
+        "stats": "+7 Stamina, +7 Intellect, +9 Arcane spell damage",
+        "from": "Arcane Anomaly"
+      },
+      {
+        "name": "Drape of Shifting Energy",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Back",
+        "opensAt": 27,
+        "stats": "+12 attack power, +7 Spirit",
+        "from": "Arcanic Enigma"
+      },
+      {
+        "name": "Wand of Mana Concentration",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Wand",
+        "opensAt": 27,
+        "stats": "31.2 DPS, +4 Intellect",
+        "from": "Arcanic Enigma"
+      },
+      {
+        "name": "Violet Sorcerer’s Robes",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Chest",
+        "opensAt": 27,
+        "stats": "+15 Intellect, up to +9 spell damage and healing",
+        "from": "Arcanic Enigma"
+      },
       {
         "name": "Unstable Crystalline Shoulderpads",
         "classes": [
           "Druid"
         ],
         "slot": "Shoulders",
-        "opensAt": null,
+        "opensAt": 28,
         "stats": "+9 Agility, +6 Stamina",
         "from": "Unstable Sentinel"
       },
@@ -1428,19 +1858,99 @@
           "Druid"
         ],
         "slot": "Waist",
-        "opensAt": null,
+        "opensAt": 28,
         "stats": "+9 Agility, +6 Stamina",
         "from": "Mana Devourer"
       },
       {
-        "name": "Violet Sorcerer set",
+        "name": "Cartilage Shapers",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Hands",
+        "opensAt": 28,
+        "stats": "+9 Agility, +8 Spirit",
+        "from": "Lyn the Ignored"
+      },
+      {
+        "name": "Spine of the Devourer",
         "classes": [
           "Mage"
         ],
-        "slot": "Five pieces",
-        "opensAt": null,
-        "stats": "Cloth caster set. Check the tooltips for its stats",
-        "from": "Bosses and ordinary enemies"
+        "slot": "Two-hand staff",
+        "opensAt": 28,
+        "stats": "Up to +36 spell damage and healing, +14 Stamina",
+        "from": "Mana Devourer"
+      },
+      {
+        "name": "Violet Sorcerer’s Wraps",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Hands",
+        "opensAt": 28,
+        "stats": "+9 Intellect, +1% spell hit",
+        "from": "Ordinary enemies. It can be traded until worn"
+      },
+      {
+        "name": "Violet Sorcerer’s Sandals",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Feet",
+        "opensAt": 28,
+        "stats": "+11 Intellect, +7 Stamina",
+        "from": "Ordinary enemies. It can be traded until worn"
+      },
+      {
+        "name": "Garb of Fallen Felbark",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Chest",
+        "opensAt": 29,
+        "stats": "+13 Intellect, +9 Agility, +7 Stamina",
+        "from": "Fel Ancient"
+      },
+      {
+        "name": "Blightleaf Rope",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Waist",
+        "opensAt": 29,
+        "stats": "+10 Intellect, up to +7 spell damage and healing",
+        "from": "Fel Ancient"
+      },
+      {
+        "name": "Violet Sorcerer’s Leggings",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Legs",
+        "opensAt": 29,
+        "stats": "+13 Intellect, +5 Spirit, up to +12 spell damage and healing",
+        "from": "Ordinary enemies. It can be traded until worn"
+      },
+      {
+        "name": "Violet Sorcerer’s Mantle",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Shoulders",
+        "opensAt": 30,
+        "stats": "+9 Intellect",
+        "from": "Shade of the Archmage"
+      },
+      {
+        "name": "Archmagister’s Faceted Pendant",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Neck",
+        "opensAt": 30,
+        "stats": "+12 attack power, +6 Intellect",
+        "from": "Shade of the Archmage"
       }
     ],
     "source": "https://www.warcrafttavern.com/forever/guides/dungeons/",
@@ -1456,9 +1966,17 @@
       {
         "name": "Druid gear by level",
         "url": "https://buildsforge.com/en/wow-forever/guides/druid-leveling-gear/"
+      },
+      {
+        "name": "Item pages",
+        "url": "https://metaforge.app/wow-forever/database/armor/violet-sorcerers-robes"
+      },
+      {
+        "name": "Entrance and quests",
+        "url": "https://warcraft.wiki.gg/wiki/City_of_Dalaran"
       }
     ],
-    "checkedAt": "2026-12-27"
+    "checkedAt": "2026-12-31"
   },
   {
     "id": "gnomeregan",
@@ -1540,6 +2058,16 @@
         "opensAt": 29,
         "stats": "Up to +9 spell damage and healing",
         "from": "Electrocutioner 6000"
+      },
+      {
+        "name": "Electromagnetic Gigaflux Reactivator",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Head",
+        "opensAt": 31,
+        "stats": "+8 Intellect, +9 Spirit, up to +8 spell damage and healing",
+        "from": "Mekgineer Thermaplugg"
       }
     ],
     "source": "https://www.warcrafttavern.com/forever/guides/dungeons/",
@@ -1553,7 +2081,7 @@
         "url": "https://timesaver.gg/tools/wow-forever/dungeon-loot/gnomeregan"
       }
     ],
-    "checkedAt": "2026-12-27"
+    "checkedAt": "2026-12-31"
   },
   {
     "id": "razorfen-kraul",
@@ -1626,6 +2154,77 @@
         "opensAt": 29,
         "stats": "+26 attack power, +12 Intellect",
         "from": "Agathelos the Raging"
+      },
+      {
+        "name": "Batwing Mantle",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Shoulders",
+        "opensAt": 29,
+        "stats": "+11 Intellect, up to +6 spell damage and healing",
+        "from": "Blind Hunter, a rare boss"
+      },
+      {
+        "name": "Whisperwind Headdress",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Head",
+        "opensAt": 29,
+        "stats": "+11 Stamina, +11 Spirit, up to +7 spell damage and healing",
+        "from": "Earthcaller Halmgar"
+      },
+      {
+        "name": "Geomancer Headdress",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Head",
+        "opensAt": 25,
+        "stats": "+14 Spirit, up to +13 healing or +4 spell damage",
+        "from": "Roogug"
+      },
+      {
+        "name": "Stygian Bone Amulet",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Neck",
+        "opensAt": 29,
+        "stats": "+4 Stamina, up to +5 spell damage and healing",
+        "from": "Blind Hunter, a rare boss"
+      },
+      {
+        "name": "Death Speaker Robes",
+        "classes": [
+          "Druid",
+          "Mage"
+        ],
+        "slot": "Chest",
+        "opensAt": 26,
+        "stats": "+11 Intellect, +4 Stamina, up to +20 healing or +7 spell damage",
+        "from": "Death Speaker Jargba"
+      },
+      {
+        "name": "Thorncursed Grips",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Hands",
+        "opensAt": 27,
+        "stats": "+18 attack power",
+        "from": "Aggem Thorncurse"
+      },
+      {
+        "name": "Lancer Boots",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Feet",
+        "opensAt": 25,
+        "stats": "+5 Agility, +6 Stamina, +4 Spirit",
+        "from": "Mortality Wanes, a quest given inside"
       }
     ],
     "source": "https://www.warcrafttavern.com/forever/guides/dungeons/",
@@ -1639,7 +2238,7 @@
         "url": "https://timesaver.gg/tools/wow-forever/dungeon-loot/razorfen-kraul"
       }
     ],
-    "checkedAt": "2026-12-27"
+    "checkedAt": "2026-12-31"
   },
   {
     "id": "scarlet-monastery-graveyard",
@@ -1650,14 +2249,188 @@
     "why": "The first and easiest wing of the Monastery. A place to aim for at 30.",
     "getThere": "In Tirisfal Glades, north of Undercity.",
     "watch": "Deep in Horde land.",
+    "gear": [
+      {
+        "name": "Ironspine’s Eye",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Ring",
+        "opensAt": 30,
+        "stats": "+9 Agility, +4 Strength",
+        "from": "Ironspine, a rare boss"
+      },
+      {
+        "name": "Ebon Vise",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Hands",
+        "opensAt": 30,
+        "stats": "+6 Agility, +4 Strength, +8 Stamina",
+        "from": "Fallen Champion, a rare boss"
+      },
+      {
+        "name": "Ghostshard Talisman",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Neck",
+        "opensAt": 30,
+        "stats": "+14 attack power, +9 Stamina",
+        "from": "Azshir the Sleepless, a rare boss"
+      },
+      {
+        "name": "Embalmed Shroud",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Head",
+        "opensAt": 30,
+        "stats": "+7 Stamina, +12 Spirit, up to +24 healing or +8 spell damage",
+        "from": "Fallen Champion, a rare boss"
+      },
+      {
+        "name": "Bloodmage Mantle",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Shoulders",
+        "opensAt": 30,
+        "stats": "+9 Intellect, up to +9 spell damage and healing",
+        "from": "Bloodmage Thalnos"
+      },
+      {
+        "name": "Orb of the Forgotten Seer",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Off-hand",
+        "opensAt": 32,
+        "stats": "Up to +14 spell damage and healing",
+        "from": "Bloodmage Thalnos"
+      }
+    ],
+    "source": "https://www.warcrafttavern.com/forever/guides/dungeons/",
+    "sources": [
+      {
+        "name": "Dungeon levels",
+        "url": "https://www.warcrafttavern.com/forever/guides/dungeons/"
+      },
+      {
+        "name": "Loot by boss",
+        "url": "https://timesaver.gg/tools/wow-forever/dungeon-loot/scarlet-monastery"
+      }
+    ],
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "scarlet-monastery-library",
+    "name": "Scarlet Monastery Library",
+    "minLevel": 33,
+    "maxLevel": 41,
+    "dungeon": "Tirisfal Glades",
+    "why": "The second wing of the Monastery, with good caster gear.",
+    "getThere": "In Tirisfal Glades, north of Undercity, beside the Graveyard wing.",
+    "watch": "Deep in Horde land.",
+    "gear": [
+      {
+        "name": "Explorers’ League Commendation",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Neck",
+        "opensAt": 28,
+        "stats": "+9 Stamina, +9 Spirit",
+        "from": "Mythology of the Titans",
+        "quest": "legacy:mythology-of-the-titans"
+      },
+      {
+        "name": "Dog Training Gloves",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Hands",
+        "opensAt": 31,
+        "stats": "+24 attack power",
+        "from": "Houndmaster Loksey"
+      },
+      {
+        "name": "Loksey’s Training Stick",
+        "classes": [
+          "Druid"
+        ],
+        "slot": "Two-hand staff",
+        "opensAt": 31,
+        "stats": "+28 attack power",
+        "from": "Houndmaster Loksey"
+      },
+      {
+        "name": "Illusionary Rod",
+        "classes": [
+          "Druid",
+          "Mage"
+        ],
+        "slot": "Two-hand staff",
+        "opensAt": 34,
+        "stats": "Up to +44 spell damage and healing, +10 Stamina, +6 Intellect, +7 Spirit",
+        "from": "Arcanist Doan"
+      },
+      {
+        "name": "Mantle of Doan",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Shoulders",
+        "opensAt": 34,
+        "stats": "+6 Intellect, +8 Spirit, up to +7 spell damage and healing",
+        "from": "Arcanist Doan"
+      },
+      {
+        "name": "Library Walkers",
+        "classes": [
+          "Mage"
+        ],
+        "slot": "Feet",
+        "opensAt": 34,
+        "stats": "+9 Intellect, up to +13 healing or +5 spell damage",
+        "from": "Arcanist Doan"
+      }
+    ],
+    "source": "https://www.warcrafttavern.com/forever/guides/dungeons/",
+    "sources": [
+      {
+        "name": "Dungeon levels",
+        "url": "https://www.warcrafttavern.com/forever/guides/dungeons/"
+      },
+      {
+        "name": "Loot by boss",
+        "url": "https://timesaver.gg/tools/wow-forever/dungeon-loot/scarlet-monastery"
+      }
+    ],
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "the-drowned-city",
+    "name": "The Drowned City",
+    "minLevel": 35,
+    "maxLevel": 40,
+    "dungeon": "Stranglethorn Vale",
+    "why": "New in Forever: a sunken troll city with a sea serpent at the end. Its quests open around 30 to 34.",
+    "getThere": "Under the sea off the north-west coast of Stranglethorn Vale. Fly to Westfall and swim south, or ride down from Duskwood.",
+    "watch": "Part of it is under water, so bring water breathing. Enemies come in big groups. This list has no stats for its gear yet.",
     "gear": [],
     "source": "https://www.warcrafttavern.com/forever/guides/dungeons/",
     "sources": [
       {
         "name": "Dungeon levels",
         "url": "https://www.warcrafttavern.com/forever/guides/dungeons/"
+      },
+      {
+        "name": "Dungeon guide",
+        "url": "https://www.warcrafttavern.com/forever/guides/the-drowned-city/"
       }
     ],
-    "checkedAt": "2026-12-27"
+    "checkedAt": "2026-12-31"
   }
 ]

@@ -14,9 +14,9 @@ export const FIT = { fits: 'Fits now', later: 'Later', outgrown: 'Outgrown', unk
 export const GEAR = { now: 'Go for it now', hard: 'Hard for now', later: 'Later', unknown: 'Check the tooltip' };
 export const GEAR_RANK = { now: 0, hard: 1, unknown: 2, later: 3 };
 /** The atlas covers places that open by this level. */
-const TOP = 30;
+const TOP = 35;
 /** Where the level chart starts and ends. */
-const FROM = 10, TO = 40;
+const FROM = 10, TO = 45;
 
 export interface Person { id: string; name: string; class: string; s: Sections }
 /** The level to look at, for the character or pair it was chosen on. */
@@ -42,7 +42,7 @@ export function atlasView(id: string) {
 
   return [
     h('header', { class: 'hero' }, h('div', null, h('h1', null, 'Zone atlas'), h('p', null, own.map((p, i) => `${p.name}, level ${levels[i] ?? '?'}`).join(' · ')),
-      h('p', { class: 'note' }, 'Every place open to you on the way to 30. Go in any order you like.'), homes(id, own)),
+      h('p', { class: 'note' }, 'Every place open to you on the way to 35. Go in any order you like.'), homes(id, own)),
       low !== null && look !== null && low < TOP && lookAhead(id, low, look)),
     h('div', { class: 'columns' }, section('atlas.chart', 'Levels at a glance', () => chart(places, own, id, look), { open: true, class: 'wide', testid: 'chart' }),
       people.map(goals), people.map(p => gearFor(p, look))),
@@ -79,7 +79,7 @@ function chart(places: { z: Zone; fit: keyof typeof FIT }[], own: Person[], id: 
     ends[row] = p.z.maxLevel;
     return { ...p, row };
   });
-  const ticks = [10, 15, 20, 25, 30, 35], marks = Map.groupBy(own.filter(p => levelOf(p.s) !== null), p => levelOf(p.s)!);
+  const ticks = [10, 15, 20, 25, 30, 35, 40], marks = Map.groupBy(own.filter(p => levelOf(p.s) !== null), p => levelOf(p.s)!);
   // Every redraw makes a new chart, so it is put back where it was. A new level starts it near that level.
   const view = `${id} ${look}`;
   if (scrolled.view !== view) scrolled = { view, left: null };

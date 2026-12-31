@@ -97,8 +97,8 @@ describe('game data', () => {
       }
     }
   });
-  it('has somewhere to go at every level from 10 to 30', () => {
-    for (let level = 10; level <= 30; level++) {
+  it('has somewhere to go at every level from 10 to 35', () => {
+    for (let level = 10; level <= 35; level++) {
       const fit = (zones as Zone[]).filter(z => zoneFit(z, [at(level)]) === 'fits');
       expect(fit.filter(z => !z.dungeon).length, `zones at ${level}`).toBeGreaterThan(1);
       if (level >= 13) expect(fit.filter(z => z.dungeon).length, `dungeons at ${level}`).toBeGreaterThan(0);
