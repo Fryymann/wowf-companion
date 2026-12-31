@@ -37,21 +37,22 @@ export function sidebar(tab: string) {
           edit && h('button', { id: 'side-level-up', 'aria-label': `Raise ${firstName(c)}’s level`, disabled: level !== null && level >= 60, onclick: () => setLevel((level ?? 0) + 1) }, '+'))),
       h('div', { class: 'switch', role: 'group', 'aria-label': 'Switch character' }, [...state.characters.values()].map(x => h('button', { id: `play-${x.id}`, 'aria-pressed': String(x.id === c.id), onclick: () => { play(x.id); location.hash = `#/${tab}/${x.id}`; } }, firstName(x)))),
       where(c, zone, edit),
-      zone && [look(c, mate, zone), gear(c, zone.id, edit)]),
-    // Beside the first part when the window is wide enough for both, and otherwise under it.
-    h('div', { class: 'side-body' }, mate && partner(c, mate, zone ?? PLACES.find(z => z.id === base(mate.id))),
+      zone && [look(c, mate, zone), gear(c, zone.id, edit)],
+      mate && partner(c, mate, zone ?? PLACES.find(z => z.id === base(mate.id))),
       zone && [quests(c, zone.id, edit), next(c, zone.id)]));
 }
 
 function where(c: Character, zone: Zone | undefined, edit: boolean) {
   const b = zone && BASES.zones[zone.id], fit = zone && zoneFit(zone, [sections(c.id)]), mate = partnerOf(c.id), mateZone = mate && PLACES.find(z => z.id === base(mate.id));
-  return h('div', { class: 'based', 'data-testid': 'side-base' },
-    h('div', { class: 'line' }, h('small', null, 'Based in'), edit && h('button', { id: 'side-move', class: 'link', 'aria-expanded': String(moving), onclick: () => { moving = !moving; changed(); } }, moving ? 'Close' : 'Move')),
-    h('a', { href: `#/base/${c.id}`, class: 'place' }, zone?.name ?? 'No base set'), zone && h('span', { class: `tag ${fit}` }, fit === 'fits' ? `${zone.minLevel}–${zone.maxLevel}` : `${zone.minLevel}–${zone.maxLevel}, ${FIT[fit!].toLowerCase()}`),
-    b && h('small', null, b.inn ? b.inn.town : 'No inn here', !b.flight && ' · No flight path'),
+  // The zone is in the title, so that it still shows while the section is closed.
+  const title = ['Base', h('small', null, zone ? ` ${zone.name}, ${zone.minLevel}–${zone.maxLevel}${fit === 'fits' ? '' : `, ${FIT[fit!].toLowerCase()}`}` : ' not set')];
+  return section('side.base', title, () => [
+    b && h('div', { class: 'line' }, h('span', null, b.inn ? b.inn.town : 'No inn here', !b.flight && ' · No flight path'),
+      edit && h('button', { id: 'side-move', class: 'link', 'aria-expanded': String(moving), onclick: () => { moving = !moving; changed(); } }, moving ? 'Close' : 'Move')),
     !zone && edit && mateZone && h('button', { id: 'side-join', onclick: () => setBase(c.id, mateZone.id) }, `Join ${firstName(mate!)} in ${mateZone.name}`),
     (moving || !zone) && edit && h('select', { id: 'side-base-pick', 'aria-label': `Where ${firstName(c)} is based`, onchange: (e: Event) => { moving = false; setBase(c.id, (e.target as HTMLSelectElement).value || null); } },
-      h('option', { value: '' }, 'Pick a zone'), PLACES.map(z => h('option', { value: z.id, selected: z.id === zone?.id }, `${z.name}, ${z.minLevel}–${z.maxLevel}`))));
+      h('option', { value: '' }, 'Pick a zone'), PLACES.map(z => h('option', { value: z.id, selected: z.id === zone?.id }, `${z.name}, ${z.minLevel}–${z.maxLevel}`))),
+    zone && h('a', { class: 'more', href: `#/base/${c.id}` }, 'Open the Base page')], { open: true, class: 'based', testid: 'side-base' });
 }
 
 const findsFor = (c: Character, zone: Zone) => findsIn(zone, sections(c.id), PLANS.get(c.id), PROFESSIONS, COOKING, FINDS, FISHING);

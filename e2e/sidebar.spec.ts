@@ -133,9 +133,36 @@ test('both color schemes use one text size everywhere, and keep the sidebar plai
     expect(await size('main .quests b')).toBe(await size('.side'));
     expect(await size('main .quests small')).toBe(await size('.side .who small'));
     // Charcoal draws boxes around cards on the pages. The sidebar stays plain in both.
-    await expect(page.locator('main .card').first()).toHaveCSS('border-top-width', theme === 'charcoal' ? '1px' : '0px');
-    await expect(page.locator('.side .card').first()).toHaveCSS('border-top-width', '0px');
+    await expect(page.locator('main .card').first()).toHaveCSS('border-left-width', theme === 'charcoal' ? '1px' : '0px');
+    await expect(page.locator('.side .card').first()).toHaveCSS('border-left-width', '0px');
   }
+});
+
+test('the sidebar is one narrow column, and every section in it folds and stays folded', async ({ page, isMobile }) => {
+  if (!isMobile) await page.setViewportSize({ width: 1920, height: 700 });
+  await signIn(page, 'Ian');
+  await open(page);
+  await side(page).getByRole('button', { name: 'Steezi', exact: true }).click();
+  await side(page).getByLabel('Where Steezi is based').selectOption('wetlands');
+  await expect(page.locator('.queue')).toHaveCount(0);
+  if (!isMobile) expect((await side(page).boundingBox())!.width).toBeLessThanOrEqual(300);
+  const parts = side(page).locator('.card'), titles = side(page).locator('h2 .fold');
+  const count = await titles.count();
+  expect(count).toBeGreaterThanOrEqual(5);
+  expect(new Set(await parts.evaluateAll(all => all.map(e => Math.round(e.getBoundingClientRect().left)))).size).toBe(1);
+  // From the last one up, with the panel scrolled to it. The page beside it stays where it is.
+  for (let i = count - 1; i >= 0; i--) {
+    const title = titles.nth(i);
+    if (await title.getAttribute('aria-expanded') === 'false') continue;
+    await title.click();
+    await expect(title).toHaveAttribute('aria-expanded', 'false');
+    await expect(title).toBeInViewport();
+    if (!isMobile) expect(await page.evaluate(() => scrollY)).toBe(0);
+  }
+  await expect(side(page).getByTestId('side-base')).toContainText('Wetlands');
+  await page.reload();
+  await open(page);
+  await expect(side(page).locator('h2 .fold[aria-expanded=false]')).toHaveCount(count);
 });
 
 test('a level gained is saved from the sidebar', async ({ page }) => {
