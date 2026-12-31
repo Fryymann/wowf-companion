@@ -15,7 +15,7 @@
   ],
   "checkedAt": "2026-12-31",
   "title": "A shapeshifter and a mage",
-  "intro": "Steezi can stand in front, claw or heal. Kaleb slows, freezes and does a lot of damage from the back. Steezi leans toward beast forms and healing, and Kaleb toward Frost with some Arcane, so the ideas here start from that.",
+  "intro": "Steezi can stand in front, claw or heal. Kaleb slows, freezes and does a lot of damage from the back. At 27, Steezi has 11 points in Restoration, 6 in Feral Combat and 1 in Balance. Kaleb has 10 in Arcane, 5 in Frost and 3 in Fire. Kaleb picks talents along the way, by which spells get used, so read these as ideas to try and not as a build.",
   "pairsNote": "Four ideas, not four rules. Steezi can change jobs between fights, and often during one.",
   "pairs": [
     {
@@ -26,7 +26,7 @@
       ],
       "how": "Steezi goes in first as a bear. Kaleb slows and freezes from range. When someone is hurt, Kaleb freezes the enemies and Steezi steps out to heal.",
       "good": [
-        "It uses what both of you like most",
+        "It fits the talents you both have now. Kaleb’s Frostbolt can set off free Arcane Missiles",
         "Two safety nets: Steezi’s heals and Kaleb’s freezes",
         "It suits elite quests and small dungeon pulls"
       ],
@@ -64,7 +64,8 @@
       ],
       "cost": [
         "Kaleb does nearly all the damage, so fights are longer",
-        "With no one in front, a bad pull lands on Kaleb first"
+        "With no one in front, a bad pull lands on Kaleb first",
+        "Kaleb has only 5 points in Frost, so the stronger freezes would take new talents"
       ]
     },
     {
@@ -76,7 +77,8 @@
       "how": "Steezi goes all in on holding enemies. Kaleb stands still and builds up the biggest Arcane spells.",
       "good": [
         "Steezi holds enemies best this way, so Kaleb can stand still",
-        "It covers Arcane’s weak side, which is having few ways to stop an enemy"
+        "It covers Arcane’s weak side, which is having few ways to stop an enemy",
+        "With 10 points in Arcane, Kaleb can try Arcane Blast with the next point"
       ],
       "cost": [
         "If Steezi goes down, Kaleb has few ways to hold anything off",
@@ -98,7 +100,7 @@
         },
         {
           "name": "Better critical hits",
-          "text": "If Steezi takes Leader of the Pack, sites say it also raises Kaleb’s chance to critically hit with spells."
+          "text": "If Steezi goes deep enough into Feral Combat for Leader of the Pack, sites say it also raises Kaleb’s chance to critically hit with spells."
         },
         {
           "name": "A second chance",
@@ -115,7 +117,7 @@
       "items": [
         {
           "name": "Time to heal",
-          "text": "Frost Nova holds enemies while Steezi steps back, changes and casts. Cone of Cold, from level 26, slows them again."
+          "text": "Frost Nova holds enemies while Steezi steps back, changes and casts. Cone of Cold slows them again."
         },
         {
           "name": "One less enemy",
@@ -145,7 +147,7 @@
     "Steezi puts Rejuvenation on whoever will be hit, becomes a bear and goes in.",
     "Count to three. Then Kaleb starts with Frostbolt, on the enemy Steezi is hitting.",
     "If someone needs a big heal, say so. Kaleb uses Frost Nova, and Steezi steps back out of reach, changes and heals.",
-    "Steezi goes back in as a bear, and Kaleb uses Ice Lance on anything still frozen.",
+    "Steezi goes back in as a bear. Kaleb goes back to Frostbolt, and casts Arcane Missiles whenever Missile Barrage makes it free.",
     "Afterwards, Kaleb makes water and you both drink."
   ],
   "pullNote": "This is for the first idea, with a bear in front. As a cat, Steezi can sneak in first and open from behind.",
@@ -175,12 +177,27 @@
     {
       "name": "Heart of the Wild",
       "who": "Steezi",
-      "why": "A tougher bear and more mana for heals, from one talent."
+      "why": "Steezi has all 5 points. A tougher bear and more mana for heals, from one talent."
+    },
+    {
+      "name": "Missile Barrage",
+      "who": "Kaleb",
+      "why": "Kaleb has both points. Free damage while Steezi holds the enemy. Its missiles are Arcane, so Frost Channeling does not make them quieter, but Arcane Subtlety does."
     },
     {
       "name": "Naturalist",
       "who": "Steezi",
       "why": "Faster Healing Touch, so Kaleb has to hold enemies for less time."
+    },
+    {
+      "name": "Arcane Blast",
+      "who": "Kaleb",
+      "why": "Open to Kaleb now. It sets off Missile Barrage twice as often as Frostbolt does, but it does not slow anything, so Steezi has to hold the enemy."
+    },
+    {
+      "name": "Arcane Concentration",
+      "who": "Kaleb",
+      "why": "Open to Kaleb now. Any damage spell can make the next one free, so you both stop to drink less."
     },
     {
       "name": "Leader of the Pack",
@@ -206,22 +223,9 @@
       "name": "Permafrost",
       "who": "Kaleb",
       "why": "Longer slows keep enemies away from both of you."
-    },
-    {
-      "name": "Missile Barrage",
-      "who": "Kaleb",
-      "why": "Free damage while Steezi holds the enemy. Its missiles are Arcane, so Frost Channeling does not make them quieter."
     }
   ],
   "levels": [
-    {
-      "level": 26,
-      "each": [
-        "Dash and Abolish Poison.",
-        "Cone of Cold."
-      ],
-      "both": "Another slow for a group that gets too close. Abolish Poison keeps working for a while, so Steezi can go back to a form."
-    },
     {
       "level": 28,
       "each": [
@@ -233,10 +237,10 @@
     {
       "level": 30,
       "each": [
-        "Travel Form and Tranquility. Leader of the Pack opens, if you went that way.",
-        "Ice Armor. Fingers of Frost opens, if you went that way."
+        "Travel Form and Tranquility.",
+        "Ice Armor."
       ],
-      "both": "A good time to talk about what you like, and where the next points should go."
+      "both": "Leader of the Pack and Fingers of Frost can open at 30, but only with 20 points in one tree. With the talents you have now, both come later."
     },
     {
       "level": 34,
@@ -250,14 +254,14 @@
       "level": 40,
       "each": [
         "Dire Bear Form, Innervate, and a second set of talents.",
-        "Ice Barrier opens, if you went that way. Portals, and a second set of talents."
+        "Portals, and a second set of talents."
       ],
       "both": "Steezi could keep one set for forms and one for healing."
     }
   ],
   "unknown": [
     "Which idea is strongest. Nobody has measured this pair, and the duo guide we found does not rate it. The ideas here are worked out from what the abilities do.",
-    "How well a bear without Lacerate holds enemies against a Frost mage. Blizzard changed how much attention bears draw on December 7. If Kaleb keeps getting hit, wait longer or look at Lacerate."
+    "How well a bear without Lacerate holds enemies against Kaleb. Blizzard changed how much attention bears draw on December 7. If Kaleb keeps getting hit, wait longer or look at Lacerate."
   ],
   "sources": [
     {

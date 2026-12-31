@@ -4,6 +4,8 @@ import type { Patch, Sections } from './types.ts';
 export interface Link { name: string; url: string }
 export interface Food {
   id: number; name: string;
+  /** The spell that cooks it. A character’s known recipes are saved under this number, like those of a profession. */
+  recipe: number;
   /** Learned at `skill`, easy points until `yellow`, none from `grey`. */
   skill: number; yellow: number; grey: number;
   /** The character level needed to eat it. */

@@ -4,6 +4,7 @@ import zones from '../../data/game/zones.json';
 import { BASE_KEY } from '../../shared/src/base.ts';
 import { planPart, slug } from '../../shared/src/plan.ts';
 import type { Gear, Quest, Zone } from '../../shared/src/atlas.ts';
+import type { Food } from '../../shared/src/guides.ts';
 import type { Profession } from '../../shared/src/professions.ts';
 import type { Fact, Json } from '../../shared/src/types.ts';
 
@@ -13,7 +14,10 @@ export const ZONES = zones as Zone[];
 export const ANYWHERE = anywhere as Gear[];
 /** Empty until the guides have loaded. Until then a recipe shows its number. */
 const recipeName = new Map<string, string>();
-export const nameRecipes = (all: Profession[]) => { for (const p of all) for (const r of p.recipes) recipeName.set(String(r.id), `${p.name}: ${r.name}`); };
+export const nameRecipes = (all: Profession[], foods: Food[]) => {
+  for (const p of all) for (const r of p.recipes) recipeName.set(String(r.id), `${p.name}: ${r.name}`);
+  for (const f of foods) recipeName.set(String(f.recipe), `Cooking: ${f.name}`);
+};
 /** Names behind the IDs in a plan. The guides add theirs once they have loaded. */
 export const planNames = new Map([...ZONES.flatMap(z => z.gear), ...ANYWHERE].map(g => [slug(g.name), g.name]));
 const PLAN_TITLE = { gear: 'Gear plan', talent: 'Talent plan', build: 'Build plan' };

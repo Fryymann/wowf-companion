@@ -33,7 +33,7 @@
       "level": 25,
       "why": "+13 Intellect and +7 spell power.",
       "source": "The Fury Runs Deep in the Stockade, after The Dark Iron War in the Wetlands. Steezi wants the same quest for a belt or a weapon.",
-      "stopgap": "You have Disciple’s Pants. Check the bonus on their tooltip first.",
+      "stopgap": "Keep Darkweave Breeches. They give +7 Intellect, +6 Spirit and +4 Stamina.",
       "links": [
         "https://metaforge.app/wow-forever/database/armor/magistrates-pantaloons"
       ],
@@ -54,8 +54,8 @@
       "itemId": 5766,
       "name": "Lesser Wizard’s Robe",
       "level": 22,
-      "why": "+8 Intellect and +5 spell power. Kaleb can make this now.",
-      "source": "Tailoring 110 from a trainer. 2 Bolts of Silk Cloth, 2 Fine Thread and 2 Spider’s Silk.",
+      "why": "+8 Intellect and +5 spell power. You know the recipe, and it also gives a Tailoring point every time until 130.",
+      "source": "You can make it. 2 Bolts of Silk Cloth, 2 Fine Thread and 2 Spider’s Silk.",
       "stopgap": "Keep Manaweave Robe.",
       "links": [
         "https://www.wowhead.com/forever/item=5766"
@@ -77,11 +77,12 @@
       "itemId": 7050,
       "name": "Silk Headband",
       "level": 27,
-      "why": "+9 spell power and +8 Stamina in an empty slot.",
-      "source": "Tailoring 125 from an Expert trainer. 3 Bolts of Silk Cloth and 2 Fine Thread.",
+      "why": "+9 spell power and +8 Stamina. Azure Silk Hood gives only the Stamina.",
+      "source": "Tailoring 125 from an Expert trainer. You are at 118. 3 Bolts of Silk Cloth and 2 Fine Thread.",
       "links": [
         "https://www.wowhead.com/forever/item=7050"
-      ]
+      ],
+      "stopgap": "Keep Azure Silk Hood."
     },
     {
       "slot": "Waist",
@@ -115,7 +116,7 @@
       "level": 18,
       "why": "About 29 damage per second and +3 Spirit.",
       "source": "Blackfathom Villainy, for killing Twilight Lord Kelris in Blackfathom Deeps.",
-      "stopgap": "You have a wand, but the screenshot does not name it. Compare its damage per second first.",
+      "stopgap": "Your wand hits for 27 to 52, but the screenshot does not name it. Compare the damage per second on its tooltip first.",
       "links": [
         "https://metaforge.app/wow-forever/database/weapons/gravestone-scepter"
       ],
@@ -178,7 +179,7 @@
       "itemId": 4320,
       "name": "Spidersilk Boots",
       "level": 20,
-      "why": "+7 spell power, +4 Intellect and +4 Stamina. Kaleb can make these now.",
+      "why": "+7 spell power, +4 Intellect and +4 Stamina. You can learn and make these now.",
       "source": "Tailoring 100 from a trainer. 2 Bolts of Silk Cloth, 4 Medium Leather, 4 Spider’s Silk and 1 Iridescent Pearl. They can be traded.",
       "stopgap": "Keep Incinerator’s Boots.",
       "links": [
@@ -200,7 +201,7 @@
       "itemId": 4318,
       "name": "Gloves of Meditation",
       "level": 21,
-      "why": "+5 spell power and +7 Spirit. Kaleb can make these now.",
+      "why": "+5 spell power and +7 Spirit. You can learn and make these now.",
       "source": "Tailoring 105 from a trainer. 4 Bolts of Woolen Cloth, 3 Fine Thread and 1 Elixir of Wisdom. They can be traded.",
       "stopgap": "You have Shimmering Gloves. Check the bonus on their tooltip first.",
       "links": [
@@ -276,36 +277,37 @@
   ],
   "keep": [],
   "gearNotes": [
-    "Start with what Kaleb can make at Tailoring 112: Spidersilk Boots, Gloves of Meditation and Lesser Wizard’s Robe. Silk Headband follows at 125.",
+    "Start with what you can make at Tailoring 118: Lesser Wizard’s Robe, which you know, then Spidersilk Boots and Gloves of Meditation from a trainer. Silk Headband follows at 125.",
+    "You choose talents by the spells you are using at the time, so spell power for every school is the safe pick. It helps Frostbolt, Arcane Missiles and whatever you try next.",
     "Astral Knot Garment, the mage class quest at 26, gives a robe. One of its books is in a tower in Redridge, where you are based.",
     "The Stockade is close by and covers the legs, a ring and gloves. From level 28 to 30, the City of Dalaran has the best pieces, and most of a set.",
     "Pearly pieces bind to whoever makes them, so they are on the Professions page and not in this list."
   ],
   "cooking": {
-    "writtenFor": [125, 225],
-    "next": [
-      "Cook Goblin Deviled Clams. Any Cooking trainer teaches them, and they give a point every time until 165. The clams come from Lake Threshers in Redridge.",
-      "In the Wetlands, Crocolisk Gumbo gives a point every time until 160. The recipe comes from a Wetlands quest, Apprentice’s Duties.",
-      "Keep some Smoked Sagefish for hard fights. Its +4 spell damage suits Kaleb better than either of those."
+    "writtenFor": [
+      134,
+      225
     ],
-    "foods": [21072, 2683, 1082]
+    "next": [
+      "Cook Goblin Deviled Clams. You know the recipe, and it gives a point nearly every time until 165. The clams come from Lake Threshers in Redridge.",
+      "In the Wetlands, cook Crocolisk Gumbo. You know it too, and it gives easy points until 160.",
+      "Curiously Tasty Omelet takes you to 170. Kendor Kabonka in Stormwind sells the recipe, and the eggs come from raptors in the Wetlands.",
+      "Keep some Smoked Sagefish for hard fights. Its +4 spell damage suits you better than any of those."
+    ],
+    "foods": [
+      21072,
+      2683,
+      1082
+    ]
   },
   "professions": [
     {
       "id": "tailoring",
-      "note": "Enter Kaleb’s Tailoring skill with Update, and this page follows it. Tailoring also feeds Enchanting, because Kaleb can disenchant what does not sell.",
+      "note": "You know Lesser Wizard’s Robe, and it gives a point every time until 130. Tailoring also feeds Enchanting, because you can disenchant what does not sell. Learn Expert Tailoring before you reach 150.",
       "chase": [
         {
-          "recipe": 3757,
-          "why": "Four of these for each of you is the most useful thing a new tailor can make."
-        },
-        {
-          "recipe": 6686,
-          "why": "The same 8 slots from linen, if you have linen left over. The pattern is sold in Westfall."
-        },
-        {
           "recipe": 1257374,
-          "why": "The first Pearly piece. Arcane damage raises Arcane spells such as Arcane Missiles, but not Frostbolt. Steezi can make the Cerulean Dye."
+          "why": "Arcane damage raises Arcane Missiles, but not Frostbolt. Steezi can make the Cerulean Dye."
         },
         {
           "recipe": 1257380,
@@ -313,7 +315,7 @@
         },
         {
           "recipe": 3855,
-          "why": "On Kaleb’s gear list. +7 spell power works with every spell, and a trainer teaches it."
+          "why": "On your gear list. +7 spell power works with every spell. You can learn it from a trainer now."
         },
         {
           "recipe": 1257404,
@@ -321,7 +323,7 @@
         },
         {
           "recipe": 3852,
-          "why": "On Kaleb’s gear list. Steezi can make the Elixir of Wisdom it needs."
+          "why": "On your gear list, and you can learn it now. Steezi can make the Elixir of Wisdom it needs."
         },
         {
           "recipe": 1257410,
@@ -333,19 +335,19 @@
         },
         {
           "recipe": 8762,
-          "why": "On Kaleb’s gear list. +9 spell power and +8 Stamina for level 27, from cheap parts and a trainer."
+          "why": "On your gear list. +9 spell power and +8 Stamina, from cheap parts and a trainer. You are high enough to wear it, and seven Tailoring points away."
         }
       ],
       "use": [
         {
           "recipe": 3757,
           "who": "Both of you",
-          "why": "More room means fewer trips to a vendor."
+          "why": "You know it. Four each means fewer trips to a vendor."
         },
         {
           "recipe": 3848,
           "who": "Kaleb, and Steezi when healing",
-          "why": "A trainer teaches it, and it gives good skill points."
+          "why": "You already wear yours. A pair for Steezi’s healing set is cheap."
         },
         {
           "recipe": 1263425,
@@ -355,7 +357,7 @@
         {
           "recipe": 6690,
           "who": "Kaleb",
-          "why": "A trainer teaches it, and it takes only 2 Bolts of Silk Cloth."
+          "why": "You know it, and it takes only 2 Bolts of Silk Cloth. It is also your best source of Tailoring points now."
         }
       ]
     },
@@ -369,7 +371,7 @@
         },
         {
           "recipe": 25124,
-          "why": "Get this first. The formula costs 5 silver, and +8 spell power for half an hour is a big help from skill 5. Steezi can use it when healing too."
+          "why": "Get this first. The formula costs 5 silver and you have the skill. +8 spell power for half an hour is a big help, and Steezi can use it when healing too."
         },
         {
           "recipe": 7793,
@@ -432,18 +434,17 @@
   ],
   "snapshot": {
     "schema": 1,
-    "id": "kaleb-mart-2026-12-31",
+    "id": "kaleb-mart-screens-2026-12-31-level-27",
     "characterId": "kaleb-mart",
     "source": "screenshot",
-    "observedAt": "2026-12-28T19:58:00.000Z",
+    "observedAt": "2026-12-31T23:30:00.000Z",
     "preparedBy": "Claude",
-    "note": "Level 26, with Herbalism given up for Enchanting. The gear and Defense are from the December 28 screenshot. The ring and the wand have no names in it, so they are marked as unconfirmed.",
+    "note": "Level 27, gear, skills, talents and known recipes from December 31. The ring and the wand have no names in the screenshots, so they are marked as unconfirmed. Recipes that are not in the guides are left out.",
     "changes": [
       {
         "section": "sheet",
         "key": "level",
-        "value": 26,
-        "observedAt": "2026-12-31T00:05:29.000Z"
+        "value": 27
       },
       {
         "section": "sheet",
@@ -456,16 +457,99 @@
       },
       {
         "section": "sheet",
+        "key": "skill.Enchanting",
+        "value": [
+          29,
+          75
+        ]
+      },
+      {
+        "section": "sheet",
+        "key": "skill.Tailoring",
+        "value": [
+          118,
+          150
+        ]
+      },
+      {
+        "section": "sheet",
+        "key": "skill.Comprehension",
+        "value": [
+          31,
+          135
+        ]
+      },
+      {
+        "section": "sheet",
+        "key": "skill.Cooking",
+        "value": [
+          134,
+          225
+        ]
+      },
+      {
+        "section": "sheet",
+        "key": "skill.First Aid",
+        "value": [
+          27,
+          75
+        ]
+      },
+      {
+        "section": "sheet",
+        "key": "skill.Fishing",
+        "value": [
+          95,
+          150
+        ]
+      },
+      {
+        "section": "sheet",
+        "key": "skill.Daggers",
+        "value": [
+          1,
+          135
+        ]
+      },
+      {
+        "section": "sheet",
         "key": "skill.Defense",
         "value": [
-          105,
-          115
+          124,
+          135
+        ]
+      },
+      {
+        "section": "sheet",
+        "key": "skill.Staves",
+        "value": [
+          69,
+          135
+        ]
+      },
+      {
+        "section": "sheet",
+        "key": "skill.Unarmed",
+        "value": [
+          3,
+          135
+        ]
+      },
+      {
+        "section": "sheet",
+        "key": "skill.Wands",
+        "value": [
+          128,
+          135
         ]
       },
       {
         "section": "sheet",
         "key": "gear.Head",
-        "value": null
+        "value": {
+          "name": "Azure Silk Hood",
+          "itemId": 7048
+        }
       },
       {
         "section": "sheet",
@@ -535,8 +619,8 @@
         "section": "sheet",
         "key": "gear.Legs",
         "value": {
-          "name": "Disciple’s Pants",
-          "note": "The bonus after the name is not visible in the screenshot."
+          "name": "Darkweave Breeches",
+          "itemId": 12987
         }
       },
       {
@@ -588,21 +672,268 @@
         "key": "gear.Wand",
         "value": {
           "name": "Equipped wand (name unconfirmed)",
-          "note": "A green wand is equipped. Its name needs a tooltip."
+          "note": "A green wand that hits for 27 to 52. Its name needs a tooltip."
         }
+      },
+      {
+        "section": "sheet",
+        "key": "talent.Wand Specialization",
+        "value": 2,
+        "observedAt": "2026-12-31T23:31:00.000Z"
+      },
+      {
+        "section": "sheet",
+        "key": "talent.Improved Channeling",
+        "value": 5,
+        "observedAt": "2026-12-31T23:31:00.000Z"
+      },
+      {
+        "section": "sheet",
+        "key": "talent.Arcane Resilience",
+        "value": 1,
+        "observedAt": "2026-12-31T23:31:00.000Z"
+      },
+      {
+        "section": "sheet",
+        "key": "talent.Missile Barrage",
+        "value": 2,
+        "observedAt": "2026-12-31T23:31:00.000Z"
+      },
+      {
+        "section": "sheet",
+        "key": "talent.Incineration",
+        "value": 3,
+        "observedAt": "2026-12-31T23:31:00.000Z"
+      },
+      {
+        "section": "sheet",
+        "key": "talent.Improved Frostbolt",
+        "value": 5,
+        "observedAt": "2026-12-31T23:31:00.000Z"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.2387",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.2399",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.2963",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.2964",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.3755",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.3757",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.3839",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.3848",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.3850",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.6686",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.6690",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.12044",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.1257017",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.1257386",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.1263425",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.1245320",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.7418",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.7428",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.1245321",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.7421",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.14293",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.7420",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.1230643",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.2538",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.6500",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.3377",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.3372",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.8604",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.2546",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.2542",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.2540",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.3373",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.2549",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.2541",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.2539",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.2547",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.2544",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.25704",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.7827",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.7753",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.7751",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.7755",
+        "value": "learned"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.2543",
+        "value": "learned"
       }
     ]
   },
   "rotation": [
     "Open with Frostbolt, and give Steezi time to get the target’s attention.",
-    "Use Arcane Missiles when Missile Barrage lights up. Use Ice Lance on anything frozen.",
-    "When a group gets close, use Frost Nova, step back, then Cone of Cold if it follows. Wand the last bit of health to save mana."
+    "When Missile Barrage lights up, cast Arcane Missiles. It is free and twice as fast, and being hit does not cut it short.",
+    "When a group gets close, use Frost Nova, step back, then Cone of Cold if it follows. Wand the last bit of health to save mana. Your wand does 25% more damage."
   ],
   "milestones": [
-    {
-      "level": "26",
-      "goal": "Cone of Cold. Put its macro on your bar the same day"
-    },
     {
       "level": "28",
       "goal": "Conjure Mana Agate, a mana gem to carry"

@@ -28,7 +28,7 @@ export function placesIn(zone: Place, s: Sections, finds: Finds): Record<string,
   return { ...Object.fromEntries(byLevel.map(l => [l.name, l.where])), ...finds.zones[zone.id] };
 }
 
-/** What to look for in a zone, for every profession this character has. Things only needed for food come after things for recipes, because nobody's cooking recipes are recorded. */
+/** What to look for in a zone, for every profession this character has. Things only needed for food come after things for recipes, because food only helps for a while. */
 export function findsIn(zone: Place, s: Sections, plan: Plan | undefined, all: Profession[], cooking: Cooking, finds: Finds, fishing?: Fishing): Find[] {
   // Fish show only for someone who has Fishing.
   const rod = professionSkill(s, 'Fishing')?.[0], fish = fishing && rod !== undefined ? fishIn(fishing, zone) : {};
