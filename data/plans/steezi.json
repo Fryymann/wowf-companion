@@ -9,105 +9,22 @@
       "name": "Heavehammer",
       "zone": "excavation-site-wetlands",
       "level": 24,
-      "why": "+32 attack power and +60 armor, with 27.9 damage per second against 23.7 for Headbasher. Weapon damage counts in Bear and Cat Form.",
+      "why": "+32 attack power and +60 armor, with 27.9 damage per second against 16.8 for Knight’s Lance. Weapon damage counts in Bear and Cat Form.",
       "source": "Prehistoric Prism, after you beat the last boss of the Excavation Site in the Wetlands. You pick one reward, so it is this, Explorer’s League Dustcover or Healer’s Staff.",
-      "stopgap": "Keep Knight’s Lance. It does 16.8 damage per second and gives +7 Agility and +5 Stamina.",
+      "stopgap": "Headbasher from the Stockade is quicker to get. It does 23.7 damage per second.",
       "links": [
         "https://metaforge.app/wow-forever/database/weapons/heavehammer",
         "https://warcraft.wiki.gg/wiki/Prehistoric_Prism"
       ],
       "second": {
-        "itemId": 1264,
-        "name": "Headbasher",
-        "zone": "the-stockade",
-        "level": 25,
-        "why": "+9 Strength, +5 Stamina and +10 Intellect, with 23.7 damage per second against 16.8 for Knight’s Lance. You can get it sooner than Heavehammer.",
-        "source": "The Fury Runs Deep in the Stockade, once you finish The Dark Iron War in the Wetlands. Both need level 25. You pick one reward.",
+        "itemId": 279841,
+        "name": "Defender of Dalaran",
+        "zone": "city-of-dalaran",
+        "level": 30,
+        "why": "31.4 damage per second, with +9 Strength, +13 Stamina and +9 Intellect. The best weapon here for both forms.",
+        "source": "Heart of Disruption in the City of Dalaran, opens at level 30. Renewing Footpads are another reward for the same quest.",
         "links": [
-          "https://warcraft.wiki.gg/wiki/Headbasher"
-        ]
-      }
-    },
-    {
-      "slot": "Chest",
-      "itemId": 10399,
-      "name": "Blackened Defias Armor",
-      "zone": "the-deadmines",
-      "level": 17,
-      "why": "+10 Stamina, +4 Strength and +3 Agility with 89 armor. Good for Bear Form.",
-      "source": "Edwin VanCleef in the Deadmines.",
-      "stopgap": "Keep Bone-Studded Leather. It is close to both of these for Cat Form.",
-      "links": [
-        "https://www.wowhead.com/forever/item=10399"
-      ],
-      "second": {
-        "itemId": 2041,
-        "name": "Tunic of Westfall",
-        "level": null,
-        "why": "+11 Agility and +5 Stamina. Better for Cat Form.",
-        "source": "The Defias Brotherhood. It is the other reward for the same quest as the staff.",
-        "links": [
-          "https://www.wowhead.com/forever/item=2041"
-        ]
-      }
-    },
-    {
-      "slot": "Back",
-      "itemId": 5193,
-      "name": "Cape of the Brotherhood",
-      "level": 19,
-      "why": "+5 Agility and +3 Stamina.",
-      "source": "Edwin VanCleef in the Deadmines.",
-      "stopgap": "Keep Resilient Poncho. It gives +5 Stamina, so it is still good for Bear Form afterwards.",
-      "links": [
-        "https://www.wowhead.com/forever/item=5193"
-      ]
-    },
-    {
-      "slot": "Legs",
-      "itemId": 5199,
-      "name": "Smelting Pants",
-      "zone": "the-deadmines",
-      "level": 16,
-      "why": "69 armor, +5 Stamina and +4 Spirit.",
-      "source": "Gilnid in the Deadmines.",
-      "stopgap": "Check the tooltip on your Bandit Pants first. Their bonus is not recorded yet.",
-      "links": [
-        "https://www.wowhead.com/forever/item=5199"
-      ],
-      "second": {
-        "itemId": 4831,
-        "name": "Stalking Pants",
-        "zone": "wetlands",
-        "level": 21,
-        "why": "76 armor, +6 Agility and +6 Stamina.",
-        "source": "Wenna Silkbeard in the Wetlands. About 79 silver. Stock may be limited.",
-        "links": [
-          "https://www.wowhead.com/forever/item=4831"
-        ]
-      }
-    },
-    {
-      "slot": "Wrists",
-      "itemId": 4795,
-      "name": "Bear Bracers",
-      "zone": "redridge-mountains",
-      "level": 20,
-      "why": "+5 Stamina. You can buy them today.",
-      "source": "Bernard Brubaker in Redridge or Antonio Perelli, who walks the road in Elwynn. Stock may be limited.",
-      "stopgap": "Keep Bandit Bracers if their suffix has Stamina or Agility.",
-      "links": [
-        "https://www.wowhead.com/forever/item=4795"
-      ],
-      "second": {
-        "itemId": 4794,
-        "name": "Wolf Bracers",
-        "zone": "redridge-mountains",
-        "level": 20,
-        "why": "+4 Agility and +2 Stamina. Better for Cat Form.",
-        "source": "Bernard Brubaker in Redridge or Antonio Perelli, who walks the road in Elwynn. Stock may be limited.",
-        "links": [
-          "https://www.wowhead.com/forever/item=4794"
+          "https://metaforge.app/wow-forever/database/weapons/defender-of-dalaran"
         ]
       }
     },
@@ -116,20 +33,42 @@
       "itemId": 4252,
       "name": "Dark Leather Shoulders",
       "level": 23,
-      "why": "68 armor and +7 Agility. Better for Cat Form.",
+      "why": "68 armor and +7 Agility. Rawhide Shoulderpads give no bonuses, so this slot gains the most.",
       "source": "Leatherworking 115. Check the Auction House.",
-      "stopgap": "Replace Rawhide Shoulderpads first. They have 58 armor and no bonuses. Keep Double-Stitched Woolen Shoulders for healing, for their +4 spell power.",
       "links": [
         "https://www.wowhead.com/forever/item=4252"
       ],
       "second": {
-        "itemId": 7352,
-        "name": "Earthen Leather Shoulders",
-        "level": 22,
-        "why": "67 armor and +7 Stamina.",
-        "source": "Leatherworking 110. Check the Auction House.",
+        "itemId": 273047,
+        "name": "Unstable Crystalline Shoulderpads",
+        "zone": "city-of-dalaran",
+        "level": 28,
+        "why": "81 armor, +9 Agility and +6 Stamina.",
+        "source": "Unstable Sentinel in the City of Dalaran.",
         "links": [
-          "https://www.wowhead.com/forever/item=7352"
+          "https://metaforge.app/wow-forever/database/armor/unstable-crystalline-shoulderpads"
+        ]
+      }
+    },
+    {
+      "slot": "Chest",
+      "name": "Garb of Florid Feathers",
+      "zone": "excavation-site-wetlands",
+      "level": 26,
+      "why": "+9 Agility and +15 Intellect. Helps Cat Form, and gives a lot more mana for heals.",
+      "source": "Shadetooth in the Excavation Site.",
+      "stopgap": "Keep Bone-Studded Leather.",
+      "links": [
+        "https://metaforge.app/wow-forever/database/armor/garb-of-florid-feathers"
+      ],
+      "second": {
+        "name": "Garb of Fallen Felbark",
+        "zone": "city-of-dalaran",
+        "level": 29,
+        "why": "+13 Intellect, +9 Agility and +7 Stamina. Better all round once you tank as well.",
+        "source": "Fel Ancient in the City of Dalaran.",
+        "links": [
+          "https://metaforge.app/wow-forever/database/armor/garb-of-fallen-felbark"
         ]
       }
     },
@@ -145,66 +84,163 @@
         "https://www.wowhead.com/forever/item=4253"
       ],
       "second": {
-        "itemId": 7285,
-        "name": "Nimble Leather Gloves",
-        "level": 19,
-        "why": "+4 Agility and +4 Stamina.",
-        "source": "Leatherworking 95 from a trainer. Check the Auction House, or have Ciri make them later.",
+        "name": "Ebon Vise",
+        "zone": "scarlet-monastery-graveyard",
+        "level": 30,
+        "why": "+6 Agility, +4 Strength and +8 Stamina. Better for Bear Form.",
+        "source": "Fallen Champion, a rare boss in the Scarlet Monastery Graveyard.",
         "links": [
-          "https://www.wowhead.com/forever/item=7285"
+          "https://timesaver.gg/tools/wow-forever/dungeon-loot/scarlet-monastery"
+        ]
+      }
+    },
+    {
+      "slot": "Legs",
+      "name": "Supple Bellyskin Leggings",
+      "zone": "excavation-site-wetlands",
+      "level": 26,
+      "why": "+14 Stamina and +6 Strength. Good for Bear Form.",
+      "source": "Saltspine in the Excavation Site.",
+      "stopgap": "Check the tooltip on your Bandit Pants first. Their bonus is not recorded yet.",
+      "links": [
+        "https://metaforge.app/wow-forever/database/armor/supple-bellyskin-leggings"
+      ],
+      "second": {
+        "name": "Triprunner Dungarees",
+        "zone": "gnomeregan",
+        "level": 25,
+        "why": "+18 Agility, +3 Strength and +6 Stamina. Much the best for Cat Form.",
+        "source": "The Grand Betrayal in Gnomeregan, a long dungeon for level 29 and up.",
+        "links": [
+          "https://metaforge.app/wow-forever/database/armor/triprunner-dungarees"
         ]
       }
     },
     {
       "slot": "Waist",
-      "itemId": 4249,
-      "name": "Dark Leather Belt",
-      "level": 20,
-      "why": "+4 Agility and +4 Stamina.",
-      "source": "Leatherworking 100 from a trainer. Check the Auction House.",
-      "stopgap": "Keep Aquarius Belt. It gives +2 Stamina and +2 Intellect.",
+      "name": "Belt of Vindication",
+      "zone": "the-stockade",
+      "level": 25,
+      "why": "+7 Agility and +3 Stamina.",
+      "source": "The Fury Runs Deep in the Stockade, after The Dark Iron War in the Wetlands. You pick one reward, so it is this or Headbasher.",
+      "stopgap": "Keep Aquarius Belt.",
       "links": [
-        "https://www.wowhead.com/forever/item=4249"
+        "https://metaforge.app/wow-forever/database/armor/belt-of-vindication"
       ],
       "second": {
-        "itemId": 6468,
-        "name": "Deviate Scale Belt",
-        "level": 18,
-        "why": "+6 Stamina, +5 Agility and +3 Strength.",
-        "source": "Leatherworking 90 from a Wailing Caverns quest pattern. Check the Auction House.",
+        "itemId": 273041,
+        "name": "Slitherwrap Girdle",
+        "zone": "city-of-dalaran",
+        "level": 28,
+        "why": "61 armor, +9 Agility and +6 Stamina.",
+        "source": "Mana Devourer in the City of Dalaran.",
         "links": [
-          "https://www.wowhead.com/forever/item=6468"
+          "https://metaforge.app/wow-forever/database/armor/slitherwrap-girdle"
         ]
       }
     },
     {
-      "slot": "Ring 2",
-      "itemId": 1156,
-      "name": "Lavishly Jeweled Ring",
-      "level": 17,
-      "why": "+6 Intellect and +2 Agility for healing.",
-      "source": "Gilnid in the Deadmines. Let Kaleb take the first one.",
+      "slot": "Wrists",
+      "name": "Bands of Serra’kis",
+      "zone": "blackfathom-deeps",
+      "level": 22,
+      "why": "+6 Strength and +3 Stamina.",
+      "source": "Old Serra’kis, a boss under water in Blackfathom Deeps.",
       "links": [
-        "https://www.wowhead.com/forever/item=1156"
+        "https://metaforge.app/wow-forever/database/armor/bands-of-serrakis"
       ],
-      "stopgap": "Keep Ring of Iron Will for Bear Form. Swap this in for Ring of the Moon when you heal."
+      "second": {
+        "itemId": 4795,
+        "name": "Bear Bracers",
+        "zone": "redridge-mountains",
+        "level": 20,
+        "why": "+5 Stamina. You can buy them in Redridge.",
+        "source": "Bernard Brubaker in Redridge or Antonio Perelli, who walks the road in Elwynn. Stock may be limited.",
+        "links": [
+          "https://www.wowhead.com/forever/item=4795"
+        ]
+      }
+    },
+    {
+      "slot": "Neck",
+      "name": "Replica Crescent Necklace",
+      "zone": "ashenvale",
+      "level": 25,
+      "why": "+3 Agility and +3 Spirit in an empty slot.",
+      "source": "Gleaming Crescent Necklace, an Ashenvale quest from level 25.",
+      "links": [
+        "https://metaforge.app/wow-forever/database/armor/replica-crescent-necklace"
+      ],
+      "second": {
+        "name": "Ghostshard Talisman",
+        "zone": "scarlet-monastery-graveyard",
+        "level": 30,
+        "why": "+14 attack power and +9 Stamina.",
+        "source": "Azshir the Sleepless, a rare boss in the Scarlet Monastery Graveyard.",
+        "links": [
+          "https://timesaver.gg/tools/wow-forever/dungeon-loot/scarlet-monastery"
+        ]
+      }
+    },
+    {
+      "slot": "Ring 1",
+      "name": "Ring of Ruin",
+      "zone": "duskwood",
+      "level": 22,
+      "why": "+6 Agility and +4 Strength.",
+      "source": "The Legend of Stalvan, a long Duskwood chain. The last step is level 35, so start it now and finish it later. You pick one reward, and Ring of Forlorn Spirits is the one for healing.",
+      "links": [
+        "https://metaforge.app/wow-forever/database/armor/ring-of-ruin"
+      ],
+      "second": {
+        "name": "Seal of Wrynn",
+        "level": null,
+        "why": "+3 Strength, +3 Agility, +4 Stamina, +4 Intellect and +3 Spirit. Works in every form and for heals.",
+        "source": "An Audience with the King, a chain that starts with VanCleef’s letter in the Deadmines.",
+        "links": [
+          "https://metaforge.app/wow-forever/database/armor/seal-of-wrynn"
+        ]
+      }
+    },
+    {
+      "slot": "Back",
+      "name": "Golem War Cloak",
+      "zone": "wetlands",
+      "level": 24,
+      "why": "+6 Strength.",
+      "source": "Gleaning Our Future, an elite quest from Prospector Whelgar in the Wetlands. Bring Kaleb.",
+      "stopgap": "Keep Resilient Poncho.",
+      "links": [
+        "https://metaforge.app/wow-forever/database/armor/golem-war-cloak"
+      ],
+      "second": {
+        "name": "Explorer’s League Dustcover",
+        "zone": "excavation-site-wetlands",
+        "level": 24,
+        "why": "+5 Agility, +5 Intellect and +5 Spirit. Works for Cat Form and for heals.",
+        "source": "Prehistoric Prism, after the Excavation Site. It gives one reward, so taking this means no Heavehammer.",
+        "links": [
+          "https://metaforge.app/wow-forever/database/armor/explorers-league-dustcover"
+        ]
+      }
     }
   ],
   "keep": [],
   "gearNotes": [
-    "One Deadmines run covers the chest, cloak and legs, and finishes two quests in your log. One of those gives Staff of Westfall, with +48 healing. Until then, Icicle Rod in your bags gives +18 healing and damage for when you heal.",
-    "Carry two sets: Strength, Agility and weapon damage for Bear and Cat, and healing and spell power for when you heal.",
-    "Smite’s Mighty Hammer from the Deadmines is still better than Knight’s Lance, with 19.7 damage per second and +11 Strength. Skip it if you get Headbasher first.",
-    "Keep Disjointed Shoes. Mariner Boots are the other reward for the quest that gave you Icicle Rod, so you can no longer get them."
+    "The Excavation Site in the Wetlands is the best next dungeon for you, from level 26. The weapon, chest and legs on this list all come from it.",
+    "Prehistoric Prism gives one reward. Heavehammer helps most in both forms, and other cloaks are easier to find.",
+    "Carry two sets: Strength, Agility and weapon damage for Bear and Cat, and healing and spell power for when you heal. Healer’s Staff, Odo’s Ley Staff and Staff of Westfall are the healing weapons to look at.",
+    "From level 30, the City of Dalaran has an upgrade for most slots."
   ],
   "cooking": {
     "writtenFor": [182, 225],
     "next": [
-      "You are past 175, so catch Raw Mithril Head Trout and cook it. You need the recipe first. The trout’s waters, such as the rivers in Stranglethorn, take Fishing 130. You have 125, so put on a lure.",
+      "Cook Mithril Headed Trout. The recipe costs 22 silver from Stuart Fleming in Menethil Harbor or Tansy Puddlefizz in Ironforge. The fish takes Fishing 130, such as in the rivers of Stranglethorn. You have 125, so put on a lure.",
+      "Or cook Roast Raptor. Either one takes you to 225 in about 45 meals, and you can buy the ingredients on the Auction House.",
       "Curiously Tasty Omelet still gives a point now and then until 210. The raptors in the Wetlands drop the eggs.",
-      "Artisan Cooking opens at 225 and level 35, through a quest."
+      "Artisan Cooking opens at 225 and level 35, so stop for now once you reach 225."
     ],
-    "foods": [3664, 5527, 2685, 1017]
+    "foods": [8364, 3664, 5527, 12215]
   },
   "professions": [
     {
@@ -669,26 +705,22 @@
     ]
   },
   "rotation": [
-    "Keep Mark of the Wild on both of you. When you’re tanking, start in Bear Form and establish threat before Kaleb opens up.",
-    "Use Rejuvenation for incoming damage, Healing Touch when you have time to cast, and Regrowth if health is dropping quickly.",
-    "Ask Kaleb to Polymorph an extra enemy. Use Bear Form and Growl if you need to pull a mob off Kaleb, then shift out once you can safely heal."
+    "Bear: keep Demoralizing Roar on a group, use Swipe on two or more enemies and Maul on one. Growl brings a loose enemy back.",
+    "Cat: Rake first, then Claw, or Shred from behind. End with Ferocious Bite or Rip.",
+    "Healing: Rejuvenation before the hit, Healing Touch when there is time, Regrowth when there is not. From level 26, use Abolish Poison in place of Cure Poison on long fights."
   ],
   "milestones": [
     {
-      "level": "20",
-      "goal": "Shred and Rebirth, if your trainer still offers them"
-    },
-    {
-      "level": "22",
-      "goal": "Rejuvenation Rank 4 and Soothe Animal"
-    },
-    {
-      "level": "24",
-      "goal": "Ferocious Bite, Rake, Swipe Rank 2, Regrowth Rank 3 and Remove Curse"
+      "level": "26",
+      "goal": "Dash and Abolish Poison"
     },
     {
       "level": "28",
       "goal": "Challenging Roar, which makes every nearby enemy attack you for a few seconds"
+    },
+    {
+      "level": "30",
+      "goal": "Travel Form and Tranquility"
     }
   ]
 }

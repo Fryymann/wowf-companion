@@ -798,12 +798,12 @@
     "id": "legacy:uncovering-the-past",
     "name": "Uncovering the Past",
     "zone": "wetlands",
-    "level": 27,
-    "opensAt": null,
+    "level": 28,
+    "opensAt": 25,
     "tag": "xp",
     "note": "At Whelgar’s Excavation Site.",
     "source": "https://games.gg/world-of-warcraft/guides/wow-forever-wetlands-leveling-guide/",
-    "checkedAt": "2026-12-27"
+    "checkedAt": "2026-12-31"
   },
   {
     "id": "legacy:crocs-of-the-sky",
@@ -935,6 +935,94 @@
     "note": "Two or three players.",
     "source": "https://games.gg/world-of-warcraft/guides/wow-forever-wetlands-leveling-guide/",
     "checkedAt": "2026-12-27"
+  },
+  {
+    "id": "legacy:understanding-our-present",
+    "name": "Understanding Our Present",
+    "zone": "wetlands",
+    "level": 31,
+    "opensAt": 23,
+    "tag": "duo",
+    "elite": true,
+    "note": "Prospector Whelgar, at his excavation site.",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Wetlands",
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "legacy:gleaning-our-future",
+    "name": "Gleaning Our Future",
+    "zone": "wetlands",
+    "level": 32,
+    "opensAt": 24,
+    "tag": "duo",
+    "elite": true,
+    "note": "Prospector Whelgar again, after Understanding Our Present.",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Wetlands",
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "legacy:the-thandol-span",
+    "name": "The Thandol Span",
+    "zone": "wetlands",
+    "level": 31,
+    "opensAt": 28,
+    "tag": "duo",
+    "elite": true,
+    "note": "Longbraid the Grim at Dun Modr, by the bridge.",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Wetlands",
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "legacy:spark-of-freedom",
+    "name": "Spark of Freedom",
+    "zone": "wetlands",
+    "level": 32,
+    "opensAt": 27,
+    "tag": "xp",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Wetlands",
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "legacy:bring-back-a-bang",
+    "name": "Bring Back a Bang",
+    "zone": "wetlands",
+    "level": 32,
+    "opensAt": 27,
+    "tag": "xp",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Wetlands",
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "legacy:hearts-of-the-lost",
+    "name": "Hearts of the Lost",
+    "zone": "wetlands",
+    "level": 33,
+    "opensAt": 28,
+    "tag": "xp",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Wetlands",
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "legacy:a-grim-task",
+    "name": "A Grim Task",
+    "zone": "wetlands",
+    "level": 34,
+    "opensAt": 26,
+    "tag": "xp",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Wetlands",
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "legacy:stopping-the-cycle",
+    "name": "Stopping the Cycle",
+    "zone": "wetlands",
+    "level": 34,
+    "opensAt": 24,
+    "tag": "duo",
+    "elite": true,
+    "note": "Howin Kindfeather, east of Menethil Harbor.",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Wetlands",
+    "checkedAt": "2026-12-31"
   },
   {
     "id": "legacy:raven-hill",
@@ -1099,23 +1187,23 @@
     "id": "legacy:worgen-in-the-woods",
     "name": "Worgen in the Woods",
     "zone": "duskwood",
-    "level": 28,
-    "opensAt": null,
+    "level": 31,
+    "opensAt": 23,
     "tag": "duo",
-    "note": "Easier with two. Later steps are 29 to 31.",
+    "note": "Easier with two. The last step, at level 31, gives the reward.",
     "source": "https://games.gg/world-of-warcraft/guides/wow-forever-duskwood-guide/",
-    "checkedAt": "2026-12-27"
+    "checkedAt": "2026-12-31"
   },
   {
     "id": "legacy:the-legend-of-stalvan",
     "name": "The Legend of Stalvan",
     "zone": "duskwood",
-    "level": 28,
-    "opensAt": null,
+    "level": 35,
+    "opensAt": 22,
     "tag": "fun",
-    "note": "Lots of travel for a good story. The ending is about level 33.",
+    "note": "Lots of travel for a good story. The early steps are level 28, and the last one gives a ring.",
     "source": "https://games.gg/world-of-warcraft/guides/wow-forever-duskwood-guide/",
-    "checkedAt": "2026-12-27"
+    "checkedAt": "2026-12-31"
   },
   {
     "id": "legacy:look-to-the-stars",
@@ -1162,6 +1250,26 @@
     "note": "Come back at 32 or later with a group.",
     "source": "https://games.gg/world-of-warcraft/guides/wow-forever-duskwood-guide/",
     "checkedAt": "2026-12-27"
+  },
+  {
+    "id": "legacy:ogre-thieves",
+    "name": "Ogre Thieves",
+    "zone": "duskwood",
+    "level": 30,
+    "opensAt": 20,
+    "tag": "xp",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Duskwood",
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "legacy:a-daughters-love",
+    "name": "A Daughter's Love",
+    "zone": "duskwood",
+    "level": 35,
+    "opensAt": 28,
+    "tag": "xp",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Duskwood",
+    "checkedAt": "2026-12-31"
   },
   {
     "id": "legacy:the-zoram-strand",
@@ -1343,6 +1451,66 @@
     "checkedAt": "2026-12-27"
   },
   {
+    "id": "legacy:velinde-starsong",
+    "name": "Velinde Starsong",
+    "zone": "ashenvale",
+    "level": 30,
+    "opensAt": 25,
+    "tag": "fun",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Ashenvale",
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "legacy:vengeful-trail",
+    "name": "Vengeful Trail",
+    "zone": "ashenvale",
+    "level": 30,
+    "opensAt": 23,
+    "tag": "xp",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Ashenvale",
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "legacy:the-branch-of-cenarius",
+    "name": "The Branch of Cenarius",
+    "zone": "ashenvale",
+    "level": 32,
+    "opensAt": 26,
+    "tag": "xp",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Ashenvale",
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "legacy:insane-druids",
+    "name": "Insane Druids",
+    "zone": "ashenvale",
+    "level": 32,
+    "opensAt": 24,
+    "tag": "xp",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Ashenvale",
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "legacy:vile-satyr-dryads-in-danger",
+    "name": "Vile Satyr! Dryads in Danger!",
+    "zone": "ashenvale",
+    "level": 32,
+    "opensAt": 26,
+    "tag": "xp",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Ashenvale",
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "legacy:slowing-the-orc-advance",
+    "name": "Slowing the Orc Advance",
+    "zone": "ashenvale",
+    "level": 32,
+    "opensAt": 27,
+    "tag": "xp",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Ashenvale",
+    "checkedAt": "2026-12-31"
+  },
+  {
     "id": "legacy:hillsbrads-hoard",
     "name": "Hillsbrad's Hoard",
     "zone": "hillsbrad-foothills",
@@ -1386,34 +1554,127 @@
     "checkedAt": "2026-12-27"
   },
   {
+    "id": "legacy:soothing-turtle-bisque",
+    "name": "Soothing Turtle Bisque",
+    "zone": "hillsbrad-foothills",
+    "level": 31,
+    "opensAt": null,
+    "tag": "fun",
+    "note": "Teaches the cooking recipe of the same name.",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Hillsbrad+Foothills",
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "legacy:farrens-proof",
+    "name": "Farren's Proof",
+    "zone": "hillsbrad-foothills",
+    "level": 32,
+    "opensAt": 25,
+    "tag": "xp",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Hillsbrad+Foothills",
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "legacy:costly-menace",
+    "name": "Costly Menace",
+    "zone": "hillsbrad-foothills",
+    "level": 34,
+    "opensAt": 30,
+    "tag": "xp",
+    "note": "Mountain lions. It also teaches Tasty Lion Steak.",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Hillsbrad+Foothills",
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "legacy:bartolos-yeti-fur-cloak",
+    "name": "Bartolo's Yeti Fur Cloak",
+    "zone": "hillsbrad-foothills",
+    "level": 34,
+    "opensAt": 29,
+    "tag": "xp",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Hillsbrad+Foothills",
+    "checkedAt": "2026-12-31"
+  },
+  {
     "id": "legacy:salt-flat-venom",
     "name": "Salt Flat Venom",
     "zone": "thousand-needles",
     "level": 30,
-    "opensAt": null,
+    "opensAt": 28,
     "tag": "xp",
     "source": "https://www.hardcorehelper.com/forever/guides/wow-forever-leveling-guide-25-30",
-    "checkedAt": "2026-12-27"
+    "checkedAt": "2026-12-31"
   },
   {
     "id": "legacy:hardened-shells",
     "name": "Hardened Shells",
     "zone": "thousand-needles",
     "level": 30,
-    "opensAt": null,
+    "opensAt": 28,
     "tag": "xp",
     "source": "https://www.hardcorehelper.com/forever/guides/wow-forever-leveling-guide-25-30",
-    "checkedAt": "2026-12-27"
+    "checkedAt": "2026-12-31"
   },
   {
     "id": "legacy:load-lightening",
     "name": "Load Lightening",
     "zone": "thousand-needles",
     "level": 30,
-    "opensAt": null,
+    "opensAt": 29,
     "tag": "xp",
     "source": "https://www.hardcorehelper.com/forever/guides/wow-forever-leveling-guide-25-30",
-    "checkedAt": "2026-12-27"
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "legacy:rocket-car-parts",
+    "name": "Rocket Car Parts",
+    "zone": "thousand-needles",
+    "level": 31,
+    "opensAt": 28,
+    "tag": "xp",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Thousand+Needles",
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "legacy:hemet-nesingwary",
+    "name": "Hemet Nesingwary",
+    "zone": "thousand-needles",
+    "level": 31,
+    "opensAt": 28,
+    "tag": "xp",
+    "note": "Leads to the hunting quests in Stranglethorn Vale.",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Thousand+Needles",
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "legacy:a-bump-in-the-road",
+    "name": "A Bump in the Road",
+    "zone": "thousand-needles",
+    "level": 33,
+    "opensAt": 28,
+    "tag": "xp",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Thousand+Needles",
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "legacy:encrusted-tail-fins",
+    "name": "Encrusted Tail Fins",
+    "zone": "thousand-needles",
+    "level": 35,
+    "opensAt": 28,
+    "tag": "xp",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Thousand+Needles",
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "legacy:martek-the-exiled",
+    "name": "Martek the Exiled",
+    "zone": "thousand-needles",
+    "level": 35,
+    "opensAt": 26,
+    "tag": "xp",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Thousand+Needles",
+    "checkedAt": "2026-12-31"
   },
   {
     "id": "legacy:important-heirlooms",
@@ -1710,23 +1971,23 @@
     "id": "legacy:power-overwhelming",
     "name": "Power Overwhelming",
     "zone": "city-of-dalaran",
-    "level": null,
+    "level": 33,
     "opensAt": 24,
     "tag": "xp",
-    "note": "High Sorcerer Andromath, Stormwind.",
+    "note": "High Sorcerer Andromath, in the Mage Quarter of Stormwind.",
     "source": "https://www.warcrafttavern.com/forever/guides/dungeons/",
-    "checkedAt": "2026-12-27"
+    "checkedAt": "2026-12-31"
   },
   {
     "id": "legacy:a-green-sample",
     "name": "A Green Sample",
     "zone": "city-of-dalaran",
-    "level": null,
+    "level": 33,
     "opensAt": 24,
     "tag": "xp",
     "note": "Shylamiir, Stormwind Park.",
     "source": "https://www.warcrafttavern.com/forever/guides/dungeons/",
-    "checkedAt": "2026-12-27"
+    "checkedAt": "2026-12-31"
   },
   {
     "id": "legacy:the-grand-betrayal",
@@ -1791,5 +2052,252 @@
     "tag": "xp",
     "source": "https://www.warcrafttavern.com/forever/guides/dungeons/",
     "checkedAt": "2026-12-27"
+  },
+  {
+    "id": "legacy:syndicate-assassins",
+    "name": "Syndicate Assassins",
+    "zone": "alterac-mountains",
+    "level": 33,
+    "opensAt": 26,
+    "tag": "xp",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Alterac+Mountains",
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "legacy:foreboding-plans",
+    "name": "Foreboding Plans",
+    "zone": "alterac-mountains",
+    "level": 34,
+    "opensAt": 26,
+    "tag": "xp",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Alterac+Mountains",
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "legacy:encrypted-letter",
+    "name": "Encrypted Letter",
+    "zone": "alterac-mountains",
+    "level": 34,
+    "opensAt": null,
+    "tag": "xp",
+    "note": "Syndicate papers on the ground.",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Alterac+Mountains",
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "legacy:letter-to-stormpike",
+    "name": "Letter to Stormpike",
+    "zone": "alterac-mountains",
+    "level": 34,
+    "opensAt": 30,
+    "tag": "xp",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Alterac+Mountains",
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "legacy:further-mysteries",
+    "name": "Further Mysteries",
+    "zone": "alterac-mountains",
+    "level": 34,
+    "opensAt": 30,
+    "tag": "xp",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Alterac+Mountains",
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "legacy:centaur-bounty",
+    "name": "Centaur Bounty",
+    "zone": "desolace",
+    "level": 31,
+    "opensAt": 30,
+    "tag": "xp",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Desolace",
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "legacy:return-to-vahlarriel",
+    "name": "Return to Vahlarriel",
+    "zone": "desolace",
+    "level": 33,
+    "opensAt": 30,
+    "tag": "xp",
+    "note": "The end of Vahlarriel’s Search, at Nijel’s Point.",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Desolace",
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "legacy:sceptre-of-light",
+    "name": "Sceptre of Light",
+    "zone": "desolace",
+    "level": 33,
+    "opensAt": 30,
+    "tag": "xp",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Desolace",
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "legacy:broken-tears",
+    "name": "Broken Tears",
+    "zone": "desolace",
+    "level": 33,
+    "opensAt": 30,
+    "tag": "xp",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Desolace",
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "legacy:kodo-roundup",
+    "name": "Kodo Roundup",
+    "zone": "desolace",
+    "level": 34,
+    "opensAt": 30,
+    "tag": "fun",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Desolace",
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "legacy:strange-alliance",
+    "name": "Strange Alliance",
+    "zone": "desolace",
+    "level": 35,
+    "opensAt": 30,
+    "tag": "xp",
+    "note": "Sides with the Gelkis centaurs.",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Desolace",
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "legacy:brutal-politics",
+    "name": "Brutal Politics",
+    "zone": "desolace",
+    "level": 35,
+    "opensAt": 30,
+    "tag": "xp",
+    "note": "Sides with the Magram centaurs.",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Desolace",
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "legacy:bodyguard-for-hire",
+    "name": "Bodyguard for Hire",
+    "zone": "desolace",
+    "level": 35,
+    "opensAt": 30,
+    "tag": "xp",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Desolace",
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "legacy:welcome-to-the-jungle",
+    "name": "Welcome to the Jungle",
+    "zone": "stranglethorn-vale",
+    "level": 30,
+    "opensAt": 28,
+    "tag": "duo",
+    "note": "Opens the tiger, panther and raptor hunts.",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Stranglethorn+Vale",
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "legacy:supply-and-demand",
+    "name": "Supply and Demand",
+    "zone": "stranglethorn-vale",
+    "level": 31,
+    "opensAt": 26,
+    "tag": "xp",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Stranglethorn+Vale",
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "legacy:investigate-the-camp",
+    "name": "Investigate the Camp",
+    "zone": "stranglethorn-vale",
+    "level": 32,
+    "opensAt": 28,
+    "tag": "xp",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Stranglethorn+Vale",
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "legacy:supplies-to-private-thorsen",
+    "name": "Supplies to Private Thorsen",
+    "zone": "stranglethorn-vale",
+    "level": 32,
+    "opensAt": 30,
+    "tag": "xp",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Stranglethorn+Vale",
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "legacy:the-second-rebellion",
+    "name": "The Second Rebellion",
+    "zone": "stranglethorn-vale",
+    "level": 33,
+    "opensAt": 30,
+    "tag": "xp",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Stranglethorn+Vale",
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "legacy:bad-medicine",
+    "name": "Bad Medicine",
+    "zone": "stranglethorn-vale",
+    "level": 34,
+    "opensAt": 30,
+    "tag": "xp",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Stranglethorn+Vale",
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "legacy:bloodscalp-ears",
+    "name": "Bloodscalp Ears",
+    "zone": "stranglethorn-vale",
+    "level": 35,
+    "opensAt": 30,
+    "tag": "xp",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Stranglethorn+Vale",
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "legacy:singing-blue-shards",
+    "name": "Singing Blue Shards",
+    "zone": "stranglethorn-vale",
+    "level": 35,
+    "opensAt": 30,
+    "tag": "xp",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Stranglethorn+Vale",
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "legacy:tiger-mastery",
+    "name": "Tiger Mastery",
+    "zone": "stranglethorn-vale",
+    "level": 37,
+    "opensAt": 28,
+    "tag": "duo",
+    "note": "Four steps that start at level 31. The last gives the gloves.",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Stranglethorn+Vale",
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "legacy:northfold-manor",
+    "name": "Northfold Manor",
+    "zone": "arathi-highlands",
+    "level": 31,
+    "opensAt": 30,
+    "tag": "xp",
+    "note": "Captain Nials, at Refuge Pointe.",
+    "source": "https://metaforge.app/wow-forever/database/quests?sub=Arathi+Highlands",
+    "checkedAt": "2026-12-31"
+  },
+  {
+    "id": "legacy:mythology-of-the-titans",
+    "name": "Mythology of the Titans",
+    "zone": "scarlet-monastery-library",
+    "level": null,
+    "opensAt": 28,
+    "tag": "xp",
+    "source": "https://timesaver.gg/tools/wow-forever/dungeon-loot/scarlet-monastery",
+    "checkedAt": "2026-12-31"
   }
 ]

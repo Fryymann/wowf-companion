@@ -102,7 +102,7 @@
     "Oily Blackmouth": {},
     "Firefin Snapper": {},
     "Stonescale Eel": {},
-    "Raw Mithril Head Trout": {"uses": [{"name": "Mithril Headed Trout", "profession": "Cooking", "skill": 175}]},
+    "Raw Mithril Head Trout": {},
     "Raw Rockscale Cod": {"uses": [{"name": "Rockscale Cod", "profession": "Cooking", "skill": 175}]},
     "Raw Greater Sagefish": {"uses": [{"name": "Sagefish Delight", "profession": "Cooking", "skill": 175}], "note": "Comes from Greater Sagefish Schools, not open water."},
     "Raw Spotted Yellowtail": {"uses": [{"name": "Spotted Yellowtail", "profession": "Cooking", "skill": 225}]},

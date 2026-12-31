@@ -13,7 +13,7 @@
     "druid",
     "mage"
   ],
-  "checkedAt": "2026-12-27",
+  "checkedAt": "2026-12-31",
   "title": "A shapeshifter and a mage",
   "intro": "Steezi can stand in front, claw or heal. Kaleb slows, freezes and does a lot of damage from the back. Steezi leans toward beast forms and healing, and Kaleb toward Frost with some Arcane, so the ideas here start from that.",
   "pairsNote": "Four ideas, not four rules. Steezi can change jobs between fights, and often during one.",
@@ -90,7 +90,7 @@
       "items": [
         {
           "name": "Someone in front",
-          "text": "Growl pulls a loose enemy back, and from level 28 Challenging Roar calls every enemy nearby."
+          "text": "Growl pulls a loose enemy back, and from level 28 Challenging Roar calls every enemy nearby. Bash stops one for a few seconds."
         },
         {
           "name": "Heals",
@@ -102,7 +102,7 @@
         },
         {
           "name": "A second chance",
-          "text": "Rebirth brings Kaleb back during a fight, from level 20."
+          "text": "Rebirth brings Kaleb back during a fight."
         },
         {
           "name": "Mark of the Wild",
@@ -115,7 +115,7 @@
       "items": [
         {
           "name": "Time to heal",
-          "text": "Frost Nova holds enemies while Steezi steps back, changes and casts."
+          "text": "Frost Nova holds enemies while Steezi steps back, changes and casts. Cone of Cold, from level 26, slows them again."
         },
         {
           "name": "One less enemy",
@@ -135,7 +135,7 @@
         },
         {
           "name": "An answer to casters",
-          "text": "Counterspell from level 24. With Steezi’s Bash or Feral Charge, you can stop several spells in a row."
+          "text": "Counterspell. With Steezi’s Bash or Feral Charge, you can stop several spells in a row."
         }
       ]
     }
@@ -215,36 +215,12 @@
   ],
   "levels": [
     {
-      "level": 20,
-      "each": [
-        "Cat Form and Rebirth. Feral Charge opens, if you went that way.",
-        "Blink, Evocation and Blizzard. Ice Lance opens, if you went that way."
-      ],
-      "both": "From here Steezi has every job: bear, cat and healer."
-    },
-    {
-      "level": 24,
-      "each": [
-        "Rake, Ferocious Bite and Remove Curse.",
-        "Counterspell."
-      ],
-      "both": "You can take on camps with casters now. Agree who stops the first spell."
-    },
-    {
-      "level": 25,
-      "each": [
-        "Lacerate or Swiftmend opens, if you went that way.",
-        "Shatter opens, if you went that way."
-      ],
-      "both": "Freezing an enemy now helps Kaleb’s damage as well as Steezi’s heals."
-    },
-    {
       "level": 26,
       "each": [
         "Dash and Abolish Poison.",
         "Cone of Cold."
       ],
-      "both": "Another slow for a group that gets too close."
+      "both": "Another slow for a group that gets too close. Abolish Poison keeps working for a while, so Steezi can go back to a form."
     },
     {
       "level": 28,
@@ -261,6 +237,14 @@
         "Ice Armor. Fingers of Frost opens, if you went that way."
       ],
       "both": "A good time to talk about what you like, and where the next points should go."
+    },
+    {
+      "level": 34,
+      "each": [
+        "Nothing new at 34. Frenzied Regeneration and Pounce follow at 36.",
+        "Mage Armor, for more mana while Kaleb fights."
+      ],
+      "both": "Kaleb stops to drink less often, so you can go from pull to pull."
     },
     {
       "level": 40,

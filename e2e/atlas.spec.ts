@@ -16,8 +16,8 @@ test('looking ahead shows what opens later, saves nothing, and goes back', async
   await expect(zone(page, 'wetlands')).toContainText('Fits now');
   await expect(zone(page, 'wetlands')).toContainText('quests at your level');
   await expect(page.getByText('Steezi Beezi, level 15')).toBeVisible();
-  for (let i = 0; i < 8; i++) await higher.click();
-  await expect(higher).toBeDisabled(); await expect(page.getByTestId('look')).toContainText('30');
+  for (let i = 0; i < 13; i++) await higher.click();
+  await expect(higher).toBeDisabled(); await expect(page.getByTestId('look')).toContainText('35');
   await page.getByRole('button', { name: 'Back to now' }).click();
   await expect(zone(page, 'wetlands')).toContainText('Later');
 });

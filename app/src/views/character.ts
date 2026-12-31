@@ -1,8 +1,9 @@
 import { GEAR_SLOTS } from '../../../shared/src/validate.ts';
 import type { Fact, GearItem, QuestLogEntry, Sections } from '../../../shared/src/types.ts';
+import { base } from '../base.ts';
 import { dialog, h } from '../dom.ts';
 import { section } from '../fold.ts';
-import { when } from '../format.ts';
+import { when, zoneName } from '../format.ts';
 import { byName, byQuestLevel } from '../order.ts';
 import { canEdit, isPending, sections, state, tap } from '../store.ts';
 
@@ -13,13 +14,13 @@ const pick = (s: Sections, section: 'sheet' | 'quests', prefix: string) =>
 export function characterView(id: string) {
   const c = state.characters.get(id);
   if (!c) return [h('p', { class: 'empty' }, 'Choose a character.')];
-  const s = sections(id), edit = canEdit(id), level = s.sheet?.level;
+  const s = sections(id), edit = canEdit(id), level = s.sheet?.level, home = base(id);
   const n = typeof level?.value === 'number' ? level.value : null;
   const setLevel = (value: number) => void tap(id, { section: 'sheet', key: 'level', value });
 
   return [
     h('header', { class: 'hero' },
-      h('div', null, h('h1', null, c.name), h('p', null, `${c.race} ${c.class}`, s.sheet?.location ? ` · ${String(s.sheet.location.value)}` : '')),
+      h('div', null, h('h1', null, c.name), h('p', null, `${c.race} ${c.class}`, home ? ` · Based in ${zoneName(home)}` : '')),
       h('div', { class: 'level', title: title(level) },
         edit && h('button', { id: 'level-down', 'aria-label': 'Level down', disabled: n === null || n <= 1, onclick: () => setLevel(n! - 1) }, '−'),
         h('span', { 'data-testid': 'level', class: isPending(id, 'sheet', 'level') && 'pending' }, h('small', null, 'Level'), n ?? '?'),

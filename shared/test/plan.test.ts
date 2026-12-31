@@ -50,10 +50,12 @@ describe('a plan', () => {
     const all = pieces('Druid', zones, anywhere, picks(steezi));
     expect(new Set(all.map(x => x.id)).size).toBe(all.length);
     expect(all.find(x => x.g.name === 'Smite’s Mighty Hammer')!.place!.id).toBe('the-deadmines');
-    expect(all.find(x => x.g.name === 'Smelting Pants')!.place!.id).toBe('the-deadmines');
+    // Not in the atlas, so the place comes from the suggestion itself.
+    expect(all.find(x => x.g.name === 'Bear Bracers')!.place!.id).toBe('redridge-mountains');
     // The atlas lists this one only for a Mage, but it still drops in the same place.
-    expect(all.find(x => x.g.name === 'Lavishly Jeweled Ring')!.place?.id).toBe('the-deadmines');
-    expect(all.find(x => x.g.name === 'Dark Leather Belt')!.place).toBeUndefined();
+    const ring = { itemId: 1156, name: 'Lavishly Jeweled Ring', level: 17, why: 'x', source: 'x', slot: 'Ring 2', links: [] };
+    expect(pieces('Druid', zones, anywhere, [ring]).find(x => x.g.name === ring.name)!.place?.id).toBe('the-deadmines');
+    expect(all.find(x => x.g.name === 'Dark Leather Shoulders')!.place).toBeUndefined();
     expect(all.some(x => x.g.name === 'Emberstone Staff')).toBe(false);
     const slots = bySlot(all).map(([s]) => s);
     expect(slots.slice(0, 3)).toEqual(['Weapon', 'Head', 'Neck']);

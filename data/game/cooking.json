@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-24",
+  "checkedAt": "2026-12-31",
   "sources": {
     "kb": {
       "name": "WoW Forever KB, build 1.60.1.71619",
@@ -16,7 +16,8 @@
     "method": {
       "name": "Method’s Cooking guide",
       "url": "https://www.method.gg/wow-forever/wow-forever-cooking-profession-leveling-guide-items-and-trainers"
-    }
+    },
+    "food": { "name": "Food buffs and recipe vendors", "url": "https://rankedboost.com/world-of-warcraft/forever/recipes/recipe-mithril-head-trout/" }
   },
   "ranks": [
     {
@@ -37,7 +38,7 @@
     {
       "name": "Artisan",
       "cap": 300,
-      "need": "Cooking 225 and level 35, through a quest."
+      "need": "Cooking 225 and level 35. Dirge Quikcleave in Gadgetzan gives the quest, Clamlette Surprise. It takes 12 Giant Eggs, 10 Zesty Clam Meat and 20 Alterac Swiss."
     }
   ],
   "stages": [
@@ -81,7 +82,21 @@
       "to": 175,
       "meat": [3665, 5527],
       "fish": [],
-      "tip": "Curiously Tasty Omelet stays useful to 170. After 175, cook Mithril Head Trout."
+      "tip": "Curiously Tasty Omelet stays useful to 170. Buy the Mithril Head Trout recipe on the way to 175."
+    },
+    {
+      "from": 175,
+      "to": 200,
+      "meat": [12210],
+      "fish": [8364],
+      "tip": "About 55 Roast Raptor or Mithril Headed Trout take you all the way from 175 to 225. Pick the one with the cheaper ingredients."
+    },
+    {
+      "from": 200,
+      "to": 225,
+      "meat": [12210, 12215, 17222],
+      "fish": [8364],
+      "tip": "Spider Sausage comes from a trainer at 200. Artisan needs level 35, so there is no hurry before then."
     }
   ],
   "trainers": [
@@ -135,7 +150,8 @@
     "Food buffs last 15 minutes and need 10 seconds of eating. Eat before a dungeon pull or a hard quest, not after every fight.",
     "You need a fire. Use a cooking fire in town or a Basic Campfire Kit.",
     "Mild Spices, Hot Spices and Soothing Spices come from trade goods vendors. Carry 10 Mild Spices.",
-    "Never vendor boar ribs, wolf flanks, condor meat, spider legs or Small Eggs. They are the +3 and +5 foods."
+    "Never vendor boar ribs, wolf flanks, condor meat, spider legs or Small Eggs. They are the +3 and +5 foods.",
+    "One site says any well-fed food also gives 5% more XP from kills for its 15 minutes, until level 60. If so, it is worth eating one before a long round of quests."
   ],
   "foods": [
     {
@@ -579,6 +595,85 @@
       "learn": "Ormer’s Revenge, a Wetlands quest. Kendor Kabonka in Stormwind sells the recipe.",
       "where": "Raptors in the Wetlands, levels 22 to 29.",
       "buff": "5 Stamina"
+    },
+    {
+      "id": 12210,
+      "name": "Roast Raptor",
+      "skill": 175,
+      "yellow": 215,
+      "grey": 255,
+      "level": 15,
+      "keep": true,
+      "ingredients": [
+        [1, "Raptor Flesh"],
+        [1, "Hot Spices"]
+      ],
+      "learn": "Hammon Karwn in the Arathi Highlands or Helenia Olden in Dustwallow Marsh, for 50 silver.",
+      "where": "Raptors from about level 30, in the Arathi Highlands and Stranglethorn Vale. Or the Auction House.",
+      "buff": "5 Intellect"
+    },
+    {
+      "id": 8364,
+      "name": "Mithril Headed Trout",
+      "skill": 175,
+      "yellow": 215,
+      "grey": 255,
+      "level": 25,
+      "keep": true,
+      "ingredients": [
+        [1, "Raw Mithril Head Trout"]
+      ],
+      "learn": "Stuart Fleming in Menethil Harbor, Lindea Rabonne in Southshore, Tansy Puddlefizz in Ironforge or Heldan Galesong in Darkshore, for 22 silver.",
+      "where": "Fishing in rivers and lakes from Fishing 130, such as in Stranglethorn Vale and the Alterac Mountains.",
+      "buff": "20 Attack Power"
+    },
+    {
+      "id": 13851,
+      "name": "Hot Wolf Ribs",
+      "skill": 175,
+      "yellow": 215,
+      "grey": 255,
+      "level": 25,
+      "keep": true,
+      "ingredients": [
+        [1, "Red Wolf Meat"],
+        [1, "Hot Spices"]
+      ],
+      "learn": "Vivianna, in Feralas.",
+      "where": "Wolves of the 30s and 40s. Or the Auction House.",
+      "buff": "10 Agility"
+    },
+    {
+      "id": 12215,
+      "name": "Heavy Kodo Stew",
+      "skill": 200,
+      "yellow": 240,
+      "grey": 280,
+      "level": 25,
+      "keep": true,
+      "ingredients": [
+        [2, "Heavy Kodo Meat"],
+        [1, "Soothing Spices"],
+        [1, "Refreshing Spring Water"]
+      ],
+      "learn": "Janet Hommers at Nijel’s Point in Desolace.",
+      "where": "Kodos in Desolace.",
+      "buff": "10 Stamina"
+    },
+    {
+      "id": 17222,
+      "name": "Spider Sausage",
+      "skill": 200,
+      "yellow": 240,
+      "grey": 280,
+      "level": 35,
+      "keep": true,
+      "ingredients": [
+        [2, "White Spider Meat"]
+      ],
+      "learn": "A Cooking trainer, at 200.",
+      "where": "Spiders of about level 35 and up. Or the Auction House.",
+      "buff": "15 Stamina"
     }
   ]
 }

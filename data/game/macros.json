@@ -250,6 +250,20 @@
       "status": "source"
     },
     {
+      "id": "druid-dash",
+      "class": "druid",
+      "name": "Cat Form, then Dash",
+      "level": 26,
+      "code": "#showtooltip Dash\n/cast [noform:3] Cat Form\n/cast [form:3] Dash",
+      "what": "Goes to Cat Form if you are not in it, then runs much faster for a while.",
+      "how": "Press twice from another form. Change both 3s to 2s if Cat is your second form.",
+      "sources": [
+        "comp",
+        "fdbDruid"
+      ],
+      "status": "unverified"
+    },
+    {
       "id": "druid-feral-charge",
       "class": "druid",
       "name": "Feral Charge",
@@ -356,6 +370,48 @@
       "status": "source"
     },
     {
+      "id": "druid-abolish",
+      "class": "druid",
+      "name": "Abolish Poison",
+      "level": 26,
+      "code": "#showtooltip Abolish Poison\n/cast [@mouseover,help,nodead][help,nodead][@player] Abolish Poison",
+      "what": "Cures poison on your mouseover, your friendly target, or you, and keeps curing it for a few seconds.",
+      "how": "Use it in place of Cure Poison from level 26. One cast covers several poisons, so you can go back to your form.",
+      "sources": [
+        "fdbDruid",
+        "comp"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "druid-roar",
+      "class": "druid",
+      "name": "Challenging Roar from any form",
+      "level": 28,
+      "code": "#showtooltip Challenging Roar\n/cast [noform:1] Bear Form\n/cast [form:1] Challenging Roar",
+      "what": "Goes to Bear Form if you are not in it, then makes every nearby enemy attack you.",
+      "how": "Press twice from another form. It has a long wait, so save it for a pull that goes wrong.",
+      "sources": [
+        "comp",
+        "fdbDruid"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "druid-travel-form",
+      "class": "druid",
+      "name": "Go Travel, and stay Travel",
+      "level": 30,
+      "code": "#showtooltip Travel Form\n/cast [noform:4] Travel Form",
+      "what": "Goes to Travel Form. Pressing it again does nothing.",
+      "how": "Travel is form 4 when you also have Bear, Aquatic and Cat. If you skipped Aquatic Form, change the 4 to a 3.",
+      "sources": [
+        "fdbDruid",
+        "wikiCond"
+      ],
+      "status": "unverified"
+    },
+    {
       "id": "mage-polymorph",
       "class": "mage",
       "name": "Polymorph a second enemy",
@@ -422,6 +478,19 @@
         "tsMage"
       ],
       "status": "source"
+    },
+    {
+      "id": "mage-cone",
+      "class": "mage",
+      "name": "Cone of Cold right now",
+      "level": 26,
+      "code": "#showtooltip Cone of Cold\n/stopcasting\n/cast Cone of Cold",
+      "what": "Stops your cast, and hits and slows everything in front of you.",
+      "how": "Face the group first. Keep it away from a Polymorphed enemy, because any hit wakes it.",
+      "sources": [
+        "fdbMage"
+      ],
+      "status": "unverified"
     },
     {
       "id": "mage-blink",
