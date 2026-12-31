@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import alchemyData from '../../data/game/alchemy.json';
 import tailoringData from '../../data/game/tailoring.json';
+import enchantingData from '../../data/game/enchanting.json';
 import engineeringData from '../../data/game/engineering.json';
 import leatherworkingData from '../../data/game/leatherworking.json';
 import ciri from '../../data/plans/ciri-beezi.json';
@@ -15,8 +16,9 @@ import { chaseList, difficulty, marked, nextSteps, professionSkill, shopping, ty
 import { parsePatch } from '../src/validate.ts';
 
 const alchemy = alchemyData as unknown as Profession, tailoring = tailoringData as unknown as Profession;
+const enchanting = enchantingData as unknown as Profession;
 const engineering = engineeringData as unknown as Profession, leatherworking = leatherworkingData as unknown as Profession;
-const all = [alchemy, engineering, leatherworking, tailoring];
+const all = [alchemy, enchanting, engineering, leatherworking, tailoring];
 const plans = [ciri, kaleb, philip, steezi, toki, wil] as unknown as Plan[];
 const none = new Set<number>();
 const named = (p: Profession, name: string) => p.recipes.find(r => r.name === name)!;
@@ -119,6 +121,14 @@ describe('next steps', () => {
   });
 });
 
+it('take a new enchanter from a mote to the first formula worth buying', () => {
+  const at = (rank: number, learned: number[] = []) => nextSteps(enchanting, [rank, 150], new Set(learned), 26).find(s => s.make)!.make!;
+  expect(at(1)).toMatchObject({ recipe: { name: 'Enchant Bracer - Inferior Stamina' }, until: 20, sure: true });
+  expect(shopping(enchanting, at(1).recipe, 19)).toEqual([[19, 'Mote of Magic']]);
+  expect(at(112).recipe.name).toBe('Greater Magic Wand');
+  expect(at(112, [7793])).toMatchObject({ recipe: { name: 'Enchant 2H Weapon - Lesser Intellect' }, until: 130, crafts: 18, sure: true });
+});
+
 it('shopping turns bolts back into cloth, and rounds up recipes that make two', () => {
   expect(shopping(tailoring, named(tailoring, 'Small Silk Pack'), 2)).toEqual([[24, 'Silk Cloth'], [4, 'Heavy Leather'], [6, 'Fine Thread']]);
   // Leather is skinned, so a list never asks for scraps to make it from. Bolts and powder do become bars and stones.
@@ -138,4 +148,8 @@ it('reads marks and keeps an unknown skill unknown', () => {
   const goals = { 'recipe.3171': fact('learned'), 'recipe.6617': fact('wanted'), 'recipe.2335': fact(null) };
   expect([...marked(goals, 'learned')]).toEqual([3171]); expect([...marked(goals, 'wanted')]).toEqual([6617]);
   expect(professionSkill({}, 'Tailoring')).toBeNull();
+  const skill = (value: [number, number]) => professionSkill({ sheet: { 'skill.Herbalism': { ...fact(null), value } } }, 'Herbalism');
+  expect(skill([23, 75])).toEqual([23, 75]); expect(skill([0, 75])).toEqual([0, 75]);
+  // A profession the player gave up is not one they have.
+  expect(skill([0, 0])).toBeNull();
 });

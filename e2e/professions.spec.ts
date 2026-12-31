@@ -17,15 +17,14 @@ test('facts from a screenshot are checked, saved once, and then drive the next s
   await page.getByRole('button', { name: 'Apply', exact: true }).click();
   await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
   await page.goto('/#/professions/steezi');
-  await expect(page.getByTestId('profession')).toContainText('159 / 225');
+  await expect(page.getByTestId('profession')).toContainText('192 / 225');
   await expect(page.getByTestId('snapshot')).toHaveCount(0);
   const next = page.getByTestId('profession-next');
-  await expect(next).toContainText('Make Elixir of Fire Power until 160');
-  await expect(next).toContainText('1 Kingsblood');
-  await expect(next).toContainText('Herbalism 125, so you can gather it');
-  await expect(next).toContainText('Herbalism is at its limit of 150');
+  await expect(next).toContainText('Make Elixir of Agility until 205');
+  await expect(next).toContainText('13 Goldthorn');
+  await expect(next).toContainText('Herbalism 170, and you have 151');
   await page.reload();
-  await expect(next).toContainText('Make Elixir of Fire Power until 160');
+  await expect(next).toContainText('Make Elixir of Agility until 205');
   // Undoing one part offers just those facts again, and they can be saved again.
   await page.goto('/#/updates/steezi');
   await page.getByRole('button', { name: /^Undo/ }).first().click();
@@ -35,7 +34,7 @@ test('facts from a screenshot are checked, saved once, and then drive the next s
   await page.getByRole('button', { name: 'Apply', exact: true }).click();
   await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
   await page.goto('/#/professions/steezi');
-  await expect(page.getByTestId('profession')).toContainText('159 / 225');
+  await expect(page.getByTestId('profession')).toContainText('192 / 225');
   await expect(page.getByTestId('snapshot')).toHaveCount(0);
 });
 
@@ -45,7 +44,7 @@ test('Steezi’s newest screenshot updates the level and gear', async ({ page })
   await page.getByRole('button', { name: 'Apply', exact: true }).click();
   await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
   await page.goto('/#/character/steezi');
-  await expect(page.getByTestId('level')).toContainText('25');
+  await expect(page.getByTestId('level')).toContainText('26');
   await expect(page.locator('#gear-Main-hand')).toContainText('Knight’s Lance');
   await expect(page.locator('#gear-Head')).toContainText('Azure Silk Hood');
   await expect(page.locator('#gear-Ring-1')).toContainText('Ring of the Moon');
@@ -68,7 +67,7 @@ test('keeping a current value over a screenshot does not bring the offer back', 
   await page.getByRole('button', { name: 'Apply', exact: true }).click();
   await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
   await page.goto('/#/professions/steezi');
-  await expect(page.getByTestId('profession')).toContainText('159 / 225');
+  await expect(page.getByTestId('profession')).toContainText('192 / 225');
   await expect(page.getByTestId('snapshot')).toHaveCount(0);
 });
 
@@ -101,6 +100,28 @@ test('an unknown Tailoring skill stays unknown until it is entered', async ({ pa
   await expect(page.getByTestId('profession-next')).toContainText('Make Bolt of Woolen Cloth until 70');
   await page.getByRole('button', { name: 'Alchemy', exact: true }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Alchemy');
+});
+
+test('Kaleb trades Herbalism for Enchanting', async ({ page }) => {
+  await signIn(page); await page.goto('/#/character/kaleb-mart');
+  const herbalism = page.getByRole('listitem').filter({ hasText: /^Herbalism/ });
+  await expect(herbalism).toContainText('23 / 75');
+  await page.getByRole('button', { name: 'Check and save' }).click();
+  await page.getByRole('button', { name: 'Apply', exact: true }).click();
+  await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
+  await page.goto('/#/character/kaleb-mart');
+  await expect(page.getByTestId('level')).toContainText('26');
+  await expect(herbalism).toContainText('Given up');
+  await page.goto('/#/professions/kaleb-mart');
+  await page.getByRole('button', { name: 'Enchanting', exact: true }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Enchanting');
+  await expect(page.getByTestId('profession')).toContainText('Unknown');
+  await expect(page.getByTestId('chase')).toContainText('Glimmering Staff');
+  await page.getByRole('button', { name: 'Update', exact: true }).click();
+  await page.getByLabel('Skill now').fill('1');
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(page.getByTestId('profession-next')).toContainText('Make Enchant Bracer - Inferior Stamina until 20');
+  await expect(page.getByTestId('profession-next')).toContainText('19 Mote of Magic');
 });
 
 test('a new character starts from screenshots, and the guide follows them', async ({ page }) => {

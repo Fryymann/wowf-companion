@@ -50,7 +50,7 @@ export function valueText(v: Json | undefined): string {
   if (v === undefined) return 'Unknown';
   if (v === null) return 'Empty';
   if (typeof v === 'boolean') return v ? 'Yes' : 'No';
-  if (Array.isArray(v)) return v.join(' / ');
+  if (Array.isArray(v)) return v[1] === 0 ? 'Given up' : v.join(' / ');
   if (typeof v === 'object') {
     if ('title' in v) return Array.isArray(v.objectives) && v.objectives.length ? v.objectives.join('; ') : 'In the log';
     return [v.name, v.suffix && `(${valueText(v.suffix)})`, v.note && `– ${valueText(v.note)}`].filter(Boolean).join(' ');

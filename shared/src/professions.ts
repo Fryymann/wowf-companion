@@ -4,7 +4,7 @@ import type { Facts, Sections } from './types.ts';
 /** One format for every crafting profession. A new profession is a data file, not new code. */
 export interface Recipe {
   /** The game's spell ID. Saved as `recipe.<id>`. */
-  id: number; itemId: number; name: string;
+  id: number; /** Missing when it makes no item, such as an enchant on a bracer. */ itemId?: number; name: string;
   /** Learned at `skill`, easy points until `yellow`, none from `grey`. */
   skill: number; yellow: number; grey: number;
   /** Set when the game data has no skill for this recipe and a guide was used. */
@@ -48,7 +48,11 @@ export interface Profession {
 export interface ProfessionPlan { id: string; note?: string; chase: { recipe: number; why: string }[]; use: { recipe: number; who: string; why: string }[] }
 
 export type Skill = [number, number];
-export const professionSkill = (s: Sections, name: string) => (s.sheet?.[`skill.${name}`]?.value ?? null) as Skill | null;
+/** Null when nobody recorded it, and also for one the player gave up, which is saved as 0 of 0. */
+export function professionSkill(s: Sections, name: string): Skill | null {
+  const skill = (s.sheet?.[`skill.${name}`]?.value ?? null) as Skill | null;
+  return skill?.[1] ? skill : null;
+}
 /** The recipes the player marked, by spell ID. */
 export function marked(goals: Facts | undefined, as: 'wanted' | 'learned'): Set<number> {
   return new Set(Object.entries(goals ?? {}).filter(([k, f]) => k.startsWith('recipe.') && f.value === as).map(([k]) => Number(k.slice(7))));
