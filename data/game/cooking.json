@@ -156,6 +156,7 @@
   "foods": [
     {
       "id": 6290,
+      "recipe": 7751,
       "name": "Brilliant Smallfish",
       "skill": 1,
       "yellow": 45,
@@ -171,6 +172,7 @@
     },
     {
       "id": 2679,
+      "recipe": 2538,
       "name": "Charred Wolf Meat",
       "skill": 1,
       "yellow": 45,
@@ -186,6 +188,7 @@
     },
     {
       "id": 6888,
+      "recipe": 8604,
       "name": "Herb Baked Egg",
       "skill": 1,
       "yellow": 45,
@@ -202,6 +205,7 @@
     },
     {
       "id": 2681,
+      "recipe": 2540,
       "name": "Roasted Boar Meat",
       "skill": 1,
       "yellow": 45,
@@ -217,6 +221,7 @@
     },
     {
       "id": 787,
+      "recipe": 7752,
       "name": "Slitherskin Mackerel",
       "skill": 1,
       "yellow": 45,
@@ -232,6 +237,7 @@
     },
     {
       "id": 2680,
+      "recipe": 2539,
       "name": "Spiced Wolf Meat",
       "skill": 10,
       "yellow": 50,
@@ -248,6 +254,7 @@
     },
     {
       "id": 263509,
+      "recipe": 1270633,
       "name": "Skywall Souffle",
       "skill": 25,
       "yellow": 30,
@@ -264,6 +271,7 @@
     },
     {
       "id": 263512,
+      "recipe": 1270635,
       "name": "Pincer Bites",
       "skill": 35,
       "yellow": 40,
@@ -280,6 +288,7 @@
     },
     {
       "id": 2684,
+      "recipe": 2541,
       "name": "Coyote Steak",
       "skill": 50,
       "yellow": 90,
@@ -295,6 +304,7 @@
     },
     {
       "id": 724,
+      "recipe": 2542,
       "name": "Goretusk Liver Pie",
       "skill": 50,
       "yellow": 90,
@@ -311,6 +321,7 @@
     },
     {
       "id": 4592,
+      "recipe": 7753,
       "name": "Longjaw Mud Snapper",
       "skill": 50,
       "yellow": 90,
@@ -326,6 +337,7 @@
     },
     {
       "id": 5095,
+      "recipe": 7827,
       "name": "Rainbow Fin Albacore",
       "skill": 50,
       "yellow": 90,
@@ -341,6 +353,7 @@
     },
     {
       "id": 250080,
+      "recipe": 1250157,
       "name": "Breakfast Omelette",
       "skill": 75,
       "yellow": 80,
@@ -357,6 +370,7 @@
     },
     {
       "id": 2683,
+      "recipe": 2544,
       "name": "Crab Cake",
       "skill": 75,
       "yellow": 115,
@@ -373,6 +387,7 @@
     },
     {
       "id": 733,
+      "recipe": 2543,
       "name": "Westfall Stew",
       "skill": 75,
       "yellow": 115,
@@ -390,6 +405,7 @@
     },
     {
       "id": 3662,
+      "recipe": 3370,
       "name": "Crocolisk Steak",
       "skill": 80,
       "yellow": 120,
@@ -406,6 +422,7 @@
     },
     {
       "id": 2687,
+      "recipe": 2546,
       "name": "Dry Pork Ribs",
       "skill": 80,
       "yellow": 120,
@@ -422,6 +439,7 @@
     },
     {
       "id": 21072,
+      "recipe": 25704,
       "name": "Smoked Sagefish",
       "skill": 80,
       "yellow": 120,
@@ -438,6 +456,7 @@
     },
     {
       "id": 5526,
+      "recipe": 6501,
       "name": "Clam Chowder",
       "skill": 90,
       "yellow": 130,
@@ -455,6 +474,7 @@
     },
     {
       "id": 3663,
+      "recipe": 3372,
       "name": "Murloc Fin Soup",
       "skill": 90,
       "yellow": 130,
@@ -471,6 +491,7 @@
     },
     {
       "id": 4593,
+      "recipe": 7755,
       "name": "Bristle Whisker Catfish",
       "skill": 100,
       "yellow": 140,
@@ -486,6 +507,7 @@
     },
     {
       "id": 1082,
+      "recipe": 2547,
       "name": "Redridge Goulash",
       "skill": 100,
       "yellow": 135,
@@ -502,6 +524,7 @@
     },
     {
       "id": 1017,
+      "recipe": 2549,
       "name": "Seasoned Wolf Kabob",
       "skill": 100,
       "yellow": 140,
@@ -518,6 +541,7 @@
     },
     {
       "id": 3666,
+      "recipe": 3377,
       "name": "Gooey Spider Cake",
       "skill": 110,
       "yellow": 150,
@@ -534,6 +558,7 @@
     },
     {
       "id": 2685,
+      "recipe": 2548,
       "name": "Succulent Pork Ribs",
       "skill": 110,
       "yellow": 130,
@@ -550,6 +575,7 @@
     },
     {
       "id": 3664,
+      "recipe": 3373,
       "name": "Crocolisk Gumbo",
       "skill": 120,
       "yellow": 160,
@@ -566,6 +592,7 @@
     },
     {
       "id": 5527,
+      "recipe": 6500,
       "name": "Goblin Deviled Clams",
       "skill": 125,
       "yellow": 165,
@@ -582,6 +609,7 @@
     },
     {
       "id": 3665,
+      "recipe": 3376,
       "name": "Curiously Tasty Omelet",
       "skill": 130,
       "yellow": 170,
@@ -598,6 +626,7 @@
     },
     {
       "id": 12210,
+      "recipe": 15855,
       "name": "Roast Raptor",
       "skill": 175,
       "yellow": 215,
@@ -614,6 +643,7 @@
     },
     {
       "id": 8364,
+      "recipe": 20916,
       "name": "Mithril Headed Trout",
       "skill": 175,
       "yellow": 215,
@@ -629,6 +659,7 @@
     },
     {
       "id": 13851,
+      "recipe": 15856,
       "name": "Hot Wolf Ribs",
       "skill": 175,
       "yellow": 215,
@@ -645,6 +676,7 @@
     },
     {
       "id": 12215,
+      "recipe": 15910,
       "name": "Heavy Kodo Stew",
       "skill": 200,
       "yellow": 240,
@@ -662,6 +694,7 @@
     },
     {
       "id": 17222,
+      "recipe": 21175,
       "name": "Spider Sausage",
       "skill": 200,
       "yellow": 240,

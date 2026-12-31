@@ -16,6 +16,8 @@ export function characterView(id: string) {
   if (!c) return [h('p', { class: 'empty' }, 'Choose a character.')];
   const s = sections(id), edit = canEdit(id), level = s.sheet?.level, home = base(id);
   const n = typeof level?.value === 'number' ? level.value : null;
+  /** One with no points is a talent that was given back. */
+  const talents = pick(s, 'sheet', 'talent.').filter(([, f]) => Number(f.value) > 0).sort(byName);
   const setLevel = (value: number) => void tap(id, { section: 'sheet', key: 'level', value });
 
   return [
@@ -32,7 +34,8 @@ export function characterView(id: string) {
       section('character.skills', 'Skills', () => h('ul', { class: 'rows' }, pick(s, 'sheet', 'skill.').sort(byName).map(([name, f]) => {
         const [rank, cap] = f.value as [number, number];
         return h('li', { title: title(f) }, h('span', null, name), cap ? h('b', null, `${rank} / ${cap}`) : h('b', { class: 'empty' }, 'Given up'));
-      })), { open: true })),
+      })), { open: true }),
+      talents.length > 0 && section('character.talents', 'Talents', () => h('ul', { class: 'rows' }, talents.map(([name, f]) => h('li', { title: title(f) }, h('span', null, name), h('b', null, String(f.value))))), { open: true, testid: 'talents' })),
   ];
 }
 

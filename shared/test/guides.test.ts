@@ -17,7 +17,7 @@ const unique = (list: unknown[]) => expect(new Set(list).size).toBe(list.length)
 
 describe('cooking data', () => {
   it('has unique foods with sensible skills, and says where each comes from', () => {
-    unique([...foods].concat()); expect(foods.size).toBe(cooking.foods.length);
+    unique([...foods].concat()); expect(foods.size).toBe(cooking.foods.length); unique(cooking.foods.map(f => f.recipe));
     for (const f of cooking.foods) {
       expect(f.skill < f.yellow && f.yellow < f.grey, f.name).toBe(true);
       expect(f.level >= 1 && f.level <= 60 && !!f.learn && !!f.where && f.ingredients.length > 0, f.name).toBe(true);

@@ -154,12 +154,13 @@
         "name": "Bear Bracers",
         "zone": "redridge-mountains",
         "level": 20,
-        "why": "+5 Stamina. You can buy them in Redridge.",
+        "why": "+5 Stamina. You can buy them in Redridge or Elwynn.",
         "source": "Bernard Brubaker in Redridge or Antonio Perelli, who walks the road in Elwynn. Stock may be limited.",
         "links": [
           "https://www.wowhead.com/forever/item=4795"
         ]
-      }
+      },
+      "stopgap": "Check the tooltip on your Scouting Bracers first. Their bonus is not recorded yet."
     },
     {
       "slot": "Neck",
@@ -228,35 +229,35 @@
   "keep": [],
   "gearNotes": [
     "The Excavation Site in the Wetlands is the best next dungeon for you, from level 26. The weapon, chest and legs on this list all come from it.",
+    "Blackfathom Deeps and the necklace quest are both in Ashenvale, where you are based. They fill your wrists and your empty neck slot.",
     "Prehistoric Prism gives one reward. Heavehammer helps most in both forms, and other cloaks are easier to find.",
     "Carry two sets: Strength, Agility and weapon damage for Bear and Cat, and healing and spell power for when you heal. Healer’s Staff, Odo’s Ley Staff and Staff of Westfall are the healing weapons to look at.",
     "From level 30, the City of Dalaran has an upgrade for most slots."
   ],
   "cooking": {
-    "writtenFor": [182, 225],
-    "next": [
-      "Cook Mithril Headed Trout. The recipe costs 22 silver from Stuart Fleming in Menethil Harbor or Tansy Puddlefizz in Ironforge. The fish takes Fishing 130, such as in the rivers of Stranglethorn. You have 125, so put on a lure.",
-      "Or cook Roast Raptor. Either one takes you to 225 in about 45 meals, and you can buy the ingredients on the Auction House.",
-      "Curiously Tasty Omelet still gives a point now and then until 210. The raptors in the Wetlands drop the eggs.",
-      "Artisan Cooking opens at 225 and level 35, so stop for now once you reach 225."
+    "writtenFor": [
+      201,
+      225
     ],
-    "foods": [8364, 3664, 5527, 12215]
+    "next": [
+      "Cook Mithril Headed Trout. You know the recipe, and it gives a point nearly every time until 215.",
+      "Cook Spider Sausage whenever you have two White Spider Meat. You know it too, and it gives easy points until 240.",
+      "Stop at 225 for now. Artisan Cooking needs 225 and level 35."
+    ],
+    "foods": [
+      8364,
+      3664,
+      5527,
+      12215
+    ]
   },
   "professions": [
     {
       "id": "alchemy",
       "chase": [
         {
-          "recipe": 11449,
-          "why": "Your next leveling recipe. It gives a point every time until 205, and +15 Agility for Cat Form from level 27. It needs Goldthorn, so raise Herbalism to 170 or buy it."
-        },
-        {
           "recipe": 3452,
-          "why": "You can learn it now, if you have not yet. It gives 200 more mana than Lesser Mana Potion, for you and Kaleb. Ainethil in Darnassus teaches it."
-        },
-        {
-          "recipe": 1250791,
-          "why": "The best upgrade you can make for Kaleb. +15 spell damage is three times your Minor Arcane Elixir, and Kaleb is now high enough to drink it."
+          "why": "The next recipe to learn. It gives 200 more mana than Lesser Mana Potion, for you and Kaleb. Ainethil in Darnassus teaches it, and you have the skill."
         },
         {
           "recipe": 3188,
@@ -281,9 +282,19 @@
       ],
       "use": [
         {
+          "recipe": 1250791,
+          "who": "Kaleb",
+          "why": "+15 spell damage for an hour, three times your Minor Arcane Elixir. Keep one running."
+        },
+        {
+          "recipe": 11449,
+          "who": "You, in Cat Form",
+          "why": "+15 Agility for an hour, and a point in Alchemy every time until 205. It needs Goldthorn, which takes Herbalism 170. You are close at 166."
+        },
+        {
           "recipe": 1245246,
           "who": "Kaleb",
-          "why": "Two cheap ingredients for an hour of stronger spells. Keep one running."
+          "why": "A cheap stand-in for when you are out of Kingsblood."
         },
         {
           "recipe": 3173,
@@ -315,18 +326,17 @@
   ],
   "snapshot": {
     "schema": 1,
-    "id": "steezi-screens-2026-12-31",
+    "id": "steezi-screens-2026-12-31-level-27",
     "characterId": "steezi",
     "source": "screenshot",
-    "observedAt": "2026-12-29T01:33:00.000Z",
+    "observedAt": "2026-12-31T23:26:00.000Z",
     "preparedBy": "Claude",
-    "note": "Level 26 and professions from December 31. The gear, weapon skills and Alchemy recipes are from the earlier screenshots. Holy Protection Potion and Minor Mageblood Elixir are left out because the Alchemy guide does not have them yet.",
+    "note": "Level 27, gear, skills, talents and known recipes from December 31. The Daggers skill is from December 28. Recipes that are not in the guides are left out.",
     "changes": [
       {
         "section": "sheet",
         "key": "level",
-        "value": 26,
-        "observedAt": "2026-12-30T23:44:38.000Z"
+        "value": 27
       },
       {
         "section": "sheet",
@@ -334,44 +344,39 @@
         "value": [
           192,
           225
-        ],
-        "observedAt": "2026-12-30T23:36:28.000Z"
+        ]
       },
       {
         "section": "sheet",
         "key": "skill.Herbalism",
         "value": [
-          151,
+          166,
           225
-        ],
-        "observedAt": "2026-12-31T00:09:45.000Z"
+        ]
       },
       {
         "section": "sheet",
         "key": "skill.Cooking",
         "value": [
-          182,
+          201,
           225
-        ],
-        "observedAt": "2026-12-31T00:04:30.000Z"
+        ]
       },
       {
         "section": "sheet",
         "key": "skill.First Aid",
         "value": [
-          111,
+          140,
           150
-        ],
-        "observedAt": "2026-12-31T00:09:45.000Z"
+        ]
       },
       {
         "section": "sheet",
         "key": "skill.Fishing",
         "value": [
-          125,
+          143,
           150
-        ],
-        "observedAt": "2026-12-30T02:57:05.000Z"
+        ]
       },
       {
         "section": "sheet",
@@ -386,187 +391,364 @@
         "section": "sheet",
         "key": "skill.Defense",
         "value": [
-          114,
-          115
+          130,
+          135
         ],
-        "observedAt": "2026-12-28T18:52:00.000Z"
+        "observedAt": "2026-12-31T23:28:00.000Z"
       },
       {
         "section": "sheet",
         "key": "skill.Feral Combat",
         "value": [
-          114,
-          115
-        ],
-        "observedAt": "2026-12-28T18:52:00.000Z"
+          133,
+          135
+        ]
       },
       {
         "section": "sheet",
         "key": "skill.Maces",
         "value": [
           1,
-          115
-        ],
-        "observedAt": "2026-12-28T18:52:00.000Z"
+          135
+        ]
+      },
+      {
+        "section": "sheet",
+        "key": "skill.Polearms",
+        "value": [
+          113,
+          135
+        ]
       },
       {
         "section": "sheet",
         "key": "skill.Staves",
         "value": [
-          75,
-          115
-        ],
-        "observedAt": "2026-12-28T18:52:00.000Z"
+          82,
+          135
+        ]
       },
       {
         "section": "sheet",
         "key": "skill.Two-Handed Maces",
         "value": [
           93,
-          115
-        ],
-        "observedAt": "2026-12-28T18:52:00.000Z"
+          135
+        ]
       },
       {
         "section": "sheet",
         "key": "skill.Unarmed",
         "value": [
           1,
-          115
-        ],
-        "observedAt": "2026-12-28T18:52:00.000Z"
+          135
+        ]
       },
       {
         "section": "goals",
         "key": "recipe.1230564",
         "value": "learned",
-        "observedAt": "2026-12-28T18:52:00.000Z"
+        "observedAt": "2026-12-31T23:27:30.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.7837",
         "value": "learned",
-        "observedAt": "2026-12-28T18:52:00.000Z"
+        "observedAt": "2026-12-31T23:27:30.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.1249631",
         "value": "learned",
-        "observedAt": "2026-12-28T18:52:00.000Z"
+        "observedAt": "2026-12-31T23:27:30.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.7836",
         "value": "learned",
-        "observedAt": "2026-12-28T18:52:00.000Z"
+        "observedAt": "2026-12-31T23:27:30.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.1249630",
         "value": "learned",
-        "observedAt": "2026-12-28T18:52:00.000Z"
+        "observedAt": "2026-12-31T23:27:30.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.1249633",
         "value": "learned",
-        "observedAt": "2026-12-28T18:52:00.000Z"
+        "observedAt": "2026-12-31T23:27:30.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.3173",
         "value": "learned",
-        "observedAt": "2026-12-28T18:52:00.000Z"
+        "observedAt": "2026-12-31T23:27:30.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.2332",
         "value": "learned",
-        "observedAt": "2026-12-28T18:52:00.000Z"
+        "observedAt": "2026-12-31T23:27:30.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.2331",
         "value": "learned",
-        "observedAt": "2026-12-28T18:52:00.000Z"
+        "observedAt": "2026-12-31T23:27:30.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.7841",
         "value": "learned",
-        "observedAt": "2026-12-28T18:52:00.000Z"
+        "observedAt": "2026-12-31T23:27:30.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.7845",
         "value": "learned",
-        "observedAt": "2026-12-28T18:52:00.000Z"
+        "observedAt": "2026-12-31T23:27:30.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.3177",
         "value": "learned",
-        "observedAt": "2026-12-28T18:52:00.000Z"
+        "observedAt": "2026-12-31T23:27:30.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.3176",
         "value": "learned",
-        "observedAt": "2026-12-28T18:52:00.000Z"
+        "observedAt": "2026-12-31T23:27:30.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.3171",
         "value": "learned",
-        "observedAt": "2026-12-28T18:52:00.000Z"
+        "observedAt": "2026-12-31T23:27:30.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.3230",
         "value": "learned",
-        "observedAt": "2026-12-28T18:52:00.000Z"
+        "observedAt": "2026-12-31T23:27:30.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.2334",
         "value": "learned",
-        "observedAt": "2026-12-28T18:52:00.000Z"
+        "observedAt": "2026-12-31T23:27:30.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.3170",
         "value": "learned",
-        "observedAt": "2026-12-28T18:52:00.000Z"
+        "observedAt": "2026-12-31T23:27:30.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.7183",
         "value": "learned",
-        "observedAt": "2026-12-28T18:52:00.000Z"
+        "observedAt": "2026-12-31T23:27:30.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.2329",
         "value": "learned",
-        "observedAt": "2026-12-28T18:52:00.000Z"
+        "observedAt": "2026-12-31T23:27:30.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.1245250",
         "value": "learned",
-        "observedAt": "2026-12-28T18:52:00.000Z"
+        "observedAt": "2026-12-31T23:27:30.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.1245246",
         "value": "learned",
-        "observedAt": "2026-12-28T18:52:00.000Z"
+        "observedAt": "2026-12-31T23:27:30.000Z"
       },
       {
         "section": "goals",
         "key": "recipe.7179",
         "value": "learned",
-        "observedAt": "2026-12-28T18:52:00.000Z"
+        "observedAt": "2026-12-31T23:27:30.000Z"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.3448",
+        "value": "learned",
+        "observedAt": "2026-12-31T23:27:30.000Z"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.11449",
+        "value": "learned",
+        "observedAt": "2026-12-31T23:27:30.000Z"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.1250791",
+        "value": "learned",
+        "observedAt": "2026-12-31T23:27:30.000Z"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.7751",
+        "value": "learned",
+        "observedAt": "2026-12-31T23:27:30.000Z"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.2538",
+        "value": "learned",
+        "observedAt": "2026-12-31T23:27:30.000Z"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.8604",
+        "value": "learned",
+        "observedAt": "2026-12-31T23:27:30.000Z"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.2540",
+        "value": "learned",
+        "observedAt": "2026-12-31T23:27:30.000Z"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.2539",
+        "value": "learned",
+        "observedAt": "2026-12-31T23:27:30.000Z"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.2541",
+        "value": "learned",
+        "observedAt": "2026-12-31T23:27:30.000Z"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.2542",
+        "value": "learned",
+        "observedAt": "2026-12-31T23:27:30.000Z"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.7753",
+        "value": "learned",
+        "observedAt": "2026-12-31T23:27:30.000Z"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.7827",
+        "value": "learned",
+        "observedAt": "2026-12-31T23:27:30.000Z"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.1250157",
+        "value": "learned",
+        "observedAt": "2026-12-31T23:27:30.000Z"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.2544",
+        "value": "learned",
+        "observedAt": "2026-12-31T23:27:30.000Z"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.2543",
+        "value": "learned",
+        "observedAt": "2026-12-31T23:27:30.000Z"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.3370",
+        "value": "learned",
+        "observedAt": "2026-12-31T23:27:30.000Z"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.2546",
+        "value": "learned",
+        "observedAt": "2026-12-31T23:27:30.000Z"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.25704",
+        "value": "learned",
+        "observedAt": "2026-12-31T23:27:30.000Z"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.3372",
+        "value": "learned",
+        "observedAt": "2026-12-31T23:27:30.000Z"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.7755",
+        "value": "learned",
+        "observedAt": "2026-12-31T23:27:30.000Z"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.2547",
+        "value": "learned",
+        "observedAt": "2026-12-31T23:27:30.000Z"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.2549",
+        "value": "learned",
+        "observedAt": "2026-12-31T23:27:30.000Z"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.3377",
+        "value": "learned",
+        "observedAt": "2026-12-31T23:27:30.000Z"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.2548",
+        "value": "learned",
+        "observedAt": "2026-12-31T23:27:30.000Z"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.3373",
+        "value": "learned",
+        "observedAt": "2026-12-31T23:27:30.000Z"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.6500",
+        "value": "learned",
+        "observedAt": "2026-12-31T23:27:30.000Z"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.3376",
+        "value": "learned",
+        "observedAt": "2026-12-31T23:27:30.000Z"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.20916",
+        "value": "learned",
+        "observedAt": "2026-12-31T23:27:30.000Z"
+      },
+      {
+        "section": "goals",
+        "key": "recipe.21175",
+        "value": "learned",
+        "observedAt": "2026-12-31T23:27:30.000Z"
       },
       {
         "section": "sheet",
@@ -619,7 +801,8 @@
         "section": "sheet",
         "key": "gear.Wrists",
         "value": {
-          "name": "Bandit Bracers",
+          "name": "Scouting Bracers",
+          "itemId": 6583,
           "note": "The bonus after the name is not visible in the screenshot."
         }
       },
@@ -701,6 +884,60 @@
           "name": "Idol of Shifting Tides",
           "itemId": 263411
         }
+      },
+      {
+        "section": "sheet",
+        "key": "talent.Ferocity",
+        "value": 5,
+        "observedAt": "2026-12-31T23:29:00.000Z"
+      },
+      {
+        "section": "sheet",
+        "key": "talent.Feral Swiftness",
+        "value": 1,
+        "observedAt": "2026-12-31T23:29:00.000Z"
+      },
+      {
+        "section": "sheet",
+        "key": "talent.Starlight Wrath",
+        "value": 1,
+        "observedAt": "2026-12-31T23:29:00.000Z"
+      },
+      {
+        "section": "sheet",
+        "key": "talent.Improved Wrath",
+        "value": 0,
+        "observedAt": "2026-12-31T23:29:00.000Z"
+      },
+      {
+        "section": "sheet",
+        "key": "talent.Nature’s Focus",
+        "value": 1,
+        "observedAt": "2026-12-31T23:29:00.000Z"
+      },
+      {
+        "section": "sheet",
+        "key": "talent.Heart of the Wild",
+        "value": 5,
+        "observedAt": "2026-12-31T23:29:00.000Z"
+      },
+      {
+        "section": "sheet",
+        "key": "talent.Reflection",
+        "value": 2,
+        "observedAt": "2026-12-31T23:29:00.000Z"
+      },
+      {
+        "section": "sheet",
+        "key": "talent.Natural Shapeshifter",
+        "value": 2,
+        "observedAt": "2026-12-31T23:29:00.000Z"
+      },
+      {
+        "section": "sheet",
+        "key": "talent.Bloom",
+        "value": 1,
+        "observedAt": "2026-12-31T23:29:00.000Z"
       }
     ]
   },
@@ -710,10 +947,6 @@
     "Healing: Rejuvenation before the hit, Healing Touch when there is time, Regrowth when there is not. From level 26, use Abolish Poison in place of Cure Poison on long fights."
   ],
   "milestones": [
-    {
-      "level": "26",
-      "goal": "Dash and Abolish Poison"
-    },
     {
       "level": "28",
       "goal": "Challenging Roar, which makes every nearby enemy attack you for a few seconds"

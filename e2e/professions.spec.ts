@@ -22,7 +22,7 @@ test('facts from a screenshot are checked, saved once, and then drive the next s
   const next = page.getByTestId('profession-next');
   await expect(next).toContainText('Make Elixir of Agility until 205');
   await expect(next).toContainText('13 Goldthorn');
-  await expect(next).toContainText('Herbalism 170, and you have 151');
+  await expect(next).toContainText('Herbalism 170, and you have 166');
   await page.reload();
   await expect(next).toContainText('Make Elixir of Agility until 205');
   // Undoing one part offers just those facts again, and they can be saved again.
@@ -44,13 +44,20 @@ test('Steezi’s newest screenshot updates the level and gear', async ({ page })
   await page.getByRole('button', { name: 'Apply', exact: true }).click();
   await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
   await page.goto('/#/character/steezi');
-  await expect(page.getByTestId('level')).toContainText('26');
+  await expect(page.getByTestId('level')).toContainText('27');
+  await expect(page.locator('#gear-Wrists')).toContainText('Scouting Bracers');
+  await expect(page.getByTestId('talents')).toContainText('Heart of the Wild5');
+  await expect(page.getByTestId('talents')).not.toContainText('Improved Wrath');
   await expect(page.locator('#gear-Main-hand')).toContainText('Knight’s Lance');
   await expect(page.locator('#gear-Head')).toContainText('Azure Silk Hood');
   await expect(page.locator('#gear-Ring-1')).toContainText('Ring of the Moon');
   await expect(page.locator('#gear-Waist')).toContainText('Aquarius Belt');
   await expect(page.locator('#gear-Back')).toContainText('Resilient Poncho');
   await expect(page.locator('#gear-Relic')).toContainText('Idol of Shifting Tides');
+  await page.goto('/#/cooking/steezi'); await openSection(page, 'Recipes');
+  const recipes = page.getByTestId('recipes');
+  await expect(recipes.getByRole('button', { name: 'Spider Sausage You know it', exact: true })).toBeVisible();
+  await expect(recipes.getByRole('button', { name: 'Roast Raptor', exact: true })).toBeVisible();
 });
 
 test('keeping a current value over a screenshot does not bring the offer back', async ({ page }) => {
@@ -84,7 +91,7 @@ test('a wanted recipe joins the chase list, and a learned one leaves it', async 
   await expect(chase.getByText('Elixir of Lesser Fortitude', { exact: true })).toHaveCount(0);
   await expect(all.getByRole('button', { name: 'Elixir of Lesser Fortitude You know it', exact: true })).toBeVisible();
   await page.reload();
-  await expect(chase).toContainText('Lesser Arcane Elixir');
+  await expect(chase).toContainText('Mana Potion');
   await expect(chase.getByText('Elixir of Lesser Fortitude', { exact: true })).toHaveCount(0);
 });
 
@@ -110,18 +117,15 @@ test('Kaleb trades Herbalism for Enchanting', async ({ page }) => {
   await page.getByRole('button', { name: 'Apply', exact: true }).click();
   await expect(page.getByText('Saved.', { exact: true })).toBeVisible();
   await page.goto('/#/character/kaleb-mart');
-  await expect(page.getByTestId('level')).toContainText('26');
+  await expect(page.getByTestId('level')).toContainText('27');
+  await expect(page.locator('#gear-Legs')).toContainText('Darkweave Breeches');
+  await expect(page.getByTestId('talents')).toContainText('Missile Barrage2');
   await expect(herbalism).toContainText('Given up');
   await page.goto('/#/professions/kaleb-mart');
   await page.getByRole('button', { name: 'Enchanting', exact: true }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Enchanting');
-  await expect(page.getByTestId('profession')).toContainText('Unknown');
+  await expect(page.getByTestId('profession')).toContainText('29 / 75');
   await expect(page.getByTestId('chase')).toContainText('Glimmering Staff');
-  await page.getByRole('button', { name: 'Update', exact: true }).click();
-  await page.getByLabel('Skill now').fill('1');
-  await page.getByRole('button', { name: 'Save', exact: true }).click();
-  await expect(page.getByTestId('profession-next')).toContainText('Make Enchant Bracer - Inferior Stamina until 20');
-  await expect(page.getByTestId('profession-next')).toContainText('19 Mote of Magic');
 });
 
 test('a new character starts from screenshots, and the guide follows them', async ({ page }) => {
