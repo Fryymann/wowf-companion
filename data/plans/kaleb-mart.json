@@ -1,7 +1,7 @@
 {
   "character": "kaleb-mart",
   "macroClass": "mage",
-  "checkedAt": "2026-12-29",
+  "checkedAt": "2026-12-31",
   "gear": [
     {
       "slot": "Wand",
@@ -28,16 +28,26 @@
     },
     {
       "slot": "Main hand",
-      "itemId": 1155,
-      "name": "Rod of the Sleepwalker",
-      "zone": "blackfathom-deeps",
-      "level": 24,
-      "why": "+32 damage for every spell and +11 Spirit. Icicle Rod gives +28 for Frost spells, +18 for the rest and +4 Intellect, so the gain is small for Frost and bigger for Arcane.",
-      "source": "Twilight Lord Kelris in Blackfathom Deeps.",
+      "itemId": 249392,
+      "name": "Glimmering Staff",
+      "level": 25,
+      "why": "+34 spell power, +11 Intellect and +11 Stamina. Icicle Rod gives +28 for Frost spells, +18 for the rest and +4 Intellect.",
+      "source": "Enchanting 140. Alynsia at Three Corners in Redridge sells the formula for 45 Merchant’s Favor. It binds to whoever makes it, so only Kaleb can make this one.",
+      "stopgap": "Keep Icicle Rod. For Frost spells it beats Emberstone Staff, which gives +24.",
       "links": [
-        "https://metaforge.app/wow-forever/database/weapons/rod-of-the-sleepwalker"
+        "https://rankedboost.com/world-of-warcraft/forever/recipes/formula-glimmering-staff/"
       ],
-      "stopgap": "Keep Icicle Rod. For Frost spells it beats Emberstone Staff, which gives +24."
+      "second": {
+        "itemId": 1155,
+        "name": "Rod of the Sleepwalker",
+        "zone": "blackfathom-deeps",
+        "level": 24,
+        "why": "+32 damage for every spell and +11 Spirit. Close to Glimmering Staff, and it needs no Enchanting.",
+        "source": "Twilight Lord Kelris in Blackfathom Deeps.",
+        "links": [
+          "https://metaforge.app/wow-forever/database/weapons/rod-of-the-sleepwalker"
+        ]
+      }
     },
     {
       "slot": "Shoulders",
@@ -175,23 +185,23 @@
   ],
   "keep": [],
   "gearNotes": [
-    "Kaleb is taking up Tailoring. Pearly pieces bind to whoever makes them, so they are on the Professions page and not in this list. Spidersilk Boots, Gloves of Meditation and the woolen pieces can be traded, so Wil can make those until Kaleb’s skill is high enough.",
+    "Kaleb has Tailoring and Enchanting. Pearly pieces bind to whoever makes them, so they are on the Professions page and not in this list. At Tailoring 112, Kaleb can make Spidersilk Boots, Gloves of Meditation and Lesser Wizard’s Robe after learning them from a trainer.",
     "One Deadmines run covers a wand, a ring and the legs. Blackfathom Deeps comes next, from about level 24, for a better staff and wand and a belt.",
     "No necklace or trinket worth chasing turned up for levels 20 to 25."
   ],
   "cooking": {
-    "writtenFor": [23, 75],
+    "writtenFor": [125, 225],
     "next": [
-      "Check your Cooking skill first. The last snapshot shows 23 of 75.",
-      "Cook to 50 with Charred Wolf Meat or Brilliant Smallfish, then learn Journeyman Cooking.",
-      "At 80, buy the Smoked Sagefish recipe. It is the best spell damage food at this level."
+      "Cook Goblin Deviled Clams. Any Cooking trainer teaches them, and they give a point every time until 165. The clams come from Lake Threshers in Redridge.",
+      "In the Wetlands, Crocolisk Gumbo gives a point every time until 160. The recipe comes from a Wetlands quest, Apprentice’s Duties.",
+      "Keep some Smoked Sagefish for hard fights. Its +4 spell damage suits Kaleb better than either of those."
     ],
     "foods": [21072, 2683, 1082]
   },
   "professions": [
     {
       "id": "tailoring",
-      "note": "Kaleb’s Tailoring skill and recipes have not been checked in game yet. Update the skill when Kaleb next plays, and this page follows it. Tailoring uses one of Kaleb’s two profession slots.",
+      "note": "Enter Kaleb’s Tailoring skill with Update, and this page follows it. Tailoring also feeds Enchanting, because Kaleb can disenchant what does not sell.",
       "chase": [
         {
           "recipe": 3757,
@@ -215,7 +225,7 @@
         },
         {
           "recipe": 1257404,
-          "why": "+11 Arcane damage and +10 Stamina at level 20. It takes silk and enchanting materials, so start saving early."
+          "why": "+11 Arcane damage and +10 Stamina at level 20. It takes silk and 2 Greater Astral Essence, which Kaleb can now get by disenchanting."
         },
         {
           "recipe": 3852,
@@ -256,21 +266,101 @@
           "why": "A trainer teaches it, and it takes only 2 Bolts of Silk Cloth."
         }
       ]
+    },
+    {
+      "id": "enchanting",
+      "note": "Kaleb’s Tailoring can supply this. Disenchant Woolen Capes for Strange Dust early on, and Lesser Wizard’s Robes for Soul Dust from about Enchanting 130.",
+      "chase": [
+        {
+          "recipe": 1248703,
+          "why": "The best thing Kaleb can make at this level, and only Kaleb can use it. +34 spell power against +28 for Frost from Icicle Rod, plus more Intellect and Stamina. Save 45 Merchant’s Favor on the way to 140."
+        },
+        {
+          "recipe": 25124,
+          "why": "Get this first. The formula costs 5 silver, and +8 spell power for half an hour is a big help from skill 5. Steezi can use it when healing too."
+        },
+        {
+          "recipe": 7793,
+          "why": "+5 Intellect on Icicle Rod now, or on the next staff. It is also the cheapest way to level from 100 to 130."
+        },
+        {
+          "recipe": 14809,
+          "why": "25.4 damage per second at level 26, from a trainer. Compare it with the wand Kaleb has. Gravestone Scepter from Blackfathom Deeps is still stronger."
+        },
+        {
+          "recipe": 25125,
+          "why": "Mana back all through a fight, and +10 healing. Steezi gets the most from it when healing."
+        },
+        {
+          "recipe": 13536,
+          "why": "+4 Strength for Steezi’s bracers, which helps Bear and Cat Form. Buy it if you pass Dalria in Ashenvale."
+        },
+        {
+          "recipe": 1248805,
+          "why": "A chance that the next spell crits. It should work on a staff, but nobody has confirmed that. The shards make it costly, so get Glimmering Staff first."
+        },
+        {
+          "recipe": 1249057,
+          "why": "+6 spell power in a slot few people enchant. A goal for later, because it takes costly shards."
+        }
+      ],
+      "use": [
+        {
+          "recipe": 25124,
+          "who": "Kaleb, and Steezi when healing",
+          "why": "Keep one on your weapon in every dungeon."
+        },
+        {
+          "recipe": 13607,
+          "who": "Kaleb, and Steezi when healing",
+          "why": "A trainer teaches it, and it takes a single Greater Astral Essence."
+        },
+        {
+          "recipe": 13501,
+          "who": "Both of you",
+          "why": "One Soul Dust each, and you make these for skill points anyway."
+        },
+        {
+          "recipe": 13637,
+          "who": "Steezi, in Cat Form",
+          "why": "One Soul Dust, and it is the main way to level from 160."
+        },
+        {
+          "recipe": 13640,
+          "who": "Steezi, when tanking",
+          "why": "+6 Stamina for two Soul Dust."
+        },
+        {
+          "recipe": 13890,
+          "who": "Both of you",
+          "why": "You run faster everywhere. It takes Enchanting 225, so it is a long way off."
+        }
+      ]
     }
   ],
   "snapshot": {
     "schema": 1,
-    "id": "kaleb-mart-screens-2026-12-28",
+    "id": "kaleb-mart-2026-12-31",
     "characterId": "kaleb-mart",
     "source": "screenshot",
     "observedAt": "2026-12-28T19:58:00.000Z",
     "preparedBy": "Claude",
-    "note": "Level 23, gear and Defense from the newest screenshot. The ring and the wand have no names in it, so they are marked as unconfirmed.",
+    "note": "Level 26, with Herbalism given up for Enchanting. The gear and Defense are from the December 28 screenshot. The ring and the wand have no names in it, so they are marked as unconfirmed.",
     "changes": [
       {
         "section": "sheet",
         "key": "level",
-        "value": 23
+        "value": 26,
+        "observedAt": "2026-12-31T00:05:29.000Z"
+      },
+      {
+        "section": "sheet",
+        "key": "skill.Herbalism",
+        "value": [
+          0,
+          0
+        ],
+        "observedAt": "2026-12-31T00:06:12.000Z"
       },
       {
         "section": "sheet",

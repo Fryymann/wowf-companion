@@ -1,7 +1,7 @@
 {
   "character": "steezi",
   "macroClass": "druid",
-  "checkedAt": "2026-12-28",
+  "checkedAt": "2026-12-31",
   "gear": [
     {
       "slot": "Main hand",
@@ -198,11 +198,11 @@
     "Keep Disjointed Shoes. Mariner Boots are the other reward for the quest that gave you Icicle Rod, so you can no longer get them."
   ],
   "cooking": {
-    "writtenFor": [150, 150],
+    "writtenFor": [182, 225],
     "next": [
-      "Buy the Expert Cookbook from Shandrina in Ashenvale before you cook more for points. You are at the limit of 150. Check the Auction House first.",
-      "Then cook Crocolisk Gumbo from Wetlands crocolisks. It gives a point every time until 160, and +5 Agility for Cat Form.",
-      "Goblin Deviled Clams give a point every time until 165. Keep those for tanking, because they give +5 Stamina."
+      "You are past 175, so catch Raw Mithril Head Trout and cook it. You need the recipe first. The trout’s waters, such as the rivers in Stranglethorn, take Fishing 130. You have 125, so put on a lure.",
+      "Curiously Tasty Omelet still gives a point now and then until 210. The raptors in the Wetlands drop the eggs.",
+      "Artisan Cooking opens at 225 and level 35, through a quest."
     ],
     "foods": [3664, 5527, 2685, 1017]
   },
@@ -211,12 +211,16 @@
       "id": "alchemy",
       "chase": [
         {
+          "recipe": 11449,
+          "why": "Your next leveling recipe. It gives a point every time until 205, and +15 Agility for Cat Form from level 27. It needs Goldthorn, so raise Herbalism to 170 or buy it."
+        },
+        {
           "recipe": 3452,
-          "why": "Your next leveling recipe, from 160, and 200 more mana than Lesser Mana Potion for you and Kaleb. Learn it from Ainethil in Darnassus."
+          "why": "You can learn it now, if you have not yet. It gives 200 more mana than Lesser Mana Potion, for you and Kaleb. Ainethil in Darnassus teaches it."
         },
         {
           "recipe": 1250791,
-          "why": "The best upgrade you can make for Kaleb. +15 spell damage is three times your Minor Arcane Elixir. Kaleb needs level 25 to drink it, so save Merchant’s Favor now."
+          "why": "The best upgrade you can make for Kaleb. +15 spell damage is three times your Minor Arcane Elixir, and Kaleb is now high enough to drink it."
         },
         {
           "recipe": 3188,
@@ -227,12 +231,8 @@
           "why": "You can learn it now. +8 Agility for Cat Form. It is a rare drop, so check the Auction House now and then."
         },
         {
-          "recipe": 11449,
-          "why": "+15 Agility for Cat Form, almost twice Elixir of Lesser Agility. A trainer teaches it at 185, and you can drink it at level 27."
-        },
-        {
           "recipe": 1250780,
-          "why": "+20 healing for dungeons where you heal. You need level 25 to drink it."
+          "why": "+20 healing for dungeons where you heal. You are high enough to drink it."
         },
         {
           "recipe": 6617,
@@ -252,7 +252,7 @@
         {
           "recipe": 3173,
           "who": "Both of you",
-          "why": "An emergency drink, with twice the mana of the Minor potion. Carry five each until you can make Mana Potion."
+          "why": "An emergency drink, with twice the mana of the Minor potion. Carry five each until you have Mana Potions."
         },
         {
           "recipe": 3177,
@@ -279,62 +279,63 @@
   ],
   "snapshot": {
     "schema": 1,
-    "id": "steezi-screens-2026-12-29b",
+    "id": "steezi-screens-2026-12-31",
     "characterId": "steezi",
     "source": "screenshot",
     "observedAt": "2026-12-29T01:33:00.000Z",
     "preparedBy": "Claude",
-    "note": "Level 25, gear and professions from your newest screenshots, with the weapon skills and Alchemy recipes from the ones before them. Icicle Rod is left out because you are not wearing it. Holy Protection Potion and Minor Mageblood Elixir are left out because the Alchemy guide does not have them yet.",
+    "note": "Level 26 and professions from December 31. The gear, weapon skills and Alchemy recipes are from the earlier screenshots. Holy Protection Potion and Minor Mageblood Elixir are left out because the Alchemy guide does not have them yet.",
     "changes": [
       {
         "section": "sheet",
         "key": "level",
-        "value": 25
+        "value": 26,
+        "observedAt": "2026-12-30T23:44:38.000Z"
       },
       {
         "section": "sheet",
         "key": "skill.Alchemy",
         "value": [
-          159,
+          192,
           225
         ],
-        "observedAt": "2026-12-29T01:27:00.000Z"
+        "observedAt": "2026-12-30T23:36:28.000Z"
       },
       {
         "section": "sheet",
         "key": "skill.Herbalism",
         "value": [
-          150,
-          150
+          151,
+          225
         ],
-        "observedAt": "2026-12-29T01:27:00.000Z"
+        "observedAt": "2026-12-31T00:09:45.000Z"
       },
       {
         "section": "sheet",
         "key": "skill.Cooking",
         "value": [
-          150,
-          150
+          182,
+          225
         ],
-        "observedAt": "2026-12-29T01:27:00.000Z"
+        "observedAt": "2026-12-31T00:04:30.000Z"
       },
       {
         "section": "sheet",
         "key": "skill.First Aid",
         "value": [
-          102,
+          111,
           150
         ],
-        "observedAt": "2026-12-29T01:27:00.000Z"
+        "observedAt": "2026-12-31T00:09:45.000Z"
       },
       {
         "section": "sheet",
         "key": "skill.Fishing",
         "value": [
-          75,
-          75
+          125,
+          150
         ],
-        "observedAt": "2026-12-29T01:27:00.000Z"
+        "observedAt": "2026-12-30T02:57:05.000Z"
       },
       {
         "section": "sheet",

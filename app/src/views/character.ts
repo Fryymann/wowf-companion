@@ -30,7 +30,7 @@ export function characterView(id: string) {
         edit && h('button', { onclick: () => editGear(id, '', undefined) }, 'Add another slot')], { open: true }),
       section('character.skills', 'Skills', () => h('ul', { class: 'rows' }, pick(s, 'sheet', 'skill.').sort(byName).map(([name, f]) => {
         const [rank, cap] = f.value as [number, number];
-        return h('li', { title: title(f) }, h('span', null, name), h('b', null, `${rank} / ${cap}`));
+        return h('li', { title: title(f) }, h('span', null, name), cap ? h('b', null, `${rank} / ${cap}`) : h('b', { class: 'empty' }, 'Given up'));
       })), { open: true })),
   ];
 }

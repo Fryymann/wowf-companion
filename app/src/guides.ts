@@ -3,6 +3,7 @@ import bases from '../../data/game/bases.json';
 import builds from '../../data/game/builds.json';
 import cities from '../../data/game/cities.json';
 import cooking from '../../data/game/cooking.json';
+import enchanting from '../../data/game/enchanting.json';
 import engineering from '../../data/game/engineering.json';
 import fishing from '../../data/game/fishing.json';
 import leatherworking from '../../data/game/leatherworking.json';
@@ -42,7 +43,7 @@ export const STATS = stats as unknown as Stats;
 export const ZONE_GUIDE = zoneGuide as unknown as ZoneGuide;
 export const ZONE_LIST = fillZones(ZONE_GUIDE, ZONES);
 /** Every profession guide. Adding one here is all it takes to show it. */
-export const PROFESSIONS = [alchemy, engineering, leatherworking, tailoring] as unknown as Profession[];
+export const PROFESSIONS = [alchemy, enchanting, engineering, leatherworking, tailoring] as unknown as Profession[];
 export const PLANS = new Map(([ciri, kaleb, philip, steezi, toki, wil] as unknown as Plan[]).map(p => [p.character, p]));
 
 /** What a plan can hold from these files: each character's suggested gear, and the names of every talent and direction. */

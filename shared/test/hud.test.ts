@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import alchemy from '../../data/game/alchemy.json';
 import cooking from '../../data/game/cooking.json';
+import enchanting from '../../data/game/enchanting.json';
 import engineering from '../../data/game/engineering.json';
 import finds from '../../data/game/finds.json';
 import leatherworking from '../../data/game/leatherworking.json';
@@ -13,7 +14,7 @@ import { findsIn, makesFor, placesIn, type Finds } from '../src/hud.ts';
 import type { Profession } from '../src/professions.ts';
 import type { Facts, Json, Sections } from '../src/types.ts';
 
-const FINDS: Finds = finds, COOKING = cooking as unknown as Cooking, ALL = [alchemy, engineering, leatherworking, tailoring] as unknown as Profession[];
+const FINDS: Finds = finds, COOKING = cooking as unknown as Cooking, ALL = [alchemy, enchanting, engineering, leatherworking, tailoring] as unknown as Profession[];
 const STEEZI = steezi as unknown as Plan, KALEB = kaleb as unknown as Plan;
 const facts = (o: Record<string, Json>): Facts => Object.fromEntries(Object.entries(o).map(([k, value]) => [k, { value, observedAt: null, source: 'player', confidence: 'confirmed', updateId: 'x' }]));
 const who = (sheet: Record<string, Json>, goals: Record<string, Json> = {}): Sections => ({ sheet: facts(sheet), goals: facts(goals) });
